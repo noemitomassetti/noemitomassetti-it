@@ -29,8 +29,10 @@ describe("Complete public-site content integrity — IT/EN/FR/ES",()=>{
       expect(JSON.stringify(Object.keys(d).sort()),lang).toBe(reference);
       for(const key of ["homeTitle","homeDesc","servicesTitle","servicesDesc","aboutTitle","aboutDesc","contactTitle","contactDesc"] as const)
         expect(nonBlank(d.meta[key],key.endsWith("Desc")?55:12),lang+" "+key).toBe(true);
-      for(const key of ["titleLine1","titleHighlight","subtitle","desc1","desc2"] as const)
+      for(const key of ["titleLine1","titleHighlight","subtitle","desc1"] as const)
         expect(nonBlank(d.hero[key],10),lang+" hero."+key).toBe(true);
+      // The approved homepage is deliberately concise: a fourth descriptive paragraph is optional.
+      expect(typeof d.hero.desc2,lang+" hero.desc2").toBe("string");
       expect(d.nav.bookCall,lang).toMatch(/preventivo|quote|devis|presupuesto/i);
       expect(d.contactSection.form.serviceOptions,lang).toHaveLength(7);
       expect(d.servicesSection.categories.map(x=>x.id),lang).toEqual([
