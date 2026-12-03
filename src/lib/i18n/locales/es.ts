@@ -5,7 +5,7 @@ export const esLocale: TranslationDictionary = {
   meta: {
     siteName: 'Noemi Tomassetti',
     homeTitle: "Asistente virtual en italiano: correo y back office | Noemi Tomassetti",
-    homeDesc: "Asistencia virtual en italiano para profesionales que trabajan con Italia: correo, agenda, respuestas a clientes actuales, pedidos, documentos y back office. También traducción y revisión de textos.",
+    homeDesc: "Asistencia virtual en italiano para profesionales que trabajan con Italia: correo, agenda, atención al cliente por escrito, pedidos, documentos y back office. También traducción y revisión de textos.",
     servicesTitle: "Asistencia virtual en italiano: correo y clientes | Noemi Tomassetti",
     servicesDesc: "Ayuda con correos y citas en italiano, consultas de clientes actuales, seguimiento de pedidos, documentos y back office. Servicios adicionales de traducción y revisión.",
     noetomTitle: 'NoeTom | Proyecto operativo interno',
@@ -37,7 +37,7 @@ export const esLocale: TranslationDictionary = {
     titleLine1: 'Asistencia virtual en italiano y back office',
     titleHighlight: 'para trabajar con Italia',
     subtitle: "Secretaría a distancia para profesionales que trabajan con Italia: correos, citas, documentos, seguimiento de pedidos y atención al cliente por escrito.",
-    headline: "Te ayudo con el correo, la agenda y los mensajes a clientes en italiano.",
+    headline: "Tu asistente virtual en italiano para correos, citas y mensajes a clientes.",
     desc1: "Puedo organizar tu correo en italiano, coordinar citas, preparar respuestas para clientes actuales y mantener actualizados los registros, la información de pedidos y los documentos.",
     desc2: "También redacto, reviso y traduzco textos profesionales, especialmente los destinados al mercado italiano. Acordamos por escrito las tareas, los plazos y las condiciones de cada encargo.",
     ctaButton: 'SOLICITAR UN PRESUPUESTO',
