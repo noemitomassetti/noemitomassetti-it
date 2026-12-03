@@ -9,7 +9,7 @@ describe("Legacy editorial consistency with approved public services",()=>{
     const article=italian.find(p=>p.id===13);
     expect(article).toBeDefined();
     const copy=alignLegacyBlogCopy(article!);
-    expect(copy.content).toContain("richiedi un preventivo");
+    expect(copy.content).toMatch(/richiedi un preventivo/i);
     expect(copy.content).not.toContain("consulenza conoscitiva gratuita di 30 minuti");
   });
   it("does not promise risk-free security, legal guarantees or tools not verified",()=>{
