@@ -60,7 +60,7 @@ export const frLocale: TranslationDictionary = {
       "Gérer une activité ne se limite pas à son cœur de métier : courriels, rendez-vous, demandes des clients, documents et communications exigent une attention constante. Je peux prendre en charge certaines tâches définies ensemble, selon des modalités, des délais et des responsabilités convenus à l'avance.",
     pillars: [
       {
-        title: 'Expérience et autonomie',
+        title: 'Méthode et fiabilité',
         desc: 'Mon parcours m’a appris à clarifier les priorités, organiser les tâches convenues et soumettre les décisions importantes à votre validation.',
       },
       {
@@ -185,7 +185,7 @@ export const frLocale: TranslationDictionary = {
         desc: 'Secrétariat, suivi des commandes, back-office et relation client écrite : ces services restent disponibles pour les clients internationaux, selon le périmètre convenu.',
       },
     ],
-    badgeNote: 'Formation linguistique : diplôme en médiation linguistique (110/110 e lode) et master en traduction spécialisée (60 CFU)',
+    badgeNote: 'Diplôme italien en médiation linguistique (110/110 e lode) et formation postuniversitaire « Master in Traduzione Specialistica » – anglais (60 CFU)',
   },
   productized: {
     tag: 'FORMULES DE COLLABORATION', title: 'Des missions ciblées, des livrables concrets',
@@ -356,13 +356,13 @@ export const frLocale: TranslationDictionary = {
     bioParagraphs: [
       "Je suis assistante virtuelle multilingue, avec une formation spécialisée en langues et plus de vingt ans d'expérience professionnelle acquise dans différents contextes.",
       "Mon parcours comprend notamment des activités de relation client, de back-office, de suivi des commandes, d'organisation et de soutien opérationnel.",
-      "J'ai obtenu un diplôme en médiation linguistique à l'Università degli Studi di Macerata, avec la mention italienne 110 e lode, puis suivi une formation de master en traduction spécialisée à la Scuola Superiore per Mediatori Linguistici di Ancona.",
+      "J'ai obtenu un diplôme italien en médiation linguistique à l'Università degli Studi di Macerata (110/110 e lode), puis suivi la formation postuniversitaire italienne « Master in Traduzione Specialistica » (anglais, 60 CFU) à la Scuola Superiore per Mediatori Linguistici di Ancona.",
       "L'italien est ma langue maternelle. Je travaille également en anglais, en français et en espagnol, avec des traductions entre l'italien et chacune de ces langues, des révisions linguistiques et un accompagnement pour la correspondance multilingue.",
       "Je propose aux professionnels et aux petites structures un soutien opérationnel et linguistique défini au cas par cas, notamment pour leurs échanges avec l’Italie.",
     ],
     credentials: [
       { title: 'Plus de 20 ans de parcours professionnel', detail: 'Différentes fonctions, notamment relation client, commandes et soutien opérationnel' },
-      { title: 'Formation universitaire spécialisée', detail: 'Diplôme universitaire italien en médiation linguistique (110/110 e lode) et master en traduction spécialisée' },
+      { title: 'Formation universitaire et postuniversitaire', detail: 'Diplôme italien en médiation linguistique (110/110 e lode) et « Master in Traduzione Specialistica » (anglais, 60 CFU)' },
       { title: 'Quatre langues de travail', detail: 'Italien langue maternelle, anglais et français avancés, espagnol intermédiaire supérieur' },
       { title: 'Organisation numérique', detail: 'Classement cloud, outils collaboratifs et procédures de travail' },
     ],
@@ -375,7 +375,7 @@ export const frLocale: TranslationDictionary = {
     storyParagraphs: [
       "Je possède plus de vingt ans d'expérience professionnelle dans différents contextes, notamment dans la relation client, le suivi des commandes, le back-office et l'organisation.",
       "Ce parcours m'a appris l'importance de consignes claires, de communications soignées et de responsabilités bien définies. Chaque collaboration commence par l'écoute de vos besoins et l'évaluation des tâches que je peux réellement prendre en charge.",
-      "J'ai obtenu un diplôme en médiation linguistique à l'Università degli Studi di Macerata (110/110 e lode, plus haute distinction italienne), puis suivi un master en traduction spécialisée à la Scuola Superiore per Mediatori Linguistici di Ancona (1 500 heures, 60 CFU/crédits ECTS). J'évalue les textes spécialisés au cas par cas et ne propose pas de traductions assermentées.",
+      "J'ai obtenu un diplôme italien en médiation linguistique à l'Università degli Studi di Macerata (110/110 e lode), puis suivi la formation postuniversitaire italienne « Master in Traduzione Specialistica », axée sur l’anglais, à la Scuola Superiore per Mediatori Linguistici di Ancona (1 500 heures, 60 CFU). J'évalue les textes spécialisés au cas par cas et ne propose pas de traductions assermentées.",
       "Aujourd'hui, j'accompagne à distance des professionnels et de petites structures dans leurs tâches opérationnelles et leur communication, notamment lorsqu'ils s'adressent à un public italien.",
     ],
     timeline: [
