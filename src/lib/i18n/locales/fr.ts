@@ -4,10 +4,10 @@ export const frLocale: TranslationDictionary = {
   lang: 'fr',
   meta: {
     siteName: 'Noemi Tomassetti',
-    homeTitle: "Assistante virtuelle italophone et back-office | Noemi Tomassetti",
-    homeDesc: "Secrétariat à distance et back-office en italien pour les professionnels qui travaillent avec l'Italie. Communication écrite avec les clients, rédaction, révision et traduction.",
+    homeTitle: "Assistante virtuelle multilingue italophone | Noemi Tomassetti",
+    homeDesc: "Assistante virtuelle multilingue : secrétariat, back-office et communication professionnelle en italien pour les petites entreprises travaillant avec l'Italie. Traduction et révision de textes.",
     servicesTitle: "Assistance virtuelle italophone et communication | Noemi Tomassetti",
-    servicesDesc: "Secrétariat, back-office et échanges écrits avec les clients en Italie, ainsi que traduction, révision et adaptation de contenus en italien.",
+    servicesDesc: "Assistance virtuelle en italien : secrétariat, back-office et communication professionnelle. Traduction, révision et adaptation de textes en complément.",
     noetomTitle: 'NoeTom | Projet opérationnel interne',
     noetomDesc: 'NoeTom est le projet opérationnel interne de Noemi Tomassetti, actuellement en développement et en phase de test privé.',
     aboutTitle: 'À propos | Noemi Tomassetti',
@@ -33,13 +33,13 @@ export const frLocale: TranslationDictionary = {
     language: 'Langue',
   },
   hero: {
-    badge: "ASSISTANTE VIRTUELLE ITALOPHONE",
+    badge: "ASSISTANTE VIRTUELLE MULTILINGUE ITALOPHONE",
     titleLine1: 'Assistance virtuelle en italien et back-office',
     titleHighlight: 'pour vos activités avec l’Italie',
-    subtitle: "Secrétariat à distance, back-office et communication professionnelle en italien pour les indépendants et petites entreprises.",
-    headline: "Votre assistante virtuelle pour travailler avec l’Italie.",
-    desc1: "Je peux vous accompagner dans le suivi des courriels, des rendez-vous, des documents et des échanges écrits avec vos clients existants en Italie.",
-    desc2: "Je propose également la rédaction, la révision, la traduction et la localisation de contenus destinés au public italien. Chaque prestation est définie avec vous avant le début de la mission.",
+    subtitle: "J'accompagne les professionnels et les petites entreprises dans leurs activités de secrétariat, de back-office et de communication professionnelle, notamment avec l'Italie.",
+    headline: "Je suis assistante virtuelle multilingue.",
+    desc1: "Grâce à ma formation linguistique, je propose également des services de traduction, de révision et d'adaptation de textes, en particulier pour un public italien.",
+    desc2: "",
     ctaButton: 'DEMANDER UN DEVIS',
     callReassurance: 'Demande sans engagement',
     description:
@@ -55,8 +55,8 @@ export const frLocale: TranslationDictionary = {
   },
   trust: {
     tagline: 'SÉRÉNITÉ OPÉRATIONNELLE',
-    headline: "Un soutien professionnel pour vos activités quotidiennes avec l’Italie.",
-    paragraph: "Je peux prendre en charge les tâches de secrétariat et de back-office convenues, ainsi que la préparation de messages destinés à vos clients existants. Nous précisons ensemble les priorités, les informations utilisables et les validations nécessaires.",
+    headline: "Un accompagnement professionnel, avec des missions bien définies.",
+    paragraph: "Je travaille à distance avec des professionnels et de petites entreprises pour leur apporter un soutien en secrétariat, back-office et communication écrite en italien. Nous convenons des tâches, des délais et des validations avant le début de la mission.",
     pillars: [
       {
         title: 'Méthode et fiabilité',
@@ -78,8 +78,8 @@ export const frLocale: TranslationDictionary = {
   },
   servicesSection: {
     tag: 'MES SERVICES',
-    title: "Les services que je propose pour travailler avec l’Italie",
-    subtitle: "Mon activité principale est l'assistance virtuelle en italien : secrétariat, back-office et relation client écrite. La traduction, la révision et la localisation en italien sont également disponibles séparément. Chaque devis définit précisément la mission.",
+    title: "Comment puis-je vous accompagner ?",
+    subtitle: "Je propose principalement du secrétariat à distance, du back-office et de la communication professionnelle en italien. La traduction, la révision et l'adaptation de textes complètent ces services. Chaque mission est précisée dans un devis.",
     viewAllCta: 'Consulter le détail des services',
     categories: [
       {
@@ -351,7 +351,7 @@ export const frLocale: TranslationDictionary = {
   aboutSection: {
     tag: 'PARCOURS',
     title: 'Bonjour, je suis Noemi Tomassetti.',
-    lead: "Assistante virtuelle italophone pour le secrétariat, le back-office et la communication professionnelle, avec des prestations linguistiques complémentaires.",
+    lead: "Je suis assistante virtuelle multilingue. J'accompagne les professionnels dans leurs tâches de secrétariat, de back-office et de communication avec l'Italie, tout en proposant des services linguistiques.",
     bioParagraphs: [
       "Je suis assistante virtuelle multilingue, avec une formation spécialisée en langues et plus de vingt ans d'expérience professionnelle acquise dans différents contextes.",
       "Mon parcours comprend notamment des activités de relation client, de back-office, de suivi des commandes, d'organisation et de soutien opérationnel.",
@@ -369,7 +369,7 @@ export const frLocale: TranslationDictionary = {
   },
   aboutPage: {
     title: "Parcours, formation linguistique et méthode de travail",
-    subtitle: "Un parcours en relation client et en soutien opérationnel, enrichi d'une formation linguistique pour travailler avec l’Italie.",
+    subtitle: "Assistance virtuelle, back-office et communication professionnelle, avec une expérience opérationnelle et une formation linguistique spécialisée.",
     storyTitle: "Une expérience acquise dans des fonctions variées",
     storyParagraphs: [
       "Je possède plus de vingt ans d'expérience professionnelle dans différents contextes, notamment dans la relation client, le suivi des commandes, le back-office et l'organisation.",
@@ -419,8 +419,8 @@ export const frLocale: TranslationDictionary = {
   },
   contactSection: {
     tag: 'CONTACT',
-    title: "Parlons de vos activités avec l’Italie",
-    subtitle: "Vous avez besoin d'un soutien en back-office, dans vos échanges écrits avec les clients ou pour vos contenus en italien ? Décrivez votre besoin : je vous répondrai par écrit, sans appel préalable obligatoire.",
+    title: "Parlons de vos besoins",
+    subtitle: "Vous avez besoin d'un soutien pour vos activités avec l'Italie, vos communications professionnelles ou vos textes à traduire et à réviser ? Écrivez-moi : je vous répondrai par écrit, sans appel préalable obligatoire.",
     form: {
       name: 'Prénom *',
       surname: 'Nom *',
