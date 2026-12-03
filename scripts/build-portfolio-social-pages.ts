@@ -1,7 +1,7 @@
 /**
  * Generate HTML with server-visible Open Graph metadata for the four portfolio
  * hubs and all deep dossiers. React still renders the interactive client app.
- * All material is original and explicitly marked as fictional.
+ * All work samples are original demonstrations, clearly distinguished from client commissions.
  */
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -38,22 +38,22 @@ const ROOTS: Record<Language, string> = {
   fr: "/fr/exemples-de-projets", es: "/es/ejemplos-de-trabajo"
 };
 const TITLES: Record<Language,string> = {
-  it: "Portfolio professionale: traduzioni e assistenza operativa | Noemi Tomassetti",
-  en: "Work samples: translations and operational assistance | Noemi Tomassetti",
-  fr: "Portfolio : traductions et assistance opérationnelle | Noemi Tomassetti",
-  es: "Portfolio: traducciones y asistencia operativa | Noemi Tomassetti"
+  it: "Portfolio: assistenza virtuale, back office e traduzioni | Noemi Tomassetti",
+  en: "Italian Virtual Assistant: work samples and translations | Noemi Tomassetti",
+  fr: "Portfolio : assistante virtuelle italophone et traductions | Noemi Tomassetti",
+  es: "Portfolio: asistencia virtual en italiano y traducciones | Noemi Tomassetti"
 };
 const DESCRIPTIONS: Record<Language,string> = {
-  it: "Esplora esempi dimostrativi originali di traduzione IT↔EN/FR/ES, segreteria, customer care, back office e scrittura professionale.",
-  en: "Explore original fictional samples of IT↔EN/FR/ES translation, customer communication, back-office organisation and editorial work.",
-  fr: "Découvrez des exemples fictifs originaux de traduction IT↔EN/FR/ES, relation client, secrétariat et rédaction professionnelle.",
-  es: "Descubre ejemplos originales ficticios de traducción IT↔EN/FR/ES, atención al cliente, organización y redacción profesional."
+  it: "Consulta elaborati originali dimostrativi di segreteria, back office, assistenza clienti scritta, testi professionali e traduzioni IT ↔ EN/FR/ES, non commissionati da clienti.",
+  en: "Explore original, independently prepared work samples of Italian-speaking virtual assistance, written customer care, back-office organisation, content editing and translation.",
+  fr: "Consultez des exemples de travaux originaux en secrétariat italophone, relation client écrite, back-office, rédaction et traduction, réalisés à titre de démonstration.",
+  es: "Consulta muestras originales de asistencia virtual en italiano, atención escrita al cliente, back office, redacción y traducción, preparadas con fines demostrativos."
 };
 const FICTIONAL: Record<Language,string> = {
-  it: "Esempio dimostrativo originale, con dati fittizi; non è un incarico reale.",
-  en: "Original fictional demonstration, not a commissioned client project.",
-  fr: "Exemple original fictif, non commandé par un client.",
-  es: "Ejemplo original ficticio, no encargado por un cliente."
+  it: "Elaborato originale a scopo dimostrativo. Non deriva da un incarico commissionato e non contiene dati di clienti reali.",
+  en: "Original work sample created for demonstration, not a client commission. No real customer records are used.",
+  fr: "Travail original préparé à titre de démonstration, hors commande client et sans données de clients réels.",
+  es: "Trabajo original preparado como muestra, no por encargo de un cliente y sin datos de clientes reales."
 };
 const esc = (s:string) => s.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");
 const templatePath = "dist/index.html";
@@ -94,7 +94,7 @@ function render(path:string, lang:Language, title:string, description:string, al
     "@context":"https://schema.org",
     "@type":isFictionalExample ? "CreativeWork" : pageType, name:title,description,
     inLanguage:lang,url:canonical,
-    ...(isFictionalExample ? {genre:"Original fictional portfolio demonstration"} : {}),
+    ...(isFictionalExample ? {genre:"Original independent portfolio demonstration; not client-commissioned work"} : {}),
     author:{"@type":"Person",name:"Noemi Tomassetti"}
   };
   html = html.replace("</head>", altTags.join("\n")+"\n<script type=\"application/ld+json\">"+JSON.stringify(schema).replaceAll("<","\\u003c")+"</script>\n</head>");
@@ -161,9 +161,9 @@ for(const doc of PORTFOLIO_DOCUMENTS){
 }
 const BLOG_DESC:Record<Language,string> = {
   it:"Articoli pratici di organizzazione, back office, comunicazione professionale, traduzione e localizzazione.",
-  en:"Practical articles on Italian translation, localisation and communication with existing Italian customers.",
-  fr:"Articles sur la traduction vers l’italien, la localisation et les échanges avec des clients italiens existants.",
-  es:"Artículos sobre traducción al italiano, localización y comunicación con clientes italianos actuales."
+  en:"Practical articles on Italian-speaking virtual assistance, back-office coordination, written customer care and professional communication with Italy; translation and localisation when needed.",
+  fr:"Articles pratiques sur l’assistance virtuelle italophone, l’organisation du back-office et les échanges écrits avec des clients en Italie, ainsi que la traduction et la localisation.",
+  es:"Artículos sobre asistencia virtual en italiano, organización del back office y atención escrita a clientes en Italia, además de traducción y localización."
 };
 for (const lang of LANGS) {
   render(getBlogIndexPath(lang),lang,DICTS[lang].meta.resourcesTitle+" | Blog",BLOG_DESC[lang],getBlogIndexPath,BLOG_DESC[lang]);
@@ -186,9 +186,9 @@ for (const id of publishedIds) {
 }
 const QUESTIONNAIRE_META:Record<Language,{title:string;description:string}> = {
   it:{title:"Richiesta guidata di supporto professionale | Noemi Tomassetti",description:"Descrivi la tua attività e le esigenze di segreteria, back office, comunicazione o traduzione attraverso un percorso guidato."},
-  en:{title:"Request Operational or Italian-Language Support | Noemi Tomassetti",description:"Describe your translation, Italian-market localisation or existing-customer communication needs through a guided enquiry."},
-  fr:{title:"Demande de soutien professionnel | Noemi Tomassetti",description:"Présentez vos besoins de traduction vers l’italien, de localisation ou de communication avec vos clients italiens existants."},
-  es:{title:"Solicitud de asistencia profesional | Noemi Tomassetti",description:"Describe tus necesidades de traducción al italiano, localización y atención a clientes italianos existentes."}
+  en:{title:"Italian Virtual Assistance & Operational Support Enquiry | Noemi Tomassetti",description:"Tell me about your Italian-language correspondence, back-office and written customer-care needs. Translation and localisation are also available on request."},
+  fr:{title:"Demande d’assistance virtuelle italophone | Noemi Tomassetti",description:"Présentez vos besoins en secrétariat, back-office et échanges écrits avec des clients en Italie. Traduction et localisation possibles selon le projet."},
+  es:{title:"Solicitud de asistencia virtual en italiano | Noemi Tomassetti",description:"Cuéntame qué necesitas para organizar el correo, el back office y las comunicaciones escritas con clientes en Italia. También puedes consultar por traducciones y localización."}
 };
 for(const lang of LANGS) {
   const details=QUESTIONNAIRE_META[lang];
