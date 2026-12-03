@@ -4,10 +4,10 @@ export const esLocale: TranslationDictionary = {
   lang: 'es',
   meta: {
     siteName: 'Noemi Tomassetti',
-    homeTitle: "Asistente virtual en italiano: correo y back office | Noemi Tomassetti",
-    homeDesc: "Asistencia virtual en italiano para profesionales que trabajan con Italia: correo, agenda, atención al cliente por escrito, pedidos, documentos y back office. También traducción y revisión de textos.",
-    servicesTitle: "Asistencia virtual en italiano: correo y clientes | Noemi Tomassetti",
-    servicesDesc: "Ayuda con correos y citas en italiano, consultas de clientes actuales, seguimiento de pedidos, documentos y back office. Servicios adicionales de traducción y revisión.",
+    homeTitle: "Asistente virtual en italiano y back office | Noemi Tomassetti",
+    homeDesc: "Asistencia virtual en italiano, back office y comunicación profesional para quienes trabajan con Italia. También redacción, revisión, traducción y localización de contenidos.",
+    servicesTitle: "Asistencia virtual en italiano y comunicación | Noemi Tomassetti",
+    servicesDesc: "Secretaría a distancia, back office y atención al cliente por escrito en italiano. Redacción, revisión, traducción y localización para el mercado italiano.",
     noetomTitle: 'NoeTom | Proyecto operativo interno',
     noetomDesc: 'NoeTom es el proyecto operativo interno de Noemi Tomassetti, actualmente en desarrollo y en pruebas privadas.',
     aboutTitle: 'Sobre mí | Noemi Tomassetti',
@@ -36,10 +36,10 @@ export const esLocale: TranslationDictionary = {
     badge: "ASISTENTE VIRTUAL EN ITALIANO",
     titleLine1: 'Asistencia virtual en italiano y back office',
     titleHighlight: 'para trabajar con Italia',
-    subtitle: "Secretaría a distancia para profesionales que trabajan con Italia: correos, citas, documentos, seguimiento de pedidos y atención al cliente por escrito.",
-    headline: "Tu asistente virtual en italiano para correos, citas y mensajes a clientes.",
-    desc1: "Puedo organizar tu correo en italiano, coordinar citas, preparar respuestas para clientes actuales y mantener actualizados los registros, la información de pedidos y los documentos.",
-    desc2: "También redacto, reviso y traduzco textos profesionales, especialmente los destinados al mercado italiano. Acordamos por escrito las tareas, los plazos y las condiciones de cada encargo.",
+    subtitle: "Secretaría a distancia, back office y comunicación profesional en italiano para autónomos y pequeñas empresas.",
+    headline: "Tu asistente virtual para trabajar con Italia.",
+    desc1: "Puedo ayudarte a organizar la correspondencia, las citas, los documentos y las comunicaciones escritas con tus clientes actuales en Italia.",
+    desc2: "También ofrezco redacción, revisión, traducción y localización de contenidos para el público italiano. Definimos las tareas y las condiciones antes de empezar.",
     ctaButton: 'SOLICITAR UN PRESUPUESTO',
     callReassurance: 'Solicitud sin compromiso',
     description:
@@ -55,8 +55,8 @@ export const esLocale: TranslationDictionary = {
   },
   trust: {
     tagline: 'CLARIDAD OPERATIVA',
-    headline: "Correos en italiano, citas, pedidos y respuestas a clientes: tareas concretas.",
-    paragraph: "Puedo organizar el correo y la agenda, redactar respuestas para clientes actuales, actualizar datos y pedidos y revisar textos profesionales. Tú sigues tomando las decisiones sobre precios, condiciones y compromisos; yo me ocupo de las tareas acordadas.",
+    headline: "Apoyo profesional para tus actividades diarias con Italia.",
+    paragraph: "Puedo encargarme de las tareas de secretaría y back office acordadas y preparar comunicaciones para clientes actuales en Italia. Definimos juntos las prioridades, la información que puedo utilizar y las decisiones que necesitan tu aprobación.",
     pillars: [
       {
         title: 'Organización y responsabilidad',
@@ -78,8 +78,8 @@ export const esLocale: TranslationDictionary = {
   },
   servicesSection: {
     tag: 'QUÉ HAGO',
-    title: "En qué puedo ayudarte con tus actividades en Italia",
-    subtitle: "Ofrezco asistencia en italiano para correos, agenda, consultas por escrito de clientes actuales, seguimiento de pedidos, documentos y tareas de back office. La traducción y la revisión de textos son servicios adicionales. Cada presupuesto detalla las tareas y los materiales acordados.",
+    title: "Servicios para tu actividad con Italia",
+    subtitle: "Mi actividad principal es la asistencia virtual en italiano: secretaría, back office y comunicación escrita con clientes. También puedes contratar por separado la traducción, la revisión y la localización de contenidos. Cada presupuesto define las tareas incluidas.",
     viewAllCta: 'Ver todos los servicios',
     categories: [
       {
@@ -351,7 +351,7 @@ export const esLocale: TranslationDictionary = {
   aboutSection: {
     tag: 'SOBRE MÍ',
     title: 'Hola, soy Noemi Tomassetti.',
-    lead: "Asistente virtual en italiano para correo, agenda, atención escrita a clientes y back office. También ofrezco redacción, revisión y traducción de textos profesionales.",
+    lead: "Asistente virtual en italiano para tareas de secretaría, back office y comunicación profesional, con servicios lingüísticos complementarios.",
     bioParagraphs: [
       "Soy asistente virtual multilingüe, con formación especializada en idiomas y más de veinte años de experiencia laboral en distintos ámbitos.",
       "Mi trayectoria incluye, entre otras actividades, atención al cliente, back office, gestión de pedidos, organización y apoyo operativo.",
@@ -369,7 +369,7 @@ export const esLocale: TranslationDictionary = {
   },
   aboutPage: {
     title: "Trayectoria, formación lingüística y forma de trabajar",
-    subtitle: "Experiencia en atención al cliente y tareas operativas, junto con formación lingüística para trabajar y comunicarse con Italia.",
+    subtitle: "Experiencia en atención al cliente y tareas operativas, junto con formación lingüística para trabajar con Italia.",
     storyTitle: "Experiencia profesional adquirida en distintas funciones",
     storyParagraphs: [
       "Cuento con más de veinte años de experiencia laboral en distintos ámbitos, entre ellos la atención al cliente, la gestión de pedidos, el back office y la organización.",
@@ -419,8 +419,8 @@ export const esLocale: TranslationDictionary = {
   },
   contactSection: {
     tag: 'CONTACTO',
-    title: "¿Qué tarea necesitas delegar?",
-    subtitle: "¿Necesitas ayuda con correos en italiano, citas, respuestas a clientes, pedidos, documentos o la traducción de un texto? Describe qué necesitas y te responderé por escrito, sin llamada obligatoria.",
+    title: "Hablemos de tu trabajo con Italia",
+    subtitle: "¿Necesitas ayuda con el back office, la comunicación escrita con clientes o los contenidos en italiano? Cuéntame qué buscas y te responderé por escrito, sin necesidad de una llamada previa.",
     form: {
       name: 'Nombre *',
       surname: 'Apellidos *',
