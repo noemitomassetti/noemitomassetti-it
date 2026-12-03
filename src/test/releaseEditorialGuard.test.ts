@@ -50,17 +50,38 @@ describe("Release editorial consistency across four languages", () => {
     expect(privacy).toContain("FormSubmit únicamente si se habilita de forma expresa");
   });
 
-  it("presents customer care naturally in all four language homepages", () => {
-    const labels = {
-      it: /assistenza clienti/i,
-      en: /customer care/i,
-      fr: /relation client/i,
-      es: /atención al cliente/i,
+  it("preserves the approved three-part VA identity in the Italian homepage", () => {
+    expect(itLocale.hero.headline).toBe("Sono un'assistente virtuale multilingue.");
+    expect(itLocale.hero.subtitle).toBe(
+      "Affianco professionisti e piccole aziende nelle attività di segreteria, back office e comunicazione professionale."
+    );
+    expect(itLocale.hero.desc1).toBe(
+      "Grazie alla mia formazione linguistica, offro anche servizi di traduzione, revisione e adattamento di testi."
+    );
+    expect(itLocale.hero.desc2).toBe("");
+  });
+
+  it("leads with virtual assistance and keeps written customer care in detailed services", () => {
+    const headline = {
+      it: /assistente virtuale multilingue/i,
+      en: /multilingual virtual assistant/i,
+      fr: /assistante virtuelle multilingue/i,
+      es: /asistente virtual multilingüe/i,
+    };
+    const customerCare = {
+      it: /assistenza|clienti/i,
+      en: /customer|client/i,
+      fr: /relation client|client/i,
+      es: /atención|clientes/i,
     };
     for (const lang of ["it", "en", "fr", "es"] as const) {
       const locale = locales[lang];
-      expect(locale.hero.subtitle, lang).toMatch(labels[lang]);
-      expect(locale.meta.homeDesc, lang).toMatch(labels[lang]);
+      expect(locale.hero.headline, lang).toMatch(headline[lang]);
+      expect(locale.hero.subtitle, lang).toMatch(/back.office/i);
+      expect(locale.hero.desc1, lang).toMatch(/traduzione|translation|traduction|traducci[oó]n/i);
+      const vaService = locale.servicesSection.categories.find(x => x.id === "virtual-assistance");
+      expect(vaService, lang).toBeDefined();
+      expect(vaService!.items.join(" "), lang).toMatch(customerCare[lang]);
       expect(locale.hero.subtitle, lang).not.toMatch(/già acquisiti|esistenti|existing customers|clients existants|clientes existentes/i);
     }
     const scope = read("src/lib/serviceScope.ts");
