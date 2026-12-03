@@ -11,26 +11,26 @@ import { Button } from "@/components/ui/button";
 const COPY: Record<Language, {title: string; heading: string; introduction: string; read: string}> = {
   it: {
     title: "Blog e approfondimenti | Noemi Tomassetti",
-    heading: "Email, agenda, clienti e testi: guide pratiche",
-    introduction: "Come organizzare la posta elettronica e gli appuntamenti, preparare risposte ai clienti, gestire documenti e migliorare testi e traduzioni: esempi e consigli per professionisti e piccole attività.",
+    heading: "Organizzazione e comunicazione: risorse pratiche",
+    introduction: "Articoli e approfondimenti sull’organizzazione del lavoro, la comunicazione professionale, le lingue e gli strumenti digitali. Spunti pratici per professionisti e piccole attività.",
     read: "Leggi l’articolo"
   },
   en: {
     title: "Italian Virtual Assistant | Business Support & Communication Blog | Noemi Tomassetti",
-    heading: "Italian emails, customer communication and back-office work",
-    introduction: "Practical guides to Italian-speaking virtual assistance: organising emails and appointments, drafting replies to existing customers, keeping documents and order records in order, and communicating clearly with Italy. Translation and Italian localisation can also be requested separately.",
+    heading: "Virtual assistance and business communication with Italy",
+    introduction: "Practical articles about Italian-speaking virtual assistance, professional communication and working with Italy. Explore back-office organisation, clear Italian-language content, translation and localisation.",
     read: "Read article"
   },
   fr: {
     title: "Assistante virtuelle italophone | Blog et conseils | Noemi Tomassetti",
-    heading: "Courriels en italien, relation client et back-office : conseils pratiques",
-    introduction: "Des conseils pour organiser vos courriels et rendez-vous en italien, préparer les réponses aux clients existants, suivre les documents et les commandes et communiquer avec l’Italie. La traduction et la localisation peuvent être demandées indépendamment de l’assistance virtuelle.",
+    heading: "Assistance virtuelle et communication professionnelle avec l’Italie",
+    introduction: "Des articles pratiques sur l’assistance virtuelle en italien, l’organisation du travail et la communication professionnelle avec l’Italie. Découvrez également des conseils sur la traduction et l’adaptation de contenus.",
     read: "Lire l’article"
   },
   es: {
     title: "Asistencia virtual en italiano | Blog y recursos | Noemi Tomassetti",
-    heading: "Correos en italiano, clientes y back office: guías prácticas",
-    introduction: "Guías para organizar correos y citas en italiano, preparar respuestas a clientes actuales, revisar documentos y datos de pedidos y comunicarse con Italia. También encontrarás recursos sobre traducción y localización, disponibles como servicios independientes.",
+    heading: "Asistencia virtual y comunicación profesional con Italia",
+    introduction: "Artículos prácticos sobre asistencia virtual en italiano, organización del trabajo y comunicación profesional con Italia. También encontrarás recursos sobre traducción, revisión y adaptación de contenidos.",
     read: "Leer el artículo"
   }
 };
