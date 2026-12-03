@@ -11,7 +11,7 @@ export const enLocale: TranslationDictionary = {
     noetomTitle: 'NoeTom | Internal operations project',
     noetomDesc: 'NoeTom is Noemi Tomassetti’s internal operations project, currently in private development and testing.',
     aboutTitle: 'About Noemi Tomassetti | Background & Philosophy',
-    aboutDesc: 'Over 20 years of professional experience across different roles, including customer service and operational support, alongside specialist language training.',
+    aboutDesc: 'A professional career spanning different roles since 2000, including customer service and operational support, alongside specialist language training.',
     resourcesTitle: 'Resources & Insights | Noemi Tomassetti',
     resourcesDesc: 'Actionable perspectives on delegation, multilingual communication, operational clarity, and AI-assisted workflows for solopreneurs.',
     contactTitle: 'Contact & Quotes | Noemi Tomassetti',
@@ -60,12 +60,12 @@ export const enLocale: TranslationDictionary = {
       "Running a business involves more than your core work: emails, appointments, customer enquiries, documents and written communications all need attention. I can take on clearly defined parts of that workload, with responsibilities, timings and working arrangements agreed in advance.",
     pillars: [
       {
-        title: 'Experienced and Independent',
-        desc: 'Experience in back-office and organisational roles. I identify priorities, ask the right questions and manage agreed workflows with clear handovers and appropriate approvals.',
+        title: 'Organised and dependable',
+        desc: 'I organise agreed tasks and priorities, keep clear records and ask for approval whenever a decision falls outside my remit.',
       },
       {
         title: 'Linguistic Accuracy',
-        desc: 'A native Italian speaker with advanced English and French and upper-intermediate Spanish, I translate between Italian and each of these languages in both directions. I also assist with agreed written communication for customers.',
+        desc: 'Italian is my native language; I have advanced English and French and upper-intermediate Spanish. I assess translations and multilingual correspondence case by case, with additional language review where appropriate.',
       },
       {
         title: 'Practical Digital Tools',
@@ -105,7 +105,7 @@ export const enLocale: TranslationDictionary = {
         title: 'IT ↔ EN/FR/ES Translation and Italian Localisation',
         subtitle: "The right language, tone and context for your audience.",
         description:
-          "Depending on the project, I translate from Italian into English, French and Spanish and from these languages into Italian, assessing each text before accepting an assignment. For organisations communicating with Italy, I pay particular attention to natural Italian wording, appropriate tone and the intended readership. Translation, localisation, revision and correspondence are scoped separately in the quote.",
+          "I offer translation between Italian and English, French and Spanish in both directions. Before accepting a text, I assess its subject, direction and whether additional native-language review is appropriate. For organisations communicating with Italy, I pay particular attention to natural Italian wording, appropriate tone and the intended readership. Translation, localisation, revision and correspondence are scoped separately in the quote.",
         iconName: 'Globe',
         items: [
           'Italian website and landing page localisation',
@@ -196,7 +196,7 @@ export const enLocale: TranslationDictionary = {
        deliverables: ['Review of activities to delegate', 'Agreed email, document and workflow organisation', 'Summary of work completed and next priorities'], turnaround: 'By agreement'},
       {id: 'p2', title: 'Written customer care', badge: 'Client communications', description: "Written enquiries from customers, order-status updates and support follow-ups, within agreed procedures and tone of voice.",
        deliverables: ['Response templates and FAQs', 'Agreed handling of written enquiries', 'Follow-up and activity log'], turnaround: 'By agreement'},
-      {id: 'p3', title: 'Translation between Italian and EN/FR/ES and Italian-market localisation', badge: 'IT · EN · FR · ES', description: 'Professional translation between Italian and English, French and Spanish, Italian-market localisation and agreed multilingual correspondence with customers.',
+      {id: 'p3', title: 'Translation between Italian and EN/FR/ES and Italian-market localisation', badge: 'IT · EN · FR · ES', description: 'Translation between Italian and English, French and Spanish, with Italian-market localisation as a particular focus. Direction, subject matter and any additional review are assessed before the assignment is agreed.',
        deliverables: ['Source, audience and terminology review', 'Translation in either direction between Italian and EN/FR/ES, or agreed localisation', 'Final revision and notes on language choices'], turnaround: 'Based on volume'},
       {id: 'p4', title: 'Existing-content review', badge: 'Clarity and consistency', description: 'Careful editing of your existing professional and multilingual materials.',
        deliverables: ['Text and objectives assessment', 'Structure, tone and readability revision', 'Final editable document with traceable changes'], turnaround: 'Based on scope'},
@@ -258,7 +258,7 @@ export const enLocale: TranslationDictionary = {
     },
     capabilities: {
       title: 'Planned capabilities — in development',
-      subtitle: 'Inspired by over twenty years of professional experience in different work settings.',
+      subtitle: 'Inspired by experience across different professional roles and work settings.',
       radarTitle: 'The NoeTom Radar',
       radarDesc:
         'A proposed daily view of priorities, pending customer replies and commitments requiring review.',
@@ -359,11 +359,11 @@ export const enLocale: TranslationDictionary = {
       "My work experience includes customer service, back-office operations, order handling, organisation and practical operational support.",
       "I hold a degree in Language Mediation from the Università degli Studi di Macerata, awarded 110 e lode (the highest Italian honours), and completed further studies in Specialised Translation at the Scuola Superiore per Mediatori Linguistici di Ancona.",
       "Italian is my native language. I translate both from Italian into English, French and Spanish and from these languages into Italian. I also revise texts and provide agreed support with multilingual correspondence.",
-      "Today I support professionals and small businesses with everyday operations and professional communication, particularly when they need to engage with people in Italy.",
+      "I offer clearly scoped operational and language support for professionals and small businesses working with Italy.",
     ],
     credentials: [
-      { title: '20+ Years Professional Experience', detail: 'Customer care, back office, operations, and operational support' },
-      { title: 'Academic Qualifications', detail: 'Degree in Language Mediation (110/110 e lode, highest Italian honours) and a specialist translation master programme (60 CFU)' },
+      { title: '20+ years of overall employment experience', detail: 'Across varied roles, including customer service, order handling and operational support' },
+      { title: 'University and postgraduate training', detail: 'Language Mediation degree (110/110 e lode); Italian Master in Traduzione Specialistica, English-language focus (60 CFU)' },
       { title: 'Four Working Languages', detail: 'Native Italian, advanced English and French, upper-intermediate Spanish' },
       { title: 'Digital Organisation', detail: 'Cloud files, collaborative tools and clear operational procedures' },
     ],
@@ -381,7 +381,7 @@ export const enLocale: TranslationDictionary = {
     ],
     timeline: [
       {
-        period: '20+ Years Experience',
+        period: 'Overall professional experience since 2000',
         role: 'Customer care, back office, and operational support',
         detail: 'Hands-on organisational support, client communications, correspondence, and operational assistance for professionals and small businesses.',
       },
@@ -392,7 +392,7 @@ export const enLocale: TranslationDictionary = {
       },
       {
         period: 'Postgraduate specialisation',
-        role: 'Master programme in Specialised Translation (60 CFU) – English language',
+        role: 'Italian Master in Traduzione Specialistica – English-language focus (60 CFU)',
         detail: 'Scuola Superiore per Mediatori Linguistici di Ancona · 1,500 hours · 60 CFU/ECTS credits · final assessment passed. Literary, legal, economic, technological and scientific fields.',
       },
       {
