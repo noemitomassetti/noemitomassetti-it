@@ -100,7 +100,7 @@ describe("Release: Italian-market virtual assistance first, complete scope in It
       for(const post of posts){
         const introduction=post.content.split(/<h[23][^>]*>/i)[0];
         expect(introduction,`${lang} post ${post.id}: Italian-market relevance`).toMatch(/itali/i);
-        expect(introduction,`${lang} post ${post.id}: preparation for the market`).toMatch(/prepar|before|avant|antes|envisag|expand|arriv|commenc|comenz|prévo|planning|orientar|lancement|launch/i);
+        expect(introduction,`${lang} post ${post.id}: preparation for the market`).toMatch(/prepar|prépar|before|avant|antes|envisag|expand|arriv|commenc|comenz|prévo|planning|orientar|lancement|launch/i);
         expect(introduction.split("<p>").length,`${lang} post ${post.id}: meaningful local adaptation`).toBeGreaterThanOrEqual(3);
       }
     }
