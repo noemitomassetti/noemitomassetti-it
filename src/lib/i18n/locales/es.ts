@@ -60,7 +60,7 @@ export const esLocale: TranslationDictionary = {
       "Llevar un negocio implica mucho más que tu actividad principal: correos, citas, consultas de clientes, documentos y comunicaciones requieren atención. Puedo encargarme de una parte de ese trabajo, con tareas, plazos y condiciones acordados de antemano.",
     pillars: [
       {
-        title: 'Autonomía y experiencia',
+        title: 'Organización y responsabilidad',
         desc: 'Experiencia en distintos entornos profesionales. Organizo las tareas acordadas, aclaro las prioridades y someto a tu aprobación las decisiones que requieren tu intervención.',
       },
       {
@@ -185,7 +185,7 @@ export const esLocale: TranslationDictionary = {
         desc: 'También ofrezco secretaría, gestión de pedidos, back office y atención escrita al cliente para empresas internacionales, según las tareas acordadas.',
       },
     ],
-    badgeNote: 'Formación universitaria: título italiano en Mediación Lingüística (110/110 e lode) y máster universitario en Traducción Especializada',
+    badgeNote: 'Título italiano en Mediación Lingüística (110/110 e lode) y formación de posgrado italiana « Master in Traduzione Specialistica » (inglés, 60 CFU)',
   },
   productized: {
     tag: 'FORMAS DE COLABORAR', title: 'Servicios concretos y entregables claros',
@@ -356,13 +356,13 @@ export const esLocale: TranslationDictionary = {
     bioParagraphs: [
       "Soy asistente virtual multilingüe, con formación especializada en idiomas y más de veinte años de experiencia laboral en distintos ámbitos.",
       "Mi trayectoria incluye, entre otras actividades, atención al cliente, back office, gestión de pedidos, organización y apoyo operativo.",
-      "Me gradué en Mediación Lingüística en la Università degli Studi di Macerata, con la máxima calificación italiana, 110 e lode, y continué mi formación con un máster en Traducción Especializada en la Scuola Superiore per Mediatori Linguistici di Ancona.",
+      "Me gradué en Mediación Lingüística en la Università degli Studi di Macerata (110/110 e lode, máxima distinción italiana) y cursé en la Scuola Superiore per Mediatori Linguistici di Ancona la formación italiana de posgrado « Master in Traduzione Specialistica » (inglés, 60 CFU).",
       "El italiano es mi lengua materna. Traduzco tanto del italiano al inglés, francés y español como de estos idiomas al italiano, y ofrezco revisión lingüística y apoyo a la correspondencia multilingüe.",
       "Ofrezco a profesionales y pequeñas empresas apoyo operativo y lingüístico para tareas concretas, especialmente cuando trabajan con Italia.",
     ],
     credentials: [
       { title: 'Más de 20 años de trayectoria laboral', detail: 'Distintos puestos, incluidos atención al cliente, pedidos y apoyo operativo' },
-      { title: 'Formación académica especializada', detail: 'Título italiano en Mediación Lingüística (110/110 e lode, máxima distinción italiana) y máster en Traducción Especializada (60 CFU)' },
+      { title: 'Formación universitaria y de posgrado', detail: 'Título italiano en Mediación Lingüística (110/110 e lode) y « Master in Traduzione Specialistica » (inglés, 60 CFU)' },
       { title: 'Cuatro idiomas de trabajo', detail: 'Italiano nativo, inglés y francés avanzados, español intermedio-alto' },
       { title: 'Organización digital', detail: 'Archivos en la nube, herramientas colaborativas y procedimientos operativos' },
     ],
@@ -375,7 +375,7 @@ export const esLocale: TranslationDictionary = {
     storyParagraphs: [
       "Cuento con más de veinte años de experiencia laboral en distintos ámbitos, entre ellos la atención al cliente, la gestión de pedidos, el back office y la organización.",
       "Esta trayectoria me ha enseñado la importancia de contar con instrucciones claras, comunicaciones cuidadas y responsabilidades bien definidas. Cada colaboración comienza por entender tus necesidades y valorar las tareas que puedo asumir.",
-      "Obtuve mi título en Mediación Lingüística en la Università degli Studi di Macerata (110/110 e lode, máxima distinción italiana) y cursé un máster de especialización en Traducción Especializada en la Scuola Superiore per Mediatori Linguistici di Ancona (1.500 horas, 60 CFU). Valoro los textos especializados caso por caso y no realizo traducciones juradas.",
+      "Obtuve mi título en Mediación Lingüística en la Università degli Studi di Macerata (110/110 e lode, máxima distinción italiana) y cursé la formación de posgrado italiana « Master in Traduzione Specialistica », centrada en inglés, en la Scuola Superiore per Mediatori Linguistici di Ancona (1.500 horas, 60 CFU). Valoro los textos especializados caso por caso y no realizo traducciones juradas.",
       "Actualmente colaboro a distancia con profesionales y pequeñas empresas en tareas operativas y de comunicación, especialmente cuando se dirigen al público italiano.",
     ],
     timeline: [
