@@ -65,7 +65,7 @@ export const esLocale: TranslationDictionary = {
       },
       {
         title: 'Precisión lingüística',
-        desc: 'Mi lengua materna es el italiano; tengo un nivel avanzado de inglés y francés y un nivel intermedio-alto de español. Traduzco tanto del italiano al inglés, francés y español como de estos idiomas al italiano.',
+        desc: 'Mi lengua materna es el italiano; tengo un nivel avanzado de inglés y francés y un nivel intermedio-alto de español. Valoro cada traducción entre el italiano y estas lenguas según el tema, la dirección y las necesidades de revisión.',
       },
       {
         title: 'Herramientas digitales adecuadas',
@@ -104,7 +104,7 @@ export const esLocale: TranslationDictionary = {
         title: 'Traducción IT ↔ EN/FR/ES y localización',
         subtitle: "El idioma y el tono adecuados para cada destinatario.",
         description:
-          "Según el proyecto, traduzco del italiano al inglés, francés y español y de estos idiomas al italiano, tras valorar cada texto. Para quienes se dirigen al mercado italiano, cuido especialmente la naturalidad, el tono y el contexto de la comunicación. Traducción, localización, revisión y correspondencia se detallan en el presupuesto.",
+          "Ofrezco traducción entre el italiano y el inglés, francés o español, en ambos sentidos, tras valorar el tema, la dirección lingüística y si se necesita una revisión adicional. Para quienes se dirigen al mercado italiano, cuido especialmente la naturalidad, el tono y el contexto de la comunicación. Traducción, localización, revisión y correspondencia se detallan en el presupuesto.",
         iconName: 'Globe',
         items: [
           'Localización al italiano de sitios web y páginas de destino',
@@ -133,10 +133,10 @@ export const esLocale: TranslationDictionary = {
       },
       {
         id: 'online-research',
-        title: 'Investigación documental y comparación de información',
+        title: 'Búsqueda documental y comparación de información',
         subtitle: "Información seleccionada y organizada para tus proyectos.",
         description:
-          "Recopilo información pública, comparo fuentes, herramientas y proveedores, y preparo informes breves o síntesis para tareas operativas y proyectos ya definidos. No busco clientes potenciales, no elaboro listas de contactos comerciales ni realizo actividades de captación.",
+          "Recopilo información pública, comparo fuentes, herramientas y proveedores, y preparo resúmenes para tareas operativas y proyectos ya definidos. No busco clientes potenciales, no elaboro listas de contactos comerciales ni realizo actividades de captación.",
         iconName: 'Search',
         items: [
           'Comparación de competidores y precios públicos para proyectos existentes',
@@ -195,7 +195,7 @@ export const esLocale: TranslationDictionary = {
        deliverables: ['Análisis de tareas delegables', 'Organización acordada de correos, archivos y procesos', 'Resumen de actividades y prioridades'], turnaround: 'Por acordar'},
       {id: 'p2', title: 'Atención escrita al cliente', badge: 'Comunicaciones profesionales', description: "Atención escrita a clientes existentes, información sobre el estado de sus pedidos y seguimiento de las consultas, según los procedimientos acordados.",
        deliverables: ['Plantillas de respuesta y preguntas frecuentes', 'Gestión acordada de consultas escritas', 'Registro de consultas y actuaciones realizadas'], turnaround: 'Por acordar'},
-      {id: 'p3', title: 'Traducción IT ↔ EN/FR/ES y localización para el mercado italiano', badge: 'IT · EN · FR · ES', description: 'Traducción profesional entre el italiano y el inglés, francés y español, localización para Italia y correspondencia multilingüe acordada con clientes.',
+      {id: 'p3', title: 'Traducción IT ↔ EN/FR/ES y localización para el mercado italiano', badge: 'IT · EN · FR · ES', description: 'Traducción entre el italiano y el inglés, francés o español, con especial atención a la localización para Italia y a la revisión necesaria según cada encargo.',
        deliverables: ['Análisis de textos, público y terminología', 'Traducción IT ↔ EN/FR/ES o localización del contenido acordado para el mercado italiano', 'Revisión final y notas lingüísticas'], turnaround: 'Según volumen'},
       {id: 'p4', title: 'Revisión de contenido existente', badge: 'Claridad y coherencia', description: 'Revisión cuidadosa de materiales profesionales y multilingües existentes.',
        deliverables: ['Evaluación del texto y los objetivos', 'Revisión de estructura, tono y legibilidad', 'Documento final con cambios identificables'], turnaround: 'Según alcance'},
@@ -358,10 +358,10 @@ export const esLocale: TranslationDictionary = {
       "Mi trayectoria incluye, entre otras actividades, atención al cliente, back office, gestión de pedidos, organización y apoyo operativo.",
       "Me gradué en Mediación Lingüística en la Università degli Studi di Macerata, con la máxima calificación italiana, 110 e lode, y continué mi formación con un máster en Traducción Especializada en la Scuola Superiore per Mediatori Linguistici di Ancona.",
       "El italiano es mi lengua materna. Traduzco tanto del italiano al inglés, francés y español como de estos idiomas al italiano, y ofrezco revisión lingüística y apoyo a la correspondencia multilingüe.",
-      "Actualmente ayudo a profesionales y pequeñas empresas a organizar su trabajo diario y su comunicación profesional, especialmente cuando se dirigen al mercado italiano.",
+      "Ofrezco a profesionales y pequeñas empresas apoyo operativo y lingüístico para tareas concretas, especialmente cuando trabajan con Italia.",
     ],
     credentials: [
-      { title: 'Más de 20 años de experiencia', detail: 'Atención al cliente, back office, organización y soporte operativo' },
+      { title: 'Más de 20 años de trayectoria laboral', detail: 'Distintos puestos, incluidos atención al cliente, pedidos y apoyo operativo' },
       { title: 'Formación académica especializada', detail: 'Título italiano en Mediación Lingüística (110/110 e lode, máxima distinción italiana) y máster en Traducción Especializada (60 CFU)' },
       { title: 'Cuatro idiomas de trabajo', detail: 'Italiano nativo, inglés y francés avanzados, español intermedio-alto' },
       { title: 'Organización digital', detail: 'Archivos en la nube, herramientas colaborativas y procedimientos operativos' },
@@ -380,7 +380,7 @@ export const esLocale: TranslationDictionary = {
     ],
     timeline: [
       {
-        period: 'Más de 20 años de experiencia',
+        period: 'Trayectoria laboral desde 2000',
         role: 'Atención al cliente, back office y soporte operativo',
         detail: 'Organización de tareas, atención a clientes, correspondencia y apoyo operativo en distintos entornos profesionales.',
       },
@@ -391,7 +391,7 @@ export const esLocale: TranslationDictionary = {
       },
       {
         period: 'Especialización universitaria',
-        role: 'Máster de especialización en Traducción Especializada (60 CFU) – inglés',
+        role: 'Formación italiana « Master in Traduzione Specialistica » – inglés (60 CFU)',
         detail: 'Scuola Superiore per Mediatori Linguistici di Ancona · 1.500 horas · 60 CFU/créditos ECTS · prueba final superada. Ámbitos literario, jurídico, económico, tecnológico y científico.',
       },
       {
