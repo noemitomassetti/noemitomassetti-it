@@ -79,7 +79,7 @@ export const itLocale: TranslationDictionary = {
   servicesSection: {
     tag: 'COSA FACCIO',
     title: "Come posso aiutarti",
-    subtitle: "Mi occupo di segreteria virtuale, back office e comunicazione professionale. Grazie alla mia formazione linguistica, offro anche traduzioni, revisione e adattamento di testi. Qui trovi i servizi nel dettaglio, con attività e modalità da concordare.",
+    subtitle: "Mi occupo di segreteria virtuale, back office e comunicazione professionale. Grazie alla mia formazione linguistica, offro anche traduzioni, revisione e adattamento di testi. Qui trovi i servizi nel dettaglio; attività e modalità vengono definite nel preventivo.",
     viewAllCta: 'Approfondisci tutti i servizi',
     categories: [
       {
