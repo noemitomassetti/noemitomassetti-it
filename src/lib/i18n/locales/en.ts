@@ -4,10 +4,10 @@ export const enLocale: TranslationDictionary = {
   lang: 'en',
   meta: {
     siteName: 'Noemi Tomassetti',
-    homeTitle: "Italian-speaking Virtual Assistant & Back Office | Noemi Tomassetti",
-    homeDesc: "Italian-speaking virtual assistance, back-office support and customer communication for professionals working with Italy. Italian localisation, editing and translation available separately.",
+    homeTitle: "Italian-speaking Multilingual Virtual Assistant | Noemi Tomassetti",
+    homeDesc: "Multilingual virtual assistant providing Italian-speaking secretarial, back-office and professional communication support for small businesses working with Italy. Translation, editing and localisation also available.",
     servicesTitle: "Italian-speaking Virtual Assistance & Communication | Noemi Tomassetti",
-    servicesDesc: "Italian-language secretarial support, back-office tasks and written communication with existing customers, plus editing, Italian localisation and translation.",
+    servicesDesc: "Italian-speaking virtual assistance, secretarial and back-office support and professional communication. Translation, editing and localisation services also available.",
     noetomTitle: 'NoeTom | Internal operations project',
     noetomDesc: 'NoeTom is Noemi Tomassetti’s internal operations project, currently in private development and testing.',
     aboutTitle: 'About Noemi Tomassetti | Background & Philosophy',
@@ -33,13 +33,13 @@ export const enLocale: TranslationDictionary = {
     language: 'Language',
   },
   hero: {
-    badge: "ITALIAN-SPEAKING VIRTUAL ASSISTANT",
+    badge: "ITALIAN-SPEAKING MULTILINGUAL VIRTUAL ASSISTANT",
     titleLine1: 'Italian-speaking virtual assistance and back-office support',
     titleHighlight: 'for your work with Italy',
-    subtitle: "Practical back-office support and professional communication in Italian for independent professionals and small businesses.",
-    headline: "Your Italian-speaking virtual assistant for business with Italy.",
-    desc1: "I help with correspondence, appointments, documents and written communication with existing customers in Italy, within an agreed scope of work.",
-    desc2: "I also offer Italian-language content editing, translation and localisation as separate services, so your communication sounds natural to its intended audience.",
+    subtitle: "I support professionals and small businesses with secretarial work, back-office tasks and professional communication, particularly when working with Italy.",
+    headline: "I'm a multilingual virtual assistant.",
+    desc1: "Thanks to my language training, I also offer translation, editing and localisation services, with particular attention to communication in Italian.",
+    desc2: "",
     ctaButton: 'REQUEST A QUOTE',
     callReassurance: 'No-obligation enquiry',
     description:
@@ -55,8 +55,8 @@ export const enLocale: TranslationDictionary = {
   },
   trust: {
     tagline: 'OPERATIONAL CLARITY',
-    headline: "A reliable point of contact for your day-to-day work with Italy.",
-    paragraph: "I can take on agreed secretarial and back-office tasks and prepare written communication for existing customers in Italian. We establish the priorities, the information I can use and which decisions need your approval before work begins.",
+    headline: "Practical professional support, with clear responsibilities.",
+    paragraph: "I work remotely with professionals and small businesses that need Italian-speaking secretarial, back-office and written communication support. We can agree on a specific assignment or ongoing collaboration, setting out the tasks, deadlines and approvals in advance.",
     pillars: [
       {
         title: 'Organised and dependable',
@@ -78,8 +78,8 @@ export const enLocale: TranslationDictionary = {
   },
   servicesSection: {
     tag: 'WHAT I DO',
-    title: "How I can support your business in Italy",
-    subtitle: "My main focus is Italian-speaking virtual assistance: secretarial work, back-office support and written customer communication. Translation, editing and Italian localisation can also be requested independently. The quote sets out the agreed scope.",
+    title: "How I can support your business",
+    subtitle: "My main services are Italian-speaking virtual assistance, secretarial work, back-office support and professional communication. I also offer translation, editing and localisation. Each assignment is defined in a written quote.",
     viewAllCta: 'View Full Service Details',
     categories: [
       {
@@ -351,7 +351,7 @@ export const enLocale: TranslationDictionary = {
   aboutSection: {
     tag: 'BEHIND THE WORK',
     title: 'Hello, I am Noemi Tomassetti.',
-    lead: "Italian-speaking virtual assistant specialising in practical back-office support and business communication, with additional language services.",
+    lead: "I'm a multilingual virtual assistant supporting professionals and small businesses with Italian-speaking secretarial, back-office and communication work. I also provide language services.",
     bioParagraphs: [
       "I am a multilingual virtual assistant with specialist language training and over twenty years of professional experience across different roles and sectors.",
       "My work experience includes customer service, back-office operations, order handling, organisation and practical operational support.",
@@ -369,7 +369,7 @@ export const enLocale: TranslationDictionary = {
   },
   aboutPage: {
     title: "Experience, language training and working approach",
-    subtitle: "A background in operational roles and customer service, complemented by language training for work with Italy.",
+    subtitle: "Virtual assistance, back-office support and professional communication, backed by operational experience and specialist language training.",
     storyTitle: "A professional background built across different roles",
     storyParagraphs: [
       "I have over twenty years of professional experience across different workplaces and roles, including customer care, order handling, back-office work and organisation.",
@@ -419,8 +419,8 @@ export const enLocale: TranslationDictionary = {
   },
   contactSection: {
     tag: 'GET IN TOUCH',
-    title: "Tell me about your work with Italy",
-    subtitle: "Looking for Italian-speaking back-office support, help with customer correspondence or language services? Describe what you need and I will reply in writing about the scope and next steps.",
+    title: "Tell me how I can help",
+    subtitle: "Looking for Italian-speaking support with your day-to-day operations or professional communication, or need a text translated or edited? Send me your enquiry and I'll reply in writing; no introductory call is required.",
     form: {
       name: 'First Name *',
       surname: 'Last Name *',
