@@ -23,7 +23,7 @@ jobs:
       - name: Production build
         run: npm run build
       - name: TypeScript validation
-        run: npx tsc --noEmit
+        run: npx tsc --noEmit --project tsconfig.app.json
       - name: Static release checks
         run: npm run test:release
 
