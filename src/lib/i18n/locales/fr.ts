@@ -4,17 +4,17 @@ export const frLocale: TranslationDictionary = {
   lang: 'fr',
   meta: {
     siteName: 'Noemi Tomassetti',
-    homeTitle: "Assistante virtuelle italophone & back-office | Noemi Tomassetti",
-    homeDesc: "Assistante virtuelle italophone pour vos activités avec l’Italie : courriels, agenda, back-office et relation client écrite. Traduction et localisation IT ↔ EN/FR/ES.",
-    servicesTitle: 'Assistance virtuelle en italien et communication professionnelle | Noemi Tomassetti',
-    servicesDesc: 'Secrétariat à distance en italien, gestion des courriels, agenda, suivi opérationnel des commandes et relation client écrite pour travailler avec l’Italie ; traduction et localisation en complément.',
+    homeTitle: "Assistante virtuelle italophone : e-mails et back-office | Noemi Tomassetti",
+    homeDesc: "Assistance virtuelle en italien pour les professionnels qui travaillent avec l'Italie : e-mails, agenda, réponses écrites aux clients, commandes, documents et back-office. Traduction et révision de textes.",
+    servicesTitle: "Secrétariat en italien, relation client écrite et back-office | Noemi Tomassetti",
+    servicesDesc: "Organisation des e-mails et rendez-vous avec l'Italie, réponses aux clients existants, suivi des commandes, documents et tâches de back-office. Traduction et révision également proposées.",
     noetomTitle: 'NoeTom | Projet opérationnel interne',
     noetomDesc: 'NoeTom est le projet opérationnel interne de Noemi Tomassetti, actuellement en développement et en phase de test privé.',
     aboutTitle: 'À propos | Noemi Tomassetti',
-    aboutDesc: 'Plus de vingt ans d’expérience professionnelle dans différentes fonctions, dont la relation client et l’organisation, et une formation spécialisée en langues.',
+    aboutDesc: "Assistante virtuelle italophone pour les e-mails, les rendez-vous, la relation client écrite et le back-office, avec un parcours professionnel varié et une formation linguistique.",
     resourcesTitle: 'Ressources et guides | Noemi Tomassetti',
     resourcesDesc: 'Conseils pratiques sur la délégation, la gestion du temps, la communication multilingue et l’IA au service des indépendants.',
-    contactTitle: 'Contact & Devis | Noemi Tomassetti',
+    contactTitle: "Demander une assistance virtuelle italophone | Noemi Tomassetti",
     contactDesc: 'Décrivez vos besoins par écrit et demandez un devis personnalisé, sans appel préalable obligatoire.',
     privacyTitle: 'Politique de confidentialité | Noemi Tomassetti',
     privacyDesc: 'Traitement des données personnelles conformément au Règlement Général sur la Protection des Données (RGPD 2016/679).',
@@ -33,13 +33,13 @@ export const frLocale: TranslationDictionary = {
     language: 'Langue',
   },
   hero: {
-    badge: 'ASSISTANTE VIRTUELLE MULTILINGUE',
+    badge: "ASSISTANTE VIRTUELLE ITALOPHONE",
     titleLine1: 'Assistance virtuelle en italien et back-office',
     titleHighlight: 'pour vos activités avec l’Italie',
-    subtitle: "Assistante virtuelle italophone : courriels, agenda, secrétariat, back-office et relation client écrite, avec traduction et adaptation de contenus pour l’Italie.",
-    headline: "Votre assistante virtuelle italophone pour les tâches du quotidien",
-    desc1: "J'aide les professionnels et les petites entreprises à organiser leurs activités avec l'Italie : courriels en italien, rendez-vous, documents et demandes de clients existants.",
-    desc2: "À cette assistance opérationnelle s'ajoutent la rédaction et la révision de textes ainsi que la traduction entre l'italien et l'anglais, le français ou l'espagnol, dans les deux sens. Chaque mission est définie à l'avance.",
+    subtitle: "Secrétariat à distance et back-office pour les professionnels qui travaillent avec l'Italie : courriels, agenda, documents, commandes et réponses écrites aux clients.",
+    headline: "Je vous aide à gérer vos e-mails, rendez-vous et échanges clients en italien.",
+    desc1: "Je peux organiser vos courriels en italien, coordonner vos rendez-vous, préparer les réponses aux clients existants et mettre à jour les informations relatives aux commandes et aux documents.",
+    desc2: "Je propose également la rédaction, la révision et la traduction de textes professionnels, avec une attention particulière au naturel de l'italien. Le périmètre et les modalités sont précisés dans un devis écrit.",
     ctaButton: 'DEMANDER UN DEVIS',
     callReassurance: 'Demande sans engagement',
     description:
@@ -55,9 +55,8 @@ export const frLocale: TranslationDictionary = {
   },
   trust: {
     tagline: 'SÉRÉNITÉ OPÉRATIONNELLE',
-    headline: "Un soutien concret pour les tâches qui demandent du temps",
-    paragraph:
-      "Gérer une activité ne se limite pas à son cœur de métier : courriels, rendez-vous, demandes des clients, documents et communications exigent une attention constante. Je peux prendre en charge certaines tâches définies ensemble, selon des modalités, des délais et des responsabilités convenus à l'avance.",
+    headline: "Courriels en italien, rendez-vous, suivi des commandes et réponses aux clients.",
+    paragraph: "Je peux prendre en charge les tâches convenues : organisation des courriels et de l'agenda, rédaction de réponses aux clients existants, mise à jour des documents et informations sur les commandes. Vous gardez la main sur les prix, les engagements et les décisions importantes.",
     pillars: [
       {
         title: 'Méthode et fiabilité',
@@ -79,8 +78,8 @@ export const frLocale: TranslationDictionary = {
   },
   servicesSection: {
     tag: 'MES SERVICES',
-    title: "Comment puis-je vous accompagner ?",
-    subtitle: "Je propose avant tout une assistance virtuelle en italien pour vos activités avec l’Italie : secrétariat, back-office, gestion des courriels et relation client écrite. La traduction et la révision de contenus complètent ces services. Chaque devis précise les tâches et les livrables convenus.",
+    title: "Ce que je peux faire pour vos activités avec l'Italie",
+    subtitle: "Je propose une assistance en italien pour la gestion des courriels, de l'agenda, des demandes écrites des clients existants, des commandes et des documents. La traduction et la révision sont des prestations distinctes. Chaque devis précise les tâches et les livrables convenus.",
     viewAllCta: 'Consulter le détail des services',
     categories: [
       {
@@ -352,7 +351,7 @@ export const frLocale: TranslationDictionary = {
   aboutSection: {
     tag: 'PARCOURS',
     title: 'Bonjour, je suis Noemi Tomassetti.',
-    lead: 'Assistante Virtuelle, traductrice et soutien opérationnel pour professionnels et entreprises.',
+    lead: "Assistante virtuelle italophone pour les courriels, l'agenda, la relation client écrite et le back-office. Je propose aussi la rédaction, la révision et la traduction.",
     bioParagraphs: [
       "Je suis assistante virtuelle multilingue, avec une formation spécialisée en langues et plus de vingt ans d'expérience professionnelle acquise dans différents contextes.",
       "Mon parcours comprend notamment des activités de relation client, de back-office, de suivi des commandes, d'organisation et de soutien opérationnel.",
@@ -370,7 +369,7 @@ export const frLocale: TranslationDictionary = {
   },
   aboutPage: {
     title: "Parcours, formation linguistique et méthode de travail",
-    subtitle: "Une expérience professionnelle variée et une formation linguistique appliquées à des besoins concrets.",
+    subtitle: "Une expérience professionnelle dans la relation client et les tâches opérationnelles, complétée par une formation linguistique pour travailler avec l'Italie.",
     storyTitle: "Une expérience acquise dans des fonctions variées",
     storyParagraphs: [
       "Je possède plus de vingt ans d'expérience professionnelle dans différents contextes, notamment dans la relation client, le suivi des commandes, le back-office et l'organisation.",
@@ -420,8 +419,8 @@ export const frLocale: TranslationDictionary = {
   },
   contactSection: {
     tag: 'CONTACT',
-    title: "Décrivez-moi votre besoin",
-    subtitle: "Vous souhaitez déléguer une tâche, faire traduire un texte ou préparer une communication professionnelle ? Écrivez-moi : aucun appel téléphonique n'est obligatoire.",
+    title: "Quelle tâche souhaitez-vous me confier ?",
+    subtitle: "Vous avez besoin d'aide pour vos courriels en italien, vos rendez-vous, les réponses à vos clients, vos commandes, vos documents ou la traduction d'un texte ? Décrivez votre besoin : je vous répondrai par écrit, sans appel obligatoire.",
     form: {
       name: 'Prénom *',
       surname: 'Nom *',
