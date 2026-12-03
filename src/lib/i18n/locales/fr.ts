@@ -85,7 +85,7 @@ export const frLocale: TranslationDictionary = {
       {
         id: 'virtual-assistance',
         title: 'Secrétariat à distance et back-office opérationnel',
-        subtitle: "Une aide pratique pour le secrétariat et le back-office au quotidien.",
+        subtitle: "Courriels en italien, agenda, réponses aux clients et suivi des commandes.",
         description:
           "Je peux organiser les courriels, l'agenda et les documents, mettre à jour des données, suivre des commandes et préparer des devis à partir d'informations approuvées. Les tâches et validations sont convenues à l'avance. Selon la mission, je prends en charge uniquement les tâches convenues. Pas de télémarketing, prospection, comptabilité, facturation ni gestion administrative.",
         iconName: 'Mail',
@@ -101,7 +101,7 @@ export const frLocale: TranslationDictionary = {
       {
         id: 'translation-localization',
         title: 'Traductions IT ↔ EN/FR/ES et localisation',
-        subtitle: "La langue et le ton justes, adaptés à chaque destinataire.",
+        subtitle: "Localisation en italien et traductions entre l'italien et EN/FR/ES.",
         description:
           "Selon le projet, je traduis de l’italien vers l’anglais, le français et l’espagnol, ainsi que de ces langues vers l’italien, après examen de chaque texte. Pour les professionnels qui s'adressent au marché italien, j'accorde une attention particulière au naturel de la langue, au ton et au contexte. Traduction, localisation, révision et correspondance sont précisées dans le devis.",
         iconName: 'Globe',
@@ -117,7 +117,7 @@ export const frLocale: TranslationDictionary = {
       {
         id: 'content-writing',
         title: 'Rédaction et révision de contenus professionnels',
-        subtitle: "Des textes clairs, naturels et fidèles à votre message.",
+        subtitle: "Courriels, newsletters, présentations et textes professionnels à réviser.",
         description:
           "Je peux rédiger ou réviser des courriels professionnels, des lettres d'information, des présentations de services, des articles et des documents informatifs. Mon intervention porte sur la structure, la clarté, le ton et la cohérence, y compris pour les brouillons existants ou produits avec l'IA.",
         iconName: 'PenTool',
@@ -133,7 +133,7 @@ export const frLocale: TranslationDictionary = {
       {
         id: 'online-research',
         title: 'Recherche documentaire et comparaison d’informations',
-        subtitle: "Des informations sélectionnées et organisées pour vos projets.",
+        subtitle: "Comparaison de sources, fournisseurs et outils pour des projets déjà définis.",
         description:
           "Je peux rassembler des informations publiques, comparer des sources, des outils et des fournisseurs, et préparer des synthèses pour des activités ou projets déjà définis. Je ne recherche pas de prospects, ne constitue pas de listes commerciales et ne propose pas de services d’acquisition de clients.",
         iconName: 'Search',
@@ -149,7 +149,7 @@ export const frLocale: TranslationDictionary = {
       {
         id: 'digital-support',
         title: 'Organisation et outils numériques',
-        subtitle: "Des documents et des outils de travail plus faciles à utiliser.",
+        subtitle: "Dossiers partagés, classement numérique et consignes de travail simples.",
         description:
           "Je peux organiser des dossiers partagés et des archives numériques, paramétrer des fonctions de base d'outils déjà adoptés et préparer des procédures simples. Le développement logiciel et l'assistance informatique spécialisée ne sont pas proposés.",
         iconName: 'Cpu',
@@ -162,7 +162,7 @@ export const frLocale: TranslationDictionary = {
           'Assistance numérique courante et paramétrages',
         ],
       },
-      { id: 'web-landing', title: 'Contenus pour sites web et pages de destination', subtitle: "Des textes web plus clairs, adaptés à votre public.", description: "Pour les sites existants, je peux réviser et structurer les textes, titres, FAQ et appels à l'action, ou localiser les contenus pour le marché italien. Il s'agit d'un service éditorial, sans développement, hébergement ni maintenance technique.", iconName: 'Layout', items: ['Révision des textes des pages principales', 'Localisation de contenus web pour le marché italien', 'Titres, FAQ et appels à l’action', 'Cohérence terminologique', 'Remise de textes prêts pour le CMS', 'Révision de contenus multilingues'] },
+      { id: 'web-landing', title: 'Contenus pour sites web et pages de destination', subtitle: "Pages de services, FAQ, appels à l'action et localisation pour l'Italie.", description: "Pour les sites existants, je peux réviser et structurer les textes, titres, FAQ et appels à l'action, ou localiser les contenus pour le marché italien. Il s'agit d'un service éditorial, sans développement, hébergement ni maintenance technique.", iconName: 'Layout', items: ['Révision des textes des pages principales', 'Localisation de contenus web pour le marché italien', 'Titres, FAQ et appels à l’action', 'Cohérence terminologique', 'Remise de textes prêts pour le CMS', 'Révision de contenus multilingues'] },
     ],
   },
   multilingualAdvantage: {
