@@ -136,7 +136,7 @@ export const esLocale: TranslationDictionary = {
         title: 'Búsqueda documental y comparación de información',
         subtitle: "Información seleccionada y organizada para tus proyectos.",
         description:
-          "Recopilo información pública, comparo fuentes, herramientas y proveedores, y preparo resúmenes para tareas operativas y proyectos ya definidos. No busco clientes potenciales, no elaboro listas de contactos comerciales ni realizo actividades de captación.",
+          "Puedo recopilar información pública, comparar fuentes, herramientas y proveedores y preparar resúmenes para tareas operativas y proyectos ya definidos. No busco clientes potenciales, no elaboro listas de contactos comerciales ni realizo actividades de captación.",
         iconName: 'Search',
         items: [
           'Comparación de competidores y precios públicos para proyectos existentes',
