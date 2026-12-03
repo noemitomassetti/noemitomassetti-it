@@ -44,9 +44,9 @@ export default function ItalianLocalisationPage() {
       pillars: [
         {
           icon: Globe,
-          title: "1. Traduzione specialistica",
-          desc: "Traduco dall'italiano verso l'inglese, il francese e lo spagnolo e da queste lingue verso l'italiano. Valuto gli incarichi in base alla tipologia del testo e all'ambito specialistico; questa pagina si concentra sull'adattamento dei contenuti in italiano.",
-          deliverable: "Testi accurati, terminologia coerente e, quando utile, glossari dedicati.",
+          title: "1. Traduzione professionale",
+          desc: "Propongo traduzioni tra italiano e inglese, francese e spagnolo in entrambe le direzioni, valutando caso per caso il testo, la direzione linguistica e la necessità di una revisione aggiuntiva. Qui mi concentro sui contenuti destinati al mercato italiano.",
+          deliverable: "Testi curati, terminologia coerente e, quando utile, glossari dedicati.",
         },
         {
           icon: Sparkles,
@@ -69,7 +69,7 @@ export default function ItalianLocalisationPage() {
         sourceText: "Almost there! Tell us how you plan to use the app so we can tailor your workspace.",
         literalLabel: "Resa volutamente letterale (esempio creato per questa dimostrazione):",
         literalText: "Quasi là! Dicci come pianifichi di usare l'app così che possiamo cucire il tuo spazio di lavoro.",
-        localizedLabel: "Localizzazione professionale curata da Noemi:",
+        localizedLabel: "Proposta di localizzazione italiana curata da Noemi:",
         localizedText: "Ci siamo quasi! Raccontaci come pensi di utilizzare l’applicazione: potremo adattare il tuo spazio di lavoro alle tue esigenze.",
         notes: "Eliminato il calco 'Quasi là', evitato il calco 'cucire' e mantenuta la richiesta di informazioni presente nel testo inglese, con un tono naturale.",
       },
@@ -112,8 +112,8 @@ export default function ItalianLocalisationPage() {
       pillars: [
         {
           icon: Globe,
-          title: "1. Specialist translation",
-          desc: "Professional translation in both directions between Italian and English, French and Spanish, assessed by subject, complexity and intended audience. This page focuses in particular on localisation for the Italian market.",
+          title: "1. Translation and language revision",
+          desc: "Translation between Italian and English, French or Spanish in either direction, assessed case by case for subject, complexity and any additional review needed. This page focuses on content for Italian audiences.",
           deliverable: "Accurate terminology, a consistent professional register and a glossary where useful.",
         },
         {
@@ -180,8 +180,8 @@ export default function ItalianLocalisationPage() {
       pillars: [
         {
           icon: Globe,
-          title: "1. Traduction spécialisée",
-          desc: "Traduction professionnelle dans les deux sens entre l’italien et l’anglais, le français et l’espagnol, après évaluation du domaine, de la complexité et du public destinataire. Cette page met l’accent sur la localisation pour le marché italien.",
+          title: "1. Traduction et révision linguistique",
+          desc: "Traduction entre l’italien et l’anglais, le français ou l’espagnol, dans les deux sens, après examen du texte, de la complexité et des besoins de révision. Cette page met l’accent sur les contenus destinés à l’Italie.",
           deliverable: "Vocabulaire précis, respect du registre professionnel et lexique bilingue dédié.",
         },
         {
@@ -205,7 +205,7 @@ export default function ItalianLocalisationPage() {
         sourceText: "Almost there! Tell us how you plan to use the app so we can tailor your workspace.",
         literalLabel: "Version volontairement littérale, créée pour l’exemple :",
         literalText: "Quasi là! Dicci come pianifichi di usare l'app così che possiamo cucire il tuo spazio di lavoro.",
-        localizedLabel: "Localisation soignée par Noemi :",
+        localizedLabel: "Proposition de localisation italienne :",
         localizedText: "Ci siamo quasi! Raccontaci come pensi di utilizzare l’applicazione: potremo adattare il tuo spazio di lavoro alle tue esigenze.",
         notes: "Suppression des calques anglais et maintien du sens : demander au lecteur de décrire son utilisation de l’application.",
       },
@@ -248,8 +248,8 @@ export default function ItalianLocalisationPage() {
       pillars: [
         {
           icon: Globe,
-          title: "1. Traducción especializada",
-          desc: "Traducción profesional en ambas direcciones entre el italiano y el inglés, francés y español, previa valoración del ámbito, la complejidad y el público destinatario. Esta página se centra especialmente en la localización para el mercado italiano.",
+          title: "1. Traducción y revisión lingüística",
+          desc: "Traducción entre el italiano y el inglés, francés o español, en ambos sentidos, previa valoración del contenido, la complejidad y la revisión que pueda requerir. Esta página se centra en los textos destinados al mercado italiano.",
           deliverable: "Exactitud terminológica, tono profesional y glosarios bilingües específicos.",
         },
         {
@@ -273,7 +273,7 @@ export default function ItalianLocalisationPage() {
         sourceText: "Almost there! Tell us how you plan to use the app so we can tailor your workspace.",
         literalLabel: "Versión deliberadamente literal creada para este ejemplo:",
         literalText: "Quasi là! Dicci come pianifichi di usare l'app così che possiamo cucire il tuo spazio di lavoro.",
-        localizedLabel: "Localización profesional de Noemi:",
+        localizedLabel: "Propuesta de localización al italiano:",
         localizedText: "Ci siamo quasi! Raccontaci come pensi di utilizzare l’applicazione: potremo adattare il tuo spazio di lavoro alle tue esigenze.",
         notes: "Se han evitado calcos del inglés y se ha mantenido la petición original sobre el uso de la aplicación con un tono natural en italiano.",
       },
@@ -367,7 +367,7 @@ export default function ItalianLocalisationPage() {
             </span>
             <span className="flex items-center gap-1.5">
               <CheckCircle2 className="w-4 h-4 text-primary" />
-              {lang === 'it' ? 'Master in Traduzione Specialistica' : lang === 'fr' ? 'Master en traduction spécialisée' : lang === 'es' ? 'Máster en Traducción Especializada' : 'Master’s in Specialist Translation'}
+              {lang === 'it' ? 'Master in Traduzione Specialistica · inglese · 60 CFU' : lang === 'fr' ? 'Formation italienne « Master in Traduzione Specialistica » · anglais · 60 CFU' : lang === 'es' ? 'Formación italiana « Master in Traduzione Specialistica » · inglés · 60 CFU' : 'Italian Master in Traduzione Specialistica · English-language focus · 60 CFU'}
             </span>
           </div>
         </div>
