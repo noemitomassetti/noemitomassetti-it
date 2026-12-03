@@ -4,10 +4,10 @@ export const itLocale: TranslationDictionary = {
   lang: 'it',
   meta: {
     siteName: 'Noemi Tomassetti',
-    homeTitle: "Assistente virtuale multilingue, segreteria e back office | Noemi Tomassetti",
-    homeDesc: "Segreteria virtuale, back office e comunicazione professionale per professionisti e piccole attività. Supporto clienti scritto, traduzioni e revisione testi in IT, EN, FR e ES.",
+    homeTitle: "Noemi Tomassetti | Assistente virtuale multilingue e back office",
+    homeDesc: "Sono un'assistente virtuale multilingue. Affianco professionisti e piccole aziende nelle attività di segreteria, back office e comunicazione professionale. Offro anche traduzione, revisione e adattamento di testi.",
     servicesTitle: "Servizi di assistenza virtuale e comunicazione | Noemi Tomassetti",
-    servicesDesc: "Segreteria virtuale, back office, assistenza scritta ai clienti, organizzazione documenti, traduzioni e revisione testi. Servizi concordati in base alle esigenze.",
+    servicesDesc: "Assistenza virtuale per professionisti e piccole aziende: segreteria, back office e comunicazione professionale. Traduzione, revisione e adattamento di testi.",
     noetomTitle: 'NoeTom | Progetto operativo interno',
     noetomDesc: 'NoeTom è il mio sistema operativo interno in sviluppo, pensato per organizzare incarichi, scadenze e attività.',
     aboutTitle: 'Chi sono | Noemi Tomassetti',
@@ -36,10 +36,10 @@ export const itLocale: TranslationDictionary = {
     badge: "ASSISTENTE VIRTUALE MULTILINGUE",
     titleLine1: 'Supporto operativo, organizzativo e multilingue',
     titleHighlight: 'per la tua attività',
-    subtitle: "Affianco professionisti, consulenti e piccole attività nella gestione operativa e nelle comunicazioni con i clienti.",
-    headline: "Segreteria virtuale, back office e comunicazione professionale.",
-    desc1: "Mi occupo di attività di segreteria e back office, dalla corrispondenza agli appuntamenti, fino al supporto nella gestione di documenti e ordini.",
-    desc2: "Offro inoltre scrittura e revisione di testi, traduzioni e localizzazione. Lavoro da remoto in italiano, inglese, francese e spagnolo, con incarichi definiti insieme, senza servizi non richiesti.",
+    subtitle: "Affianco professionisti e piccole aziende nelle attività di segreteria, back office e comunicazione professionale.",
+    headline: "Sono un'assistente virtuale multilingue.",
+    desc1: "Grazie alla mia formazione linguistica, offro anche servizi di traduzione, revisione e adattamento di testi.",
+    desc2: "",
     ctaButton: 'RICHIEDI UN PREVENTIVO',
     callReassurance: 'Richiesta senza impegno',
     description:
@@ -55,8 +55,8 @@ export const itLocale: TranslationDictionary = {
   },
   trust: {
     tagline: 'CHIAREZZA OPERATIVA',
-    headline: "Un supporto concreto, costruito intorno al tuo modo di lavorare.",
-    paragraph: "Puoi affidarmi attività di segreteria, gestione documentale e comunicazione scritta con i clienti esistenti. Definiamo insieme cosa seguire, quali informazioni utilizzare e quando serve una tua approvazione: l'obiettivo è alleggerire il lavoro operativo, mantenendo chiare le responsabilità.",
+    headline: "Un supporto professionale, senza complicazioni.",
+    paragraph: "Collaboro a distanza con professionisti e piccole aziende per seguire attività organizzative, di segreteria e di comunicazione. Possiamo partire da un'esigenza precisa o definire una collaborazione continuativa: stabiliamo insieme compiti, tempi e responsabilità.",
     pillars: [
       {
         title: 'Metodo e affidabilità',
@@ -78,8 +78,8 @@ export const itLocale: TranslationDictionary = {
   },
   servicesSection: {
     tag: 'COSA FACCIO',
-    title: "Servizi e attività di cui mi occupo",
-    subtitle: "Segreteria e back office sono il cuore della mia attività. Li affianco a comunicazione scritta con i clienti, scrittura e revisione di contenuti, traduzioni e localizzazione. Qui trovi gli esempi delle attività che puoi richiedere, con perimetro e condizioni concordati in anticipo.",
+    title: "Come posso aiutarti",
+    subtitle: "Mi occupo di segreteria virtuale, back office e comunicazione professionale. Grazie alla mia formazione linguistica, offro anche traduzioni, revisione e adattamento di testi. Qui trovi i servizi nel dettaglio, con attività e modalità da concordare.",
     viewAllCta: 'Approfondisci tutti i servizi',
     categories: [
       {
@@ -355,7 +355,7 @@ export const itLocale: TranslationDictionary = {
   aboutSection: {
     tag: 'CHI SONO',
     title: 'Piacere, sono Noemi Tomassetti.',
-    lead: "Mi occupo di segreteria virtuale e back office, insieme alla comunicazione professionale e ai servizi linguistici.",
+    lead: "Sono un'assistente virtuale multilingue. Affianco professionisti e piccole aziende nella segreteria, nel back office e nella comunicazione professionale, con servizi linguistici complementari.",
     bioParagraphs: [
       "Sono un'assistente virtuale multilingue con una formazione specialistica nelle lingue e oltre vent'anni di esperienza lavorativa complessiva, maturata in contesti professionali diversi.",
       "Nel corso della mia carriera mi sono occupata, tra le altre cose, di assistenza clienti, back office, gestione degli ordini, organizzazione e supporto operativo.",
@@ -373,7 +373,7 @@ export const itLocale: TranslationDictionary = {
   },
   aboutPage: {
     title: "Esperienza, formazione e metodo",
-    subtitle: "Il mio percorso unisce esperienza in attività operative, relazione con i clienti e formazione linguistica.",
+    subtitle: "Assistenza virtuale, back office e comunicazione professionale: il mio lavoro nasce dall'esperienza operativa e dalla formazione linguistica.",
     storyTitle: "Un'esperienza costruita in contesti professionali diversi",
     storyParagraphs: [
       "Ho maturato oltre vent'anni di esperienza lavorativa complessiva in contesti diversi, svolgendo anche attività di assistenza clienti, organizzazione, gestione ordini e back office.",
@@ -423,8 +423,8 @@ export const itLocale: TranslationDictionary = {
   },
   contactSection: {
     tag: 'CONTATTI',
-    title: "Parliamo della tua attività",
-    subtitle: "Raccontami quali attività vorresti delegare, quali comunicazioni devi gestire o quali testi desideri tradurre o revisionare. Ti risponderò per iscritto con una proposta adeguata alla richiesta, senza chiamata obbligatoria.",
+    title: "Raccontami di cosa hai bisogno",
+    subtitle: "Cerchi un supporto per la tua attività, per la comunicazione con i clienti oppure per tradurre o revisionare un testo? Scrivimi: valuterò la richiesta e ti risponderò per iscritto, senza chiamata obbligatoria.",
     form: {
       name: 'Nome *',
       surname: 'Cognome *',
