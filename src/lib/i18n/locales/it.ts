@@ -11,7 +11,7 @@ export const itLocale: TranslationDictionary = {
     noetomTitle: 'NoeTom | Progetto operativo interno',
     noetomDesc: 'NoeTom è il mio sistema operativo interno in sviluppo, pensato per organizzare incarichi, scadenze e attività.',
     aboutTitle: 'Chi sono | Noemi Tomassetti',
-    aboutDesc: 'Oltre 20 anni di esperienza professionale in ambito organizzativo, linguistico, customer care e supporto back office. Laurea in Mediazione Linguistica 110 e lode.',
+    aboutDesc: 'Esperienza lavorativa complessiva dal 2000, maturata in ruoli diversi anche nell’assistenza clienti e nel supporto operativo. Laurea in Mediazione Linguistica (110 e lode).',
     resourcesTitle: 'Risorse e Articoli | Noemi Tomassetti',
     resourcesDesc: 'Approfondimenti e guide pratiche su delega, organizzazione del lavoro, comunicazione multilingue e strumenti digitali per professionisti.',
     contactTitle: 'Contatti e Preventivi | Noemi Tomassetti',
@@ -60,12 +60,12 @@ export const itLocale: TranslationDictionary = {
       "Quando gestisci un'attività, non puoi dedicarti soltanto al tuo lavoro principale. Ci sono email a cui rispondere, appuntamenti da organizzare, richieste da seguire, documenti da preparare e comunicazioni da curare. Posso affiancarti in una parte di questo lavoro, con compiti, tempi e modalità concordati in anticipo.",
     pillars: [
       {
-        title: 'Autonomia ed esperienza',
-        desc: 'Esperienza consolidata maturata sul campo. So anticipare le priorità, impostare flussi ordinati e gestire le attività senza bisogno di continue indicazioni.',
+        title: 'Metodo e affidabilità',
+        desc: 'Organizzo le attività assegnate secondo le priorità concordate, tengo traccia dei passaggi e chiedo conferma quando sono necessarie decisioni del cliente.',
       },
       {
-        title: 'Precisione linguistica',
-        desc: 'Madrelingua italiana, con inglese e francese avanzati e spagnolo a livello intermedio-alto. Traduco dall’italiano verso l’inglese, il francese e lo spagnolo e da queste lingue verso l’italiano. Curo inoltre le comunicazioni multilingue concordate con i clienti.',
+        title: 'Attenzione linguistica',
+        desc: 'Italiano madrelingua, inglese e francese avanzati e spagnolo intermedio-alto. Valuto traduzioni da e verso l’italiano e corrispondenza multilingue in base a testo, destinatari e complessità; per le lingue non native posso prevedere una revisione dedicata.',
       },
       {
         title: 'Organizzazione e strumenti digitali',
@@ -104,7 +104,7 @@ export const itLocale: TranslationDictionary = {
         title: 'Traduzioni IT ↔ EN/FR/ES e localizzazione',
         subtitle: "Comunicare nella lingua giusta, con attenzione al contesto e al destinatario.",
         description:
-          "Traduco dall’italiano verso l’inglese, il francese e lo spagnolo e da queste lingue verso l’italiano, valutando ogni testo prima dell'incarico. Per le comunicazioni destinate a un pubblico italiano curo in particolare la naturalezza, il tono e l'adeguatezza al contesto professionale. In base al progetto, traduzione, localizzazione, revisione e corrispondenza vengono definite nel preventivo.",
+          "Offro traduzioni tra italiano e inglese, francese e spagnolo in entrambe le direzioni, valutando prima di accettare ogni testo, la direzione linguistica e l’eventuale necessità di una revisione aggiuntiva. Per le comunicazioni destinate a un pubblico italiano curo in particolare la naturalezza, il tono e l'adeguatezza al contesto professionale. In base al progetto, traduzione, localizzazione, revisione e corrispondenza vengono definite nel preventivo.",
         iconName: 'Globe',
         items: [
           'Localizzazione di siti e landing page per il pubblico italiano',
@@ -198,7 +198,7 @@ export const itLocale: TranslationDictionary = {
        description: "Supporto alle richieste dei clienti, aggiornamenti su ordini e follow-up di assistenza, con tono e procedure concordati.",
        deliverables: ['Modelli di risposta e FAQ', 'Gestione concordata delle richieste scritte', 'Registro dei follow-up e delle attività'], turnaround: 'Da concordare'},
       {id: 'p3', title: 'Traduzioni IT ↔ EN/FR/ES e supporto multilingue', badge: 'IT · EN · FR · ES',
-       description: 'Le traduzioni professionali sono dall’italiano verso l’inglese, il francese e lo spagnolo e da queste lingue verso l’italiano. Offro inoltre localizzazione per il mercato italiano e supporto operativo per la corrispondenza multilingue con clienti.',
+       description: 'Propongo traduzioni IT ↔ EN/FR/ES e localizzazione verso l’italiano, con valutazione preventiva di ambito, direzione linguistica e necessità di revisione. Il supporto alla corrispondenza multilingue è concordato separatamente.',
        deliverables: ['Analisi di testi, pubblico e terminologia', 'Traduzione IT ↔ EN/FR/ES o localizzazione dei contenuti concordati', 'Supporto scritto multilingue ai clienti, secondo procedure concordate', 'Revisione finale e note sulle scelte linguistiche'], turnaround: 'In base al volume'},
       {id: 'p4', title: 'Revisione di contenuti esistenti', badge: 'Chiarezza e coerenza',
        description: 'Intervento su testi professionali e materiali già disponibili, anche di origine multilingue.',
@@ -261,7 +261,7 @@ export const itLocale: TranslationDictionary = {
     },
     capabilities: {
       title: 'Funzionalità previste e in sviluppo',
-      subtitle: 'Nate da oltre 20 anni di lavoro concreto con clienti e professionisti.',
+      subtitle: 'Ispirate a un percorso professionale complessivo in ruoli e contesti diversi.',
       radarTitle: 'Il Radar di NoeTom',
       radarDesc:
         'La tua cabina di regia quotidiana: un colpo d’occhio chiaro che ti mostra le urgenze di oggi, le risposte che stai aspettando dai clienti e gli impegni presi.',
@@ -362,11 +362,11 @@ export const itLocale: TranslationDictionary = {
       "Nel corso della mia carriera mi sono occupata, tra le altre cose, di assistenza clienti, back office, gestione degli ordini, organizzazione e supporto operativo.",
       "Ho conseguito la laurea in Mediazione Linguistica presso l'Università degli Studi di Macerata, con votazione 110 e lode, e ho proseguito gli studi con un master in Traduzione Specialistica presso la Scuola Superiore per Mediatori Linguistici di Ancona.",
       "L'italiano è la mia lingua madre. Lavoro anche con inglese, francese e spagnolo, offrendo traduzioni da e verso l'italiano, revisione linguistica e supporto alle comunicazioni multilingue.",
-      "Oggi affianco professionisti e piccole realtà nell'organizzazione del lavoro quotidiano e nella cura di testi e comunicazioni professionali.",
+      "Offro a professionisti e piccole attività supporto operativo e linguistico per compiti definiti, con responsabilità e modalità concordate.",
     ],
     credentials: [
-      { title: 'Esperienza professionale ultraventennale', detail: 'Customer care, back office, organizzazione e supporto operativo' },
-      { title: 'Formazione accademica d’eccellenza', detail: 'Laurea in Mediazione Linguistica (110 e lode) e formazione specialistica in Traduzione (60 CFU)' },
+      { title: 'Oltre 20 anni di esperienza lavorativa complessiva', detail: 'Ruoli diversi, tra cui customer care, ordini, organizzazione e back office' },
+      { title: 'Formazione universitaria e post-laurea', detail: 'Laurea in Mediazione Linguistica (110 e lode); Master in Traduzione Specialistica, lingua inglese (60 CFU)' },
       { title: 'Quattro lingue di lavoro', detail: 'Italiano madrelingua, inglese e francese avanzati, spagnolo intermedio-alto' },
       { title: 'Organizzazione digitale', detail: 'Archivi condivisi, strumenti di collaborazione e procedure operative' },
     ],
@@ -384,7 +384,7 @@ export const itLocale: TranslationDictionary = {
     ],
     timeline: [
       {
-        period: 'Esperienza ultraventennale',
+        period: 'Esperienza lavorativa complessiva dal 2000',
         role: 'Customer care, back office e supporto operativo',
         detail: 'Gestione organizzativa, assistenza clienti, corrispondenza e supporto a professionisti e piccole realtà.',
       },
@@ -395,7 +395,7 @@ export const itLocale: TranslationDictionary = {
       },
       {
         period: 'Specializzazione post-laurea',
-        role: 'Master in Traduzione Specialistica (60 CFU) – lingua inglese',
+        role: 'Master in Traduzione Specialistica – lingua inglese (60 CFU)',
         detail: 'Scuola Superiore per Mediatori Linguistici di Ancona · 1.500 ore · 60 CFU · prova finale superata. Ambiti: letterario, giuridico, economico, tecnologico e scientifico.',
       },
       {
