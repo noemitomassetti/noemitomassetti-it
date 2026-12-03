@@ -85,7 +85,7 @@ export const enLocale: TranslationDictionary = {
       {
         id: 'virtual-assistance',
         title: 'Virtual Secretarial Support & Operational Back Office',
-        subtitle: "Italian-language inboxes, appointments, customer replies and order records.",
+        subtitle: "Practical support with everyday secretarial and back-office tasks.",
         description:
           "I can organise correspondence, calendars and documents, update records, handle operational orders and prepare quotes using approved information and instructions. Scope and approvals are agreed in advance. Depending on the brief, I can assist with clearly agreed operational tasks. No telemarketing, customer acquisition, bookkeeping, invoicing or company administration services are provided.",
         iconName: 'Mail',
@@ -101,7 +101,7 @@ export const enLocale: TranslationDictionary = {
       {
         id: 'translation-localization',
         title: 'IT ↔ EN/FR/ES Translation and Italian Localisation',
-        subtitle: "Italian localisation and translation between Italian and EN/FR/ES.",
+        subtitle: "The right language, tone and context for your audience.",
         description:
           "Depending on the assignment, I offer translation between Italian and English, French and Spanish in both directions. Before accepting a text, I assess its subject, language direction and whether additional native-language review is appropriate. For organisations communicating with Italy, I pay particular attention to natural Italian wording, appropriate tone and the intended readership. Translation, localisation, revision and correspondence are scoped separately in the quote.",
         iconName: 'Globe',
@@ -117,7 +117,7 @@ export const enLocale: TranslationDictionary = {
       {
         id: 'content-writing',
         title: 'Professional Content Writing & Editing',
-        subtitle: "Customer emails, newsletters, service descriptions and edited texts.",
+        subtitle: "Clear, natural writing that fits your message.",
         description:
           "I can draft or revise business correspondence, newsletters, service descriptions, articles and informational materials. My editorial work focuses on structure, clarity, tone and consistency, including the revision of existing or AI-generated drafts.",
         iconName: 'PenTool',
@@ -133,7 +133,7 @@ export const enLocale: TranslationDictionary = {
       {
         id: 'online-research',
         title: 'Informational Research Support',
-        subtitle: "Source, supplier and software comparisons for existing projects.",
+        subtitle: "Useful information, carefully selected and organised.",
         description:
           "I can gather publicly available information, compare sources, tools and suppliers, and prepare concise reports for established projects or operational needs. I do not source sales leads, compile prospect lists or carry out client-acquisition activity.",
         iconName: 'Search',
@@ -149,7 +149,7 @@ export const enLocale: TranslationDictionary = {
       {
         id: 'digital-support',
         title: 'Digital Support',
-        subtitle: "Shared folders, document filing and straightforward work instructions.",
+        subtitle: "Documents and everyday tools that are easier to use.",
         description:
           "I can organise shared folders and digital records, help with basic settings in tools already in use and prepare straightforward operating procedures. Software development and specialist IT support are not included.",
         iconName: 'Cpu',
@@ -162,7 +162,7 @@ export const enLocale: TranslationDictionary = {
           'Basic digital assistance & setup support',
         ],
       },
-      { id: 'web-landing', title: 'Website & Landing Page Content', subtitle: "Service pages, FAQs, calls to action and Italian-language website content.", description: "For existing websites, I can revise and organise copy, headings, FAQs and calls to action, and localise content for readers in Italy. This is an editorial service: website development, hosting and technical maintenance are excluded.", iconName: 'Layout', items: ['Homepage and service-page copy editing', 'Italian-market localisation of web content', 'Headings, FAQs and calls to action', 'Terminology and consistency checks', 'CMS-ready copy handover', 'Multilingual content revision support'] },
+      { id: 'web-landing', title: 'Website & Landing Page Content', subtitle: "Clearer website copy for the audience you want to reach.", description: "For existing websites, I can revise and organise copy, headings, FAQs and calls to action, and localise content for readers in Italy. This is an editorial service: website development, hosting and technical maintenance are excluded.", iconName: 'Layout', items: ['Homepage and service-page copy editing', 'Italian-market localisation of web content', 'Headings, FAQs and calls to action', 'Terminology and consistency checks', 'CMS-ready copy handover', 'Multilingual content revision support'] },
     ],
   },
   multilingualAdvantage: {
