@@ -583,7 +583,7 @@ export const PORTFOLIO_CASES: PortfolioCase[] = [
       "es": "Tabla comparativa, precios simulados y comprobaciones pendientes"
 },
     brief: {
-      "it": "Una piccola attività immaginaria deve confrontare quattro opzioni di imballaggio per un lotto di 500 pezzi, senza superare un budget indicativo di 450 €.",
+      "it": "Una piccola attività descritta per questo esempio deve confrontare quattro opzioni di imballaggio per un lotto di 500 pezzi, senza superare un budget indicativo di 450 €.",
       "en": "An illustrative small business compares four packaging options for a batch of 500 units and an indicative budget of €450.",
       "fr": "Une petite entreprise illustrative compare quatre solutions pour 500 emballages et un budget indicatif de 450 €.",
       "es": "Una pequeña empresa de ejemplo compara cuatro opciones de embalaje para 500 unidades y un presupuesto orientativo de 450 €."
@@ -829,8 +829,8 @@ export const PORTFOLIO_CASES: PortfolioCase[] = [
       "es": "Tabla comparativa de servicios, precios indicados, idiomas y contacto"
 },
     brief: {
-      "it": "Un consulente immaginario vuole organizzare informazioni sull’offerta di quattro studi dimostrativi, senza svolgere attività di acquisizione clienti.",
-      "en": "An illustrative consultant wants to organise a comparison of four imaginary professional practices, without looking for sales leads.",
+      "it": "Nel caso dimostrativo, un consulente vuole organizzare informazioni sull’offerta di quattro studi dimostrativi, senza svolgere attività di acquisizione clienti.",
+      "en": "An illustrative consultant wants to organise a comparison of four illustrative professional practices, without looking for sales leads.",
       "fr": "Un consultant illustratif compare quatre cabinets imaginaires, sans rechercher de prospects.",
       "es": "Un consultor de ejemplo compara cuatro despachos de ejemplo sin buscar clientes potenciales."
 },
@@ -854,7 +854,7 @@ export const PORTFOLIO_CASES: PortfolioCase[] = [
 },
     keyDecisions: {
       "it": [
-            "I profili A–D sono identificati come immaginari, non aziende realmente analizzate.",
+            "I profili A–D sono esempi dimostrativi, non aziende realmente analizzate.",
             "Un prezzo non pubblicato non permette di presumere che sia alto.",
             "Le lingue dichiarate non dimostrano da sole la qualità del servizio; la scelta resta al committente."
       ],
@@ -1055,7 +1055,7 @@ export const PORTFOLIO_CASES: PortfolioCase[] = [
       "es": "Registro cumplimentado, dos correos redactados y resumen"
 },
     brief: {
-      "it": "Un professionista immaginario deve classificare sei richieste ricevute e preparare le risposte che rientrano nelle istruzioni concordate.",
+      "it": "Un professionista nel caso dimostrativo deve classificare sei richieste ricevute e preparare le risposte che rientrano nelle istruzioni concordate.",
       "en": "An illustrative professional has six incoming emails to sort and needs draft replies for the cases within an agreed scope.",
       "fr": "Un professionnel illustratif doit classer six courriels et préparer des réponses dans le cadre convenu.",
       "es": "Un profesional de ejemplo necesita clasificar seis correos y preparar respuestas dentro del alcance acordado."
@@ -1422,7 +1422,7 @@ export const PORTFOLIO_CASES: PortfolioCase[] = [
       "es": "Titulares, preguntas frecuentes y llamadas a la acción en italiano, sin desarrollo técnico"
     },
     "brief": {
-      "it": "Un consulente immaginario desidera adattare per i lettori italiani i testi di una pagina già disponibile in inglese.",
+      "it": "Nel caso dimostrativo, un consulente desidera adattare per i lettori italiani i testi di una pagina già disponibile in inglese.",
       "en": "Project scenario: an international consultant has an English landing page and wants to communicate clearly with Italian visitors.",
       "fr": "Contexte du projet : un consultant international souhaite adapter une page anglophone au public italien.",
       "es": "Situación de trabajo: un consultor internacional quiere adaptar una página en inglés a lectores italianos."
@@ -1602,7 +1602,7 @@ Non si congedò. Un respiro, il leggero scatto metallico del gas che veniva abba
       "es": "Descripción, especificaciones y microtextos para el público italiano"
     },
     "brief": {
-      "it": "Marchio francese immaginario di articoli per la casa che vuole presentare un prodotto sul proprio sito italiano.",
+      "it": "Marchio francese di esempio di articoli per la casa che vuole presentare un prodotto sul proprio sito italiano.",
       "en": "An illustrative French homeware brand needs a consistent Italian product listing.",
       "fr": "Une marque illustrative française d’articles pour la maison prépare une fiche en italien.",
       "es": "Una marca francesa de ejemplo prepara una ficha de producto para Italia."
@@ -1686,7 +1686,7 @@ Non si congedò. Un respiro, il leggero scatto metallico del gas che veniva abba
       "es": "Correspondencia profesional sin captación de clientes"
     },
     "brief": {
-      "it": "Un fornitore spagnolo immaginario risponde a un cliente italiano già attivo chiedendo un riscontro su una proposta precedentemente inviata.",
+      "it": "Un fornitore spagnolo descritto nell'esempio risponde a un cliente italiano già attivo chiedendo un riscontro su una proposta precedentemente inviata.",
       "en": "An illustrative Spanish supplier follows up with an existing Italian customer about a previously requested proposal.",
       "fr": "Un fournisseur espagnol illustratif écrit à un client italien déjà acquis au sujet d’une proposition demandée.",
       "es": "Un proveedor español de ejemplo escribe a un cliente italiano ya existente sobre una propuesta solicitada."
@@ -1935,7 +1935,7 @@ Non si congedò. Un respiro, il leggero scatto metallico del gas che veniva abba
       "es": "Datos de ejemplo, controles de coherencia y registro de incidencias"
     },
     "brief": {
-      "it": "Un'attività immaginaria deve trascrivere ordini già acquisiti e mantenere coerenti i prezzi pubblicati con un listino approvato.",
+      "it": "Un'attività nell'esempio deve trascrivere ordini già acquisiti e mantenere coerenti i prezzi pubblicati con un listino approvato.",
       "en": "An illustrative business needs to log existing orders and check published prices against an approved list.",
       "fr": "Entreprise illustrative : enregistrer des commandes reçues et contrôler les tarifs affichés.",
       "es": "Empresa de ejemplo: registrar pedidos recibidos y comprobar precios publicados."
@@ -2116,7 +2116,7 @@ Non si congedò. Un respiro, il leggero scatto metallico del gas che veniva abba
       "es": "Correo de bienvenida, carpetas, preguntas frecuentes y avisos"
     },
     "brief": {
-      "it": "Un formatore immaginario organizza un corso per partecipanti italiani e deve coordinare messaggi e materiali approvati.",
+      "it": "Un formatore nel caso dimostrativo organizza un corso per partecipanti italiani e deve coordinare messaggi e materiali approvati.",
       "en": "An illustrative educator offers a course to Italian learners and needs organised communications and files.",
       "fr": "Formateur illustratif proposant un cours à des apprenants italiens.",
       "es": "Formador de ejemplo que ofrece un curso a participantes italianos."
@@ -2200,7 +2200,7 @@ Non si congedò. Un respiro, il leggero scatto metallico del gas che veniva abba
       "es": "Antes/después, terminología e información aprobada"
     },
     "brief": {
-      "it": "Un piccolo marchio immaginario deve rendere coerenti i testi di schede prodotto, listino e FAQ.",
+      "it": "Un piccolo marchio di esempio deve rendere coerenti i testi di schede prodotto, listino e FAQ.",
       "en": "An illustrative small brand needs consistent Italian product descriptions, price-list labels and FAQs.",
       "fr": "Marque illustrative : harmoniser les fiches produits, les tarifs et la FAQ en italien.",
       "es": "Marca de ejemplo: unificar fichas, lista de precios y preguntas frecuentes en italiano."
