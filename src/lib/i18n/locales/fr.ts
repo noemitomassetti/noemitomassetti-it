@@ -5,7 +5,7 @@ export const frLocale: TranslationDictionary = {
   meta: {
     siteName: 'Noemi Tomassetti',
     homeTitle: "Assistante virtuelle italophone : e-mails et back-office | Noemi Tomassetti",
-    homeDesc: "Assistance virtuelle en italien pour les professionnels qui travaillent avec l'Italie : e-mails, agenda, réponses écrites aux clients, commandes, documents et back-office. Traduction et révision de textes.",
+    homeDesc: "Assistance virtuelle en italien pour les professionnels qui travaillent avec l'Italie : courriels, agenda, relation client écrite, commandes, documents et back-office. Traduction et révision de textes.",
     servicesTitle: "Assistance virtuelle italophone : courriels et relation client | Noemi Tomassetti",
     servicesDesc: "Organisation des e-mails et rendez-vous avec l'Italie, réponses aux clients existants, suivi des commandes, documents et tâches de back-office. Traduction et révision également proposées.",
     noetomTitle: 'NoeTom | Projet opérationnel interne',
@@ -37,7 +37,7 @@ export const frLocale: TranslationDictionary = {
     titleLine1: 'Assistance virtuelle en italien et back-office',
     titleHighlight: 'pour vos activités avec l’Italie',
     subtitle: "Secrétariat à distance et back-office pour les professionnels qui travaillent avec l'Italie : courriels, agenda, documents, commandes et relation client écrite.",
-    headline: "Je vous aide à gérer vos e-mails, rendez-vous et échanges clients en italien.",
+    headline: "Votre assistante virtuelle italophone pour les courriels, rendez-vous et échanges clients.",
     desc1: "Je peux organiser vos courriels en italien, coordonner vos rendez-vous, préparer les réponses aux clients existants et mettre à jour les informations relatives aux commandes et aux documents.",
     desc2: "Je propose également la rédaction, la révision et la traduction de textes professionnels, avec une attention particulière au naturel de l'italien. Le périmètre et les modalités sont précisés dans un devis écrit.",
     ctaButton: 'DEMANDER UN DEVIS',
