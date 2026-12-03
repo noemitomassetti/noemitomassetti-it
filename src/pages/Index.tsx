@@ -739,7 +739,7 @@ export default function IndexPage() {
                 <div className="pt-4 border-t border-border/40 mt-auto space-y-3">
                   {decision && (
                     <Link className="inline-flex items-center gap-1.5 text-sm text-primary font-medium hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" to={getDeepPortfolioPath(decision.dossierId, lang)}>
-                      {lang === "it" ? "Vedi un esempio dimostrativo" : lang === "fr" ? "Voir un exemple fictif" : lang === "es" ? "Ver un ejemplo demostrativo" : "View a fictional work example"}
+                      {lang === "it" ? "Vedi un esempio dimostrativo" : lang === "fr" ? "Voir un exemple de démonstration" : lang === "es" ? "Ver un ejemplo demostrativo" : "View an original work sample"}
                       <ArrowRight aria-hidden="true" className="w-3.5 h-3.5" />
                     </Link>
                   )}
@@ -769,25 +769,6 @@ export default function IndexPage() {
           <PricingSection lang={lang} />
         </div>
       </section>
-
-      {/* ── SERVIZIO EDUCATIVO RISERVATO AL PUBBLICO ITALIANO ── */}
-      {lang === "it" && (
-        <section className="border-y border-border/40 bg-secondary/15 py-12 md:py-16">
-          <div className="container max-w-6xl px-4 sm:px-6 flex flex-col md:flex-row gap-6 items-start md:items-center justify-between">
-            <div className="max-w-3xl">
-              <h2 className="text-2xl md:text-3xl font-bold text-primary mb-3">Tutor dell’apprendimento in presenza e online</h2>
-              <p className="text-foreground/85 leading-relaxed">
-                Potenziamento degli apprendimenti, metodo di studio e tutoraggio linguistico, anche per studenti con DSA, ADHD e BES.
-                Incontri in presenza esclusivamente a Castelfidardo oppure online in tutta Italia.
-              </p>
-            </div>
-            <Link to="/it/tutor-apprendimento"
-              className="shrink-0 inline-flex items-center rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground hover:opacity-90">
-              Scopri il tutoraggio
-            </Link>
-          </div>
-        </section>
-      )}
 
       {/* ── SECTION 6: UN SUPPORTO PENSATO PER ATTIVITÀ DIVERSE (#supporto) ── */}
       <section
