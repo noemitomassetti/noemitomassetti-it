@@ -83,7 +83,7 @@ export const PORTFOLIO_CASES: PortfolioCase[] = [
       "it": "Rendere la proposta naturale in italiano, evitare calchi e mantenere solo le promesse contenute nel testo originale.",
       "en": "Produce idiomatic Italian messaging, avoid calques and preserve the original business claims.",
       "fr": "Produire un texte italien naturel sans calques ni promesses commerciales ajoutées.",
-      "es": "Crear un mensaje natural en italiano, fiel al contenido y sin promesas de ejemplo."
+      "es": "Crear un mensaje natural en italiano, fiel al contenido y sin añadir promesas que no figuran en el texto original."
     },
     "approach": {
       "it": "Analisi del testo originale, scelta della terminologia dell’arredamento e revisione di sintassi, tono e inviti all’azione.",
@@ -1374,12 +1374,12 @@ export const PORTFOLIO_CASES: PortfolioCase[] = [
       fr: [
         "Suppression des formules inutilement solennelles dans le brouillon italien.",
         "Conservation du sens : une nouvelle procédure d’assistance a été introduite.",
-        "Aucun délai de réponse ni résultat commercial inventé.",
+        "Aucun délai de réponse ni résultat commercial ajouté sans justification.",
       ],
       es: [
         "Eliminadas expresiones burocráticas del texto italiano original.",
         "Se conserva el significado: se ha introducido un nuevo procedimiento de atención.",
-        "No se inventan plazos de respuesta ni resultados comerciales.",
+        "No se añaden plazos de respuesta ni resultados comerciales no verificados.",
       ],
     },
     deliverable: {
@@ -1395,7 +1395,7 @@ export const PORTFOLIO_CASES: PortfolioCase[] = [
       literalText: "Oggi informiamo la clientela che abbiamo introdotto una nuova procedura per migliorare i tempi di risposta alle richieste di assistenza.",
       localizedText: "Abbiamo introdotto una nuova procedura per gestire le richieste di assistenza e migliorare i tempi di risposta.",
       notes: {
-        it: "Eliminate formule burocratiche e aggettivi enfatici; mantenuto il fatto descritto senza inventare termini di risposta garantiti.",
+        it: "Eliminate formule burocratiche e aggettivi enfatici; mantenuto il fatto descritto senza aggiungere tempi di risposta garantiti.",
         en: "The Italian draft is made clearer without introducing unverified service commitments.",
         fr: "Le communiqué devient plus clair sans engagement de réponse non confirmé.",
         es: "Se mantiene el significado sin prometer plazos o resultados no verificados.",
@@ -2141,12 +2141,12 @@ Non si congedò. Un respiro, il leggero scatto metallico del gas che veniva abba
     },
     "keyDecisions": {
       "it": [
-        "non introdurre informazioni non verificate link o scadenze: inserire solo dati verificati.",
+        "Non inserire link, informazioni o scadenze non verificati.",
         "Le domande didattiche sono inoltrate al docente.",
         "I dati dei partecipanti sono trattati solo secondo istruzioni concordate."
       ],
       "en": [
-        "do not claim unverified links or deadlines.",
+        "Do not include unverified links or deadlines.",
         "Refer academic questions to the instructor.",
         "Handle participant data only as instructed."
       ],
@@ -2156,7 +2156,7 @@ Non si congedò. Un respiro, il leggero scatto metallico del gas che veniva abba
         "Limiter le traitement des données."
       ],
       "es": [
-        "no introducir datos sin verificar enlaces ni plazos.",
+        "No incluir enlaces, datos ni plazos sin verificar.",
         "Derivar preguntas académicas al docente.",
         "Respetar los permisos sobre datos."
       ]
@@ -2344,7 +2344,7 @@ export const PORTFOLIO_DOCUMENTS: PortfolioDocument[] = [
   {
     num: "10",
     title: { it: "Revisione editoriale: comunicato prima e dopo", en: "Editorial revision: business notice before and after", fr: "Révision d'un communiqué : avant et après", es: "Revisión editorial de un comunicado: antes y después" },
-    subtitle: { it: "Bozza, testo riscritto e tabella delle correzioni, senza promesse non verificati", en: "Original, edited text and change log, without example promises", fr: "Version initiale, révision et tableau des changements", es: "Borrador, texto revisado y tabla de cambios, sin promesas de ejemplo" },
+    subtitle: { it: "Bozza, testo riscritto e tabella delle correzioni, senza promesse non verificate", en: "Original, edited text and change log, without unsupported promises", fr: "Version initiale, révision et tableau des changements", es: "Borrador, texto revisado y tabla de cambios, sin promesas de ejemplo" },
     category: "writing",
     url: "/portfolio-documenti/doc-10-scheda-revisione-editoriale.html",
   },
