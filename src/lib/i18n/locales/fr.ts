@@ -61,7 +61,7 @@ export const frLocale: TranslationDictionary = {
     pillars: [
       {
         title: 'Expérience et autonomie',
-        desc: 'Une expérience acquise dans différents environnements professionnels. Je clarifie les priorités, organise les tâches convenues et soumets les décisions importantes à votre validation.',
+        desc: 'Mon parcours m’a appris à clarifier les priorités, organiser les tâches convenues et soumettre les décisions importantes à votre validation.',
       },
       {
         title: 'Exigence linguistique',
@@ -78,7 +78,7 @@ export const frLocale: TranslationDictionary = {
     ],
   },
   servicesSection: {
-    tag: 'MON EXPERTISE',
+    tag: 'MES SERVICES',
     title: "Comment puis-je vous accompagner ?",
     subtitle: "Je propose avant tout une assistance virtuelle en italien pour vos activités avec l’Italie : secrétariat, back-office, gestion des courriels et relation client écrite. La traduction et la révision de contenus complètent ces services. Chaque devis précise les tâches et les livrables convenus.",
     viewAllCta: 'Consulter le détail des services',
@@ -136,7 +136,7 @@ export const frLocale: TranslationDictionary = {
         title: 'Recherche documentaire et comparaison d’informations',
         subtitle: "Des informations sélectionnées et organisées pour vos projets.",
         description:
-          "Je peux rassembler des informations publiques, comparer sources, outils et fournisseurs, et prépare des synthèses destinées à des activités ou projets déjà définis. Je ne réalise ni recherche de prospects, ni constitution de listes commerciales, ni acquisition de clients.",
+          "Je peux rassembler des informations publiques, comparer des sources, des outils et des fournisseurs, et préparer des synthèses pour des activités ou projets déjà définis. Je ne recherche pas de prospects, ne constitue pas de listes commerciales et ne propose pas de services d’acquisition de clients.",
         iconName: 'Search',
         items: [
           'Comparaison documentée de concurrents et tarifs publics',
@@ -267,7 +267,7 @@ export const frLocale: TranslationDictionary = {
           name: 'Radar NoeTom',
           tagline: 'Surveillance opérationnelle continue',
           description:
-            'Fait remonter les urgences, les retards et les échéances critiques avant qu’ils ne deviennent des imprévus.',
+            'Fonction prévue pour signaler les priorités, les réponses en attente et les échéances à vérifier.',
           status: 'in_development',
         },
         {
@@ -275,7 +275,7 @@ export const frLocale: TranslationDictionary = {
           name: 'Mémoire Clients',
           tagline: 'Contexte relationnel immédiat',
           description:
-            'Conserve l’historique des échanges, les accords tarifaires, les habitudes de chaque client et les comptes-rendus.',
+            'Fonction envisagée pour rassembler les notes et les accords autorisés, sous réserve de règles de confidentialité.',
           status: 'in_development',
         },
         {
@@ -283,15 +283,15 @@ export const frLocale: TranslationDictionary = {
           name: 'Boucles Ouvertes & Blocages',
           tagline: 'Fils en suspens identifiés',
           description:
-            'Repère les tâches à l’arrêt en attente d’une validation, d’un document ou d’une réponse d’un tiers.',
+            'Fonction prévue pour retrouver les tâches en attente d’une validation, d’un document ou d’une réponse.',
           status: 'in_development',
         },
         {
           id: 'i-promised',
           name: 'Registre « J’ai Promis »',
-          tagline: 'Fiabilité exemplaire',
+          tagline: 'Engagements à vérifier',
           description:
-            'Capture les engagements pris au fil de l’eau (« je vous envoie la maquette jeudi ») pour vous rappeler de les tenir.',
+            'Fonction en développement pour noter les engagements à vérifier, après confirmation de l’utilisateur.',
           status: 'in_development',
         },
         {
@@ -299,7 +299,7 @@ export const frLocale: TranslationDictionary = {
           name: 'Relances Intelligentes',
           tagline: 'Rappels courtois et professionnels',
           description:
-            'Rédige des projets de relance adaptés en français, anglais, italien ou espagnol lorsqu’un interlocuteur tarde à répondre.',
+            'Fonction prévue pour préparer des brouillons de relance multilingues, soumis à vérification humaine.',
           status: 'in_development',
         },
         {
@@ -307,7 +307,7 @@ export const frLocale: TranslationDictionary = {
           name: '« Dis à NoeTom »',
           tagline: 'Saisie sans friction',
           description:
-            'Dictez ou écrivez spontanément : « Échange avec Julien, devis de 1 500 € validé, lui envoyer le contrat mardi ». NoeTom classe tout.',
+            'La fonction envisagée permettrait de transformer une note écrite ou dictée en actions à confirmer avant enregistrement.',
           status: 'in_development',
         },
         {
@@ -315,7 +315,7 @@ export const frLocale: TranslationDictionary = {
           name: '« Qu’est-ce qui m’échappe ? »',
           tagline: 'Tranquillité d’esprit immédiate',
           description:
-            'Un bouton pour faire le point avant d’éteindre son écran : NoeTom passe en revue vos flux et signale les éventuels oublis.',
+            'Un récapitulatif de fin de journée est envisagé pour consulter les tâches, les échéances et les engagements.',
           status: 'preview',
         },
       ],
@@ -358,10 +358,10 @@ export const frLocale: TranslationDictionary = {
       "Mon parcours comprend notamment des activités de relation client, de back-office, de suivi des commandes, d'organisation et de soutien opérationnel.",
       "J'ai obtenu un diplôme en médiation linguistique à l'Università degli Studi di Macerata, avec la mention italienne 110 e lode, puis suivi une formation de master en traduction spécialisée à la Scuola Superiore per Mediatori Linguistici di Ancona.",
       "L'italien est ma langue maternelle. Je travaille également en anglais, en français et en espagnol, avec des traductions entre l'italien et chacune de ces langues, des révisions linguistiques et un accompagnement pour la correspondance multilingue.",
-      "Aujourd'hui, j'aide les professionnels et les petites structures à gérer leur activité quotidienne et leurs communications, notamment lorsqu'ils s'adressent au marché italien.",
+      "Je propose aux professionnels et aux petites structures un soutien opérationnel et linguistique défini au cas par cas, notamment pour leurs échanges avec l’Italie.",
     ],
     credentials: [
-      { title: 'Plus de 20 ans d’expérience', detail: 'Service client, back-office, organisation et gestion opérationnelle' },
+      { title: 'Plus de 20 ans de parcours professionnel', detail: 'Différentes fonctions, notamment relation client, commandes et soutien opérationnel' },
       { title: 'Formation universitaire spécialisée', detail: 'Diplôme universitaire italien en médiation linguistique (110/110 e lode) et master en traduction spécialisée' },
       { title: 'Quatre langues de travail', detail: 'Italien langue maternelle, anglais et français avancés, espagnol intermédiaire supérieur' },
       { title: 'Organisation numérique', detail: 'Classement cloud, outils collaboratifs et procédures de travail' },
@@ -380,7 +380,7 @@ export const frLocale: TranslationDictionary = {
     ],
     timeline: [
       {
-        period: 'Plus de 20 ans d’expérience',
+        period: 'Parcours professionnel depuis 2000',
         role: 'Service client, back-office et support opérationnel',
         detail: 'Soutien organisationnel, relation client, correspondance et assistance opérationnelle auprès de professionnels et petites structures.',
       },
@@ -391,7 +391,7 @@ export const frLocale: TranslationDictionary = {
       },
       {
         period: 'Spécialisation universitaire',
-        role: 'Master en traduction spécialisée (60 CFU) – langue anglaise',
+        role: 'Formation italienne « Master in Traduzione Specialistica » – anglais (60 CFU)',
         detail: 'Scuola Superiore per Mediatori Linguistici di Ancona · 1 500 heures · 60 CFU/crédits ECTS · épreuve finale validée. Domaines littéraire, juridique, économique, technologique et scientifique.',
       },
       {
