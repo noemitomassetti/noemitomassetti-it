@@ -65,7 +65,7 @@ export const itLocale: TranslationDictionary = {
       },
       {
         title: 'Attenzione linguistica',
-        desc: 'Italiano madrelingua, inglese e francese avanzati e spagnolo intermedio-alto. Valuto traduzioni da e verso l’italiano e corrispondenza multilingue in base a testo, destinatari e complessità; per le lingue non native posso prevedere una revisione dedicata.',
+        desc: 'Italiano madrelingua, inglese e francese avanzati e spagnolo intermedio-alto. Traduco dall’italiano verso l’inglese, il francese e lo spagnolo e da queste lingue verso l’italiano, valutando ogni incarico e prevedendo, quando opportuno, una revisione aggiuntiva.',
       },
       {
         title: 'Organizzazione e strumenti digitali',
@@ -104,7 +104,7 @@ export const itLocale: TranslationDictionary = {
         title: 'Traduzioni IT ↔ EN/FR/ES e localizzazione',
         subtitle: "Comunicare nella lingua giusta, con attenzione al contesto e al destinatario.",
         description:
-          "Offro traduzioni tra italiano e inglese, francese e spagnolo in entrambe le direzioni, valutando prima di accettare ogni testo, la direzione linguistica e l’eventuale necessità di una revisione aggiuntiva. Per le comunicazioni destinate a un pubblico italiano curo in particolare la naturalezza, il tono e l'adeguatezza al contesto professionale. In base al progetto, traduzione, localizzazione, revisione e corrispondenza vengono definite nel preventivo.",
+          "Traduco dall’italiano verso l’inglese, il francese e lo spagnolo e da queste lingue verso l’italiano. Prima di accettare un incarico valuto ambito, complessità, direzione linguistica ed eventuale revisione aggiuntiva. Per le comunicazioni destinate a un pubblico italiano curo in particolare la naturalezza, il tono e l'adeguatezza al contesto professionale. In base al progetto, traduzione, localizzazione, revisione e corrispondenza vengono definite nel preventivo.",
         iconName: 'Globe',
         items: [
           'Localizzazione di siti e landing page per il pubblico italiano',
