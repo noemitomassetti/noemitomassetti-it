@@ -43,10 +43,10 @@ export interface PortfolioCase {
 }
 
 export const DEMO_DISCLAIMER: Record<Language, string> = {
-  it: "Elaborato originale per il portfolio, non tratto da un incarico commissionato.",
-  en: "Original portfolio work, not a commissioned client project.",
-  fr: "Travail original du portfolio, hors commande client.",
-  es: "Trabajo original para el portfolio, no procedente de un encargo."
+  it: "Elaborato originale creato a scopo dimostrativo per il portfolio. Non deriva da un incarico commissionato né utilizza dati di clienti reali.",
+  en: "Original demonstration prepared for this portfolio. It is not a commissioned client project and does not contain real customer records.",
+  fr: "Travail original préparé à titre de démonstration pour ce portfolio. Il ne provient pas d’une commande et ne contient aucune donnée de clients réels.",
+  es: "Trabajo original preparado como ejemplo para este portfolio. No procede de un encargo de cliente ni incluye datos de clientes reales."
 };
 
 export const PORTFOLIO_CASES: PortfolioCase[] = [
