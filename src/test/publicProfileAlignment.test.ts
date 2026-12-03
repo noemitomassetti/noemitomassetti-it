@@ -39,7 +39,7 @@ describe("Public profile, website and portfolio: one commercial perimeter",()=>{
     expect(itLocale.servicesSection.categories[0].description).toMatch(/amministrazione aziendale.*contabilit[aà].*fatturazione.*acquisizione commerciale/i);
     expect(enLocale.servicesSection.categories[0].description).toMatch(/no telemarketing.*customer acquisition.*bookkeeping.*invoicing.*administration/i);
     expect(frLocale.servicesSection.categories[0].description).toMatch(/pas de t[eé]l[eé]marketing.*prospection.*comptabilit[eé].*facturation.*administrative/i);
-    expect(esLocale.servicesSection.categories[0].description).toMatch(/no ofrezco telemarketing.*prospecci[oó]n.*contabilidad.*facturaci[oó]n.*administrativa/i);
+    expect(esLocale.servicesSection.categories[0].description).toMatch(/no realizo telemarketing ni prospecci[oó]n comercial.*contabilidad.*facturaci[oó]n.*tr[aá]mites fiscales/i);
     for(const lang of LANGS){
       const research=locales[lang].servicesSection.categories.find(x=>x.id==="online-research");
       expect(research?.description.toLowerCase(),lang).toMatch(/client|prospect|contatti|clientes|commercial/i);
@@ -51,9 +51,9 @@ describe("Public profile, website and portfolio: one commercial perimeter",()=>{
     for(const lang of LANGS){
       const category=locales[lang].servicesSection.categories.find(x=>x.id==="translation-localization");
       if(lang==="it") expect(category?.description,lang).toMatch(/dall’italiano verso l’inglese, il francese e lo spagnolo/);
-      if(lang==="en") expect(category?.description,lang).toMatch(/translate from Italian into English, French and Spanish/);
+      if(lang==="en") expect(category?.description,lang).toMatch(/translation between Italian and English, French and Spanish in both directions/i);
       if(lang==="fr") expect(category?.description,lang).toMatch(/de l’italien vers l’anglais, le français et l’espagnol, ainsi que de ces langues vers l’italien/);
-      if(lang==="es") expect(category?.description,lang).toMatch(/del italiano al inglés, francés y español y de estos idiomas al italiano/);
+      if(lang==="es") expect(category?.description,lang).toMatch(/entre el italiano y el inglés, francés o español, en ambos sentidos/i);
     }
   });
   it("respects the full multilingual service positioning and bidirectional translation offer",()=>{
@@ -61,19 +61,19 @@ describe("Public profile, website and portfolio: one commercial perimeter",()=>{
       const cat=locales[lang].servicesSection.categories.find(x=>x.id==="translation-localization");
       expect(cat?.description.length,lang).toBeGreaterThan(160);
       if(lang==="it") expect(cat?.description).toContain("dall’italiano verso l’inglese");
-      if(lang==="en") expect(cat?.description).toContain("translate from Italian into English, French and Spanish");
+      if(lang==="en") expect(cat?.description).toContain("translation between Italian and English, French and Spanish in both directions");
       if(lang==="fr") expect(cat?.description).toContain("de l’italien vers l’anglais");
-      if(lang==="es") expect(cat?.description).toContain("del italiano al inglés");
+      if(lang==="es") expect(cat?.description).toContain("entre el italiano y el inglés, francés o español, en ambos sentidos");
       expect(locales[lang].meta.homeDesc.toLowerCase(),lang).toMatch(/traduzion|translation|traduction|traducción/);
     }
     expect(enLocale.servicesSection.categories[0].description).toContain("Depending on the brief");
     expect(frLocale.servicesSection.categories[0].description).toContain("Selon la mission");
-    expect(esLocale.servicesSection.categories[0].description).toContain("Según el encargo");
+    expect(esLocale.servicesSection.categories[0].description).toMatch(/Antes de empezar acordamos las tareas/i);
   });
   it("has real demonstrative deliverables for each offer, with no client-testimonial claims",()=>{
-    expect(TRANSLATION_DEEP_CASES.length).toBe(11);
-    expect(OPERATIONAL_DEEP_CASES.length).toBe(15);
-    expect(DEEP_PORTFOLIO_ITEMS.length).toBe(26);
+    expect(TRANSLATION_DEEP_CASES.length).toBe(23);
+    expect(OPERATIONAL_DEEP_CASES.length).toBe(42);
+    expect(DEEP_PORTFOLIO_ITEMS.length).toBe(65);
     expect(PORTFOLIO_CASES.length).toBe(18);
     expect(PORTFOLIO_DOCUMENTS.length).toBe(22);
     const operations=OPERATIONAL_DEEP_CASES;
