@@ -5,7 +5,7 @@ export const enLocale: TranslationDictionary = {
   meta: {
     siteName: 'Noemi Tomassetti',
     homeTitle: "Italian-speaking Virtual Assistant: Emails & Back Office | Noemi Tomassetti",
-    homeDesc: "Italian-speaking virtual assistance for work with Italy: email and appointment coordination, written replies for existing customers, orders, documents and back-office tasks. Translation and editing also available.",
+    homeDesc: "Italian-speaking virtual assistance for work with Italy: email and appointment coordination, written customer care, orders, documents and back-office tasks. Translation and editing also available.",
     servicesTitle: "Italian-speaking Virtual Assistant: Email, Customer Care & Back Office | Noemi Tomassetti",
     servicesDesc: "Practical help with Italian-language emails, appointments, existing-customer enquiries, orders, documents and back office. Translation, Italian localisation and editing available.",
     noetomTitle: 'NoeTom | Internal operations project',
@@ -37,7 +37,7 @@ export const enLocale: TranslationDictionary = {
     titleLine1: 'Italian-speaking virtual assistance and back-office support',
     titleHighlight: 'for your work with Italy',
     subtitle: "Virtual secretarial and back-office support for professionals working with Italy: Italian-language emails, calendar coordination, documents, orders and written customer care.",
-    headline: "Your Italian-speaking assistant for emails, appointments and customer replies.",
+    headline: "Your Italian-speaking virtual assistant for emails, appointments and customer replies.",
     desc1: "I can organise your Italian-language inbox, coordinate appointments, draft replies for existing customers and update operational records, order information and documents.",
     desc2: "I also write, edit and translate professional content, with a particular focus on natural Italian for websites and customer communications. We agree the tasks and deliverables in writing before work begins.",
     ctaButton: 'REQUEST A QUOTE',
