@@ -831,7 +831,7 @@ export const PORTFOLIO_CASES: PortfolioCase[] = [
     brief: {
       "it": "Nel caso dimostrativo, un consulente vuole organizzare informazioni sull’offerta di quattro studi dimostrativi, senza svolgere attività di acquisizione clienti.",
       "en": "An illustrative consultant wants to organise a comparison of four illustrative professional practices, without looking for sales leads.",
-      "fr": "Un consultant illustratif compare quatre cabinets imaginaires, sans rechercher de prospects.",
+      "fr": "Un consultant illustratif compare quatre cabinets présentés à titre d'exemple, sans rechercher de prospects.",
       "es": "Un consultor de ejemplo compara cuatro despachos de ejemplo sin buscar clientes potenciales."
 },
     startingMaterial: {
