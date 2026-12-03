@@ -17,7 +17,7 @@ describe("Deep portfolio user experience", () => {
 
     fireEvent.click(screen.getByRole("button", { name: /Esplora tutti i dossier/ }));
     expect(status).toHaveTextContent("65 / 65");
-    expect(screen.getAllByRole("link", { name: /Esplora il dossier completo:/ })).toHaveLength(26);
+    expect(screen.getAllByRole("link", { name: /Esplora il dossier completo:/ })).toHaveLength(65);
   });
 
   it("resets the expanded selection when changing filters and gives feedback", () => {
