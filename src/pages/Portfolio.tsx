@@ -297,14 +297,14 @@ export default function Portfolio() {
 
   // SEO configuration
   const titles = {
-    it: "Portfolio | Esempi di lavoro | Noemi Tomassetti",
+    it: "Portfolio: email, back office, documenti e traduzioni | Noemi Tomassetti",
     en: "Italian Virtual Assistance & Back-Office Work Samples | Noemi Tomassetti",
     fr: "Assistance virtuelle en italien | Exemples de travail | Noemi Tomassetti",
     es: "Asistencia virtual en italiano | Muestras de trabajo | Noemi Tomassetti",
   };
 
   const descriptions = {
-    it: "Campioni di traduzione IT ↔ EN/FR/ES, esempi di comunicazione professionale, localizzazione per l’Italia, segreteria, back office e contenuti digitali. Elaborati originali realizzati per il portfolio.",
+    it: "Esempi originali di risposte ai clienti, registri operativi, documenti, traduzioni a fronte e revisioni di testi. Elaborati dimostrativi, non incarichi commissionati.",
     en: "Original work samples: written customer support, operational back-office records, calendar coordination, content, translation and localisation for professionals working with Italy.",
     fr: "Travaux originaux : relation client écrite, dossiers de back-office, agenda, contenus professionnels, traduction et localisation pour travailler avec l'Italie.",
     es: "Trabajos originales: atención escrita, registros de back office, agenda, contenidos profesionales, traducción y localización para trabajar con Italia.",
@@ -416,12 +416,12 @@ export default function Portfolio() {
 
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-foreground mb-4 md:mb-6">
             {lang === "it"
-              ? "Esempi di lavoro"
+              ? "Email, documenti, back office e traduzioni: esempi di lavoro"
               : lang === "fr"
-              ? "Exemples de travail"
+              ? "Courriels, documents, back-office et traductions : exemples de travail"
               : lang === "es"
-              ? "Muestras de trabajo"
-              : "Work Examples"}
+              ? "Correos, documentos, back office y traducciones: muestras de trabajo"
+              : "Sample Italian customer replies, back-office documents and translations"}
           </h1>
 
           <p className="text-base sm:text-lg md:text-xl text-foreground/80 leading-relaxed mb-5 md:mb-8 max-w-3xl">
