@@ -105,7 +105,7 @@ export const enLocale: TranslationDictionary = {
         title: 'IT ↔ EN/FR/ES Translation and Italian Localisation',
         subtitle: "The right language, tone and context for your audience.",
         description:
-          "I offer translation between Italian and English, French and Spanish in both directions. Before accepting a text, I assess its subject, direction and whether additional native-language review is appropriate. For organisations communicating with Italy, I pay particular attention to natural Italian wording, appropriate tone and the intended readership. Translation, localisation, revision and correspondence are scoped separately in the quote.",
+          "Depending on the assignment, I offer translation between Italian and English, French and Spanish in both directions. Before accepting a text, I assess its subject, language direction and whether additional native-language review is appropriate. For organisations communicating with Italy, I pay particular attention to natural Italian wording, appropriate tone and the intended readership. Translation, localisation, revision and correspondence are scoped separately in the quote.",
         iconName: 'Globe',
         items: [
           'Italian website and landing page localisation',
