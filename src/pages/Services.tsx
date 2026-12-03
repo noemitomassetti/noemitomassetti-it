@@ -289,7 +289,7 @@ export default function ServicesPage() {
                   <div className="pt-6 mt-4 border-t border-border/30 space-y-3">
                     {decision && (
                       <Link className="inline-flex items-center gap-1.5 text-sm text-primary font-medium hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" to={getDeepPortfolioPath(decision.dossierId, lang)}>
-                        {lang === "it" ? "Esamina un dossier dimostrativo" : lang === "fr" ? "Consulter un dossier fictif" : lang === "es" ? "Consultar un dossier demostrativo" : "Explore a fictional case dossier"}
+                        {lang === "it" ? "Esamina un dossier dimostrativo" : lang === "fr" ? "Consulter un dossier de démonstration" : lang === "es" ? "Consultar un dossier demostrativo" : "Explore an original work sample"}
                         <ArrowRight aria-hidden="true" className="w-3.5 h-3.5" />
                       </Link>
                     )}
