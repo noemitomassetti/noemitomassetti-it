@@ -22,9 +22,9 @@ describe("Professional translation direction and public service scope", () => {
   it("advertises professional translation in both directions between Italian and EN/FR/ES", () => {
     const expectations = {
       it: /dall[’']italiano verso l[’']inglese, il francese e lo spagnolo e da queste lingue verso l[’']italiano/i,
-      en: /both from Italian into English, French and Spanish and from these languages into Italian/i,
+      en: /translation between Italian and English, French and Spanish in both directions/i,
       fr: /de l[’']italien vers l[’']anglais, le français et l[’']espagnol.*de ces langues vers l[’']italien/i,
-      es: /tanto del italiano al inglés, francés y español como de estos idiomas al italiano/i,
+      es: /entre el italiano y el inglés, francés o español, en ambos sentidos/i,
     } as const;
     for (const lang of ["it", "en", "fr", "es"] as const) {
       const copy = readFileSync(`src/lib/i18n/locales/${lang}.ts`, "utf8");

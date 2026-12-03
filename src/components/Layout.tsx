@@ -146,7 +146,6 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
       isPage: true,
       badge: undefined,
     },
-    ...(currentLang === "it" ? [{ href: "/it/tutor-apprendimento", label: "Tutor dell’apprendimento", isPage: true }] : []),
     { href: portfolioPath, label: currentLang === "it" ? "Esempi di Lavoro" : currentLang === "fr" ? "Exemples de Projets" : currentLang === "es" ? "Ejemplos de Trabajo" : "Work Examples", isPage: true },
     { href: resourcesPath, label: currentLang === "it" ? "Risorse" : currentLang === "fr" ? "Ressources" : currentLang === "es" ? "Recursos" : "Resources", isPage: true },
     ...(PUBLICATIONS_VISIBLE ? [{ href: getLocalizedPath("publications", currentLang),
@@ -499,12 +498,12 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
               </span>
               <span>
                 {currentLang === "it"
-                  ? "Supporto da remoto in tutta Italia"
+                  ? "Segreteria virtuale, email e back office · Da remoto"
                   : currentLang === "fr"
-                  ? "Accompagnement à distance en France et international"
+                  ? "Assistance virtuelle en italien · À distance"
                   : currentLang === "es"
-                  ? "Soporte en remoto en España e internacional"
-                  : "Remote support worldwide"}
+                  ? "Asistencia virtual en italiano · A distancia"
+                  : "Italian-speaking virtual assistance · Remote support"}
               </span>
             </div>
             <p className="text-xs text-muted-foreground/80">{vatLabel}</p>

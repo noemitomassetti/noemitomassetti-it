@@ -34,7 +34,8 @@ describe("Site copy editorial alignment", () => {
     expect(home).not.toContain("deliverable reali");
     const portfolio = source("src/pages/Portfolio.tsx");
     expect(portfolio).toMatch(/dimostrativ/i);
-    expect(portfolio).toMatch(/inventati|invented|inventés|inventados/i);
+    expect(portfolio).toMatch(/non si tratta di incarichi commissionati/i);
+    expect(portfolio).not.toMatch(/fittizi|inventati|fictional|fictif|ficticio/i);
   });
 
   it("describes the actual scope instead of offering administration and prospecting", () => {
@@ -66,7 +67,7 @@ describe("Site copy editorial alignment", () => {
     expect(scope).toContain("IT e EN/FR/ES");
     expect(scope).toMatch(/No business administration|Non accetto incarichi di amministrazione/i);
     const localising = source("src/pages/ItalianLocalisation.tsx");
-    expect(localising).toContain("both directions between Italian and English, French and Spanish");
+    expect(localising).toMatch(/(?:both directions between Italian and English, French and Spanish|between Italian and English, French or Spanish in either direction)/i);
     expect(localising).toContain("This page focuses on localisation for the Italian market");
     const contact = source("src/components/ContactForm.tsx");
     expect(contact).not.toContain("NoeTom");

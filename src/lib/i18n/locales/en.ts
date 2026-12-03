@@ -4,17 +4,17 @@ export const enLocale: TranslationDictionary = {
   lang: 'en',
   meta: {
     siteName: 'Noemi Tomassetti',
-    homeTitle: "Italian Virtual Assistant & Back-Office Support | Noemi Tomassetti",
-    homeDesc: "Italian-speaking virtual assistance, secretarial and back-office support, written customer care and business communication for professionals working with Italy. Translation IT ↔ EN/FR/ES.",
-    servicesTitle: 'Italian Virtual Assistance & Business Communication | Noemi Tomassetti',
-    servicesDesc: 'Italian-speaking virtual assistance, email and calendar coordination, order support, back office and written customer care for business in Italy, alongside translation and localisation.',
+    homeTitle: "Italian-speaking Virtual Assistant: Emails & Back Office | Noemi Tomassetti",
+    homeDesc: "Italian-speaking virtual assistance for work with Italy: email and appointment coordination, written customer care, orders, documents and back-office tasks. Translation and editing also available.",
+    servicesTitle: "Italian-speaking Virtual Assistant: Email, Customer Care & Back Office | Noemi Tomassetti",
+    servicesDesc: "Practical help with Italian-language emails, appointments, existing-customer enquiries, orders, documents and back office. Translation, Italian localisation and editing available.",
     noetomTitle: 'NoeTom | Internal operations project',
     noetomDesc: 'NoeTom is Noemi Tomassetti’s internal operations project, currently in private development and testing.',
     aboutTitle: 'About Noemi Tomassetti | Background & Philosophy',
-    aboutDesc: 'Over 20 years of professional experience across different roles, including customer service and operational support, alongside specialist language training.',
+    aboutDesc: "Italian-speaking virtual assistant for emails, appointments, written customer care and back-office tasks, drawing on a varied professional background and language training.",
     resourcesTitle: 'Resources & Insights | Noemi Tomassetti',
     resourcesDesc: 'Actionable perspectives on delegation, multilingual communication, operational clarity, and AI-assisted workflows for solopreneurs.',
-    contactTitle: 'Contact & Quotes | Noemi Tomassetti',
+    contactTitle: "Request Italian-speaking Virtual Assistance | Noemi Tomassetti",
     contactDesc: 'Request a quote for virtual assistance, operational back office, customer care, digital content, translation and localisation.',
     privacyTitle: 'Privacy Policy | Noemi Tomassetti',
     privacyDesc: 'Transparent privacy and personal data protection policy in accordance with EU Regulation 2016/679 (GDPR).',
@@ -33,13 +33,13 @@ export const enLocale: TranslationDictionary = {
     language: 'Language',
   },
   hero: {
-    badge: 'MULTILINGUAL VIRTUAL ASSISTANT',
+    badge: "ITALIAN-SPEAKING VIRTUAL ASSISTANT",
     titleLine1: 'Italian-speaking virtual assistance and back-office support',
     titleHighlight: 'for your work with Italy',
-    subtitle: "Italian-speaking virtual assistance, email and calendar support, back office, written customer care, professional communication and translation for work with Italy.",
-    headline: "Your Italian-speaking virtual assistant for day-to-day operations",
-    desc1: "I help professionals and small businesses manage everyday tasks involving Italy: Italian-language emails, appointments, documents and enquiries from existing customers.",
-    desc2: "Alongside practical virtual assistance, I prepare and revise professional texts and translate between Italian and English, French or Spanish, in both directions. We agree the scope before work begins.",
+    subtitle: "Virtual secretarial and back-office support for professionals working with Italy: Italian-language emails, calendar coordination, documents, orders and written customer care.",
+    headline: "Your Italian-speaking virtual assistant for emails, appointments and customer replies.",
+    desc1: "I can organise your Italian-language inbox, coordinate appointments, draft replies for existing customers and update operational records, order information and documents.",
+    desc2: "I also write, edit and translate professional content, with a particular focus on natural Italian for websites and customer communications. We agree the tasks and deliverables in writing before work begins.",
     ctaButton: 'REQUEST A QUOTE',
     callReassurance: 'No-obligation enquiry',
     description:
@@ -55,17 +55,16 @@ export const enLocale: TranslationDictionary = {
   },
   trust: {
     tagline: 'OPERATIONAL CLARITY',
-    headline: "Practical support for the work that demands your attention",
-    paragraph:
-      "Running a business involves more than your core work: emails, appointments, customer enquiries, documents and written communications all need attention. I can take on clearly defined parts of that workload, with responsibilities, timings and working arrangements agreed in advance.",
+    headline: "Italian-language emails, customer messages and back-office tasks, clearly handled.",
+    paragraph: "I can organise correspondence and appointments, prepare written responses to existing customers, maintain agreed records and order updates, and edit professional content for Italian audiences. You retain control of prices, commitments and decisions; I work within the scope we agree.",
     pillars: [
       {
-        title: 'Experienced and Independent',
-        desc: 'Experience in back-office and organisational roles. I identify priorities, ask the right questions and manage agreed workflows with clear handovers and appropriate approvals.',
+        title: 'Organised and dependable',
+        desc: 'I organise agreed tasks and priorities, keep clear records and ask for approval whenever a decision falls outside my remit.',
       },
       {
         title: 'Linguistic Accuracy',
-        desc: 'A native Italian speaker with advanced English and French and upper-intermediate Spanish, I translate between Italian and each of these languages in both directions. I also assist with agreed written communication for customers.',
+        desc: 'Italian is my native language; I have advanced English and French and upper-intermediate Spanish. I assess translations and multilingual correspondence case by case, with additional language review where appropriate.',
       },
       {
         title: 'Practical Digital Tools',
@@ -79,15 +78,14 @@ export const enLocale: TranslationDictionary = {
   },
   servicesSection: {
     tag: 'WHAT I DO',
-    title: "How I can help",
-    subtitle:
-      "My core service is practical virtual assistance, including Italian-speaking secretarial, back-office and written customer support for work with Italy. Translation, localisation and content revision are also available. Each written quote specifies the agreed tasks and deliverables.",
+    title: "What I can handle for your work with Italy",
+    subtitle: "I offer Italian-speaking support for emails, calendars, written customer replies, order information, documents and everyday back-office work. Translation, Italian localisation and content editing are separate services. Your written quote sets out the agreed tasks and deliverables.",
     viewAllCta: 'View Full Service Details',
     categories: [
       {
         id: 'virtual-assistance',
         title: 'Virtual Secretarial Support & Operational Back Office',
-        subtitle: "Practical support with everyday secretarial and back-office tasks.",
+        subtitle: "Italian-language inboxes, appointments, customer replies and order records.",
         description:
           "I can organise correspondence, calendars and documents, update records, handle operational orders and prepare quotes using approved information and instructions. Scope and approvals are agreed in advance. Depending on the brief, I can assist with clearly agreed operational tasks. No telemarketing, customer acquisition, bookkeeping, invoicing or company administration services are provided.",
         iconName: 'Mail',
@@ -103,9 +101,9 @@ export const enLocale: TranslationDictionary = {
       {
         id: 'translation-localization',
         title: 'IT ↔ EN/FR/ES Translation and Italian Localisation',
-        subtitle: "The right language, tone and context for your audience.",
+        subtitle: "Italian localisation and translation between Italian and EN/FR/ES.",
         description:
-          "Depending on the project, I translate from Italian into English, French and Spanish and from these languages into Italian, assessing each text before accepting an assignment. For organisations communicating with Italy, I pay particular attention to natural Italian wording, appropriate tone and the intended readership. Translation, localisation, revision and correspondence are scoped separately in the quote.",
+          "Depending on the assignment, I offer translation between Italian and English, French and Spanish in both directions. Before accepting a text, I assess its subject, language direction and whether additional native-language review is appropriate. For organisations communicating with Italy, I pay particular attention to natural Italian wording, appropriate tone and the intended readership. Translation, localisation, revision and correspondence are scoped separately in the quote.",
         iconName: 'Globe',
         items: [
           'Italian website and landing page localisation',
@@ -119,7 +117,7 @@ export const enLocale: TranslationDictionary = {
       {
         id: 'content-writing',
         title: 'Professional Content Writing & Editing',
-        subtitle: "Clear, natural writing that fits your message.",
+        subtitle: "Customer emails, newsletters, service descriptions and edited texts.",
         description:
           "I can draft or revise business correspondence, newsletters, service descriptions, articles and informational materials. My editorial work focuses on structure, clarity, tone and consistency, including the revision of existing or AI-generated drafts.",
         iconName: 'PenTool',
@@ -135,7 +133,7 @@ export const enLocale: TranslationDictionary = {
       {
         id: 'online-research',
         title: 'Informational Research Support',
-        subtitle: "Useful information, carefully selected and organised.",
+        subtitle: "Source, supplier and software comparisons for existing projects.",
         description:
           "I can gather publicly available information, compare sources, tools and suppliers, and prepare concise reports for established projects or operational needs. I do not source sales leads, compile prospect lists or carry out client-acquisition activity.",
         iconName: 'Search',
@@ -151,7 +149,7 @@ export const enLocale: TranslationDictionary = {
       {
         id: 'digital-support',
         title: 'Digital Support',
-        subtitle: "Documents and everyday tools that are easier to use.",
+        subtitle: "Shared folders, document filing and straightforward work instructions.",
         description:
           "I can organise shared folders and digital records, help with basic settings in tools already in use and prepare straightforward operating procedures. Software development and specialist IT support are not included.",
         iconName: 'Cpu',
@@ -164,7 +162,7 @@ export const enLocale: TranslationDictionary = {
           'Basic digital assistance & setup support',
         ],
       },
-      { id: 'web-landing', title: 'Website & Landing Page Content', subtitle: "Clearer website copy for the audience you want to reach.", description: "For existing websites, I can revise and organise copy, headings, FAQs and calls to action, and localise content for readers in Italy. This is an editorial service: website development, hosting and technical maintenance are excluded.", iconName: 'Layout', items: ['Homepage and service-page copy editing', 'Italian-market localisation of web content', 'Headings, FAQs and calls to action', 'Terminology and consistency checks', 'CMS-ready copy handover', 'Multilingual content revision support'] },
+      { id: 'web-landing', title: 'Website & Landing Page Content', subtitle: "Service pages, FAQs, calls to action and Italian-language website content.", description: "For existing websites, I can revise and organise copy, headings, FAQs and calls to action, and localise content for readers in Italy. This is an editorial service: website development, hosting and technical maintenance are excluded.", iconName: 'Layout', items: ['Homepage and service-page copy editing', 'Italian-market localisation of web content', 'Headings, FAQs and calls to action', 'Terminology and consistency checks', 'CMS-ready copy handover', 'Multilingual content revision support'] },
     ],
   },
   multilingualAdvantage: {
@@ -196,7 +194,7 @@ export const enLocale: TranslationDictionary = {
        deliverables: ['Review of activities to delegate', 'Agreed email, document and workflow organisation', 'Summary of work completed and next priorities'], turnaround: 'By agreement'},
       {id: 'p2', title: 'Written customer care', badge: 'Client communications', description: "Written enquiries from customers, order-status updates and support follow-ups, within agreed procedures and tone of voice.",
        deliverables: ['Response templates and FAQs', 'Agreed handling of written enquiries', 'Follow-up and activity log'], turnaround: 'By agreement'},
-      {id: 'p3', title: 'Translation between Italian and EN/FR/ES and Italian-market localisation', badge: 'IT · EN · FR · ES', description: 'Professional translation between Italian and English, French and Spanish, Italian-market localisation and agreed multilingual correspondence with customers.',
+      {id: 'p3', title: 'Translation between Italian and EN/FR/ES and Italian-market localisation', badge: 'IT · EN · FR · ES', description: 'Translation between Italian and English, French and Spanish, with Italian-market localisation as a particular focus. Direction, subject matter and any additional review are assessed before the assignment is agreed.',
        deliverables: ['Source, audience and terminology review', 'Translation in either direction between Italian and EN/FR/ES, or agreed localisation', 'Final revision and notes on language choices'], turnaround: 'Based on volume'},
       {id: 'p4', title: 'Existing-content review', badge: 'Clarity and consistency', description: 'Careful editing of your existing professional and multilingual materials.',
        deliverables: ['Text and objectives assessment', 'Structure, tone and readability revision', 'Final editable document with traceable changes'], turnaround: 'Based on scope'},
@@ -258,7 +256,7 @@ export const enLocale: TranslationDictionary = {
     },
     capabilities: {
       title: 'Planned capabilities — in development',
-      subtitle: 'Inspired by over twenty years of professional experience in different work settings.',
+      subtitle: 'Inspired by experience across different professional roles and work settings.',
       radarTitle: 'The NoeTom Radar',
       radarDesc:
         'A proposed daily view of priorities, pending customer replies and commitments requiring review.',
@@ -353,17 +351,17 @@ export const enLocale: TranslationDictionary = {
   aboutSection: {
     tag: 'BEHIND THE WORK',
     title: 'Hello, I am Noemi Tomassetti.',
-    lead: 'Virtual Assistant, translator, and operational support partner for professionals and small businesses.',
+    lead: "Italian-speaking virtual assistance for emails, appointments, written customer communication and back-office work, alongside editing and translation services.",
     bioParagraphs: [
       "I am a multilingual virtual assistant with specialist language training and over twenty years of professional experience across different roles and sectors.",
       "My work experience includes customer service, back-office operations, order handling, organisation and practical operational support.",
       "I hold a degree in Language Mediation from the Università degli Studi di Macerata, awarded 110 e lode (the highest Italian honours), and completed further studies in Specialised Translation at the Scuola Superiore per Mediatori Linguistici di Ancona.",
       "Italian is my native language. I translate both from Italian into English, French and Spanish and from these languages into Italian. I also revise texts and provide agreed support with multilingual correspondence.",
-      "Today I support professionals and small businesses with everyday operations and professional communication, particularly when they need to engage with people in Italy.",
+      "I offer clearly scoped operational and language support for professionals and small businesses working with Italy.",
     ],
     credentials: [
-      { title: '20+ Years Professional Experience', detail: 'Customer care, back office, operations, and operational support' },
-      { title: 'Academic Qualifications', detail: 'Degree in Language Mediation (110/110 e lode, highest Italian honours) and a specialist translation master programme (60 CFU)' },
+      { title: '20+ years of overall employment experience', detail: 'Across varied roles, including customer service, order handling and operational support' },
+      { title: 'University and postgraduate training', detail: 'Language Mediation degree (110/110 e lode); Italian Master in Traduzione Specialistica, English-language focus (60 CFU)' },
       { title: 'Four Working Languages', detail: 'Native Italian, advanced English and French, upper-intermediate Spanish' },
       { title: 'Digital Organisation', detail: 'Cloud files, collaborative tools and clear operational procedures' },
     ],
@@ -371,17 +369,17 @@ export const enLocale: TranslationDictionary = {
   },
   aboutPage: {
     title: "Experience, language training and working approach",
-    subtitle: "A varied professional background and specialist language training, applied to practical work.",
+    subtitle: "Practical experience in customer service and operational roles, supported by language training for work and communication with Italy.",
     storyTitle: "A professional background built across different roles",
     storyParagraphs: [
       "I have over twenty years of professional experience across different workplaces and roles, including customer care, order handling, back-office work and organisation.",
       "That experience has taught me the value of clear instructions, accurate correspondence and well-defined responsibilities. I begin each collaboration by understanding the work and assessing what I can realistically undertake.",
-      "I hold a degree in Language Mediation from the Università degli Studi di Macerata (110/110 e lode, the highest Italian honours) and a postgraduate qualification in Specialised Translation from the Scuola Superiore per Mediatori Linguistici di Ancona (1,500 hours, 60 CFU/ECTS credits). I assess specialist texts individually and do not offer sworn or certified translations.",
+      "I hold a degree in Language Mediation from the Università degli Studi di Macerata (110/110 e lode, the highest Italian honours) and completed the Italian postgraduate programme « Master in Traduzione Specialistica », focused on English, at the Scuola Superiore per Mediatori Linguistici di Ancona (1,500 hours, 60 CFU/ECTS credits). I assess specialist texts individually and do not offer sworn or certified translations.",
       "Today I work remotely with professionals and small businesses, providing agreed language and operational support, particularly for communication with Italian audiences.",
     ],
     timeline: [
       {
-        period: '20+ Years Experience',
+        period: 'Overall professional experience since 2000',
         role: 'Customer care, back office, and operational support',
         detail: 'Hands-on organisational support, client communications, correspondence, and operational assistance for professionals and small businesses.',
       },
@@ -392,7 +390,7 @@ export const enLocale: TranslationDictionary = {
       },
       {
         period: 'Postgraduate specialisation',
-        role: 'Master programme in Specialised Translation (60 CFU) – English language',
+        role: 'Italian Master in Traduzione Specialistica – English-language focus (60 CFU)',
         detail: 'Scuola Superiore per Mediatori Linguistici di Ancona · 1,500 hours · 60 CFU/ECTS credits · final assessment passed. Literary, legal, economic, technological and scientific fields.',
       },
       {
@@ -421,8 +419,8 @@ export const enLocale: TranslationDictionary = {
   },
   contactSection: {
     tag: 'GET IN TOUCH',
-    title: "Tell me what you need",
-    subtitle: "Need help with an operational task, translation or professional correspondence? Describe your project in writing; a phone call is not required.",
+    title: "What do you need help with in Italy?",
+    subtitle: "Need someone to organise Italian-language emails, appointments or documents, prepare written replies to existing customers, or edit and translate a text? Describe the task and I will respond in writing with the next steps.",
     form: {
       name: 'First Name *',
       surname: 'Last Name *',

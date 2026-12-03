@@ -63,7 +63,7 @@ describe("Whole-site editorial localisation: shared meaning, audience-aware lang
     expect(providerNotice).not.toMatch(/Trello|Notion|Google Forms/);
   });
 
-  it("makes clear that portfolio work samples are original and fictional in every language", () => {
+  it("makes clear that portfolio work samples are original demonstrations, not client commissions", () => {
     for (const lang of langs) {
       expect(DEMO_DISCLAIMER[lang], lang).toMatch(/portfolio|porfolio/i);
       expect(DEMO_DISCLAIMER[lang].length, lang).toBeGreaterThan(80);

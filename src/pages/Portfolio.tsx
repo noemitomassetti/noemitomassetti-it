@@ -297,14 +297,14 @@ export default function Portfolio() {
 
   // SEO configuration
   const titles = {
-    it: "Portfolio | Esempi di lavoro | Noemi Tomassetti",
+    it: "Portfolio: email, back office, documenti e traduzioni | Noemi Tomassetti",
     en: "Italian Virtual Assistance & Back-Office Work Samples | Noemi Tomassetti",
     fr: "Assistance virtuelle en italien | Exemples de travail | Noemi Tomassetti",
     es: "Asistencia virtual en italiano | Muestras de trabajo | Noemi Tomassetti",
   };
 
   const descriptions = {
-    it: "Campioni di traduzione IT ↔ EN/FR/ES, esempi di comunicazione professionale, localizzazione per l’Italia, segreteria, back office e contenuti digitali. Elaborati originali realizzati per il portfolio.",
+    it: "Esempi originali di risposte ai clienti, registri operativi, documenti, traduzioni a fronte e revisioni di testi. Elaborati dimostrativi, non incarichi commissionati.",
     en: "Original work samples: written customer support, operational back-office records, calendar coordination, content, translation and localisation for professionals working with Italy.",
     fr: "Travaux originaux : relation client écrite, dossiers de back-office, agenda, contenus professionnels, traduction et localisation pour travailler avec l'Italie.",
     es: "Trabajos originales: atención escrita, registros de back office, agenda, contenidos profesionales, traducción y localización para trabajar con Italia.",
@@ -321,7 +321,7 @@ export default function Portfolio() {
   const categories: { id: PortfolioCategory; label: Record<Language, string>; shortLabel: Record<Language, string>; icon: React.ReactNode }[] = [
     { id: "all", label: { it: "Tutti i progetti", en: "All examples", fr: "Tous les exemples", es: "Todas las muestras" }, shortLabel: { it: "Tutti", en: "All", fr: "Tous", es: "Todos" }, icon: <SlidersHorizontal className="w-3.5 h-3.5" /> },
     { id: "translation", label: { it: "Traduzione & Localizzazione", en: "Translation & Localisation", fr: "Traduction & Localisation", es: "Traducción y localización" }, shortLabel: { it: "Traduzioni", en: "Translation", fr: "Traduction", es: "Traducción" }, icon: <Globe className="w-3.5 h-3.5" /> },
-    { id: "research", label: { it: "Ricerche informative & confronti", en: "Informational research & comparisons", fr: "Recherche documentaire et comparaisons", es: "Investigación informativa y comparativas" }, shortLabel: { it: "Ricerche", en: "Research", fr: "Recherche", es: "Investigación" }, icon: <Search className="w-3.5 h-3.5" /> },
+    { id: "research", label: { it: "Ricerche informative & confronti", en: "Informational research & comparisons", fr: "Recherche documentaire et comparaisons", es: "Búsqueda de información y comparativas" }, shortLabel: { it: "Ricerche", en: "Research", fr: "Recherche", es: "Investigación" }, icon: <Search className="w-3.5 h-3.5" /> },
     { id: "backoffice", label: { it: "Segreteria & Back Office Operativo", en: "Secretarial support & operational back office", fr: "Secrétariat, relation client et back-office", es: "Secretaría, atención al cliente y back office" }, shortLabel: { it: "Back office", en: "Back office", fr: "Back-office", es: "Back office" }, icon: <Briefcase className="w-3.5 h-3.5" /> },
     { id: "writing", label: { it: "Scrittura & Revisione", en: "Writing & Revision", fr: "Rédaction & Révision", es: "Redacción y revisión" }, shortLabel: { it: "Revisione", en: "Writing", fr: "Révision", es: "Redacción" }, icon: <PenTool className="w-3.5 h-3.5" /> },
     { id: "web", label: { it: "Contenuti per Siti & Landing Page", en: "Website & Landing Page Copy", fr: "Contenus web et pages de destination", es: "Contenidos web y páginas de destino" }, shortLabel: { it: "Contenuti web", en: "Web copy", fr: "Contenus web", es: "Contenidos web" }, icon: <Layers className="w-3.5 h-3.5" /> },
@@ -416,12 +416,12 @@ export default function Portfolio() {
 
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-foreground mb-4 md:mb-6">
             {lang === "it"
-              ? "Esempi di lavoro"
+              ? "Email, documenti, back office e traduzioni: esempi di lavoro"
               : lang === "fr"
-              ? "Exemples de travail"
+              ? "Courriels, documents, back-office et traductions : exemples de travail"
               : lang === "es"
-              ? "Muestras de trabajo"
-              : "Work Examples"}
+              ? "Correos, documentos, back office y traducciones: muestras de trabajo"
+              : "Sample Italian customer replies, back-office documents and translations"}
           </h1>
 
           <p className="text-base sm:text-lg md:text-xl text-foreground/80 leading-relaxed mb-5 md:mb-8 max-w-3xl">
@@ -551,10 +551,10 @@ export default function Portfolio() {
               {lang === "it"
                 ? "Master in Traduzione Specialistica (1.500 ore, 60 CFU). Cinque ambiti applicativi illustrati attraverso esempi dimostrativi, non altrettante qualifiche autonome:"
                 : lang === "fr"
-                ? "Master en traduction spécialisée (1 500 heures, 60 ECTS). Cinq domaines d'application illustrés par des exemples originaux, et non cinq diplômes distincts :"
+                ? "Formation italienne « Master in Traduzione Specialistica » (1 500 heures, 60 CFU), axée sur l’anglais. Cinq domaines illustrés par des exemples originaux, et non cinq qualifications distinctes :"
                 : lang === "es"
-                ? "Máster en traducción especializada (1.500 horas, 60 ECTS). Cinco ámbitos de aplicación ilustrados con ejemplos originales, no cinco titulaciones diferentes:"
-                : "Postgraduate training in Specialist Translation (1,500 hours, 60 ECTS). Five illustrative application fields, not five separate qualifications:"}
+                ? "Formación italiana « Master in Traduzione Specialistica » (1.500 horas, 60 CFU), centrada en inglés. Cinco áreas de aplicación ilustradas con trabajos de ejemplo, no cinco titulaciones distintas:"
+                : "Italian postgraduate programme « Master in Traduzione Specialistica » (1,500 hours, 60 CFU), focused on English. Five illustrative subject areas, not five separate qualifications:"}
             </p>
           </div>
 

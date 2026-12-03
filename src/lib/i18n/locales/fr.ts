@@ -4,17 +4,17 @@ export const frLocale: TranslationDictionary = {
   lang: 'fr',
   meta: {
     siteName: 'Noemi Tomassetti',
-    homeTitle: "Assistante virtuelle italophone & back-office | Noemi Tomassetti",
-    homeDesc: "Assistante virtuelle italophone pour vos activités avec l’Italie : courriels, agenda, back-office et relation client écrite. Traduction et localisation IT ↔ EN/FR/ES.",
-    servicesTitle: 'Assistance virtuelle en italien et communication professionnelle | Noemi Tomassetti',
-    servicesDesc: 'Secrétariat à distance en italien, gestion des courriels, agenda, suivi opérationnel des commandes et relation client écrite pour travailler avec l’Italie ; traduction et localisation en complément.',
+    homeTitle: "Assistante virtuelle italophone : e-mails et back-office | Noemi Tomassetti",
+    homeDesc: "Assistance virtuelle en italien pour les professionnels qui travaillent avec l'Italie : courriels, agenda, relation client écrite, commandes, documents et back-office. Traduction et révision de textes.",
+    servicesTitle: "Assistance virtuelle italophone : courriels et relation client | Noemi Tomassetti",
+    servicesDesc: "Organisation des e-mails et rendez-vous avec l'Italie, réponses aux clients existants, suivi des commandes, documents et tâches de back-office. Traduction et révision également proposées.",
     noetomTitle: 'NoeTom | Projet opérationnel interne',
     noetomDesc: 'NoeTom est le projet opérationnel interne de Noemi Tomassetti, actuellement en développement et en phase de test privé.',
     aboutTitle: 'À propos | Noemi Tomassetti',
-    aboutDesc: 'Plus de vingt ans d’expérience professionnelle dans différentes fonctions, dont la relation client et l’organisation, et une formation spécialisée en langues.',
+    aboutDesc: "Assistante virtuelle italophone pour les e-mails, les rendez-vous, la relation client écrite et le back-office, avec un parcours professionnel varié et une formation linguistique.",
     resourcesTitle: 'Ressources et guides | Noemi Tomassetti',
     resourcesDesc: 'Conseils pratiques sur la délégation, la gestion du temps, la communication multilingue et l’IA au service des indépendants.',
-    contactTitle: 'Contact & Devis | Noemi Tomassetti',
+    contactTitle: "Demander une assistance virtuelle italophone | Noemi Tomassetti",
     contactDesc: 'Décrivez vos besoins par écrit et demandez un devis personnalisé, sans appel préalable obligatoire.',
     privacyTitle: 'Politique de confidentialité | Noemi Tomassetti',
     privacyDesc: 'Traitement des données personnelles conformément au Règlement Général sur la Protection des Données (RGPD 2016/679).',
@@ -33,13 +33,13 @@ export const frLocale: TranslationDictionary = {
     language: 'Langue',
   },
   hero: {
-    badge: 'ASSISTANTE VIRTUELLE MULTILINGUE',
+    badge: "ASSISTANTE VIRTUELLE ITALOPHONE",
     titleLine1: 'Assistance virtuelle en italien et back-office',
     titleHighlight: 'pour vos activités avec l’Italie',
-    subtitle: "Assistante virtuelle italophone : courriels, agenda, secrétariat, back-office et relation client écrite, avec traduction et adaptation de contenus pour l’Italie.",
-    headline: "Votre assistante virtuelle italophone pour les tâches du quotidien",
-    desc1: "J'aide les professionnels et les petites entreprises à organiser leurs activités avec l'Italie : courriels en italien, rendez-vous, documents et demandes de clients existants.",
-    desc2: "À cette assistance opérationnelle s'ajoutent la rédaction et la révision de textes ainsi que la traduction entre l'italien et l'anglais, le français ou l'espagnol, dans les deux sens. Chaque mission est définie à l'avance.",
+    subtitle: "Secrétariat à distance et back-office pour les professionnels qui travaillent avec l'Italie : courriels, agenda, documents, commandes et relation client écrite.",
+    headline: "Votre assistante virtuelle italophone pour les courriels, rendez-vous et échanges clients.",
+    desc1: "Je peux organiser vos courriels en italien, coordonner vos rendez-vous, préparer les réponses aux clients existants et mettre à jour les informations relatives aux commandes et aux documents.",
+    desc2: "Je propose également la rédaction, la révision et la traduction de textes professionnels, avec une attention particulière au naturel de l'italien. Le périmètre et les modalités sont précisés dans un devis écrit.",
     ctaButton: 'DEMANDER UN DEVIS',
     callReassurance: 'Demande sans engagement',
     description:
@@ -55,13 +55,12 @@ export const frLocale: TranslationDictionary = {
   },
   trust: {
     tagline: 'SÉRÉNITÉ OPÉRATIONNELLE',
-    headline: "Un soutien concret pour les tâches qui demandent du temps",
-    paragraph:
-      "Gérer une activité ne se limite pas à son cœur de métier : courriels, rendez-vous, demandes des clients, documents et communications exigent une attention constante. Je peux prendre en charge certaines tâches définies ensemble, selon des modalités, des délais et des responsabilités convenus à l'avance.",
+    headline: "Courriels en italien, rendez-vous, suivi des commandes et réponses aux clients.",
+    paragraph: "Je peux prendre en charge les tâches convenues : organisation des courriels et de l'agenda, rédaction de réponses aux clients existants, mise à jour des documents et informations sur les commandes. Vous gardez la main sur les prix, les engagements et les décisions importantes.",
     pillars: [
       {
-        title: 'Expérience et autonomie',
-        desc: 'Une expérience acquise dans différents environnements professionnels. Je clarifie les priorités, organise les tâches convenues et soumets les décisions importantes à votre validation.',
+        title: 'Méthode et fiabilité',
+        desc: 'Mon parcours m’a appris à clarifier les priorités, organiser les tâches convenues et soumettre les décisions importantes à votre validation.',
       },
       {
         title: 'Exigence linguistique',
@@ -78,15 +77,15 @@ export const frLocale: TranslationDictionary = {
     ],
   },
   servicesSection: {
-    tag: 'MON EXPERTISE',
-    title: "Comment puis-je vous accompagner ?",
-    subtitle: "Je propose avant tout une assistance virtuelle en italien pour vos activités avec l’Italie : secrétariat, back-office, gestion des courriels et relation client écrite. La traduction et la révision de contenus complètent ces services. Chaque devis précise les tâches et les livrables convenus.",
+    tag: 'MES SERVICES',
+    title: "Ce que je peux faire pour vos activités avec l'Italie",
+    subtitle: "Je propose une assistance en italien pour la gestion des courriels, de l'agenda, des demandes écrites des clients existants, des commandes et des documents. La traduction et la révision sont des prestations distinctes. Chaque devis précise les tâches et les livrables convenus.",
     viewAllCta: 'Consulter le détail des services',
     categories: [
       {
         id: 'virtual-assistance',
         title: 'Secrétariat à distance et back-office opérationnel',
-        subtitle: "Une aide pratique pour le secrétariat et le back-office au quotidien.",
+        subtitle: "Courriels en italien, agenda, réponses aux clients et suivi des commandes.",
         description:
           "Je peux organiser les courriels, l'agenda et les documents, mettre à jour des données, suivre des commandes et préparer des devis à partir d'informations approuvées. Les tâches et validations sont convenues à l'avance. Selon la mission, je prends en charge uniquement les tâches convenues. Pas de télémarketing, prospection, comptabilité, facturation ni gestion administrative.",
         iconName: 'Mail',
@@ -102,7 +101,7 @@ export const frLocale: TranslationDictionary = {
       {
         id: 'translation-localization',
         title: 'Traductions IT ↔ EN/FR/ES et localisation',
-        subtitle: "La langue et le ton justes, adaptés à chaque destinataire.",
+        subtitle: "Localisation en italien et traductions entre l'italien et EN/FR/ES.",
         description:
           "Selon le projet, je traduis de l’italien vers l’anglais, le français et l’espagnol, ainsi que de ces langues vers l’italien, après examen de chaque texte. Pour les professionnels qui s'adressent au marché italien, j'accorde une attention particulière au naturel de la langue, au ton et au contexte. Traduction, localisation, révision et correspondance sont précisées dans le devis.",
         iconName: 'Globe',
@@ -118,7 +117,7 @@ export const frLocale: TranslationDictionary = {
       {
         id: 'content-writing',
         title: 'Rédaction et révision de contenus professionnels',
-        subtitle: "Des textes clairs, naturels et fidèles à votre message.",
+        subtitle: "Courriels, newsletters, présentations et textes professionnels à réviser.",
         description:
           "Je peux rédiger ou réviser des courriels professionnels, des lettres d'information, des présentations de services, des articles et des documents informatifs. Mon intervention porte sur la structure, la clarté, le ton et la cohérence, y compris pour les brouillons existants ou produits avec l'IA.",
         iconName: 'PenTool',
@@ -134,9 +133,9 @@ export const frLocale: TranslationDictionary = {
       {
         id: 'online-research',
         title: 'Recherche documentaire et comparaison d’informations',
-        subtitle: "Des informations sélectionnées et organisées pour vos projets.",
+        subtitle: "Comparaison de sources, fournisseurs et outils pour des projets déjà définis.",
         description:
-          "Je peux rassembler des informations publiques, comparer sources, outils et fournisseurs, et prépare des synthèses destinées à des activités ou projets déjà définis. Je ne réalise ni recherche de prospects, ni constitution de listes commerciales, ni acquisition de clients.",
+          "Je peux rassembler des informations publiques, comparer des sources, des outils et des fournisseurs, et préparer des synthèses pour des activités ou projets déjà définis. Je ne recherche pas de prospects, ne constitue pas de listes commerciales et ne propose pas de services d’acquisition de clients.",
         iconName: 'Search',
         items: [
           'Comparaison documentée de concurrents et tarifs publics',
@@ -150,7 +149,7 @@ export const frLocale: TranslationDictionary = {
       {
         id: 'digital-support',
         title: 'Organisation et outils numériques',
-        subtitle: "Des documents et des outils de travail plus faciles à utiliser.",
+        subtitle: "Dossiers partagés, classement numérique et consignes de travail simples.",
         description:
           "Je peux organiser des dossiers partagés et des archives numériques, paramétrer des fonctions de base d'outils déjà adoptés et préparer des procédures simples. Le développement logiciel et l'assistance informatique spécialisée ne sont pas proposés.",
         iconName: 'Cpu',
@@ -163,7 +162,7 @@ export const frLocale: TranslationDictionary = {
           'Assistance numérique courante et paramétrages',
         ],
       },
-      { id: 'web-landing', title: 'Contenus pour sites web et pages de destination', subtitle: "Des textes web plus clairs, adaptés à votre public.", description: "Pour les sites existants, je peux réviser et structurer les textes, titres, FAQ et appels à l'action, ou localiser les contenus pour le marché italien. Il s'agit d'un service éditorial, sans développement, hébergement ni maintenance technique.", iconName: 'Layout', items: ['Révision des textes des pages principales', 'Localisation de contenus web pour le marché italien', 'Titres, FAQ et appels à l’action', 'Cohérence terminologique', 'Remise de textes prêts pour le CMS', 'Révision de contenus multilingues'] },
+      { id: 'web-landing', title: 'Contenus pour sites web et pages de destination', subtitle: "Pages de services, FAQ, appels à l'action et localisation pour l'Italie.", description: "Pour les sites existants, je peux réviser et structurer les textes, titres, FAQ et appels à l'action, ou localiser les contenus pour le marché italien. Il s'agit d'un service éditorial, sans développement, hébergement ni maintenance technique.", iconName: 'Layout', items: ['Révision des textes des pages principales', 'Localisation de contenus web pour le marché italien', 'Titres, FAQ et appels à l’action', 'Cohérence terminologique', 'Remise de textes prêts pour le CMS', 'Révision de contenus multilingues'] },
     ],
   },
   multilingualAdvantage: {
@@ -185,7 +184,7 @@ export const frLocale: TranslationDictionary = {
         desc: 'Secrétariat, suivi des commandes, back-office et relation client écrite : ces services restent disponibles pour les clients internationaux, selon le périmètre convenu.',
       },
     ],
-    badgeNote: 'Formation linguistique : diplôme en médiation linguistique (110/110 e lode) et master en traduction spécialisée (60 CFU)',
+    badgeNote: 'Diplôme italien en médiation linguistique (110/110 e lode) et formation postuniversitaire « Master in Traduzione Specialistica » – anglais (60 CFU)',
   },
   productized: {
     tag: 'FORMULES DE COLLABORATION', title: 'Des missions ciblées, des livrables concrets',
@@ -267,7 +266,7 @@ export const frLocale: TranslationDictionary = {
           name: 'Radar NoeTom',
           tagline: 'Surveillance opérationnelle continue',
           description:
-            'Fait remonter les urgences, les retards et les échéances critiques avant qu’ils ne deviennent des imprévus.',
+            'Fonction prévue pour signaler les priorités, les réponses en attente et les échéances à vérifier.',
           status: 'in_development',
         },
         {
@@ -275,7 +274,7 @@ export const frLocale: TranslationDictionary = {
           name: 'Mémoire Clients',
           tagline: 'Contexte relationnel immédiat',
           description:
-            'Conserve l’historique des échanges, les accords tarifaires, les habitudes de chaque client et les comptes-rendus.',
+            'Fonction envisagée pour rassembler les notes et les accords autorisés, sous réserve de règles de confidentialité.',
           status: 'in_development',
         },
         {
@@ -283,15 +282,15 @@ export const frLocale: TranslationDictionary = {
           name: 'Boucles Ouvertes & Blocages',
           tagline: 'Fils en suspens identifiés',
           description:
-            'Repère les tâches à l’arrêt en attente d’une validation, d’un document ou d’une réponse d’un tiers.',
+            'Fonction prévue pour retrouver les tâches en attente d’une validation, d’un document ou d’une réponse.',
           status: 'in_development',
         },
         {
           id: 'i-promised',
           name: 'Registre « J’ai Promis »',
-          tagline: 'Fiabilité exemplaire',
+          tagline: 'Engagements à vérifier',
           description:
-            'Capture les engagements pris au fil de l’eau (« je vous envoie la maquette jeudi ») pour vous rappeler de les tenir.',
+            'Fonction en développement pour noter les engagements à vérifier, après confirmation de l’utilisateur.',
           status: 'in_development',
         },
         {
@@ -299,7 +298,7 @@ export const frLocale: TranslationDictionary = {
           name: 'Relances Intelligentes',
           tagline: 'Rappels courtois et professionnels',
           description:
-            'Rédige des projets de relance adaptés en français, anglais, italien ou espagnol lorsqu’un interlocuteur tarde à répondre.',
+            'Fonction prévue pour préparer des brouillons de relance multilingues, soumis à vérification humaine.',
           status: 'in_development',
         },
         {
@@ -307,7 +306,7 @@ export const frLocale: TranslationDictionary = {
           name: '« Dis à NoeTom »',
           tagline: 'Saisie sans friction',
           description:
-            'Dictez ou écrivez spontanément : « Échange avec Julien, devis de 1 500 € validé, lui envoyer le contrat mardi ». NoeTom classe tout.',
+            'La fonction envisagée permettrait de transformer une note écrite ou dictée en actions à confirmer avant enregistrement.',
           status: 'in_development',
         },
         {
@@ -315,7 +314,7 @@ export const frLocale: TranslationDictionary = {
           name: '« Qu’est-ce qui m’échappe ? »',
           tagline: 'Tranquillité d’esprit immédiate',
           description:
-            'Un bouton pour faire le point avant d’éteindre son écran : NoeTom passe en revue vos flux et signale les éventuels oublis.',
+            'Un récapitulatif de fin de journée est envisagé pour consulter les tâches, les échéances et les engagements.',
           status: 'preview',
         },
       ],
@@ -352,17 +351,17 @@ export const frLocale: TranslationDictionary = {
   aboutSection: {
     tag: 'PARCOURS',
     title: 'Bonjour, je suis Noemi Tomassetti.',
-    lead: 'Assistante Virtuelle, traductrice et soutien opérationnel pour professionnels et entreprises.',
+    lead: "Assistante virtuelle italophone pour les courriels, l'agenda, la relation client écrite et le back-office. Je propose aussi la rédaction, la révision et la traduction.",
     bioParagraphs: [
       "Je suis assistante virtuelle multilingue, avec une formation spécialisée en langues et plus de vingt ans d'expérience professionnelle acquise dans différents contextes.",
       "Mon parcours comprend notamment des activités de relation client, de back-office, de suivi des commandes, d'organisation et de soutien opérationnel.",
-      "J'ai obtenu un diplôme en médiation linguistique à l'Università degli Studi di Macerata, avec la mention italienne 110 e lode, puis suivi une formation de master en traduction spécialisée à la Scuola Superiore per Mediatori Linguistici di Ancona.",
+      "J'ai obtenu un diplôme italien en médiation linguistique à l'Università degli Studi di Macerata (110/110 e lode), puis suivi la formation postuniversitaire italienne « Master in Traduzione Specialistica » (anglais, 60 CFU) à la Scuola Superiore per Mediatori Linguistici di Ancona.",
       "L'italien est ma langue maternelle. Je travaille également en anglais, en français et en espagnol, avec des traductions entre l'italien et chacune de ces langues, des révisions linguistiques et un accompagnement pour la correspondance multilingue.",
-      "Aujourd'hui, j'aide les professionnels et les petites structures à gérer leur activité quotidienne et leurs communications, notamment lorsqu'ils s'adressent au marché italien.",
+      "Je propose aux professionnels et aux petites structures un soutien opérationnel et linguistique défini au cas par cas, notamment pour leurs échanges avec l’Italie.",
     ],
     credentials: [
-      { title: 'Plus de 20 ans d’expérience', detail: 'Service client, back-office, organisation et gestion opérationnelle' },
-      { title: 'Formation universitaire spécialisée', detail: 'Diplôme universitaire italien en médiation linguistique (110/110 e lode) et master en traduction spécialisée' },
+      { title: 'Plus de 20 ans de parcours professionnel', detail: 'Différentes fonctions, notamment relation client, commandes et soutien opérationnel' },
+      { title: 'Formation universitaire et postuniversitaire', detail: 'Diplôme italien en médiation linguistique (110/110 e lode) et « Master in Traduzione Specialistica » (anglais, 60 CFU)' },
       { title: 'Quatre langues de travail', detail: 'Italien langue maternelle, anglais et français avancés, espagnol intermédiaire supérieur' },
       { title: 'Organisation numérique', detail: 'Classement cloud, outils collaboratifs et procédures de travail' },
     ],
@@ -370,17 +369,17 @@ export const frLocale: TranslationDictionary = {
   },
   aboutPage: {
     title: "Parcours, formation linguistique et méthode de travail",
-    subtitle: "Une expérience professionnelle variée et une formation linguistique appliquées à des besoins concrets.",
+    subtitle: "Une expérience professionnelle dans la relation client et les tâches opérationnelles, complétée par une formation linguistique pour travailler avec l'Italie.",
     storyTitle: "Une expérience acquise dans des fonctions variées",
     storyParagraphs: [
       "Je possède plus de vingt ans d'expérience professionnelle dans différents contextes, notamment dans la relation client, le suivi des commandes, le back-office et l'organisation.",
       "Ce parcours m'a appris l'importance de consignes claires, de communications soignées et de responsabilités bien définies. Chaque collaboration commence par l'écoute de vos besoins et l'évaluation des tâches que je peux réellement prendre en charge.",
-      "J'ai obtenu un diplôme en médiation linguistique à l'Università degli Studi di Macerata (110/110 e lode, plus haute distinction italienne), puis suivi un master en traduction spécialisée à la Scuola Superiore per Mediatori Linguistici di Ancona (1 500 heures, 60 CFU/crédits ECTS). J'évalue les textes spécialisés au cas par cas et ne propose pas de traductions assermentées.",
+      "J'ai obtenu un diplôme italien en médiation linguistique à l'Università degli Studi di Macerata (110/110 e lode), puis suivi la formation postuniversitaire italienne « Master in Traduzione Specialistica », axée sur l’anglais, à la Scuola Superiore per Mediatori Linguistici di Ancona (1 500 heures, 60 CFU). J'évalue les textes spécialisés au cas par cas et ne propose pas de traductions assermentées.",
       "Aujourd'hui, j'accompagne à distance des professionnels et de petites structures dans leurs tâches opérationnelles et leur communication, notamment lorsqu'ils s'adressent à un public italien.",
     ],
     timeline: [
       {
-        period: 'Plus de 20 ans d’expérience',
+        period: 'Parcours professionnel depuis 2000',
         role: 'Service client, back-office et support opérationnel',
         detail: 'Soutien organisationnel, relation client, correspondance et assistance opérationnelle auprès de professionnels et petites structures.',
       },
@@ -391,7 +390,7 @@ export const frLocale: TranslationDictionary = {
       },
       {
         period: 'Spécialisation universitaire',
-        role: 'Master en traduction spécialisée (60 CFU) – langue anglaise',
+        role: 'Formation italienne « Master in Traduzione Specialistica » – anglais (60 CFU)',
         detail: 'Scuola Superiore per Mediatori Linguistici di Ancona · 1 500 heures · 60 CFU/crédits ECTS · épreuve finale validée. Domaines littéraire, juridique, économique, technologique et scientifique.',
       },
       {
@@ -420,8 +419,8 @@ export const frLocale: TranslationDictionary = {
   },
   contactSection: {
     tag: 'CONTACT',
-    title: "Décrivez-moi votre besoin",
-    subtitle: "Vous souhaitez déléguer une tâche, faire traduire un texte ou préparer une communication professionnelle ? Écrivez-moi : aucun appel téléphonique n'est obligatoire.",
+    title: "Quelle tâche souhaitez-vous me confier ?",
+    subtitle: "Vous avez besoin d'aide pour vos courriels en italien, vos rendez-vous, les réponses à vos clients, vos commandes, vos documents ou la traduction d'un texte ? Décrivez votre besoin : je vous répondrai par écrit, sans appel obligatoire.",
     form: {
       name: 'Prénom *',
       surname: 'Nom *',

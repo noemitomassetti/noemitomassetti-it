@@ -34,6 +34,8 @@ describe("Legacy reverse-direction dossier retirement", () => {
   it("removes retired reverse-direction dossiers from the public sitemap", () => {
     const sitemap = readFileSync("public/sitemap.xml", "utf8");
     for (const slug of legacySlugs) expect(sitemap).not.toContain(slug);
-    expect([...sitemap.matchAll(/<loc>/g)]).toHaveLength(288);
+    const locations = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match=>match[1]);
+    expect(locations.length).toBeGreaterThanOrEqual(452);
+    expect(new Set(locations).size).toBe(locations.length);
   });
 });

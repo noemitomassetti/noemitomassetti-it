@@ -12,12 +12,12 @@ describe("Deep portfolio user experience", () => {
   it("shows an accessible featured selection and exposes all samples on request", () => {
     mount();
     const status = screen.getByRole("status");
-    expect(status).toHaveTextContent("8 / 26");
+    expect(status).toHaveTextContent("8 / 65");
     expect(screen.getAllByRole("link", { name: /Esplora il dossier completo:/ })).toHaveLength(8);
 
     fireEvent.click(screen.getByRole("button", { name: /Esplora tutti i dossier/ }));
-    expect(status).toHaveTextContent("26 / 26");
-    expect(screen.getAllByRole("link", { name: /Esplora il dossier completo:/ })).toHaveLength(26);
+    expect(status).toHaveTextContent("65 / 65");
+    expect(screen.getAllByRole("link", { name: /Esplora il dossier completo:/ })).toHaveLength(65);
   });
 
   it("resets the expanded selection when changing filters and gives feedback", () => {
@@ -25,10 +25,10 @@ describe("Deep portfolio user experience", () => {
     fireEvent.click(screen.getByRole("button", { name: /Esplora tutti i dossier/ }));
     fireEvent.click(screen.getByRole("button", { name: "Traduzioni a fronte" }));
     expect(screen.getByRole("button", { name: "Traduzioni a fronte" })).toHaveAttribute("aria-pressed", "true");
-    expect(screen.getByRole("status")).toHaveTextContent("11 / 11");
+    expect(screen.getByRole("status")).toHaveTextContent("23 / 23");
 
     fireEvent.click(screen.getByRole("button", { name: "Tutti i dossier" }));
-    expect(screen.getByRole("status")).toHaveTextContent("8 / 26");
+    expect(screen.getByRole("status")).toHaveTextContent("8 / 65");
     expect(screen.getByRole("button", { name: /Esplora tutti i dossier/ })).toHaveAttribute("aria-expanded", "false");
   });
 
@@ -42,7 +42,7 @@ describe("Deep portfolio user experience", () => {
     expect(screen.getByRole("status")).toHaveTextContent("0 / 0");
     expect(screen.getByText(/Nessun dossier corrisponde alla ricerca/)).toBeInTheDocument();
     fireEvent.change(search, { target: { value: "" } });
-    expect(screen.getByRole("status")).toHaveTextContent("8 / 26");
+    expect(screen.getByRole("status")).toHaveTextContent("8 / 65");
   });
 
   it("searches complete source and target passages and flexible language-direction notation", () => {
@@ -52,7 +52,7 @@ describe("Deep portfolio user experience", () => {
     expect(screen.getByRole("status")).toHaveTextContent("1 / 1");
     expect(screen.getByRole("link", { name: /Aggiornamento ordine: italiano → inglese/ })).toBeInTheDocument();
     fireEvent.change(search, { target: { value: "IT → EN" } });
-    expect(screen.getByRole("status")).toHaveTextContent("2 / 2");
+    expect(screen.getByRole("status")).toHaveTextContent("4 / 4");
     fireEvent.change(search, { target: { value: "fieltro reciclado" } });
     expect(screen.getByRole("status")).toHaveTextContent("1 / 1");
   });
@@ -71,8 +71,8 @@ describe("Deep portfolio user experience", () => {
 
   it("identifies demonstration work honestly and provides distinct link names", () => {
     mount("en");
-    expect(screen.getByRole("heading", { name: /Italian translation, customer messages and practical work samples/ })).toBeInTheDocument();
-    expect(screen.getByText(/rather than commissioned client materials/)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /Virtual assistance, written communication and translation: work samples/ })).toBeInTheDocument();
+    expect(screen.getByText(/not client commissions and no real customer records are used/)).toBeInTheDocument();
     const labels = screen.getAllByRole("link", { name: /Read the complete dossier:/ })
       .map(link => link.getAttribute("aria-label"));
     expect(labels).toHaveLength(8);

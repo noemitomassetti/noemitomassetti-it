@@ -4,17 +4,17 @@ export const itLocale: TranslationDictionary = {
   lang: 'it',
   meta: {
     siteName: 'Noemi Tomassetti',
-    homeTitle: "Noemi Tomassetti | Assistente virtuale multilingue, traduzioni e back office",
-    homeDesc: "Segreteria virtuale, back office, assistenza clienti, contenuti e traduzioni IT ↔ EN/FR/ES. Servizi da remoto per professionisti, consulenti e piccole attività.",
-    servicesTitle: 'Servizi Professionali | Noemi Tomassetti',
-    servicesDesc: 'Segreteria, back office, assistenza scritta ai clienti, traduzioni professionali IT ↔ EN/FR/ES e localizzazione per il mercato italiano.',
+    homeTitle: "Assistente virtuale: email, agenda e back office | Noemi Tomassetti",
+    homeDesc: "Assistente virtuale da remoto: gestione email e appuntamenti, assistenza clienti scritta, ordini, documenti e back office. Anche revisione testi e traduzioni IT ↔ EN/FR/ES.",
+    servicesTitle: "Servizi di segreteria, back office e traduzioni | Noemi Tomassetti",
+    servicesDesc: "Supporto con posta elettronica, agenda, richieste dei clienti, ordini, listini, documenti e archivi. Scrittura, revisione e traduzioni IT ↔ EN/FR/ES.",
     noetomTitle: 'NoeTom | Progetto operativo interno',
     noetomDesc: 'NoeTom è il mio sistema operativo interno in sviluppo, pensato per organizzare incarichi, scadenze e attività.',
     aboutTitle: 'Chi sono | Noemi Tomassetti',
-    aboutDesc: 'Oltre 20 anni di esperienza professionale in ambito organizzativo, linguistico, customer care e supporto back office. Laurea in Mediazione Linguistica 110 e lode.',
+    aboutDesc: "Assistente virtuale per email, agenda, comunicazioni scritte con i clienti e back office; formazione linguistica e esperienza lavorativa complessiva maturata in ruoli diversi.",
     resourcesTitle: 'Risorse e Articoli | Noemi Tomassetti',
     resourcesDesc: 'Approfondimenti e guide pratiche su delega, organizzazione del lavoro, comunicazione multilingue e strumenti digitali per professionisti.',
-    contactTitle: 'Contatti e Preventivi | Noemi Tomassetti',
+    contactTitle: "Contatti: segreteria, back office e testi | Noemi Tomassetti",
     contactDesc: 'Raccontami per iscritto le tue esigenze e richiedi un preventivo personalizzato, senza chiamata obbligatoria.',
     privacyTitle: 'Privacy Policy | Noemi Tomassetti',
     privacyDesc: 'Informativa sul trattamento dei dati personali ai sensi del Regolamento UE 2016/679 (GDPR).',
@@ -33,13 +33,13 @@ export const itLocale: TranslationDictionary = {
     language: 'Lingua',
   },
   hero: {
-    badge: 'ASSISTENTE VIRTUALE',
+    badge: "ASSISTENTE VIRTUALE · SEGRETERIA E BACK OFFICE",
     titleLine1: 'Supporto operativo, organizzativo e multilingue',
     titleHighlight: 'per la tua attività',
-    subtitle: "Segreteria virtuale, back office, assistenza clienti, comunicazioni, contenuti professionali e traduzioni IT ↔ EN/FR/ES.",
-    headline: "Il supporto professionale per organizzare il lavoro e comunicare meglio",
-    desc1: "Aiuto professionisti, consulenti e piccole attività a gestire le attività operative quotidiane, con un supporto flessibile e concordato in base alle esigenze.",
-    desc2: "Unisco l'esperienza organizzativa alla formazione linguistica per curare anche traduzioni, testi e comunicazioni professionali in italiano, inglese, francese e spagnolo.",
+    subtitle: "Segreteria a distanza e back office per professionisti e piccole attività: email, appuntamenti, assistenza clienti scritta, ordini e documenti.",
+    headline: "Ti aiuto a gestire email, agenda, documenti e richieste dei clienti.",
+    desc1: "Posso organizzare le email e gli appuntamenti, preparare risposte per i clienti esistenti, aggiornare dati, ordini e listini e tenere in ordine documenti e archivi digitali.",
+    desc2: "Scrivo e revisiono anche comunicazioni, newsletter e testi per siti web; offro traduzioni da e verso l'italiano in inglese, francese e spagnolo, dopo aver valutato il testo. Ogni incarico viene definito per iscritto.",
     ctaButton: 'RICHIEDI UN PREVENTIVO',
     callReassurance: 'Richiesta senza impegno',
     description:
@@ -55,17 +55,16 @@ export const itLocale: TranslationDictionary = {
   },
   trust: {
     tagline: 'CHIAREZZA OPERATIVA',
-    headline: "Un aiuto concreto per le attività che richiedono tempo e attenzione",
-    paragraph:
-      "Quando gestisci un'attività, non puoi dedicarti soltanto al tuo lavoro principale. Ci sono email a cui rispondere, appuntamenti da organizzare, richieste da seguire, documenti da preparare e comunicazioni da curare. Posso affiancarti in una parte di questo lavoro, con compiti, tempi e modalità concordati in anticipo.",
+    headline: "Email, appuntamenti, ordini e messaggi ai clienti: ecco dove posso intervenire.",
+    paragraph: "Posso seguire la corrispondenza e le richieste scritte dei clienti esistenti, aggiornare registri e documenti, coordinare appuntamenti e preparare testi professionali. Lavoro sulle attività che concordiamo, con approvazioni per prezzi, condizioni e decisioni che restano di tua competenza.",
     pillars: [
       {
-        title: 'Autonomia ed esperienza',
-        desc: 'Esperienza consolidata maturata sul campo. So anticipare le priorità, impostare flussi ordinati e gestire le attività senza bisogno di continue indicazioni.',
+        title: 'Metodo e affidabilità',
+        desc: 'Organizzo le attività assegnate secondo le priorità concordate, tengo traccia dei passaggi e chiedo conferma quando sono necessarie decisioni del cliente.',
       },
       {
-        title: 'Precisione linguistica',
-        desc: 'Madrelingua italiana, con inglese e francese avanzati e spagnolo a livello intermedio-alto. Traduco dall’italiano verso l’inglese, il francese e lo spagnolo e da queste lingue verso l’italiano. Curo inoltre le comunicazioni multilingue concordate con i clienti.',
+        title: 'Attenzione linguistica',
+        desc: 'Italiano madrelingua, inglese e francese avanzati e spagnolo intermedio-alto. Traduco dall’italiano verso l’inglese, il francese e lo spagnolo e da queste lingue verso l’italiano, valutando ogni incarico e prevedendo, quando opportuno, una revisione aggiuntiva.',
       },
       {
         title: 'Organizzazione e strumenti digitali',
@@ -79,14 +78,14 @@ export const itLocale: TranslationDictionary = {
   },
   servicesSection: {
     tag: 'COSA FACCIO',
-    title: "Come posso aiutarti",
-    subtitle: "Offro servizi di assistenza virtuale, supporto operativo e linguistico. Ogni incarico viene definito in base alle attività richieste, ai materiali disponibili e alle modalità concordate. Il preventivo indica con precisione ciò che è incluso.",
+    title: "Quali attività puoi affidarmi",
+    subtitle: "Posso occuparmi di email, agenda, risposte scritte ai clienti, aggiornamento dati e ordini, organizzazione documenti e supporto operativo. Offro inoltre scrittura, revisione e traduzioni IT ↔ EN/FR/ES. Il preventivo indica le attività effettivamente concordate.",
     viewAllCta: 'Approfondisci tutti i servizi',
     categories: [
       {
         id: 'virtual-assistance',
         title: 'Segreteria organizzativa e back office operativo',
-        subtitle: "Un supporto pratico per le attività organizzative e operative quotidiane.",
+        subtitle: "Email, appuntamenti, risposte ai clienti, ordini e documenti.",
         description:
           "Posso aiutarti a gestire corrispondenza, agenda, documenti, inserimento dati, ordini e preventivi operativi sulla base di indicazioni e condizioni approvate. Attività e responsabilità vengono concordate prima dell'avvio. Sono esclusi amministrazione aziendale, contabilità, fatturazione e acquisizione commerciale.",
         iconName: 'Mail',
@@ -102,9 +101,9 @@ export const itLocale: TranslationDictionary = {
       {
         id: 'translation-localization',
         title: 'Traduzioni IT ↔ EN/FR/ES e localizzazione',
-        subtitle: "Comunicare nella lingua giusta, con attenzione al contesto e al destinatario.",
+        subtitle: "Traduzioni da e verso l'italiano, localizzazione e revisione linguistica.",
         description:
-          "Traduco dall’italiano verso l’inglese, il francese e lo spagnolo e da queste lingue verso l’italiano, valutando ogni testo prima dell'incarico. Per le comunicazioni destinate a un pubblico italiano curo in particolare la naturalezza, il tono e l'adeguatezza al contesto professionale. In base al progetto, traduzione, localizzazione, revisione e corrispondenza vengono definite nel preventivo.",
+          "Traduco dall’italiano verso l’inglese, il francese e lo spagnolo e da queste lingue verso l’italiano. Prima di accettare un incarico valuto ambito, complessità, direzione linguistica ed eventuale revisione aggiuntiva. Per le comunicazioni destinate a un pubblico italiano curo in particolare la naturalezza, il tono e l'adeguatezza al contesto professionale. In base al progetto, traduzione, localizzazione, revisione e corrispondenza vengono definite nel preventivo.",
         iconName: 'Globe',
         items: [
           'Localizzazione di siti e landing page per il pubblico italiano',
@@ -118,7 +117,7 @@ export const itLocale: TranslationDictionary = {
       {
         id: 'content-writing',
         title: 'Scrittura e revisione testi',
-        subtitle: "Contenuti chiari, naturali e coerenti con il messaggio da trasmettere.",
+        subtitle: "Email professionali, newsletter, presentazioni e testi da correggere.",
         description:
           "Posso scrivere o revisionare comunicazioni professionali, newsletter, presentazioni di servizi, articoli e materiali informativi. Intervengo su struttura, chiarezza, tono e coerenza linguistica, anche partendo da bozze esistenti o generate con strumenti di intelligenza artificiale.",
         iconName: 'PenTool',
@@ -134,7 +133,7 @@ export const itLocale: TranslationDictionary = {
       {
         id: 'online-research',
         title: 'Ricerche informative a supporto',
-        subtitle: "Informazioni selezionate e organizzate per supportare le tue attività.",
+        subtitle: "Confronti di fonti, fornitori e strumenti per progetti già definiti.",
         description:
           "Posso raccogliere e organizzare informazioni pubbliche, confrontare fonti, strumenti e fornitori e preparare schede comparative o sintesi per esigenze operative e progetti già definiti. Non svolgo ricerca di potenziali clienti, raccolta di contatti commerciali né attività di acquisizione.",
         iconName: 'Search',
@@ -150,7 +149,7 @@ export const itLocale: TranslationDictionary = {
       {
         id: 'digital-support',
         title: 'Supporto digitale',
-        subtitle: "Documenti, cartelle e strumenti di lavoro più facili da utilizzare.",
+        subtitle: "Archivi cloud, documenti condivisi e semplici procedure operative.",
         description:
           "Posso aiutarti a organizzare archivi digitali e documenti condivisi, impostare funzioni di base degli strumenti già adottati e preparare procedure operative semplici. Non offro sviluppo software né assistenza informatica specialistica.",
         iconName: 'Cpu',
@@ -163,7 +162,7 @@ export const itLocale: TranslationDictionary = {
           'Supporto operativo e impostazioni di base',
         ],
       },
-      { id: 'web-landing', title: 'Contenuti per siti web e landing page', subtitle: "Testi web più chiari, coerenti e adatti al tuo pubblico.", description: "Per siti esistenti posso revisionare e riorganizzare testi, titoli, FAQ e inviti all'azione, oppure localizzare contenuti per il mercato italiano. Il servizio è editoriale: sviluppo tecnico, hosting e manutenzione del sito non sono inclusi.", iconName: 'Layout', items: ['Revisione dei testi di home e pagine servizi', 'Localizzazione italiana di contenuti web', 'Organizzazione di titoli, FAQ e call to action', 'Controllo terminologico e coerenza', 'Consegna di testi pronti per il CMS', 'Supporto alla revisione di contenuti multilingue'] },
+      { id: 'web-landing', title: 'Contenuti per siti web e landing page', subtitle: "Titoli, pagine servizi, FAQ e testi da localizzare per l'Italia.", description: "Per siti esistenti posso revisionare e riorganizzare testi, titoli, FAQ e inviti all'azione, oppure localizzare contenuti per il mercato italiano. Il servizio è editoriale: sviluppo tecnico, hosting e manutenzione del sito non sono inclusi.", iconName: 'Layout', items: ['Revisione dei testi di home e pagine servizi', 'Localizzazione italiana di contenuti web', 'Organizzazione di titoli, FAQ e call to action', 'Controllo terminologico e coerenza', 'Consegna di testi pronti per il CMS', 'Supporto alla revisione di contenuti multilingue'] },
     ],
   },
   multilingualAdvantage: {
@@ -198,7 +197,7 @@ export const itLocale: TranslationDictionary = {
        description: "Supporto alle richieste dei clienti, aggiornamenti su ordini e follow-up di assistenza, con tono e procedure concordati.",
        deliverables: ['Modelli di risposta e FAQ', 'Gestione concordata delle richieste scritte', 'Registro dei follow-up e delle attività'], turnaround: 'Da concordare'},
       {id: 'p3', title: 'Traduzioni IT ↔ EN/FR/ES e supporto multilingue', badge: 'IT · EN · FR · ES',
-       description: 'Le traduzioni professionali sono dall’italiano verso l’inglese, il francese e lo spagnolo e da queste lingue verso l’italiano. Offro inoltre localizzazione per il mercato italiano e supporto operativo per la corrispondenza multilingue con clienti.',
+       description: 'Propongo traduzioni IT ↔ EN/FR/ES e localizzazione verso l’italiano, con valutazione preventiva di ambito, direzione linguistica e necessità di revisione. Il supporto alla corrispondenza multilingue è concordato separatamente.',
        deliverables: ['Analisi di testi, pubblico e terminologia', 'Traduzione IT ↔ EN/FR/ES o localizzazione dei contenuti concordati', 'Supporto scritto multilingue ai clienti, secondo procedure concordate', 'Revisione finale e note sulle scelte linguistiche'], turnaround: 'In base al volume'},
       {id: 'p4', title: 'Revisione di contenuti esistenti', badge: 'Chiarezza e coerenza',
        description: 'Intervento su testi professionali e materiali già disponibili, anche di origine multilingue.',
@@ -261,7 +260,7 @@ export const itLocale: TranslationDictionary = {
     },
     capabilities: {
       title: 'Funzionalità previste e in sviluppo',
-      subtitle: 'Nate da oltre 20 anni di lavoro concreto con clienti e professionisti.',
+      subtitle: 'Ispirate a un percorso professionale complessivo in ruoli e contesti diversi.',
       radarTitle: 'Il Radar di NoeTom',
       radarDesc:
         'La tua cabina di regia quotidiana: un colpo d’occhio chiaro che ti mostra le urgenze di oggi, le risposte che stai aspettando dai clienti e gli impegni presi.',
@@ -356,17 +355,17 @@ export const itLocale: TranslationDictionary = {
   aboutSection: {
     tag: 'CHI SONO',
     title: 'Piacere, sono Noemi Tomassetti.',
-    lead: 'Assistente Virtuale, traduttrice e supporto operativo per professionisti e aziende.',
+    lead: "Mi occupo di segreteria a distanza, email, agenda, back office e comunicazioni scritte con i clienti. Scrivo, revisiono e traduco anche testi professionali.",
     bioParagraphs: [
       "Sono un'assistente virtuale multilingue con una formazione specialistica nelle lingue e oltre vent'anni di esperienza lavorativa complessiva, maturata in contesti professionali diversi.",
       "Nel corso della mia carriera mi sono occupata, tra le altre cose, di assistenza clienti, back office, gestione degli ordini, organizzazione e supporto operativo.",
       "Ho conseguito la laurea in Mediazione Linguistica presso l'Università degli Studi di Macerata, con votazione 110 e lode, e ho proseguito gli studi con un master in Traduzione Specialistica presso la Scuola Superiore per Mediatori Linguistici di Ancona.",
       "L'italiano è la mia lingua madre. Lavoro anche con inglese, francese e spagnolo, offrendo traduzioni da e verso l'italiano, revisione linguistica e supporto alle comunicazioni multilingue.",
-      "Oggi affianco professionisti e piccole realtà nell'organizzazione del lavoro quotidiano e nella cura di testi e comunicazioni professionali.",
+      "Offro a professionisti e piccole attività supporto operativo e linguistico per compiti definiti, con responsabilità e modalità concordate.",
     ],
     credentials: [
-      { title: 'Esperienza professionale ultraventennale', detail: 'Customer care, back office, organizzazione e supporto operativo' },
-      { title: 'Formazione accademica d’eccellenza', detail: 'Laurea in Mediazione Linguistica (110 e lode) e formazione specialistica in Traduzione (60 CFU)' },
+      { title: 'Oltre 20 anni di esperienza lavorativa complessiva', detail: 'Ruoli diversi, tra cui customer care, ordini, organizzazione e back office' },
+      { title: 'Formazione universitaria e post-laurea', detail: 'Laurea in Mediazione Linguistica (110 e lode); Master in Traduzione Specialistica, lingua inglese (60 CFU)' },
       { title: 'Quattro lingue di lavoro', detail: 'Italiano madrelingua, inglese e francese avanzati, spagnolo intermedio-alto' },
       { title: 'Organizzazione digitale', detail: 'Archivi condivisi, strumenti di collaborazione e procedure operative' },
     ],
@@ -374,7 +373,7 @@ export const itLocale: TranslationDictionary = {
   },
   aboutPage: {
     title: "Esperienza, formazione e metodo",
-    subtitle: "Un percorso professionale e linguistico al servizio di attività concrete.",
+    subtitle: "Esperienza nell'assistenza clienti e nel lavoro operativo, con una formazione linguistica utile per email, documenti e testi professionali.",
     storyTitle: "Un'esperienza costruita in contesti professionali diversi",
     storyParagraphs: [
       "Ho maturato oltre vent'anni di esperienza lavorativa complessiva in contesti diversi, svolgendo anche attività di assistenza clienti, organizzazione, gestione ordini e back office.",
@@ -384,7 +383,7 @@ export const itLocale: TranslationDictionary = {
     ],
     timeline: [
       {
-        period: 'Esperienza ultraventennale',
+        period: 'Esperienza lavorativa complessiva dal 2000',
         role: 'Customer care, back office e supporto operativo',
         detail: 'Gestione organizzativa, assistenza clienti, corrispondenza e supporto a professionisti e piccole realtà.',
       },
@@ -395,7 +394,7 @@ export const itLocale: TranslationDictionary = {
       },
       {
         period: 'Specializzazione post-laurea',
-        role: 'Master in Traduzione Specialistica (60 CFU) – lingua inglese',
+        role: 'Master in Traduzione Specialistica – lingua inglese (60 CFU)',
         detail: 'Scuola Superiore per Mediatori Linguistici di Ancona · 1.500 ore · 60 CFU · prova finale superata. Ambiti: letterario, giuridico, economico, tecnologico e scientifico.',
       },
       {
@@ -424,8 +423,8 @@ export const itLocale: TranslationDictionary = {
   },
   contactSection: {
     tag: 'CONTATTI',
-    title: "Raccontami di cosa hai bisogno",
-    subtitle: "Hai un'attività da delegare, un testo da tradurre o una comunicazione da preparare? Descrivimi la richiesta: ti risponderò per iscritto, senza telefonata obbligatoria.",
+    title: "Quale attività vuoi affidarmi?",
+    subtitle: "Hai bisogno di aiuto con email, agenda, comunicazioni ai clienti, ordini, documenti, traduzioni o revisione di un testo? Descrivimi la richiesta: valuterò il lavoro e ti risponderò per iscritto, senza chiamata obbligatoria.",
     form: {
       name: 'Nome *',
       surname: 'Cognome *',

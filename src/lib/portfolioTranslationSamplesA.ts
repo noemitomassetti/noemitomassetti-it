@@ -18,7 +18,7 @@ export const TRANSLATION_SAMPLES_A: TranslationDeepCase[] = [
       "es": "Incorporación de software: inglés a italiano"
     },
     "context": {
-      "it": "Una piattaforma immaginaria di gestione progetti deve adattare in italiano tre schermate di onboarding, spiegando autorizzazioni, notifiche e assistenza senza promesse non verificate.",
+      "it": "Una piattaforma descritta nell’esempio di gestione progetti deve adattare in italiano tre schermate di onboarding, spiegando autorizzazioni, notifiche e assistenza senza promesse non verificate.",
       "en": "An illustrative project platform needs three onboarding screens in Italian: roles, notifications and support, without unsupported product claims.",
       "fr": "Une plateforme illustrative veut adapter trois écrans en italien : autorisations, notifications et aide, sans ajouter de fonctionnalités.",
       "es": "Una plataforma de ejemplo necesita tres pantallas en italiano sobre permisos, notificaciones y ayuda, sin añadir datos sin confirmar funciones."
@@ -190,7 +190,7 @@ export const TRANSLATION_SAMPLES_A: TranslationDeepCase[] = [
       "es": "Correo de pedido: español a italiano"
     },
     "context": {
-      "it": "Un fornitore immaginario comunica a un cliente italiano già acquisito un aggiornamento sulla disponibilità, senza confondere data di spedizione e consegna.",
+      "it": "Un fornitore nel caso dimostrativo comunica a un cliente italiano già acquisito un aggiornamento sulla disponibilità, senza confondere data di spedizione e consegna.",
       "en": "An illustrative supplier informs an existing Italian customer about stock and shipping without promising delivery timing.",
       "fr": "Un fournisseur illustratif informe un client italien existant sans confondre expédition et livraison.",
       "es": "Un proveedor de ejemplo informa a un cliente italiano actual, sin confundir envío y entrega."
