@@ -297,7 +297,7 @@ export default function Portfolio() {
 
   // SEO configuration
   const titles = {
-    it: "Portfolio: email, back office, documenti e traduzioni | Noemi Tomassetti",
+    it: "Portfolio | Esempi di lavoro | Noemi Tomassetti",
     en: "Italian Virtual Assistance & Back-Office Work Samples | Noemi Tomassetti",
     fr: "Assistance virtuelle en italien | Exemples de travail | Noemi Tomassetti",
     es: "Asistencia virtual en italiano | Muestras de trabajo | Noemi Tomassetti",
@@ -416,12 +416,12 @@ export default function Portfolio() {
 
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-foreground mb-4 md:mb-6">
             {lang === "it"
-              ? "Email, documenti, back office e traduzioni: esempi di lavoro"
+              ? "Esempi di lavoro e materiali dimostrativi"
               : lang === "fr"
-              ? "Courriels, documents, back-office et traductions : exemples de travail"
+              ? "Exemples de travail et réalisations de démonstration"
               : lang === "es"
-              ? "Correos, documentos, back office y traducciones: muestras de trabajo"
-              : "Sample Italian customer replies, back-office documents and translations"}
+              ? "Muestras de trabajo y proyectos demostrativos"
+              : "Original work samples and demonstrations"}
           </h1>
 
           <p className="text-base sm:text-lg md:text-xl text-foreground/80 leading-relaxed mb-5 md:mb-8 max-w-3xl">
