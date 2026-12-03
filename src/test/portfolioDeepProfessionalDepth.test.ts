@@ -4,8 +4,8 @@ import { OPERATIONAL_DEEP_CASES, TRANSLATION_DEEP_CASES } from "../lib/portfolio
 const countWords = (text: string) => text.trim().split(/\s+/).filter(Boolean).length;
 
 describe("Full professional-depth dossier checks", () => {
-  it("keeps 15 operational dossiers with substantial complete original work", () => {
-    expect(OPERATIONAL_DEEP_CASES).toHaveLength(15);
+  it("keeps 42 operational dossiers with substantial complete original work", () => {
+    expect(OPERATIONAL_DEEP_CASES).toHaveLength(42);
     for (const item of OPERATIONAL_DEEP_CASES) {
       const lengths = item.artifacts.map(a => countWords(a.content));
       expect(lengths.reduce((sum, n) => sum + n, 0), item.id + " total work").toBeGreaterThanOrEqual(550);
@@ -20,8 +20,8 @@ describe("Full professional-depth dossier checks", () => {
       }
     }
   });
-  it("keeps all 11 translation dossiers as parallel, extended original-source work", () => {
-    expect(TRANSLATION_DEEP_CASES).toHaveLength(11);
+  it("keeps all 23 translation dossiers as parallel, extended original-source work", () => {
+    expect(TRANSLATION_DEEP_CASES).toHaveLength(23);
     for (const item of TRANSLATION_DEEP_CASES) {
       expect(item.source.length, item.id + " source blocks").toBeGreaterThanOrEqual(5);
       expect(item.target.length, item.id + " translation blocks").toBe(item.source.length);
