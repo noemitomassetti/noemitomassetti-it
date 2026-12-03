@@ -266,7 +266,7 @@ export default function ItalianLocalisationPage() {
         },
       ],
       comparisonTitle: "Traducción literal y adaptación: dos ejemplos comentados",
-      comparisonSubtitle: "Casos ilustrativos que muestran la diferencia en la experiencia del cliente.",
+      comparisonSubtitle: "Ejemplos comentados que muestran cómo adaptar el tono y la claridad de un texto al público italiano.",
       enExample: {
         title: "Ejemplo EN → IT (textos para software)",
         sourceLabel: "Texto original en inglés:",
