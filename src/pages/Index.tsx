@@ -525,22 +525,18 @@ export default function IndexPage() {
                 {dict.hero.subtitle}
               </p>
               <div className="space-y-3">
-                <p className="font-light text-white/95 text-sm sm:text-base md:text-base lg:text-lg drop-shadow-sm">
-                  {dict.hero.desc1 ||
-                    "Metto a disposizione oltre vent'anni di esperienza lavorativa per aiutarti a gestire meglio il lavoro quotidiano."}
-                </p>
-                <p className="font-light text-white/95 text-sm sm:text-base md:text-base lg:text-lg drop-shadow-sm">
-                  {dict.hero.desc2 ||
-                    "Dalla gestione di email e appuntamenti alla comunicazione con i clienti, dalla traduzione alla revisione dei contenuti web: un supporto professionale e flessibile, costruito sulle tue esigenze."}
-                </p>
+                <p className="font-light text-white/95 text-sm sm:text-base md:text-base lg:text-lg drop-shadow-sm">{dict.hero.desc1}</p>
+                {dict.hero.desc2 && (
+                  <p className="font-light text-white/95 text-sm sm:text-base md:text-base lg:text-lg drop-shadow-sm">{dict.hero.desc2}</p>
+                )}
               </div>
             </div>
 
             <div aria-label={lang === "it" ? "Servizi principali" : lang === "fr" ? "Services principaux" : lang === "es" ? "Servicios principales" : "Core services"} className="flex flex-wrap gap-2 mb-7">
-              {(lang === "it" ? ["Email e appuntamenti", "Ordini e documenti", "Risposte scritte ai clienti", "Traduzioni e revisione testi"]
-                : lang === "fr" ? ["Courriels en italien", "Agenda et commandes", "Réponses écrites aux clients", "Traduction et révision"]
-                : lang === "es" ? ["Correos en italiano", "Agenda y pedidos", "Respuestas a clientes", "Traducción y revisión"]
-                : ["Italian-language emails", "Appointments and orders", "Written customer replies", "Translation and editing"]
+              {(lang === "it" ? ["Segreteria e back office", "Comunicazione professionale", "Traduzione e revisione"]
+                : lang === "fr" ? ["Secrétariat et back-office", "Communication professionnelle en italien", "Traduction et révision"]
+                : lang === "es" ? ["Secretaría y back office", "Comunicación profesional en italiano", "Traducción y revisión"]
+                : ["Secretarial & back-office support", "Professional communication in Italian", "Translation & editing"]
               ).map((service) => (
                 <span key={service} className="rounded-full border border-primary/25 bg-primary/5 px-3 py-1.5 text-xs font-medium tracking-wide text-primary">{service}</span>
               ))}
@@ -562,75 +558,13 @@ export default function IndexPage() {
       {/* ── SECTION 2: NON TUTTO QUELLO CHE DEVI FARE ── */}
       <section className="bg-muted/50 border-y border-border/30 scroll-mt-16 animate-in fade-in slide-in-from-bottom-8 duration-1000 fill-mode-both">
         <div className="container px-4 md:px-6 py-12 md:py-20 max-w-4xl mx-auto">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-primary mb-6">
-              {lang === "it" ? "Le attività di segreteria e back office che posso seguire per te" : lang === "fr" ? "Les tâches de secrétariat et de back-office que je peux prendre en charge" : lang === "es" ? "Las tareas de secretaría y back office con las que puedo ayudarte" : "Specific secretarial and back-office tasks I can take on"}
-            </h2>
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-primary mb-6">{lang === "it" ? "Un supporto nella gestione quotidiana della tua attività" : lang === "fr" ? "Un soutien pour l’organisation quotidienne de votre activité" : lang === "es" ? "Apoyo en la organización diaria de tu actividad" : "Support for the everyday running of your business"}</h2>
           <div className="text-base md:text-lg text-foreground/80 mb-6 leading-relaxed space-y-4">
-            <p>
-              {lang === "it" ? "Ti ritrovi a gestire email, appuntamenti, richieste dei clienti e scadenze mentre porti avanti il tuo lavoro principale?" : lang === "fr" ? "Vous devez gérer les courriels, les rendez-vous et les demandes des clients tout en poursuivant votre activité principale ?" : lang === "es" ? "¿Tienes que gestionar correos, citas y consultas de clientes mientras te ocupas de tu actividad principal?" : "Do Italian-language emails, appointments and customer enquiries compete with the rest of your work?"}
-            </p>
-            <p>
-              {lang === "it" ? "Posso aiutarti a smistare i messaggi, coordinare gli appuntamenti, preparare risposte ai clienti e aggiornare documenti, dati e ordini." : lang === "fr" ? "Je peux trier vos courriels en italien, coordonner les rendez-vous, préparer les réponses aux clients et mettre à jour des documents ou le suivi des commandes." : lang === "es" ? "Puedo organizar los correos en italiano, coordinar citas, preparar respuestas a clientes y actualizar documentos o datos de pedidos." : "I can organise your Italian-language inbox, coordinate appointments, prepare customer replies and update documents or order records."}
-            </p>
-            <p className="font-semibold text-foreground">
-              {lang === "it" ? "Mi occupo delle attività concordate, mentre prezzi, approvazioni e decisioni rimangono sotto il tuo controllo." : lang === "fr" ? "Nous définissons ensemble les tâches confiées ; vous gardez la maîtrise des tarifs, des validations et des décisions." : lang === "es" ? "Acordamos las tareas; tú mantienes el control de los precios, las autorizaciones y las decisiones." : "We agree on the tasks I handle; you retain control over pricing, approvals and business decisions."}
-            </p>
+            <p>{lang === "it" ? "Gestire un'attività significa occuparsi anche di organizzazione, comunicazioni e tante incombenze quotidiane." : lang === "fr" ? "Gérer une activité, c’est aussi consacrer du temps à son organisation et à ses communications." : lang === "es" ? "Llevar un negocio también implica ocuparse de la organización y la comunicación del día a día." : "Running a business also means taking care of everyday organisation and communications."}</p>
+            <p>{lang === "it" ? "Posso affiancarti nelle attività che decidiamo di gestire insieme, con attenzione ai documenti, alle persone e alle scadenze." : lang === "fr" ? "Je peux vous accompagner dans les tâches convenues, en prêtant attention aux documents, aux échanges et aux échéances." : lang === "es" ? "Puedo ayudarte con las tareas que acordemos, prestando atención a los documentos, las comunicaciones y los plazos." : "I can support you with agreed tasks, handling documents, correspondence and deadlines with care."}</p>
+            <p className="font-semibold text-foreground">{lang === "it" ? "Tu mantieni il controllo delle decisioni; io ti aiuto a dare continuità al lavoro operativo." : lang === "fr" ? "Vous gardez la maîtrise des décisions ; je vous aide à assurer le suivi des tâches convenues." : lang === "es" ? "Tú mantienes el control de las decisiones; yo te ayudo a dar continuidad al trabajo acordado." : "You remain responsible for business decisions; I help keep the agreed work organised."}</p>
           </div>
 
-          <div className="mt-10 pt-8 border-t border-border/40">
-            <h3 className="text-xl md:text-2xl font-bold text-primary mb-4">
-              {lang === "it"
-                ? "Possiamo definire insieme quali attività affidarmi."
-                : lang === "fr"
-                ? "Nous pouvons définir ensemble les tâches à me confier."
-                : lang === "es"
-                ? "Podemos definir juntos qué tareas puedes delegarme."
-                : "We can agree which tasks I can take on."}
-            </h3>
-            <div className="text-base md:text-lg text-foreground/80 mb-6 leading-relaxed space-y-3">
-              <p>
-                {lang === "it"
-                  ? "Posso affiancarti nella gestione di una parte di questo lavoro, aiutandoti a mantenere ordine e continuità senza rinunciare al controllo della tua attività."
-                  : lang === "fr"
-                  ? "Je peux prendre en charge certaines tâches de secrétariat, d'organisation ou de communication, tout en respectant vos décisions et vos priorités."
-                  : lang === "es"
-                  ? "Puedo hacerme cargo de determinadas tareas de secretaría, organización y comunicación, mientras tú mantienes el control de tu actividad."
-                  : "I can take on agreed secretarial, organisational and communication tasks while you retain control of your business and decisions."}
-              </p>
-              <p>
-                {lang === "it"
-                  ? "Possiamo partire da un'esigenza specifica o definire una collaborazione continuativa, con compiti, tempi e modalità concordati in anticipo."
-                  : lang === "fr"
-                  ? "Nous pouvons commencer par une demande précise ou envisager une collaboration suivie, avec un périmètre, des délais et des modalités convenus à l'avance."
-                  : lang === "es"
-                  ? "Podemos empezar por una necesidad concreta o acordar una colaboración continuada, con tareas, plazos y condiciones definidos previamente."
-                  : "We can start with one specific task or arrange ongoing support, with the scope, timings and working arrangements agreed beforehand."}
-              </p>
-            </div>
-
-            <div className="bg-card border border-primary/20 p-6 rounded-xl flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
-              <div>
-                <p className="font-bold text-foreground text-base sm:text-lg">
-                  {lang === "it"
-                    ? "Vuoi capire quali attività puoi affidarmi?"
-                    : lang === "fr" ? "Vous souhaitez savoir quelles tâches me confier ?" : lang === "es" ? "¿Quieres saber qué tareas puedes delegarme?" : "Would you like to see which tasks I can take on?"}
-                </p>
-                <p className="text-sm text-muted-foreground">
-                  {lang === "it"
-                    ? "Scopri tutte le aree di supporto e i servizi dedicati."
-                    : lang === "fr" ? "Découvrez les services et les domaines dans lesquels je peux vous accompagner." : lang === "es" ? "Descubre los servicios y las áreas en las que puedo ayudarte." : "Explore all dedicated areas of support and services."}
-                </p>
-              </div>
-              <Button
-                asChild
-                className="shrink-0 uppercase font-bold text-xs tracking-wider px-6 py-5 bg-primary text-primary-foreground hover:scale-105 transition-all"
-              >
-                <a href="#servizi">
-                  {lang === "it" ? "SCOPRI I SERVIZI" : lang === "fr" ? "DÉCOUVRIR LES SERVICES" : lang === "es" ? "DESCUBRIR LOS SERVICIOS" : "EXPLORE SERVICES"}
-                </a>
-              </Button>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -752,12 +686,8 @@ export default function IndexPage() {
         className="container px-4 md:px-6 py-12 md:py-20 scroll-mt-16 animate-in fade-in slide-in-from-bottom-8 duration-1000 fill-mode-both"
       >
         <div className="max-w-4xl mb-12">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-primary mb-4">
-            {lang === "it" ? "Email, clienti, ordini, testi: i miei servizi" : lang === "fr" ? "Courriels, clients, commandes, textes : mes services" : lang === "es" ? "Correos, clientes, pedidos y textos: mis servicios" : "Emails, customer replies, orders and texts: my services"}
-          </h2>
-          <p className="text-base md:text-lg text-foreground/90 leading-relaxed">
-            {lang === "it" ? "Dalla gestione della posta e dell’agenda alle risposte scritte ai clienti, fino a documenti, ordini, testi e traduzioni. Puoi richiedere un incarico specifico o una collaborazione continuativa: attività e tempi vengono precisati nel preventivo." : lang === "fr" ? "De la gestion des courriels en italien aux réponses écrites aux clients, en passant par les documents, les commandes et les traductions. Le devis précise les prestations et les délais de chaque mission." : lang === "es" ? "Desde el correo en italiano y las respuestas a clientes hasta los documentos, los pedidos y la traducción. El presupuesto concreta qué tareas se incluyen y en qué plazos." : "From Italian-language emails and written customer replies to documents, orders and translation. Your quote sets out the work and timings for a one-off assignment or ongoing support."}
-          </p>
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-primary mb-4">{lang === "it" ? "Come posso aiutarti" : lang === "fr" ? "Comment puis-je vous accompagner ?" : lang === "es" ? "Cómo puedo ayudarte" : "How I can help"}</h2>
+          <p className="text-base md:text-lg text-foreground/90 leading-relaxed">{lang === "it" ? "Qui trovi le diverse aree di servizio e alcuni esempi di attività che posso svolgere. Possiamo definire un incarico specifico o una collaborazione continuativa, in base alle tue esigenze." : lang === "fr" ? "Découvrez mes services et des exemples de missions possibles. Nous pouvons envisager une demande ponctuelle ou une collaboration suivie, selon vos besoins." : lang === "es" ? "Descubre mis servicios y algunos ejemplos de tareas que puedo realizar. Podemos acordar un encargo puntual o una colaboración continuada, según tus necesidades." : "Explore the services and examples of work I can take on. We can agree on a one-off assignment or ongoing support, depending on your needs."}</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
