@@ -1,7 +1,7 @@
 const fs=require("node:fs"),p=require("node:path");
 const site="https://www.noemitomassetti.it";
 const urls=[...fs.readFileSync("public/sitemap.xml","utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[1]);
-if(urls.length!==444||new Set(urls).size!==444)throw Error("Bad sitemap count or duplicates: "+urls.length);
+if(urls.length!==452||new Set(urls).size!==452)throw Error("Bad sitemap count or duplicates: "+urls.length);
 let dossiers=0,blogs=0,documents=0;
 for(const url of urls){
  if(!url.startsWith(site))throw Error("Wrong domain: "+url);
@@ -14,4 +14,4 @@ for(const url of urls){
  if(route.includes("/blog/")&&route!=="/blog"&&route!=="/en/blog"&&route!=="/fr/blog"&&route!=="/es/blog"){ blogs++;if(!html.includes(`og:type" content="article"`))throw Error("Blog OG type absent: "+url);}
 }
 if(dossiers!==260||blogs!==60||documents!==88)throw Error("Unexpected dossier/blog/document coverage "+dossiers+"/"+blogs+"/"+documents);
-console.log("PASS: 444/444 sitemap pages have static social/SEO HTML; 260 public dossier pages; 60 articles; 88 document pages.");
+console.log("PASS: 452/452 sitemap pages have static social/SEO HTML; 260 public dossier pages; 60 articles; 88 document pages.");
