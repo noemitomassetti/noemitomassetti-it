@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - 'chatgpt/editorial-accuracy-multilingual-2026-12-03'
+      - 'chatgpt/alternative-human-copy-2026-12-03'
   workflow_dispatch:
 
 permissions:
