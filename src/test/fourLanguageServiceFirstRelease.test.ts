@@ -36,7 +36,8 @@ describe("Release: Italian-market virtual assistance first, complete scope in It
     expect(c.multilingualAdvantage.title).toMatch(/comunicazioni professionali/i);
     expect(c.multilingualAdvantage.title).not.toMatch(/clienti e partner internazionali/i);
     expect(c.servicesSection.categories[3].description).toContain("preparare schede comparative");
-    expect(c.meta.homeDesc).toMatch(/assistenza clienti/i);
+    expect(c.meta.homeDesc).toMatch(/assistente virtuale multilingue/i);
+    expect(c.hero.subtitle).toMatch(/segreteria, back office e comunicazione professionale/i);
   });
   it("aligns the service list and written quote path across all four languages",()=>{
     const ids=l10n.it.servicesSection.categories.map(c=>c.id);
