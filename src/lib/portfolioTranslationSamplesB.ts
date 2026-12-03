@@ -18,7 +18,7 @@ export const TRANSLATION_SAMPLES_B: TranslationDeepCase[] = [
       "es": "FAQ de clientes: inglés a italiano"
     },
     "context": {
-      "it": "Un servizio immaginario SaaS con clienti in Italia vuole chiarire quando viene registrata una richiesta, come funzionano le notifiche e quali dati non inviare.",
+      "it": "Un servizio SaaS descritto nell’esempio con clienti in Italia vuole chiarire quando viene registrata una richiesta, come funzionano le notifiche e quali dati non inviare.",
       "en": "An illustrative SaaS provider adapts support FAQs for existing Italian users, with clear privacy and access instructions.",
       "fr": "Un prestataire SaaS illustratif adapte sa FAQ pour ses clients italiens existants.",
       "es": "Un proveedor SaaS de ejemplo adapta sus preguntas frecuentes para Italia."
@@ -94,7 +94,7 @@ export const TRANSLATION_SAMPLES_B: TranslationDeepCase[] = [
       "es": "Programa e inscripción: francés a italiano"
     },
     "context": {
-      "it": "Un ente formativo francese immaginario comunica a professionisti italiani contenuto, durata, condizioni di partecipazione e limiti degli attestati.",
+      "it": "Un ente formativo francese descritto nell’esempio comunica a professionisti italiani contenuto, durata, condizioni di partecipazione e limiti degli attestati.",
       "en": "An illustrative French training provider needs Italian information on course duration, enrolment and certificates.",
       "fr": "Un organisme illustratif de formation explique en italien les conditions d’un atelier professionnel.",
       "es": "Una entidad de ejemplo francesa explica condiciones de un curso en italiano."
@@ -170,7 +170,7 @@ export const TRANSLATION_SAMPLES_B: TranslationDeepCase[] = [
       "es": "Activación del servicio: español a italiano"
     },
     "context": {
-      "it": "Una società immaginaria spagnola presenta ai suoi clienti italiani già acquisiti i passaggi per accedere a un portale, distinguendo attivazione e conferma delle autorizzazioni.",
+      "it": "Una società spagnola di esempio presenta ai suoi clienti italiani già acquisiti i passaggi per accedere a un portale, distinguendo attivazione e conferma delle autorizzazioni.",
       "en": "An illustrative Spanish provider explains access activation to existing Italian clients, without promising permissions before verification.",
       "fr": "Un prestataire espagnol illustratif explique l’activation à ses clients italiens existants.",
       "es": "Una empresa de ejemplo española explica cómo acceder a su portal a clientes italianos actuales."
