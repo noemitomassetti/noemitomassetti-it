@@ -146,7 +146,6 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
       isPage: true,
       badge: undefined,
     },
-    ...(currentLang === "it" ? [{ href: "/it/tutor-apprendimento", label: "Tutor dell’apprendimento", isPage: true }] : []),
     { href: portfolioPath, label: currentLang === "it" ? "Esempi di Lavoro" : currentLang === "fr" ? "Exemples de Projets" : currentLang === "es" ? "Ejemplos de Trabajo" : "Work Examples", isPage: true },
     { href: resourcesPath, label: currentLang === "it" ? "Risorse" : currentLang === "fr" ? "Ressources" : currentLang === "es" ? "Recursos" : "Resources", isPage: true },
     ...(PUBLICATIONS_VISIBLE ? [{ href: getLocalizedPath("publications", currentLang),
