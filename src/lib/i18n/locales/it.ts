@@ -85,7 +85,7 @@ export const itLocale: TranslationDictionary = {
       {
         id: 'virtual-assistance',
         title: 'Segreteria organizzativa e back office operativo',
-        subtitle: "Email, appuntamenti, risposte ai clienti, ordini e documenti.",
+        subtitle: "Un supporto pratico per le attività organizzative e operative quotidiane.",
         description:
           "Posso aiutarti a gestire corrispondenza, agenda, documenti, inserimento dati, ordini e preventivi operativi sulla base di indicazioni e condizioni approvate. Attività e responsabilità vengono concordate prima dell'avvio. Sono esclusi amministrazione aziendale, contabilità, fatturazione e acquisizione commerciale.",
         iconName: 'Mail',
@@ -101,7 +101,7 @@ export const itLocale: TranslationDictionary = {
       {
         id: 'translation-localization',
         title: 'Traduzioni IT ↔ EN/FR/ES e localizzazione',
-        subtitle: "Traduzioni da e verso l'italiano, localizzazione e revisione linguistica.",
+        subtitle: "Comunicare nella lingua giusta, con attenzione al contesto e al destinatario.",
         description:
           "Traduco dall’italiano verso l’inglese, il francese e lo spagnolo e da queste lingue verso l’italiano. Prima di accettare un incarico valuto ambito, complessità, direzione linguistica ed eventuale revisione aggiuntiva. Per le comunicazioni destinate a un pubblico italiano curo in particolare la naturalezza, il tono e l'adeguatezza al contesto professionale. In base al progetto, traduzione, localizzazione, revisione e corrispondenza vengono definite nel preventivo.",
         iconName: 'Globe',
@@ -117,7 +117,7 @@ export const itLocale: TranslationDictionary = {
       {
         id: 'content-writing',
         title: 'Scrittura e revisione testi',
-        subtitle: "Email professionali, newsletter, presentazioni e testi da correggere.",
+        subtitle: "Contenuti chiari, naturali e coerenti con il messaggio da trasmettere.",
         description:
           "Posso scrivere o revisionare comunicazioni professionali, newsletter, presentazioni di servizi, articoli e materiali informativi. Intervengo su struttura, chiarezza, tono e coerenza linguistica, anche partendo da bozze esistenti o generate con strumenti di intelligenza artificiale.",
         iconName: 'PenTool',
@@ -133,7 +133,7 @@ export const itLocale: TranslationDictionary = {
       {
         id: 'online-research',
         title: 'Ricerche informative a supporto',
-        subtitle: "Confronti di fonti, fornitori e strumenti per progetti già definiti.",
+        subtitle: "Informazioni selezionate e organizzate per supportare le tue attività.",
         description:
           "Posso raccogliere e organizzare informazioni pubbliche, confrontare fonti, strumenti e fornitori e preparare schede comparative o sintesi per esigenze operative e progetti già definiti. Non svolgo ricerca di potenziali clienti, raccolta di contatti commerciali né attività di acquisizione.",
         iconName: 'Search',
@@ -149,7 +149,7 @@ export const itLocale: TranslationDictionary = {
       {
         id: 'digital-support',
         title: 'Supporto digitale',
-        subtitle: "Archivi cloud, documenti condivisi e semplici procedure operative.",
+        subtitle: "Documenti, cartelle e strumenti di lavoro più facili da utilizzare.",
         description:
           "Posso aiutarti a organizzare archivi digitali e documenti condivisi, impostare funzioni di base degli strumenti già adottati e preparare procedure operative semplici. Non offro sviluppo software né assistenza informatica specialistica.",
         iconName: 'Cpu',
@@ -162,7 +162,7 @@ export const itLocale: TranslationDictionary = {
           'Supporto operativo e impostazioni di base',
         ],
       },
-      { id: 'web-landing', title: 'Contenuti per siti web e landing page', subtitle: "Titoli, pagine servizi, FAQ e testi da localizzare per l'Italia.", description: "Per siti esistenti posso revisionare e riorganizzare testi, titoli, FAQ e inviti all'azione, oppure localizzare contenuti per il mercato italiano. Il servizio è editoriale: sviluppo tecnico, hosting e manutenzione del sito non sono inclusi.", iconName: 'Layout', items: ['Revisione dei testi di home e pagine servizi', 'Localizzazione italiana di contenuti web', 'Organizzazione di titoli, FAQ e call to action', 'Controllo terminologico e coerenza', 'Consegna di testi pronti per il CMS', 'Supporto alla revisione di contenuti multilingue'] },
+      { id: 'web-landing', title: 'Contenuti per siti web e landing page', subtitle: "Testi web più chiari, coerenti e adatti al tuo pubblico.", description: "Per siti esistenti posso revisionare e riorganizzare testi, titoli, FAQ e inviti all'azione, oppure localizzare contenuti per il mercato italiano. Il servizio è editoriale: sviluppo tecnico, hosting e manutenzione del sito non sono inclusi.", iconName: 'Layout', items: ['Revisione dei testi di home e pagine servizi', 'Localizzazione italiana di contenuti web', 'Organizzazione di titoli, FAQ e call to action', 'Controllo terminologico e coerenza', 'Consegna di testi pronti per il CMS', 'Supporto alla revisione di contenuti multilingue'] },
     ],
   },
   multilingualAdvantage: {
