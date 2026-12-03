@@ -498,12 +498,12 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
               </span>
               <span>
                 {currentLang === "it"
-                  ? "Segreteria virtuale, email e back office · Da remoto"
+                  ? "Assistente virtuale multilingue · Da remoto"
                   : currentLang === "fr"
-                  ? "Assistance virtuelle en italien · À distance"
+                  ? "Assistante virtuelle multilingue · À distance"
                   : currentLang === "es"
-                  ? "Asistencia virtual en italiano · A distancia"
-                  : "Italian-speaking virtual assistance · Remote support"}
+                  ? "Asistente virtual multilingüe · A distancia"
+                  : "Multilingual virtual assistant · Italian-speaking support"}
               </span>
             </div>
             <p className="text-xs text-muted-foreground/80">{vatLabel}</p>
