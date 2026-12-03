@@ -72,10 +72,10 @@ export const TRANSLATION_SAMPLES_B: TranslationDeepCase[] = [
       "es": "Se verifican estados y advertencias de datos sensibles."
     },
     "output": {
-      "it": "Tre FAQ complete pronte per essere adattate alle etichette reali della piattaforma.",
-      "en": "Three full FAQs ready for final product-UI matching.",
-      "fr": "Trois FAQ à valider avec l’interface réelle.",
-      "es": "Tres preguntas completas para ajustar al producto."
+      "it": "Cinque FAQ complete, da adattare alle etichette reali della piattaforma.",
+      "en": "Five complete FAQs, to be checked against the actual product interface.",
+      "fr": "Cinq FAQ complètes, à valider par rapport à l’interface réelle.",
+      "es": "Cinco preguntas frecuentes completas, que deben adaptarse a la interfaz real."
     }
   },
   {
