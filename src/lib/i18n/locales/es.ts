@@ -104,7 +104,7 @@ export const esLocale: TranslationDictionary = {
         title: 'Traducción IT ↔ EN/FR/ES y localización',
         subtitle: "El idioma y el tono adecuados para cada destinatario.",
         description:
-          "Ofrezco traducción entre el italiano y el inglés, francés o español, en ambos sentidos, tras valorar el tema, la dirección lingüística y si se necesita una revisión adicional. Para quienes se dirigen al mercado italiano, cuido especialmente la naturalidad, el tono y el contexto de la comunicación. Traducción, localización, revisión y correspondencia se detallan en el presupuesto.",
+          "Puedo ofrecer traducción entre el italiano y el inglés, francés o español, en ambos sentidos, tras valorar el tema, la dirección lingüística y si se necesita una revisión adicional. Para quienes se dirigen al mercado italiano, cuido especialmente la naturalidad, el tono y el contexto de la comunicación. Traducción, localización, revisión y correspondencia se detallan en el presupuesto.",
         iconName: 'Globe',
         items: [
           'Localización al italiano de sitios web y páginas de destino',
