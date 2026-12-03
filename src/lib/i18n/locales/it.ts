@@ -4,17 +4,17 @@ export const itLocale: TranslationDictionary = {
   lang: 'it',
   meta: {
     siteName: 'Noemi Tomassetti',
-    homeTitle: "Noemi Tomassetti | Assistente virtuale multilingue, traduzioni e back office",
-    homeDesc: "Segreteria virtuale, back office, assistenza clienti, contenuti e traduzioni IT ↔ EN/FR/ES. Servizi da remoto per professionisti, consulenti e piccole attività.",
-    servicesTitle: 'Servizi Professionali | Noemi Tomassetti',
-    servicesDesc: 'Segreteria, back office, assistenza scritta ai clienti, traduzioni professionali IT ↔ EN/FR/ES e localizzazione per il mercato italiano.',
+    homeTitle: "Assistente virtuale: email, agenda e back office | Noemi Tomassetti",
+    homeDesc: "Assistente virtuale da remoto: gestione di email e appuntamenti, risposte scritte ai clienti, ordini, documenti e back office. Anche revisione testi e traduzioni IT ↔ EN/FR/ES.",
+    servicesTitle: "Servizi di segreteria, back office e traduzioni | Noemi Tomassetti",
+    servicesDesc: "Supporto con posta elettronica, agenda, richieste dei clienti, ordini, listini, documenti e archivi. Scrittura, revisione e traduzioni IT ↔ EN/FR/ES.",
     noetomTitle: 'NoeTom | Progetto operativo interno',
     noetomDesc: 'NoeTom è il mio sistema operativo interno in sviluppo, pensato per organizzare incarichi, scadenze e attività.',
     aboutTitle: 'Chi sono | Noemi Tomassetti',
-    aboutDesc: 'Esperienza lavorativa complessiva dal 2000, maturata in ruoli diversi anche nell’assistenza clienti e nel supporto operativo. Laurea in Mediazione Linguistica (110 e lode).',
+    aboutDesc: "Assistente virtuale per email, agenda, comunicazioni scritte con i clienti e back office; formazione linguistica e esperienza lavorativa complessiva maturata in ruoli diversi.",
     resourcesTitle: 'Risorse e Articoli | Noemi Tomassetti',
     resourcesDesc: 'Approfondimenti e guide pratiche su delega, organizzazione del lavoro, comunicazione multilingue e strumenti digitali per professionisti.',
-    contactTitle: 'Contatti e Preventivi | Noemi Tomassetti',
+    contactTitle: "Contatti: segreteria, back office e testi | Noemi Tomassetti",
     contactDesc: 'Raccontami per iscritto le tue esigenze e richiedi un preventivo personalizzato, senza chiamata obbligatoria.',
     privacyTitle: 'Privacy Policy | Noemi Tomassetti',
     privacyDesc: 'Informativa sul trattamento dei dati personali ai sensi del Regolamento UE 2016/679 (GDPR).',
@@ -33,13 +33,13 @@ export const itLocale: TranslationDictionary = {
     language: 'Lingua',
   },
   hero: {
-    badge: 'ASSISTENTE VIRTUALE',
+    badge: "ASSISTENTE VIRTUALE · SEGRETERIA E BACK OFFICE",
     titleLine1: 'Supporto operativo, organizzativo e multilingue',
     titleHighlight: 'per la tua attività',
-    subtitle: "Segreteria virtuale, back office, assistenza clienti, comunicazioni, contenuti professionali e traduzioni IT ↔ EN/FR/ES.",
-    headline: "Il supporto professionale per organizzare il lavoro e comunicare meglio",
-    desc1: "Aiuto professionisti, consulenti e piccole attività a gestire le attività operative quotidiane, con un supporto flessibile e concordato in base alle esigenze.",
-    desc2: "Unisco l'esperienza organizzativa alla formazione linguistica per curare anche traduzioni, testi e comunicazioni professionali in italiano, inglese, francese e spagnolo.",
+    subtitle: "Segreteria a distanza e back office per professionisti e piccole attività: posta elettronica, appuntamenti, comunicazioni scritte, ordini e documenti.",
+    headline: "Ti aiuto a gestire email, agenda, documenti e richieste dei clienti.",
+    desc1: "Posso organizzare le email e gli appuntamenti, preparare risposte per i clienti già acquisiti, aggiornare dati, ordini e listini e tenere in ordine documenti e archivi digitali.",
+    desc2: "Scrivo e revisiono anche comunicazioni, newsletter e testi per siti web; offro traduzioni da e verso l'italiano in inglese, francese e spagnolo, dopo aver valutato il testo. Ogni incarico viene definito per iscritto.",
     ctaButton: 'RICHIEDI UN PREVENTIVO',
     callReassurance: 'Richiesta senza impegno',
     description:
@@ -55,9 +55,8 @@ export const itLocale: TranslationDictionary = {
   },
   trust: {
     tagline: 'CHIAREZZA OPERATIVA',
-    headline: "Un aiuto concreto per le attività che richiedono tempo e attenzione",
-    paragraph:
-      "Quando gestisci un'attività, non puoi dedicarti soltanto al tuo lavoro principale. Ci sono email a cui rispondere, appuntamenti da organizzare, richieste da seguire, documenti da preparare e comunicazioni da curare. Posso affiancarti in una parte di questo lavoro, con compiti, tempi e modalità concordati in anticipo.",
+    headline: "Email, appuntamenti, ordini e messaggi ai clienti: ecco dove posso intervenire.",
+    paragraph: "Posso seguire la corrispondenza e le richieste scritte dei clienti esistenti, aggiornare registri e documenti, coordinare appuntamenti e preparare testi professionali. Lavoro sulle attività che concordiamo, con approvazioni per prezzi, condizioni e decisioni che restano di tua competenza.",
     pillars: [
       {
         title: 'Metodo e affidabilità',
@@ -79,8 +78,8 @@ export const itLocale: TranslationDictionary = {
   },
   servicesSection: {
     tag: 'COSA FACCIO',
-    title: "Come posso aiutarti",
-    subtitle: "Offro servizi di assistenza virtuale, supporto operativo e linguistico. Ogni incarico viene definito in base alle attività richieste, ai materiali disponibili e alle modalità concordate. Il preventivo indica con precisione ciò che è incluso.",
+    title: "Quali attività puoi affidarmi",
+    subtitle: "Posso occuparmi di email, agenda, risposte scritte ai clienti, aggiornamento dati e ordini, organizzazione documenti e supporto operativo. Offro inoltre scrittura, revisione e traduzioni IT ↔ EN/FR/ES. Il preventivo indica le attività effettivamente concordate.",
     viewAllCta: 'Approfondisci tutti i servizi',
     categories: [
       {
@@ -356,7 +355,7 @@ export const itLocale: TranslationDictionary = {
   aboutSection: {
     tag: 'CHI SONO',
     title: 'Piacere, sono Noemi Tomassetti.',
-    lead: 'Assistente Virtuale, traduttrice e supporto operativo per professionisti e aziende.',
+    lead: "Mi occupo di segreteria a distanza, email, agenda, back office e comunicazioni scritte con i clienti. Scrivo, revisiono e traduco anche testi professionali.",
     bioParagraphs: [
       "Sono un'assistente virtuale multilingue con una formazione specialistica nelle lingue e oltre vent'anni di esperienza lavorativa complessiva, maturata in contesti professionali diversi.",
       "Nel corso della mia carriera mi sono occupata, tra le altre cose, di assistenza clienti, back office, gestione degli ordini, organizzazione e supporto operativo.",
@@ -374,7 +373,7 @@ export const itLocale: TranslationDictionary = {
   },
   aboutPage: {
     title: "Esperienza, formazione e metodo",
-    subtitle: "Un percorso professionale e linguistico al servizio di attività concrete.",
+    subtitle: "Esperienza nell'assistenza clienti e nel lavoro operativo, con una formazione linguistica utile per email, documenti e testi professionali.",
     storyTitle: "Un'esperienza costruita in contesti professionali diversi",
     storyParagraphs: [
       "Ho maturato oltre vent'anni di esperienza lavorativa complessiva in contesti diversi, svolgendo anche attività di assistenza clienti, organizzazione, gestione ordini e back office.",
@@ -424,8 +423,8 @@ export const itLocale: TranslationDictionary = {
   },
   contactSection: {
     tag: 'CONTATTI',
-    title: "Raccontami di cosa hai bisogno",
-    subtitle: "Hai un'attività da delegare, un testo da tradurre o una comunicazione da preparare? Descrivimi la richiesta: ti risponderò per iscritto, senza telefonata obbligatoria.",
+    title: "Quale attività vuoi affidarmi?",
+    subtitle: "Hai bisogno di aiuto con email, agenda, comunicazioni ai clienti, ordini, documenti, traduzioni o revisione di un testo? Descrivimi la richiesta: valuterò il lavoro e ti risponderò per iscritto, senza chiamata obbligatoria.",
     form: {
       name: 'Nome *',
       surname: 'Cognome *',
