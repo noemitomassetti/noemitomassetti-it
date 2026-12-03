@@ -176,42 +176,6 @@ export default function ServicesPage() {
       {/* ── DETAILED SERVICES BREAKDOWN ── */}
       <section className="py-16 md:py-24 border-b border-border/40">
         <div className="container max-w-6xl px-4 sm:px-6">
-          {/* Core service: clearly describe practical virtual assistance first. */}
-          <div className="mb-12 p-6 rounded-2xl bg-gradient-to-r from-primary/10 via-primary/5 to-transparent border border-primary/20 flex flex-col md:flex-row items-center justify-between gap-6">
-            <div className="space-y-1">
-              <div className="inline-flex items-center gap-1.5 text-xs font-bold text-primary uppercase tracking-wider">
-                <Mail className="w-3.5 h-3.5" />
-                <span>
-                  {lang === "it"
-                    ? "SEGRETERIA E BACK OFFICE DA REMOTO"
-                    : lang === "fr" ? "SECRÉTARIAT ET BACK-OFFICE EN ITALIEN"
-                    : lang === "es" ? "SECRETARÍA Y BACK OFFICE EN ITALIANO"
-                    : "ITALIAN-SPEAKING VIRTUAL ASSISTANCE"}
-                </span>
-              </div>
-              <h3 className="text-lg sm:text-xl font-bold text-foreground">
-                {lang === "it"
-                  ? "Ti serve aiuto con email, agenda, ordini o risposte ai clienti?"
-                  : lang === "fr" ? "Besoin d'aide pour les courriels en italien, l'agenda ou les réponses aux clients ?"
-                  : lang === "es" ? "¿Necesitas ayuda con correos en italiano, citas o respuestas a clientes?"
-                  : "Need help with Italian-language emails, appointments or customer replies?"}
-              </h3>
-              <p className="text-xs sm:text-sm text-muted-foreground max-w-2xl">
-                {lang === "it"
-                  ? "Posso seguire una o più attività concordate: smistamento email, appuntamenti, comunicazioni scritte con i clienti esistenti, aggiornamento dati e documenti. Prezzi e decisioni restano sotto il tuo controllo."
-                  : lang === "fr" ? "Je peux organiser vos courriels, coordonner des rendez-vous, préparer les réponses aux clients existants et mettre à jour des documents. Les tarifs et décisions restent soumis à votre validation."
-                  : lang === "es" ? "Puedo organizar correos, coordinar citas, redactar respuestas para clientes actuales y actualizar documentos. Los precios y las decisiones siguen sujetos a tu aprobación."
-                  : "I can organise emails, coordinate appointments, draft replies for existing customers and update documents. Prices and business decisions remain subject to your approval."}
-              </p>
-            </div>
-            <Button asChild className="rounded-full shrink-0 font-semibold text-xs uppercase tracking-wider">
-              <a href="#virtual-assistance">
-                <span>{lang === "it" ? "Vedi le attività di segreteria" : lang === "fr" ? "Voir les tâches de secrétariat" : lang === "es" ? "Ver las tareas de secretaría" : "See virtual assistance tasks"}</span>
-                <ArrowRight className="w-4 h-4 ml-2" />
-              </a>
-            </Button>
-          </div>
-
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {s.categories.map((cat) => {
               const IconComponent = getServiceIcon(cat.id);
