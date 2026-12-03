@@ -36,7 +36,7 @@ export const esLocale: TranslationDictionary = {
     badge: "ASISTENTE VIRTUAL EN ITALIANO",
     titleLine1: 'Asistencia virtual en italiano y back office',
     titleHighlight: 'para trabajar con Italia',
-    subtitle: "Secretaría a distancia para profesionales que trabajan con Italia: correos, citas, documentos, seguimiento de pedidos y atención escrita al cliente.",
+    subtitle: "Secretaría a distancia para profesionales que trabajan con Italia: correos, citas, documentos, seguimiento de pedidos y atención al cliente por escrito.",
     headline: "Te ayudo con el correo, la agenda y los mensajes a clientes en italiano.",
     desc1: "Puedo organizar tu correo en italiano, coordinar citas, preparar respuestas para clientes actuales y mantener actualizados los registros, la información de pedidos y los documentos.",
     desc2: "También redacto, reviso y traduzco textos profesionales, especialmente los destinados al mercado italiano. Acordamos por escrito las tareas, los plazos y las condiciones de cada encargo.",
