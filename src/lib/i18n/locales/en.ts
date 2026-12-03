@@ -376,7 +376,7 @@ export const enLocale: TranslationDictionary = {
     storyParagraphs: [
       "I have over twenty years of professional experience across different workplaces and roles, including customer care, order handling, back-office work and organisation.",
       "That experience has taught me the value of clear instructions, accurate correspondence and well-defined responsibilities. I begin each collaboration by understanding the work and assessing what I can realistically undertake.",
-      "I hold a degree in Language Mediation from the Università degli Studi di Macerata (110/110 e lode, the highest Italian honours) and a postgraduate qualification in Specialised Translation from the Scuola Superiore per Mediatori Linguistici di Ancona (1,500 hours, 60 CFU/ECTS credits). I assess specialist texts individually and do not offer sworn or certified translations.",
+      "I hold a degree in Language Mediation from the Università degli Studi di Macerata (110/110 e lode, the highest Italian honours) and completed the Italian postgraduate programme « Master in Traduzione Specialistica », focused on English, at the Scuola Superiore per Mediatori Linguistici di Ancona (1,500 hours, 60 CFU/ECTS credits). I assess specialist texts individually and do not offer sworn or certified translations.",
       "Today I work remotely with professionals and small businesses, providing agreed language and operational support, particularly for communication with Italian audiences.",
     ],
     timeline: [
