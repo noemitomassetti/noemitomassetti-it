@@ -4,17 +4,17 @@ export const enLocale: TranslationDictionary = {
   lang: 'en',
   meta: {
     siteName: 'Noemi Tomassetti',
-    homeTitle: "Italian Virtual Assistant & Back-Office Support | Noemi Tomassetti",
-    homeDesc: "Italian-speaking virtual assistance, secretarial and back-office support, written customer care and business communication for professionals working with Italy. Translation IT ↔ EN/FR/ES.",
-    servicesTitle: 'Italian Virtual Assistance & Business Communication | Noemi Tomassetti',
-    servicesDesc: 'Italian-speaking virtual assistance, email and calendar coordination, order support, back office and written customer care for business in Italy, alongside translation and localisation.',
+    homeTitle: "Italian-speaking Virtual Assistant: Emails & Back Office | Noemi Tomassetti",
+    homeDesc: "Italian-speaking virtual assistance for work with Italy: email and appointment coordination, written replies for existing customers, orders, documents and back-office tasks. Translation and editing also available.",
+    servicesTitle: "Italian-speaking VA: Email, Customer Care & Back Office | Noemi Tomassetti",
+    servicesDesc: "Practical help with Italian-language emails, appointments, existing-customer enquiries, orders, documents and back office. Translation, Italian localisation and editing available.",
     noetomTitle: 'NoeTom | Internal operations project',
     noetomDesc: 'NoeTom is Noemi Tomassetti’s internal operations project, currently in private development and testing.',
     aboutTitle: 'About Noemi Tomassetti | Background & Philosophy',
-    aboutDesc: 'A professional career spanning different roles since 2000, including customer service and operational support, alongside specialist language training.',
+    aboutDesc: "Italian-speaking virtual assistant for emails, appointments, written customer care and back-office tasks, drawing on a varied professional background and language training.",
     resourcesTitle: 'Resources & Insights | Noemi Tomassetti',
     resourcesDesc: 'Actionable perspectives on delegation, multilingual communication, operational clarity, and AI-assisted workflows for solopreneurs.',
-    contactTitle: 'Contact & Quotes | Noemi Tomassetti',
+    contactTitle: "Request Italian-speaking Virtual Assistance | Noemi Tomassetti",
     contactDesc: 'Request a quote for virtual assistance, operational back office, customer care, digital content, translation and localisation.',
     privacyTitle: 'Privacy Policy | Noemi Tomassetti',
     privacyDesc: 'Transparent privacy and personal data protection policy in accordance with EU Regulation 2016/679 (GDPR).',
@@ -33,13 +33,13 @@ export const enLocale: TranslationDictionary = {
     language: 'Language',
   },
   hero: {
-    badge: 'MULTILINGUAL VIRTUAL ASSISTANT',
+    badge: "ITALIAN-SPEAKING VIRTUAL ASSISTANT",
     titleLine1: 'Italian-speaking virtual assistance and back-office support',
     titleHighlight: 'for your work with Italy',
-    subtitle: "Italian-speaking virtual assistance, email and calendar support, back office, written customer care, professional communication and translation for work with Italy.",
-    headline: "Your Italian-speaking virtual assistant for day-to-day operations",
-    desc1: "I help professionals and small businesses manage everyday tasks involving Italy: Italian-language emails, appointments, documents and enquiries from existing customers.",
-    desc2: "Alongside practical virtual assistance, I prepare and revise professional texts and translate between Italian and English, French or Spanish, in both directions. We agree the scope before work begins.",
+    subtitle: "Virtual secretarial and back-office support for professionals working with Italy: Italian-language emails, calendar coordination, documents, orders and written customer care.",
+    headline: "Your Italian-speaking assistant for emails, appointments and customer replies.",
+    desc1: "I can organise your Italian-language inbox, coordinate appointments, draft replies for existing customers and update operational records, order information and documents.",
+    desc2: "I also write, edit and translate professional content, with a particular focus on natural Italian for websites and customer communications. We agree the tasks and deliverables in writing before work begins.",
     ctaButton: 'REQUEST A QUOTE',
     callReassurance: 'No-obligation enquiry',
     description:
@@ -55,9 +55,8 @@ export const enLocale: TranslationDictionary = {
   },
   trust: {
     tagline: 'OPERATIONAL CLARITY',
-    headline: "Practical support for the work that demands your attention",
-    paragraph:
-      "Running a business involves more than your core work: emails, appointments, customer enquiries, documents and written communications all need attention. I can take on clearly defined parts of that workload, with responsibilities, timings and working arrangements agreed in advance.",
+    headline: "Italian-language emails, customer messages and back-office tasks, clearly handled.",
+    paragraph: "I can organise correspondence and appointments, prepare written responses to existing customers, maintain agreed records and order updates, and edit professional content for Italian audiences. You retain control of prices, commitments and decisions; I work within the scope we agree.",
     pillars: [
       {
         title: 'Organised and dependable',
@@ -79,9 +78,8 @@ export const enLocale: TranslationDictionary = {
   },
   servicesSection: {
     tag: 'WHAT I DO',
-    title: "How I can help",
-    subtitle:
-      "My core service is practical virtual assistance, including Italian-speaking secretarial, back-office and written customer support for work with Italy. Translation, localisation and content revision are also available. Each written quote specifies the agreed tasks and deliverables.",
+    title: "What I can handle for your work with Italy",
+    subtitle: "I offer Italian-speaking support for emails, calendars, written customer replies, order information, documents and everyday back-office work. Translation, Italian localisation and content editing are separate services. Your written quote sets out the agreed tasks and deliverables.",
     viewAllCta: 'View Full Service Details',
     categories: [
       {
@@ -353,7 +351,7 @@ export const enLocale: TranslationDictionary = {
   aboutSection: {
     tag: 'BEHIND THE WORK',
     title: 'Hello, I am Noemi Tomassetti.',
-    lead: 'Virtual Assistant, translator, and operational support partner for professionals and small businesses.',
+    lead: "Italian-speaking virtual assistance for emails, appointments, written customer communication and back-office work, alongside editing and translation services.",
     bioParagraphs: [
       "I am a multilingual virtual assistant with specialist language training and over twenty years of professional experience across different roles and sectors.",
       "My work experience includes customer service, back-office operations, order handling, organisation and practical operational support.",
@@ -371,7 +369,7 @@ export const enLocale: TranslationDictionary = {
   },
   aboutPage: {
     title: "Experience, language training and working approach",
-    subtitle: "A varied professional background and specialist language training, applied to practical work.",
+    subtitle: "Practical experience in customer service and operational roles, supported by language training for work and communication with Italy.",
     storyTitle: "A professional background built across different roles",
     storyParagraphs: [
       "I have over twenty years of professional experience across different workplaces and roles, including customer care, order handling, back-office work and organisation.",
@@ -421,8 +419,8 @@ export const enLocale: TranslationDictionary = {
   },
   contactSection: {
     tag: 'GET IN TOUCH',
-    title: "Tell me what you need",
-    subtitle: "Need help with an operational task, translation or professional correspondence? Describe your project in writing; a phone call is not required.",
+    title: "What do you need help with in Italy?",
+    subtitle: "Need someone to organise Italian-language emails, appointments or documents, prepare written replies to existing customers, or edit and translate a text? Describe the task and I will respond in writing with the next steps.",
     form: {
       name: 'First Name *',
       surname: 'Last Name *',
