@@ -1,0 +1,54 @@
+name: NoeTom multilingual editorial quality gate
+
+on:
+  push:
+    branches:
+      - 'chatgpt/editorial-accuracy-multilingual-2026-12-03'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci --no-audit --no-fund
+      - name: Production build
+        run: npm run build
+      - name: TypeScript validation
+        run: npx tsc --noEmit
+      - name: Static release checks
+        run: npm run test:release
+
+  portfolio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci --no-audit --no-fund
+      - name: Full portfolio and blog integrity
+        run: npx vitest run src/test/editorialPortfolioIntegrity.test.ts
+
+  existing-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci --no-audit --no-fund
+      - name: Existing unit and localisation tests
+        run: npm run test
