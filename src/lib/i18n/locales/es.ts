@@ -85,7 +85,7 @@ export const esLocale: TranslationDictionary = {
       {
         id: 'virtual-assistance',
         title: 'Secretaría a distancia y apoyo operativo de back office',
-        subtitle: "Correos en italiano, agenda, respuestas a clientes y seguimiento de pedidos.",
+        subtitle: "Apoyo práctico para las tareas diarias de secretaría y back office.",
         description:
           "Puedo organizar el correo, la agenda y los documentos, actualizar datos, hacer el seguimiento operativo de pedidos y preparar borradores de presupuestos con información previamente aprobada. Antes de empezar acordamos las tareas y las decisiones que requieren tu autorización. No realizo telemarketing ni prospección comercial, ni me encargo de la contabilidad, la facturación o los trámites fiscales.",
         iconName: 'Mail',
@@ -101,7 +101,7 @@ export const esLocale: TranslationDictionary = {
       {
         id: 'translation-localization',
         title: 'Traducción IT ↔ EN/FR/ES y localización',
-        subtitle: "Localización al italiano y traducciones entre el italiano y EN/FR/ES.",
+        subtitle: "El idioma y el tono adecuados para cada destinatario.",
         description:
           "Puedo ofrecer traducción entre el italiano y el inglés, francés o español, en ambos sentidos, tras valorar el tema, la dirección lingüística y si se necesita una revisión adicional. Para quienes se dirigen al mercado italiano, cuido especialmente la naturalidad, el tono y el contexto de la comunicación. Traducción, localización, revisión y correspondencia se detallan en el presupuesto.",
         iconName: 'Globe',
@@ -117,7 +117,7 @@ export const esLocale: TranslationDictionary = {
       {
         id: 'content-writing',
         title: 'Redacción y revisión de contenidos profesionales',
-        subtitle: "Correos, boletines, presentaciones y textos profesionales para revisar.",
+        subtitle: "Textos claros, naturales y fieles a tu mensaje.",
         description:
           "Puedo redactar o revisar comunicaciones profesionales, boletines, presentaciones de servicios, artículos y materiales informativos. Trabajo la estructura, la claridad, el tono y la coherencia, también a partir de borradores existentes o generados con IA.",
         iconName: 'PenTool',
@@ -133,7 +133,7 @@ export const esLocale: TranslationDictionary = {
       {
         id: 'online-research',
         title: 'Búsqueda documental y comparación de información',
-        subtitle: "Comparativas de fuentes, proveedores y herramientas para proyectos definidos.",
+        subtitle: "Información seleccionada y organizada para tus proyectos.",
         description:
           "Puedo recopilar información pública, comparar fuentes, herramientas y proveedores y preparar resúmenes para tareas operativas y proyectos ya definidos. No busco clientes potenciales, no elaboro listas de contactos comerciales ni realizo actividades de captación.",
         iconName: 'Search',
@@ -149,7 +149,7 @@ export const esLocale: TranslationDictionary = {
       {
         id: 'digital-support',
         title: 'Organización y herramientas digitales',
-        subtitle: "Carpetas compartidas, archivo digital e instrucciones operativas sencillas.",
+        subtitle: "Documentos y herramientas de trabajo más fáciles de utilizar.",
         description:
           "Puedo organizar carpetas y archivos digitales, ayudar a configurar funciones básicas de herramientas ya utilizadas y preparar procedimientos sencillos. No ofrezco desarrollo de software ni asistencia informática especializada.",
         iconName: 'Cpu',
@@ -162,7 +162,7 @@ export const esLocale: TranslationDictionary = {
           'Soporte operativo y configuraciones básicas',
         ],
       },
-      { id: 'web-landing', title: 'Contenidos para webs y páginas de destino', subtitle: "Páginas de servicios, preguntas frecuentes y localización para Italia.", description: "Para sitios web existentes, puedo revisar y estructurar textos, títulos, preguntas frecuentes y llamadas a la acción, o localizar contenidos para el mercado italiano. Es un servicio editorial: no incluye desarrollo técnico, alojamiento ni mantenimiento del sitio.", iconName: 'Layout', items: ['Revisión de textos de páginas principales', 'Localización de contenido web para el mercado italiano', 'Títulos, preguntas frecuentes y llamadas a la acción', 'Coherencia terminológica', 'Entrega de textos listos para CMS', 'Revisión de contenidos multilingües'] },
+      { id: 'web-landing', title: 'Contenidos para webs y páginas de destino', subtitle: "Textos web más claros y adaptados a tus destinatarios.", description: "Para sitios web existentes, puedo revisar y estructurar textos, títulos, preguntas frecuentes y llamadas a la acción, o localizar contenidos para el mercado italiano. Es un servicio editorial: no incluye desarrollo técnico, alojamiento ni mantenimiento del sitio.", iconName: 'Layout', items: ['Revisión de textos de páginas principales', 'Localización de contenido web para el mercado italiano', 'Títulos, preguntas frecuentes y llamadas a la acción', 'Coherencia terminológica', 'Entrega de textos listos para CMS', 'Revisión de contenidos multilingües'] },
     ],
   },
   multilingualAdvantage: {
