@@ -9,13 +9,13 @@ const LANGUAGES = ["it", "en", "fr", "es"] as const;
 const read = (file: string) => readFileSync(file, "utf8");
 
 describe("NoeTom portfolio editorial completeness and source-of-truth checks", () => {
-  it("maintains 18 reviewed summary cases, 26 complete dossiers and 22 source documents", () => {
+  it("maintains 18 reviewed summary cases, 65 complete dossiers and 22 source documents", () => {
     expect(PORTFOLIO_CASES).toHaveLength(18);
-    expect(TRANSLATION_DEEP_CASES).toHaveLength(11);
-    expect(OPERATIONAL_DEEP_CASES).toHaveLength(15);
+    expect(TRANSLATION_DEEP_CASES).toHaveLength(23);
+    expect(OPERATIONAL_DEEP_CASES).toHaveLength(42);
     expect(PORTFOLIO_DOCUMENTS).toHaveLength(22);
     expect(new Set(PORTFOLIO_CASES.map(x => x.id)).size).toBe(18);
-    expect(new Set([...TRANSLATION_DEEP_CASES, ...OPERATIONAL_DEEP_CASES].map(x => x.id)).size).toBe(26);
+    expect(new Set([...TRANSLATION_DEEP_CASES, ...OPERATIONAL_DEEP_CASES].map(x => x.id)).size).toBe(65);
     expect(new Set(PORTFOLIO_DOCUMENTS.map(x => x.num)).size).toBe(22);
   });
   it("offers an actual written result for each deep dossier and the relevant language context", () => {
