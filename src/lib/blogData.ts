@@ -1049,7 +1049,7 @@ export const itPosts = [
       <h2>Esempio operativo: una richiesta da un cliente italiano</h2>
       <p>Immaginiamo che un cliente già acquisito chieda una proposta per un servizio aggiuntivo. Nelle email precedenti compare un prezzo, ma nel listino aggiornato è indicata una diversa tariffa. L'assistente non sceglie autonomamente quale applicare: registra l'incongruenza, collega le due fonti e prepara una richiesta di chiarimento.</p>
       <p><strong>Nota interna dimostrativa:</strong> «RIF-042 · richiesta ricevuta il 9/11 · descrizione verificata · tariffa da confermare fra listino v3 e precedente comunicazione · bozza non inviata · referente avvisato».</p>
-      <p>È un caso interamente fittizio, pensato per mostrare il contenuto di un possibile registro operativo. Non è un progetto svolto per un cliente reale.</p>
+      <p>È un caso dimostrativo, preparato per mostrare la struttura di un possibile registro operativo. Non deriva da un incarico commissionato da un cliente.</p>
       <h2>Quando la comunicazione è in più lingue</h2>
       <p>Se la richiesta proviene da un'azienda estera che lavora con l'Italia, oltre al controllo dei dati serve attenzione alla terminologia. Lo stesso servizio deve avere una descrizione coerente nel listino, nella proposta e nel messaggio al cliente. Tradurre letteralmente espressioni commerciali può produrre ambiguità: occorre usare il lessico adatto al settore e al destinatario italiano.</p>
       <h2>Che cosa rientra nel supporto operativo</h2>
