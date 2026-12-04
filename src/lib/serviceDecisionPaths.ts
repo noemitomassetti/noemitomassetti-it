@@ -1,8 +1,8 @@
 import type { Language } from "./i18n/types";
 
 /**
- * Grounded service-to-evidence guidance. Examples are explicitly fictional and
- * are never presented as commissioned projects or guaranteed deliverables.
+ * Service-to-evidence guidance. Each link opens a substantial original
+ * demonstration, never a commissioned client project or a guaranteed deliverable.
  * The same six categories are used by the approved four-language service catalogue.
  */
 export interface ServiceDecisionPath {
@@ -25,7 +25,7 @@ export const SERVICE_DECISION_PATHS: Record<string, ServiceDecisionPath> = {
       fr: "Livrable possible : suivi des demandes, priorités et brouillons de réponse à valider.",
       es: "Posible resultado: registro de solicitudes, prioridades y respuestas en borrador para aprobar.",
     },
-    dossierId: "inbox-calendar-triage",
+    dossierId: "inbox-handover-cover-full",
   },
   "translation-localization": {
     need: {
@@ -40,7 +40,7 @@ export const SERVICE_DECISION_PATHS: Record<string, ServiceDecisionPath> = {
       fr: "Livrable possible : traduction et glossaire du projet, avec révision linguistique convenue.",
       es: "Posible resultado: traducción y glosario del proyecto con revisión lingüística acordada.",
     },
-    dossierId: "it-en-audio-handover-instructions",
+    dossierId: "en-it-complete-italian-onboarding-communications",
   },
   "content-writing": {
     need: {
@@ -55,7 +55,7 @@ export const SERVICE_DECISION_PATHS: Record<string, ServiceDecisionPath> = {
       fr: "Livrable possible : textes révisés et versions prêtes à valider.",
       es: "Posible resultado: textos revisados y versiones listas para aprobar.",
     },
-    dossierId: "existing-client-notice-editing",
+    dossierId: "blog-editorial-feature-four-languages",
   },
   "online-research": {
     need: {
@@ -70,7 +70,7 @@ export const SERVICE_DECISION_PATHS: Record<string, ServiceDecisionPath> = {
       fr: "Livrable possible : tableau comparatif avec sources, critères et limites explicites.",
       es: "Posible resultado: tabla comparativa con fuentes, criterios y limitaciones expresas.",
     },
-    dossierId: "research-existing-italian-customers",
+    dossierId: "practical-research-options-decision-pack",
   },
   "digital-support": {
     need: {
@@ -85,7 +85,7 @@ export const SERVICE_DECISION_PATHS: Record<string, ServiceDecisionPath> = {
       fr: "Livrable possible : arborescence de dossiers et consignes de classement validées.",
       es: "Posible resultado: estructura de carpetas e instrucciones de archivo acordadas.",
     },
-    dossierId: "shared-drive-version-control",
+    dossierId: "shared-drive-handover-client-documents",
   },
   "web-landing": {
     need: {
@@ -100,6 +100,6 @@ export const SERVICE_DECISION_PATHS: Record<string, ServiceDecisionPath> = {
       fr: "Livrable possible : proposition de textes et de structure éditoriale prête pour le CMS.",
       es: "Posible resultado: propuesta de textos y estructura editorial lista para el CMS.",
     },
-    dossierId: "web-copy-before-after",
+    dossierId: "italy-website-service-copy-full-localisations",
   },
 };
