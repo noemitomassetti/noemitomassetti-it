@@ -1,6 +1,8 @@
 import type { LocalizedBlogCopy } from './blogLocalizationTypes';
+import { novemberFollowUpTranslations } from './blog20261123Summary';
 /** English editorial adaptations of the Italian blog articles; article IDs are stable. */
 export const enBlogContent: Record<number, LocalizedBlogCopy> =   {
+  "17": novemberFollowUpTranslations.en,
   "1": {
     "slug": "organise-your-calendar-five-steps",
     "title": "Organise your calendar in five practical steps",
