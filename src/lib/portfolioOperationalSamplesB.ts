@@ -18,10 +18,10 @@ export const OPERATIONAL_SAMPLES_B: OperationalDeepCase[] = [
       "es": "Investigación documental y comparación"
     },
     "scenario": {
-      "it": "Una piccola azienda europea descritta per questo esempio con clienti italiani già acquisiti deve valutare strumenti per organizzare le richieste di assistenza; non cerca lead o contatti di vendita.",
-      "en": "An illustrative EU microbusiness serving existing Italian customers needs a support-workflow comparison, not sales leads.",
-      "fr": "Une petite entreprise européenne illustrative compare des outils de suivi des clients italiens existants, sans prospection.",
-      "es": "Una microempresa europea de ejemplo compara herramientas para atender clientes italianos actuales, sin captación."
+      "it": "Una piccola azienda europea che lavora già con clienti italiani deve valutare strumenti per organizzare le richieste di assistenza; non cerca lead o contatti di vendita.",
+      "en": "A small European business serving existing Italian customers needs a support-workflow comparison, not sales leads.",
+      "fr": "Une petite entreprise européenne compare des outils de suivi des clients italiens existants, sans prospection.",
+      "es": "Una microempresa europea compara herramientas para atender clientes italianos actuales, sin captación."
     },
     "objective": {
       "it": "Proporre un confronto verificabile di funzionalità, costi e requisiti, senza inventare fonti, listini aggiornati o certificazioni.",
@@ -167,10 +167,10 @@ export const OPERATIONAL_SAMPLES_B: OperationalDeepCase[] = [
       "es": "Contenidos para sitios y páginas de destino"
     },
     "scenario": {
-      "it": "Una microimpresa di esempio con clienti già acquisiti ha una pagina servizi con promesse vaghe e nessuna spiegazione delle richieste gestibili.",
-      "en": "An illustrative microbusiness has vague service copy and no useful information about supporting existing customers.",
-      "fr": "Une microentreprise illustrative utilise une présentation imprécise pour ses clients existants.",
-      "es": "Una microempresa de ejemplo tiene mensajes vagos sobre la atención a sus clientes actuales."
+      "it": "Una microimpresa che ha già dei clienti ha una pagina servizi con promesse vaghe e nessuna spiegazione delle richieste gestibili.",
+      "en": "A small business has vague service copy and no useful information about supporting existing customers.",
+      "fr": "Une microentreprise utilise une présentation imprécise pour ses clients existants.",
+      "es": "Una microempresa tiene mensajes vagos sobre la atención a sus clientes actuales."
     },
     "objective": {
       "it": "Riscrivere la pagina in modo chiaro e utile, con destinatari, limiti, modalità, FAQ e richiesta di contatto, senza inventare tempi garantiti.",
@@ -316,10 +316,10 @@ export const OPERATIONAL_SAMPLES_B: OperationalDeepCase[] = [
       "es": "Revisión de catálogos y fichas"
     },
     "scenario": {
-      "it": "Un produttore artigiano dimostrativo presenta tre schede con dimensioni incomplete, materiali ambigui e denominazioni incoerenti dei colori.",
-      "en": "An illustrative craft maker has three product sheets with ambiguous materials, dimensions and finishes.",
-      "fr": "Un producteur illustratif a des fiches produits aux caractéristiques ambiguës.",
-      "es": "Un fabricante de ejemplo tiene tres fichas con materiales, dimensiones y variantes de color ambiguas."
+      "it": "Un produttore artigiano presenta tre schede con dimensioni incomplete, materiali ambigui e denominazioni incoerenti dei colori.",
+      "en": "A craft producer has three product sheets with ambiguous materials, dimensions and finishes.",
+      "fr": "Un artisan a des fiches produits aux caractéristiques ambiguës.",
+      "es": "Un fabricante tiene tres fichas con materiales, dimensiones y variantes de color ambiguas."
     },
     "objective": {
       "it": "Rendere i contenuti coerenti e segnalare le informazioni tecniche da approvare, senza modificare autonomamente prezzi o caratteristiche.",
@@ -465,10 +465,10 @@ export const OPERATIONAL_SAMPLES_B: OperationalDeepCase[] = [
       "es": "Organización de herramientas digitales"
     },
     "scenario": {
-      "it": "Una professionista nel caso dimostrativo con clienti già acquisiti riceve richieste da email e moduli, ma non dispone di un registro condiviso e teme di confondere bozze e messaggi inviati.",
-      "en": "An illustrative solo professional receives messages through forms and email and needs a simple tracker with approval rules.",
-      "fr": "Une professionnelle illustrative souhaite centraliser les demandes de ses clients existants.",
-      "es": "Una profesional de ejemplo necesita un registro para correos y formularios."
+      "it": "Una professionista che lavora già con clienti riceve richieste da email e moduli, ma non dispone di un registro condiviso e teme di confondere bozze e messaggi inviati.",
+      "en": "A self-employed professional receives messages through forms and email and needs a simple tracker with approval rules.",
+      "fr": "Une professionnelle souhaite centraliser les demandes de ses clients existants.",
+      "es": "Una profesional necesita un registro para correos y formularios."
     },
     "objective": {
       "it": "Definire un processo leggero e verificabile: ogni richiesta ha un ID, un responsabile, uno stato e un passo successivo.",
@@ -531,7 +531,7 @@ export const OPERATIONAL_SAMPLES_B: OperationalDeepCase[] = [
           "fr": "Procédure et contrôle",
           "es": "Procedimiento y controles"
         },
-        "content": "PROCEDURA OPERATIVA SOP-01 — CLIENTI GIÀ ACQUISITI\n1. Ricezione: assegnare ID e verificare eventuali duplicati.\n2. Classificazione: distinguere informazione, richiesta di modifica e necessità di intervento del titolare.\n3. Preparazione: recuperare soltanto i file autorizzati e predisporre una risposta.\n4. Approvazione: non confermare modifiche di ordini, tempi o condizioni senza istruzioni del referente.\n5. Chiusura: registrare l'avvenuto invio solo quando effettivamente effettuato.\nCHECKLIST DI COLLAUDO PROPOSTA: nessuna duplicazione di pratica; permessi minimi; dati non pertinenti non registrati; bozze non inviate automaticamente; permessi revocabili dal titolare.\nNOTA: è una procedura illustrativa, non un software sviluppato o collaudato su account reali.",
+        "content": "PROCEDURA OPERATIVA SOP-01 — CLIENTI GIÀ ACQUISITI\n1. Ricezione: assegnare ID e verificare eventuali duplicati.\n2. Classificazione: distinguere informazione, richiesta di modifica e necessità di intervento della titolare.\n3. Preparazione: recuperare soltanto i file autorizzati e predisporre una risposta.\n4. Approvazione: non confermare modifiche di ordini, tempi o condizioni senza istruzioni del referente.\n5. Chiusura: registrare l'avvenuto invio solo quando effettivamente effettuato.\nCHECKLIST DI COLLAUDO PROPOSTA: nessuna duplicazione di pratica; permessi minimi; dati non pertinenti non registrati; bozze non inviate automaticamente; permessi revocabili dalla titolare.\nNOTA: è una procedura illustrativa, non un software sviluppato o collaudato su account reali.",
         "explanation": {
           "it": "Il processo è praticabile con strumenti esistenti, ma richiede test e approvazioni reali.",
           "en": "The workflow is software-agnostic and does not claim a live implementation.",
@@ -562,7 +562,7 @@ export const OPERATIONAL_SAMPLES_B: OperationalDeepCase[] = [
           "es": "Registro completo de solicitudes y autorizaciones"
         },
         "language": "it",
-        "content": "PROCESSO OPERATIVO DIMOSTRATIVO — NESSUNA AUTOMAZIONE REALE ATTIVATA\nContesto: tre richieste da clienti già esistenti, ricevute idealmente tramite email o modulo. Il compito è organizzare le informazioni senza effettuare invii, modifiche o accessi non autorizzati.\n\nREGISTRO COMPLETO DELLE TRE PRATICHE\nREQ-041 | Cliente di prova C-010 | Richiesta: aggiornamento file condiviso | Stato: IN VERIFICA | Fonte: cartella dimostrativa progetto Delta | Verifica: individuare versione autorizzata | Decisione: responsabile.\nREQ-042 | Cliente di prova C-014 | Richiesta: spostare un appuntamento | Stato: IN ATTESA | Fonte: agenda di esempio | Verifica: disponibilità del referente | Decisione: titolare.\nREQ-043 | Cliente di prova C-021 | Richiesta: chiarimento su ordine esistente | Stato: BOZZA PRONTA | Fonte: numero d'ordine fornito nella simulazione | Verifica: stato dell'ordine | Decisione: servizio competente.\n\nEMAIL REQ-041 — BOZZA\nOggetto: Aggiornamento del documento condiviso — verifica della versione\nBuongiorno,\nabbiamo preso nota della richiesta di aggiornamento del file relativo al progetto Delta. Prima di sostituire il documento disponibile nella cartella condivisa dobbiamo verificare quale versione sia stata approvata e chi sia autorizzato a modificarla.\nLe confermeremo il passaggio successivo dopo la verifica con il referente. Per il momento non abbiamo effettuato modifiche ai file.\nCordiali saluti,\nSegreteria organizzativa\n\nEMAIL REQ-042 — BOZZA\nOggetto: Riprogrammazione appuntamento — disponibilità da verificare\nBuongiorno,\nabbiamo ricevuto la richiesta di spostare l'appuntamento. Stiamo controllando con il responsabile quali fasce orarie siano disponibili. Nessun incontro è stato ancora modificato o confermato.\nSe desidera, può indicarci le sue preferenze e le confronteremo con l'agenda prima di proporre una nuova data.\nCordiali saluti,\nSegreteria organizzativa\n\nREPORT AL TITOLARE\nHo classificato tre richieste dimostrative. La prima richiede il controllo del file approvato; la seconda necessita di verifica dell'agenda; la terza comprende una bozza di comunicazione relativa a un ordine, da approvare prima dell'invio. Non ho creato automazioni, non ho cambiato permessi, non ho cancellato file e non ho segnato come chiusa alcuna pratica.\nPer proseguire chiedo la conferma dei referenti, delle autorizzazioni e delle fonti da utilizzare. Il registro potrà essere aggiornato solo dopo aver verificato le attività realmente compiute nello scenario.\nSTATO: procedimento definito, bozze pronte, esecuzione esterna non effettuata.",
+        "content": "PROCESSO OPERATIVO DIMOSTRATIVO — NESSUNA AUTOMAZIONE REALE ATTIVATA\nContesto: tre richieste da clienti già esistenti, ricevute idealmente tramite email o modulo. Il compito è organizzare le informazioni senza effettuare invii, modifiche o accessi non autorizzati.\n\nREGISTRO COMPLETO DELLE TRE PRATICHE\nREQ-041 | Cliente di prova C-010 | Richiesta: aggiornamento file condiviso | Stato: IN VERIFICA | Fonte: cartella dimostrativa progetto Delta | Verifica: individuare versione autorizzata | Decisione: responsabile.\nREQ-042 | Cliente di prova C-014 | Richiesta: spostare un appuntamento | Stato: IN ATTESA | Fonte: agenda di esempio | Verifica: disponibilità del referente | Decisione: titolare.\nREQ-043 | Cliente di prova C-021 | Richiesta: chiarimento su ordine esistente | Stato: BOZZA PRONTA | Fonte: numero d'ordine fornito nella simulazione | Verifica: stato dell'ordine | Decisione: servizio competente.\n\nEMAIL REQ-041 — BOZZA\nOggetto: Aggiornamento del documento condiviso — verifica della versione\nBuongiorno,\nabbiamo preso nota della richiesta di aggiornamento del file relativo al progetto Delta. Prima di sostituire il documento disponibile nella cartella condivisa dobbiamo verificare quale versione sia stata approvata e chi sia autorizzato a modificarla.\nLe confermeremo il passaggio successivo dopo la verifica con il referente. Per il momento non abbiamo effettuato modifiche ai file.\nCordiali saluti,\nSegreteria organizzativa\n\nEMAIL REQ-042 — BOZZA\nOggetto: Riprogrammazione appuntamento — disponibilità da verificare\nBuongiorno,\nabbiamo ricevuto la richiesta di spostare l'appuntamento. Stiamo controllando con il responsabile quali fasce orarie siano disponibili. Nessun incontro è stato ancora modificato o confermato.\nSe desidera, può indicarci le sue preferenze e le confronteremo con l'agenda prima di proporre una nuova data.\nCordiali saluti,\nSegreteria organizzativa\n\nREPORT ALLA TITOLARE\nHo classificato tre richieste dimostrative. La prima richiede il controllo del file approvato; la seconda necessita di verifica dell'agenda; la terza comprende una bozza di comunicazione relativa a un ordine, da approvare prima dell'invio. Non ho creato automazioni, non ho cambiato permessi, non ho cancellato file e non ho segnato come chiusa alcuna pratica.\nPer proseguire chiedo la conferma dei referenti, delle autorizzazioni e delle fonti da utilizzare. Il registro potrà essere aggiornato solo dopo aver verificato le attività realmente compiute nello scenario.\nSTATO: procedimento definito, bozze pronte, esecuzione esterna non effettuata.",
         "explanation": {
           "it": "Dalla richiesta al riepilogo, con tre pratiche e bozze operative da approvare.",
           "en": "Three cases tracked from receipt to approval-ready drafts.",
@@ -579,7 +579,7 @@ export const OPERATIONAL_SAMPLES_B: OperationalDeepCase[] = [
         "es": "Sin automatizaciones supuestamente instaladas."
       },
       {
-        "it": "Accessi, stati e privacy sono verificabili dal titolare.",
+        "it": "Accessi, stati e privacy sono verificabili dalla titolare.",
         "en": "Owner controls access, status and privacy.",
         "fr": "Le responsable valide les accès.",
         "es": "El responsable valida permisos."

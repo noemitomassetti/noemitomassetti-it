@@ -18,10 +18,10 @@ export const OPERATIONAL_SAMPLES_A: OperationalDeepCase[] = [
       "es": "Secretaría organizativa"
     },
     "scenario": {
-      "it": "Una consulente descritta nel caso dimostrativo riceve 27 email di clienti già acquisiti in tre giorni, ha due appuntamenti provvisori e deve predisporre un quadro attendibile delle priorità.",
-      "en": "An illustrative consultant has 27 emails from existing customers, two tentative appointments and no clear way to track priorities.",
-      "fr": "Une consultante illustrative reçoit 27 e-mails de clients existants et doit clarifier deux rendez-vous provisoires.",
-      "es": "Una consultora de ejemplo recibe 27 correos de clientes actuales y necesita organizar dos citas provisionales."
+      "it": "Una consulente riceve 27 email di clienti già acquisiti in tre giorni, ha due appuntamenti provvisori e deve predisporre un quadro attendibile delle priorità.",
+      "en": "A consultant has 27 emails from existing customers, two tentative appointments and no clear way to track priorities.",
+      "fr": "Une consultante reçoit 27 e-mails de clients existants et doit clarifier deux rendez-vous provisoires.",
+      "es": "Una consultora recibe 27 correos de clientes actuales y necesita organizar dos citas provisionales."
     },
     "objective": {
       "it": "Separare richieste urgenti, attività rinviabili e messaggi informativi; predisporre risposte autorizzabili e un'agenda senza prenotazioni di esempio.",
@@ -163,10 +163,10 @@ export const OPERATIONAL_SAMPLES_A: OperationalDeepCase[] = [
       "es": "Atención escrita a clientes actuales"
     },
     "scenario": {
-      "it": "Un negozio di esempio riceve richieste di assistenza su disponibilità, reso e articolo danneggiato. L’assistente deve rispondere nei limiti delle procedure, senza inventare diritti o rimborsi.",
-      "en": "An illustrative shop receives availability, return and damage enquiries from existing customers; replies must follow approved policies.",
-      "fr": "Une boutique illustrative traite trois demandes de clients existants en respectant les procédures.",
-      "es": "Una tienda de ejemplo atiende tres consultas sin añadir datos sin confirmar derechos ni reembolsos."
+      "it": "Un negozio riceve richieste di assistenza su disponibilità, reso e articolo danneggiato. L’assistente deve rispondere nei limiti delle procedure, senza inventare diritti o rimborsi.",
+      "en": "A shop receives availability, return and damage enquiries from existing customers; replies must follow approved policies.",
+      "fr": "Une boutique traite trois demandes de clients existants en respectant les procédures.",
+      "es": "Una tienda recibe tres consultas de clientes habituales sobre disponibilidad, devoluciones y un artículo dañado. La respuesta debe ajustarse a las políticas aprobadas, sin prometer reembolsos ni derechos no confirmados."
     },
     "objective": {
       "it": "Preparare risposte empatiche e operative, assegnare correttamente i casi delicati e mantenere una traccia delle verifiche.",
@@ -318,10 +318,10 @@ export const OPERATIONAL_SAMPLES_A: OperationalDeepCase[] = [
       "es": "Registro operativo de pedidos"
     },
     "scenario": {
-      "it": "Un distributore nel caso dimostrativo deve registrare un ordine per un cliente già acquisito usando un listino approvato, senza sostituirsi al commerciale nelle decisioni su prezzi o conferme.",
-      "en": "An illustrative distributor needs an existing-customer order recorded against an approved price list without independent price decisions.",
-      "fr": "Un distributeur illustratif doit vérifier une commande déjà reçue selon les tarifs approuvés.",
-      "es": "Un distribuidor de ejemplo debe registrar un pedido existente sin decidir precios."
+      "it": "Un distributore deve registrare un ordine per un cliente già acquisito usando un listino approvato, senza sostituirsi al commerciale nelle decisioni su prezzi o conferme.",
+      "en": "A distributor needs an existing-customer order recorded against an approved price list without independent price decisions.",
+      "fr": "Un distributeur doit vérifier une commande déjà reçue selon les tarifs approuvés.",
+      "es": "Un distribuidor debe registrar un pedido existente sin decidir precios."
     },
     "objective": {
       "it": "Individuare codici errati, controllare moltiplicazioni e mantenere lo stato «da validare» fino alla conferma autorizzata.",
@@ -473,10 +473,10 @@ export const OPERATIONAL_SAMPLES_A: OperationalDeepCase[] = [
       "es": "Organización de archivos y Drive"
     },
     "scenario": {
-      "it": "Uno studio professionale di esempio conserva presentazioni, cataloghi e comunicazioni in cartelle con nomi incoerenti e versioni duplicate.",
-      "en": "An illustrative professional studio has inconsistent folder names and duplicate versions of catalogues, communications and presentations.",
-      "fr": "Un cabinet illustratif retrouve difficilement ses documents, avec doublons et versions incertaines.",
-      "es": "Un despacho de ejemplo tiene carpetas desordenadas y documentos duplicados."
+      "it": "Uno studio professionale conserva presentazioni, cataloghi e comunicazioni in cartelle con nomi incoerenti e versioni duplicate.",
+      "en": "A professional practice has inconsistent folder names and duplicate versions of catalogues, communications and presentations.",
+      "fr": "Un cabinet professionnel retrouve difficilement ses documents, avec doublons et versions incertaines.",
+      "es": "Un despacho profesional tiene carpetas desordenadas y documentos duplicados."
     },
     "objective": {
       "it": "Definire una struttura semplice per i materiali operativi e ridurre il rischio di usare file non approvati, senza richiedere accesso a dati non necessari.",
@@ -628,10 +628,10 @@ export const OPERATIONAL_SAMPLES_A: OperationalDeepCase[] = [
       "es": "Apoyo organizativo a cursos"
     },
     "scenario": {
-      "it": "Una formatrice descritta nel caso dimostrativo deve organizzare un webinar per partecipanti già iscritti: inviti, link, materiali, domande frequenti e follow-up informativo.",
-      "en": "An illustrative trainer needs operational assistance for a webinar with already registered participants, not marketing or recruitment.",
-      "fr": "Une formatrice illustrative prépare un webinaire pour des participants déjà inscrits, sans recrutement.",
-      "es": "Una formadora de ejemplo organiza un webinar para inscritos existentes, sin captación."
+      "it": "Una formatrice deve organizzare un webinar per partecipanti già iscritti: inviti, link, materiali, domande frequenti e follow-up informativo.",
+      "en": "A trainer needs operational assistance for a webinar with already registered participants, not marketing or recruitment.",
+      "fr": "Une formatrice prépare un webinaire pour des participants déjà inscrits, sans recrutement.",
+      "es": "Una formadora organiza un webinar para personas ya inscritas, sin captación."
     },
     "objective": {
       "it": "Consegne corrette, comunicazioni puntuali e informazioni coerenti, senza assumere il ruolo di docente o reclutare partecipanti.",

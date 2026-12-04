@@ -17,10 +17,10 @@ export const OPERATIONAL_SAMPLES_C: OperationalDeepCase[] = [
       "es": "Back office comercial y presupuestos"
     },
     "scenario": {
-      "it": "Uno studio di forniture per ufficio descritto nell’esempio riceve da un cliente già acquisito una richiesta di prezzo per materiali di allestimento. Le tariffe sono decise dal titolare: l’assistente prepara soltanto la bozza e segnala quanto manca.",
-      "en": "An illustrative office-supply business receives a quotation request from an existing customer. The owner sets prices; the assistant prepares only an approval-ready draft.",
-      "fr": "Une entreprise illustrative reçoit une demande de devis d’un client existant. La responsable valide prix et conditions.",
-      "es": "Una empresa de ejemplo recibe una solicitud de presupuesto de un cliente actual. La responsable aprueba precios y condiciones."
+      "it": "Un fornitore di articoli per ufficio riceve da un cliente già acquisito una richiesta di prezzo per materiali di allestimento. Le tariffe sono decise dal titolare: l’assistente prepara soltanto la bozza e segnala quanto manca.",
+      "en": "An office-supply business receives a quotation request from an existing customer. The owner sets prices; the assistant prepares only an approval-ready draft.",
+      "fr": "Une entreprise reçoit une demande de devis d’un client existant. La responsable valide prix et conditions.",
+      "es": "Una empresa recibe una solicitud de presupuesto de un cliente actual. La responsable aprueba precios y condiciones."
     },
     "objective": {
       "it": "Produrre una bozza chiara, matematicamente corretta e tracciabile senza definire sconti, imposte, trasporto o condizioni non autorizzate.",
@@ -172,10 +172,10 @@ export const OPERATIONAL_SAMPLES_C: OperationalDeepCase[] = [
       "es": "Atención en italiano para empresas extranjeras"
     },
     "scenario": {
-      "it": "Un piccolo marchio europeo di esempio che vende già a clienti in Italia ha bisogno di risposte italiane affidabili per domande sui propri ordini. Il servizio comprende smistamento, verifica informazioni e risposte approvate, non campagne di acquisizione.",
-      "en": "An illustrative European brand with established Italian customers needs accurate written replies about existing orders, without prospecting or sales outreach.",
-      "fr": "Une marque européenne illustrative ayant déjà des clients italiens souhaite des réponses fiables sur les commandes existantes, sans prospection.",
-      "es": "Una marca europea de ejemplo con clientes italianos actuales necesita respuestas escritas fiables, sin captación."
+      "it": "Un piccolo marchio europeo che vende già a clienti in Italia ha bisogno di risposte italiane affidabili per domande sui propri ordini. Il servizio comprende smistamento, verifica informazioni e risposte approvate, non campagne di acquisizione.",
+      "en": "A European brand with established Italian customers needs accurate written replies about existing orders, without prospecting or sales outreach.",
+      "fr": "Une marque européenne ayant déjà des clients italiens souhaite des réponses fiables sur les commandes existantes, sans prospection.",
+      "es": "Una marca europea con clientes italianos actuales necesita respuestas escritas fiables, sin captación."
     },
     "objective": {
       "it": "Offrire un punto di contatto italiano ordinato e cortese, mantenendo tutte le decisioni commerciali e contrattuali presso il committente.",

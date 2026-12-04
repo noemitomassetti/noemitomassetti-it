@@ -18,10 +18,10 @@ export const OPERATIONAL_SAMPLES_D: OperationalDeepCase[] = [
       "es": "Investigación informativa y comprobación de fuentes"
     },
     "scenario": {
-      "it": "Un'organizzatrice descritta nel caso dimostrativo deve inviare una guida a 42 partecipanti già iscritti a una formazione online. Tre file interni riportano orari e istruzioni differenti: occorre verificare quale versione sia stata approvata prima di pubblicare la FAQ.",
-      "en": "An illustrative course organiser is preparing information for 42 already-registered attendees. Three internal documents disagree about timing and access instructions, so their status must be checked before publication.",
-      "fr": "Une organisatrice illustrative prépare les informations destinées à 42 participants déjà inscrits. Trois documents internes indiquent des horaires différents et doivent être confrontés aux validations.",
-      "es": "Una organizadora de ejemplo prepara la información para 42 personas ya inscritas. Tres documentos internos presentan horarios distintos y deben revisarse antes de publicar la información."
+      "it": "Un'organizzatrice deve inviare una guida a 42 partecipanti già iscritti a una formazione online. Tre file interni riportano orari e istruzioni differenti: occorre verificare quale versione sia stata approvata prima di pubblicare la FAQ.",
+      "en": "A course organiser is preparing information for 42 already-registered attendees. Three internal documents disagree about timing and access instructions, so their status must be checked before publication.",
+      "fr": "Une organisatrice prépare les informations destinées à 42 participants déjà inscrits. Trois documents internes indiquent des horaires différents et doivent être confrontés aux validations.",
+      "es": "Una organizadora prepara la información para 42 personas ya inscritas. Tres documentos internos presentan horarios distintos y deben revisarse antes de publicar la información."
     },
     "objective": {
       "it": "Ricostruire la provenienza delle informazioni, distinguere dati confermati da dati in attesa e proporre una FAQ utilizzabile senza inventare orari, link o autorizzazioni.",
@@ -179,10 +179,10 @@ export const OPERATIONAL_SAMPLES_D: OperationalDeepCase[] = [
       "es": "Redacción y revisión de comunicaciones"
     },
     "scenario": {
-      "it": "Un'azienda dimostrativa deve informare clienti già acquisiti dell'aggiornamento della procedura di assistenza. La bozza originale usa frasi poco chiare e promette tempi di risposta e rimborsi che non risultano approvati.",
-      "en": "An illustrative business needs to update existing customers about its support process. The draft contains unclear terms and unsupported response-time and refund guarantees.",
-      "fr": "Une entreprise illustrative informe ses clients existants d'une nouvelle procédure. Le brouillon promet des délais sans approbation.",
-      "es": "Una empresa de ejemplo informa a clientes actuales sobre su proceso de ayuda, pero el borrador incluye promesas no autorizadas."
+      "it": "Un'azienda deve informare clienti già acquisiti dell'aggiornamento della procedura di assistenza. La bozza originale usa frasi poco chiare e promette tempi di risposta e rimborsi che non risultano approvati.",
+      "en": "A business needs to update existing customers about its support process. The draft contains unclear terms and unsupported response-time and refund guarantees.",
+      "fr": "Une entreprise informe ses clients existants d'une nouvelle procédure. Le brouillon promet des délais sans approbation.",
+      "es": "Una empresa informa a clientes actuales sobre su proceso de ayuda, pero el borrador incluye promesas no autorizadas."
     },
     "objective": {
       "it": "Rendere il messaggio leggibile, preciso e cortese, distinguendo la presa in carico dalla risoluzione e segnalando gli elementi da approvare.",
@@ -340,10 +340,10 @@ export const OPERATIONAL_SAMPLES_D: OperationalDeepCase[] = [
       "es": "Redacción de contenidos web"
     },
     "scenario": {
-      "it": "Un negozio online di esempio ha una pagina Assistenza per i clienti esistenti con formule vaghe, campi poco comprensibili e richieste di dati non necessarie. L'incarico riguarda esclusivamente i testi, non lo sviluppo del sito.",
-      "en": "An illustrative online shop has a confusing existing-customer support page. The scope is editorial copy, not coding, layout implementation or hosting.",
-      "fr": "Une boutique illustrative possède une page d'aide difficile à comprendre. Le travail porte uniquement sur les textes.",
-      "es": "Una tienda de ejemplo tiene una página de ayuda confusa. El encargo solo incluye redacción, no programación."
+      "it": "Un negozio online ha una pagina Assistenza per i clienti esistenti con formule vaghe, campi poco comprensibili e richieste di dati non necessarie. L'incarico riguarda esclusivamente i testi, non lo sviluppo del sito.",
+      "en": "An online shop has a confusing existing-customer support page. The scope is editorial copy, not coding, layout implementation or hosting.",
+      "fr": "Une boutique possède une page d'aide difficile à comprendre. Le travail porte uniquement sur les textes.",
+      "es": "Una tienda tiene una página de ayuda confusa. El encargo solo incluye redacción, no programación."
     },
     "objective": {
       "it": "Preparare testi da inserire nel CMS: titoli, istruzioni, etichette dei campi, messaggi di conferma e FAQ, senza promettere funzionalità non verificate.",
@@ -501,10 +501,10 @@ export const OPERATIONAL_SAMPLES_D: OperationalDeepCase[] = [
       "es": "Comunicación escrita con clientes actuales"
     },
     "scenario": {
-      "it": "Un'attività descritta nel caso dimostrativo che segue clienti internazionali già acquisiti deve scrivere tre email: in inglese per chiarire un codice ordine, in francese per richiedere l'approvazione di un documento, in spagnolo per proporre una modifica di appuntamento.",
-      "en": "An illustrative business needs three messages for existing international customers: order clarification in English, document approval in French and a tentative appointment change in Spanish.",
-      "fr": "Une entreprise illustrative rédige trois courriels pour des clients existants en anglais, français et espagnol, sans prospection.",
-      "es": "Una empresa de ejemplo necesita tres correos para clientes actuales en inglés, francés y español, sin captación."
+      "it": "Un'attività che segue già clienti internazionali deve scrivere tre email: in inglese per chiarire un codice ordine, in francese per richiedere l'approvazione di un documento, in spagnolo per proporre una modifica di appuntamento.",
+      "en": "A business needs three messages for existing international customers: order clarification in English, document approval in French and a tentative appointment change in Spanish.",
+      "fr": "Une entreprise rédige trois courriels pour des clients existants en anglais, français et espagnol, sans prospection.",
+      "es": "Una empresa necesita tres correos para clientes actuales en inglés, francés y español, sin captación."
     },
     "objective": {
       "it": "Mostrare comunicazioni complete, naturali e prudenti nelle tre lingue, distinguendo chiarimenti, approvazioni e appuntamenti non confermati.",
