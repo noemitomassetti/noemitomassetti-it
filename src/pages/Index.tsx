@@ -21,16 +21,7 @@ import {
   Cpu,
   Layout as LayoutIcon,
   CheckCircle2,
-  Clock,
-  Briefcase,
-  GraduationCap,
-  Sparkles,
-  Star,
   ArrowRight,
-  ChevronRight,
-  ShieldCheck,
-  Bot,
-  MapPin,
   Phone,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -56,7 +47,6 @@ export default function IndexPage() {
   });
 
   const servicesPath = getLocalizedPath("services", lang);
-  const resourcesPath = getLocalizedPath("resources", lang);
   const publishedBooks = getPublishedBooks();
 
   const getServiceIcon = (id: string) => {
