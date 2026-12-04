@@ -31,11 +31,13 @@ describe("SEO and inclusive portfolio release regressions", () => {
 
   it("makes the four main portfolio collections accessible without searching long lists", () => {
     const src = readFileSync("src/pages/Portfolio.tsx", "utf8");
-    for (const id of ["tangible-work", "portfolio-complete-dossiers", "portfolio-legacy-cases", "portfolio-document-library"]) {
+    for (const id of ["portfolio-services", "portfolio-complete-dossiers", "portfolio-legacy-cases", "portfolio-document-library"]) {
       expect(src).toContain(id);
     }
     expect(src).toContain('aria-pressed={selectedCategory === cat.id}');
-    expect(src).toContain('browseSections.map');
+    expect(src).toContain('portfolioSections.map');
+    expect(src).toContain('href={`#${section.id}`}');
+    expect(src).toContain("<PortfolioServiceCoverage lang={lang} />");
   });
 
   it("provides a language-aware keyboard skip link and reduced motion behaviour", () => {
