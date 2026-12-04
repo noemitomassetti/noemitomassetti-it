@@ -318,7 +318,7 @@ export default function IndexPage() {
       <section id="servizi" className="container px-4 md:px-6 py-12 md:py-16 scroll-mt-24">
         <div className="max-w-3xl mb-8">
           <h2 className="text-2xl sm:text-3xl font-bold text-primary mb-3">{lang === "it" ? "Come posso aiutarti" : lang === "fr" ? "Comment puis-je vous aider ?" : lang === "es" ? "Cómo puedo ayudarte" : "How I can help"}</h2>
-          <p className="text-base md:text-lg text-foreground/85 leading-relaxed">{lang === "it" ? "Segreteria, back office e comunicazione professionale sono le mie principali aree di attività. Offro anche servizi linguistici e di supporto ai contenuti." : lang === "fr" ? "Mon activité principale est l’assistance virtuelle en italien, le back-office et la communication professionnelle, complétés par des services linguistiques." : lang === "es" ? "Mi actividad principal es la asistencia virtual en italiano, el back office y la comunicación profesional, con servicios lingüísticos complementarios." : "My focus is Italian-speaking virtual assistance, back-office work and professional communication, with language and content services alongside."}</p>
+          <p className="text-base md:text-lg text-foreground/85 leading-relaxed">{lang === "it" ? "Scegli un servizio per scoprire le attività disponibili e consultare esempi di lavoro completi." : lang === "fr" ? "Choisissez un service pour découvrir les prestations et consulter des réalisations complètes." : lang === "es" ? "Elige un servicio para conocer las tareas disponibles y consultar trabajos completos." : "Choose a service to explore the work I can take on and view complete examples."}</p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
           {dict.servicesSection.categories.map(svc => {
@@ -329,11 +329,17 @@ export default function IndexPage() {
                   <Icon aria-hidden="true" className="w-5 h-5 text-primary shrink-0" />
                   <h3 className="font-semibold text-lg text-primary">{svc.title}</h3>
                 </div>
-                <p className="text-sm md:text-base text-foreground/80 leading-relaxed flex-1">{svc.description}</p>
-                <Link to={`${servicesPath}#${svc.id}`} className="text-sm font-semibold text-primary hover:underline inline-flex items-center gap-1 mt-1">
-                  {lang === "it" ? "Dettagli del servizio" : lang === "fr" ? "Détails du service" : lang === "es" ? "Detalles del servicio" : "Service details"}
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </Link>
+                <p className="text-sm md:text-base text-foreground/80 leading-relaxed flex-1">{svc.subtitle}</p>
+                <div className="flex flex-wrap gap-x-5 gap-y-2 mt-1">
+                  <Link to={`${servicesPath}#${svc.id}`} className="text-sm font-semibold text-primary hover:underline inline-flex items-center gap-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                    {lang === "it" ? "Dettagli del servizio" : lang === "fr" ? "Détails du service" : lang === "es" ? "Detalles del servicio" : "Service details"}
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </Link>
+                  <Link to={`${getLocalizedPath("portfolio",lang)}#portfolio-${svc.id}`} className="text-sm font-medium text-foreground/85 hover:text-primary hover:underline inline-flex items-center gap-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                    {lang === "it" ? "Esempi completi" : lang === "fr" ? "Exemples complets" : lang === "es" ? "Trabajos completos" : "Complete examples"}
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </Link>
+                </div>
               </article>
             );
           })}
