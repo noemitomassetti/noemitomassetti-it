@@ -1,23 +1,34 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { PORTFOLIO_DOCUMENTS } from "../lib/portfolioData";
+import { PORTFOLIO_PRIMARY_SERVICE_EVIDENCE } from "../components/PortfolioServiceCoverage";
+import { getDeepPortfolioItem, getDeepPortfolioPath } from "../lib/portfolioDeepCatalog";
+import { getDictionary } from "../lib/i18n";
 import { CUSTOMER_CARE_SAMPLES } from "../lib/portfolioCustomerCareSample";
 
 describe("Portfolio showcases tangible work before explaining methodology", () => {
-  it("links clearly from seven offered services to existing work examples in all four languages", () => {
+  it("leads with all six approved services and links directly to full sample work", () => {
     const page = readFileSync("src/pages/Portfolio.tsx", "utf8");
-    // The portfolio now opens with original documents rather than a second step-by-step method section.
-    expect(page).not.toContain("PORTFOLIO_WORK_STEPS");
-    expect(page).toContain("PORTFOLIO_SERVICE_EXAMPLES.map");
-    expect(page).toContain('aria-labelledby="tangible-work"');
-    for (const heading of ["Che cosa faccio, attraverso esempi di lavoro", "What I do, shown through original work samples", "Mes prestations, illustrées par des exemples", "Qué hago: ejemplos de trabajo concretos"]) {
-      expect(page,heading).toContain(heading);
+    expect(page).toContain("<PortfolioServiceCoverage lang={lang} />");
+    expect(page.indexOf("<PortfolioServiceCoverage lang={lang} />")).toBeLessThan(page.indexOf("<PortfolioDeepShowcase lang={lang} />"));
+    expect(page.indexOf("<PortfolioServiceCoverage lang={lang} />")).toBeLessThan(page.indexOf('id="portfolio-document-library"'));
+    expect(page).not.toContain("<PortfolioServiceLibrary lang={lang} />");
+    expect(page).not.toContain("<PortfolioServiceIndex lang={lang} />");
+
+    const expected = getDictionary("it").servicesSection.categories.map(x => x.id);
+    expect(PORTFOLIO_PRIMARY_SERVICE_EVIDENCE.map(x => x.id)).toEqual(expected);
+    const allDocs = new Set(PORTFOLIO_DOCUMENTS.map(doc => doc.num));
+    for (const service of PORTFOLIO_PRIMARY_SERVICE_EVIDENCE) {
+      expect(allDocs.has(service.document),service.id).toBe(true);
+      expect(service.dossiers.length,service.id).toBeGreaterThanOrEqual(5);
+      expect(new Set(service.dossiers).size,service.id).toBe(service.dossiers.length);
+      for (const id of service.dossiers) {
+        expect(getDeepPortfolioItem(id),service.id + ": " + id).toBeDefined();
+        for (const lang of ["it","en","fr","es"] as const) {
+          expect(getDeepPortfolioPath(id,lang)).toContain("/dossier/");
+        }
+      }
     }
-    for (const id of ["11","12","13","17","10","07","21"]) {
-      expect(page).toContain(`"doc": "${id}"`);
-      expect(PORTFOLIO_DOCUMENTS.some(doc=>doc.num===id),id).toBe(true);
-    }
-    expect(page.indexOf('id="portfolio-what-i-do"')).toBeLessThan(page.indexOf('aria-labelledby="tangible-work"'));
   });
 
   it("shows three complete invented customer email enquiries and reply drafts", () => {
