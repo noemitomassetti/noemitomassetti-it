@@ -67,35 +67,6 @@ export default function ContactPage() {
 
             {/* Written request guidance and contact details */}
             <div className="lg:col-span-5 space-y-6">
-              {/* Written quote guidance */}
-              <div className="bg-card border border-border/60 rounded-2xl p-6 sm:p-8 shadow-sm">
-                <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary mb-4">
-                  <Calendar className="w-5 h-5" />
-                </div>
-                <h3 className="text-xl font-bold text-foreground mb-2">
-                  {c.directBooking.title}
-                </h3>
-                <p className="text-sm text-foreground/80 leading-relaxed mb-6">
-                  {c.directBooking.desc}
-                </p>
-
-                <ul className="space-y-2.5 mb-6">
-                  {c.directBooking.specs.map((item, i) => (
-                    <li key={i} className="flex items-center gap-2 text-xs sm:text-sm text-foreground/85">
-                      <CheckCircle2 className="w-4 h-4 text-primary shrink-0" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <BookingButton
-                  lang={lang}
-                  className="w-full py-6 rounded-xl font-bold text-xs uppercase tracking-wider shadow-md"
-                >
-                  {c.directBooking.btnLabel}
-                </BookingButton>
-              </div>
-
               {/* Direct Info Card */}
               <div className="bg-card border border-border/60 rounded-2xl p-6 space-y-4">
                 <h4 className="text-xs font-bold uppercase tracking-wider text-primary">
