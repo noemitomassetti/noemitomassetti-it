@@ -5,6 +5,7 @@ on:
       - 'chatgpt/site-release-audit-2026-10-29'
       - 'chatgpt/editorial-accuracy-multilingual-2026-12-03'
       - 'chatgpt/alternative-human-copy-2026-12-03'
+      - 'chatgpt/blog-photography-portfolio-audit-2026-12-04'
   pull_request:
     branches:
       - main
