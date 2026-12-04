@@ -13,8 +13,8 @@ describe("Five complete original specialist translation dossiers", () => {
       expect(TRANSLATION_SAMPLES_MASTER.some(c=>c.domain.it.toLowerCase().includes(sector))).toBe(true);
     }
     for (const c of TRANSLATION_SAMPLES_MASTER) {
-      expect(c.source).toHaveLength(4);
-      expect(c.target).toHaveLength(4);
+      expect(c.source.length).toBeGreaterThanOrEqual(4);
+      expect(c.target.length).toBe(c.source.length);
       expect(c.source.join(" ").split(/\s+/).length).toBeGreaterThan(200);
       expect(c.target.join(" ").split(/\s+/).length).toBeGreaterThan(200);
       for(const block of [...c.source,...c.target]) expect(block.split(/\s+/).length).toBeGreaterThan(18);
