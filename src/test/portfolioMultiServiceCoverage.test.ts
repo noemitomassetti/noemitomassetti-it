@@ -12,9 +12,11 @@ const LANGUAGES=["it","en","fr","es"] as const;
 const DIRECTIONS=["EN-IT","FR-IT","ES-IT","IT-EN","IT-FR","IT-ES"] as const;
 
 describe("Complete original portfolio, across services and languages",()=>{
-  it("covers all 16 service areas with multiple real, working dossier links",()=>{
-    expect(PORTFOLIO_SERVICE_TRACKS).toHaveLength(16);
-    expect(new Set(PORTFOLIO_SERVICE_TRACKS.map(s=>s.id)).size).toBe(16);
+  it("covers all 17 service areas with multiple real, working dossier links",()=>{
+    expect(PORTFOLIO_SERVICE_TRACKS).toHaveLength(17);
+    expect(new Set(PORTFOLIO_SERVICE_TRACKS.map(s=>s.id)).size).toBe(17);
+    expect(PORTFOLIO_SERVICE_TRACKS.find(t=>t.id==="localisation")?.ids.length).toBeGreaterThanOrEqual(3);
+    expect(PORTFOLIO_SERVICE_TRACKS.find(t=>t.id==="translations")?.ids.length).toBeGreaterThanOrEqual(3);
     for(const track of PORTFOLIO_SERVICE_TRACKS){
       expect(track.ids.length).toBeGreaterThanOrEqual(3);
       expect(new Set(track.ids).size).toBe(track.ids.length);
