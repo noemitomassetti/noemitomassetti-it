@@ -1,7 +1,9 @@
 import { getBlogVisual } from "./blogPhotoCatalog";
+import { novemberFollowUpIt } from "./blog20261123Summary";
 
 
 export const itPosts = [
+  novemberFollowUpIt,
   {
     id: 11,
     slug: "sito-web-o-landing-page",
