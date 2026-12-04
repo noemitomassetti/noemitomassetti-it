@@ -134,6 +134,7 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
     { href: getLocalizedPath("services", currentLang), label: dict.nav.services, isPage: true },
     { href: getLocalizedPath("about", currentLang), label: dict.nav.about, isPage: true },
     { href: portfolioPath, label: "Portfolio", isPage: true },
+    { href: currentLang === "it" ? "/blog" : `/${currentLang}/blog`, label: "Blog", isPage: true },
     { href: getLocalizedPath("contact", currentLang), label: dict.nav.contact, isPage: true },
   ];
 
