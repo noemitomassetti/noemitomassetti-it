@@ -17,7 +17,6 @@ import {
 } from "@/lib/portfolioData";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { BookingButton } from "@/components/BookingButton";
 import {
   CheckCircle2,
   ArrowRight,
@@ -32,86 +31,10 @@ import {
   ChevronUp,
   Scale,
   GraduationCap,
-  Sparkles,
   Layers,
   ExternalLink,
 } from "lucide-react";
 
-
-const PORTFOLIO_WORK_STEPS = [
-  {
-    "it": [
-      "Ascolto e inquadramento",
-      "Definisco la richiesta, i materiali disponibili e ciò che deve essere chiarito."
-    ],
-    "en": [
-      "Understand the brief",
-      "Establish the request, available material and points that need clarification."
-    ],
-    "fr": [
-      "Comprendre la demande",
-      "Je précise le besoin, les documents disponibles et les points à clarifier."
-    ],
-    "es": [
-      "Entender el encargo",
-      "Defino la solicitud, los materiales disponibles y las dudas por resolver."
-    ]
-  },
-  {
-    "it": [
-      "Preparazione del lavoro",
-      "Scrivo le risposte, organizzo i dati oppure traduco e revisiono i testi."
-    ],
-    "en": [
-      "Prepare the work",
-      "Draft replies, organise information or translate and revise texts."
-    ],
-    "fr": [
-      "Réaliser le travail",
-      "Je rédige les réponses, organise les données ou traduis et révise les textes."
-    ],
-    "es": [
-      "Preparar el trabajo",
-      "Redacto respuestas, organizo datos o traduzco y reviso textos."
-    ]
-  },
-  {
-    "it": [
-      "Controlli di qualità",
-      "Verifico lingua, completezza e coerenza; segnalo dati o autorizzazioni mancanti."
-    ],
-    "en": [
-      "Quality checks",
-      "Check language, completeness and consistency; flag missing facts or approvals."
-    ],
-    "fr": [
-      "Vérifier la qualité",
-      "Je contrôle la langue, la cohérence et les éléments qui nécessitent validation."
-    ],
-    "es": [
-      "Revisar la calidad",
-      "Compruebo lengua, integridad y coherencia; señalo datos pendientes."
-    ]
-  },
-  {
-    "it": [
-      "Consegna e approvazione",
-      "Presento l'elaborato e i punti da confermare prima di eventuali invii esterni."
-    ],
-    "en": [
-      "Handover and approval",
-      "Present the sample and identify what must be approved before external use."
-    ],
-    "fr": [
-      "Remise et validation",
-      "Je présente le document et les points à valider avant toute utilisation externe."
-    ],
-    "es": [
-      "Entrega y aprobación",
-      "Presento el documento y los puntos que deben aprobarse antes de su uso externo."
-    ]
-  }
-] as const;
 
 const PORTFOLIO_SERVICE_EXAMPLES = [
   {
@@ -425,14 +348,11 @@ export default function Portfolio() {
           </h1>
 
           <p className="text-base sm:text-lg md:text-xl text-foreground/80 leading-relaxed mb-5 md:mb-8 max-w-3xl">
-            {lang === "it"
-              ? "Qui puoi vedere che cosa preparo concretamente: risposte email complete, registri e documenti di back office, traduzioni a fronte, revisioni prima/dopo e ricerche comparative. Per ogni esempio trovi il risultato, le informazioni di partenza e le verifiche effettuate o previste."
-              : lang === "fr"
-              ? "Découvrez ce que je prépare concrètement : réponses complètes à des courriels, tableaux de suivi et documents de back-office, traductions en regard, révisions avant/après et comparatifs documentaires. Chaque exemple présente le travail réalisé, les informations de départ et les vérifications effectuées ou prévues."
-              : lang === "es"
-              ? "Aquí puedes ver qué documentos preparo: respuestas completas a correos, registros de tareas y pedidos, traducciones en paralelo, revisiones antes/después y comparativas informativas. Cada ejemplo muestra el resultado, los datos de partida y las comprobaciones realizadas o previstas."
-              : "See the work I can produce: complete customer email drafts, back-office records, side-by-side translations, before-and-after edits and information comparisons. Each example presents the finished sample, its starting material and the checks completed or still required."}
-          </p>
+             {lang === "it" ? "Scopri esempi originali di segreteria e back office, comunicazioni professionali, traduzioni e revisioni. Ogni elaborato può essere consultato nella sua versione completa."
+              : lang === "fr" ? "Découvrez des exemples originaux de secrétariat, de back-office, de communication, de traduction et de révision, présentés dans leur version complète."
+              : lang === "es" ? "Descubre ejemplos originales de secretaría, back office, comunicación, traducción y revisión, disponibles en su versión completa."
+              : "Explore complete original samples of Italian-speaking virtual assistance, back-office work, professional communication, translation and editing."}
+           </p>
 
           {/* Editorial provenance: factual, understated and consistent across locales. */}
           <p className="max-w-3xl text-xs sm:text-sm leading-relaxed text-muted-foreground mb-6">
@@ -457,19 +377,6 @@ export default function Portfolio() {
           <p className="text-foreground/80 leading-relaxed max-w-3xl mb-7">
             {({it:"Seleziona il servizio che ti interessa e consulta i documenti: testi completi, registri, procedure, traduzioni a fronte e controlli. Ogni dossier spiega contesto, metodo ed elaborati prodotti.",en:"Choose the service you need and read the actual documents: complete correspondence, registers, procedures, side-by-side translations and quality checks. Each dossier explains the work and its context.",fr:"Choisissez la prestation souhaitée et consultez les dossiers complets : courriels, registres, procédures, traductions en regard et contrôles. Chaque exemple présente son contexte et sa méthode.",es:"Elige un servicio y consulta documentos completos: correos, registros, procedimientos, traducciones en paralelo y controles. Cada dossier presenta el contexto y el método."} as const)[lang]}
           </p>
-          <div className="rounded-xl border border-primary/25 bg-primary/5 p-5 mb-7">
-            <h3 className="font-bold mb-4">
-              {({it:"Come lavoro",en:"How I work",fr:"Ma méthode de travail",es:"Cómo trabajo"} as const)[lang]}
-            </h3>
-            <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
-              {PORTFOLIO_WORK_STEPS.map((step,index) => (
-                <li key={index} className="leading-relaxed text-foreground/85">
-                  <strong className="block text-primary mb-1">{String(index+1).padStart(2,"0")} · {step[lang][0]}</strong>
-                  {step[lang][1]}
-                </li>
-              ))}
-            </ol>
-          </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {PORTFOLIO_SERVICE_EXAMPLES.map((item) => (
               <Link key={item.doc} to={getPortfolioDocumentPath(item.doc,lang)}
@@ -485,14 +392,12 @@ export default function Portfolio() {
 
       <section className="py-6 bg-secondary/10 border-b border-border/40" aria-label={({it:"Esplora gli altri esempi",en:"Browse more work samples",fr:"Découvrir d’autres exemples",es:"Explorar otras muestras"} as const)[lang]}>
         <div className="container px-4 md:px-6 max-w-5xl mx-auto">
-          <nav aria-label={({it:"Percorsi di consultazione del portfolio",en:"Browse the portfolio",fr:"Explorer le portfolio",es:"Explorar el portfolio"} as const)[lang]}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-7">
+          <nav aria-label={({it:"Esplora il portfolio",en:"Explore the portfolio",fr:"Explorer le portfolio",es:"Explorar el portfolio"} as const)[lang]}
+            className="grid grid-cols-2 md:grid-cols-4 gap-2">
             {browseSections.map(section=>(
               <a key={section.id} href={"#"+section.id}
-                className="group rounded-xl border border-border/70 bg-background/70 p-4 transition-colors hover:border-primary/70 hover:bg-primary/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
-                <span className="block text-xs font-bold tracking-widest text-primary mb-2">{section.number}</span>
-                <span className="block font-semibold leading-snug text-foreground group-hover:text-primary">{section.labels[lang]}</span>
-                <span className="block text-xs leading-relaxed text-muted-foreground mt-2">{section.details[lang]}</span>
+                className="rounded-lg border border-border/70 bg-background/80 px-3 py-3 text-center text-xs sm:text-sm font-medium text-primary hover:border-primary/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                {section.labels[lang]}
               </a>
             ))}
           </nav>
@@ -532,89 +437,6 @@ export default function Portfolio() {
       <PortfolioServiceLibrary lang={lang} />
       <PortfolioServiceIndex lang={lang} />
       <PortfolioDeepShowcase lang={lang} />
-
-      {/* ── THE 5 MASTER TRAINING FIELDS SHOWCASE ── */}
-      <section className="py-12 border-b border-border/30 bg-background/50">
-        <div className="container px-4 md:px-6 max-w-5xl mx-auto">
-          <div className="text-center md:text-left mb-8">
-            <h2 className="text-xl md:text-2xl font-bold text-foreground flex items-center justify-center md:justify-start gap-2">
-              <Sparkles className="w-5 h-5 text-primary" />
-              {lang === "it"
-                ? "La formazione specialistica illustrata attraverso esempi"
-                : lang === "fr"
-                ? "La formation universitaire spécialisée illustrée par la pratique"
-                : lang === "es"
-                ? "La formación universitaria especializada reflejada en la práctica"
-                : "Specialist language training illustrated through examples"}
-            </h2>
-            <p className="text-sm text-muted-foreground mt-2 max-w-3xl">
-              {lang === "it"
-                ? "Master in Traduzione Specialistica (1.500 ore, 60 CFU). Cinque ambiti applicativi illustrati attraverso esempi dimostrativi, non altrettante qualifiche autonome:"
-                : lang === "fr"
-                ? "Formation italienne « Master in Traduzione Specialistica » (1 500 heures, 60 CFU), axée sur l’anglais. Cinq domaines illustrés par des exemples originaux, et non cinq qualifications distinctes :"
-                : lang === "es"
-                ? "Formación italiana « Master in Traduzione Specialistica » (1.500 horas, 60 CFU), centrada en inglés. Cinco áreas de aplicación ilustradas con trabajos de ejemplo, no cinco titulaciones distintas:"
-                : "Italian postgraduate programme « Master in Traduzione Specialistica » (1,500 hours, 60 CFU), focused on English. Five illustrative subject areas, not five separate qualifications:"}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
-            {[
-              {
-                field: "letterario",
-                label: { it: "Letterario", en: "Literary", fr: "Littéraire", es: "Literario" },
-                desc: { it: "Voce, stile, registro, ritmo e sottotesto", en: "Voice, style, register, cadence, and subtext", fr: "Voix d'auteur, style, registre et rythme", es: "Voz, estilo, registro, ritmo y subtexto" },
-                caseRef: "12-literary-translation-sample",
-              },
-              {
-                field: "giuridico",
-                label: { it: "Giuridico", en: "Legal", fr: "Juridique", es: "Jurídico" },
-                desc: { it: "Concetti, equivalenze e coerenza (non giurata)", en: "Concepts, equivalences, contractual precision", fr: "Notions de droit, équivalences et cohérence", es: "Conceptos, equivalencias y rigor contractual" },
-                caseRef: "05-legal-contractual-translation",
-              },
-              {
-                field: "economico",
-                label: { it: "Economico", en: "Economic", fr: "Économique", es: "Económico" },
-                desc: { it: "Terminologia finanziaria, chiarezza e KPI", en: "Financial terms, metrics, and business clarity", fr: "Vocabulaire financier, indicateurs et gestion", es: "Terminología financiera, métricas y gestión" },
-                caseRef: "02-economic-commercial-translation",
-              },
-              {
-                field: "tecnologico",
-                label: { it: "Tecnologico", en: "Tech / Software", fr: "Technologique", es: "Tecnológico" },
-                desc: { it: "Precisione API, usabilità e stringhe UI", en: "API clarity, usability, and UI string limits", fr: "Précision d'API, ergonomie et micro-textes", es: "Precisión de API, usabilidad y límites de UI" },
-                caseRef: "04-technological-software-localization",
-              },
-              {
-                field: "scientifico",
-                label: { it: "Scientifico", en: "Scientific", fr: "Scientifique", es: "Científico" },
-                desc: { it: "Accuratezza clinica e ascolto empatico", en: "Clinical rigor and clear patient dialogue", fr: "Rigueur clinique et dialogue patient", es: "Rigor asistencial y comunicación empática" },
-                caseRef: "03-scientific-healthcare-translation",
-              },
-            ].map((f) => (
-              <button
-                key={f.field}
-                type="button"
-                onClick={() => {
-                  setSelectedCategory("translation");
-                  setExpandedCaseId(f.caseRef);
-                  setPendingScroll(f.caseRef);
-                }}
-                className="text-left p-4 rounded-xl border border-border/60 bg-card hover:border-primary/50 transition-all duration-200 group hover:-translate-y-0.5 shadow-sm"
-              >
-                <div className="flex items-center justify-between mb-1.5">
-                  <span className="text-xs font-bold uppercase tracking-wider text-primary">
-                    {f.label[lang]}
-                  </span>
-                  <ArrowRight className="w-3 h-3 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
-                </div>
-                <p className="text-xs text-foreground/80 leading-snug">
-                  {f.desc[lang]}
-                </p>
-              </button>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* ── FILTER BUTTONS ── */}
       <section className="sticky top-16 z-30 bg-background/95 backdrop-blur border-b border-border/40 py-3 sm:py-4 shadow-sm">
@@ -1166,32 +988,10 @@ export default function Portfolio() {
               ? "Desde la secretaría y el back office hasta la traducción IT ↔ EN/FR/ES, los contenidos digitales y la atención escrita a clientes: podemos concretar qué tareas necesitas delegar."
               : "From email organisation and operational back office to IT ↔ EN/FR/ES translation, digital content and written care for customers, I can support clearly agreed tasks."}
           </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
-            <Link
-              to={contactPath}
-              className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3.5 rounded-full font-bold text-xs uppercase tracking-wider bg-primary text-primary-foreground hover:scale-105 transition-all shadow-md"
-            >
-              {lang === "it"
-                ? "Descrivimi le tue esigenze"
-                : lang === "fr"
-                ? "Parlez-moi de votre besoin"
-                : lang === "es"
-                ? "Cuéntame qué necesitas"
-                : "Tell me what you need"}
+          <div className="flex justify-center pt-2">
+            <Link to={contactPath} className="inline-flex items-center justify-center px-7 py-3.5 rounded-md font-semibold text-sm bg-primary text-primary-foreground hover:opacity-90">
+              {lang === "it" ? "Richiedi un preventivo" : lang === "fr" ? "Demander un devis" : lang === "es" ? "Solicitar presupuesto" : "Request a quote"}
             </Link>
-            <BookingButton
-              lang={lang}
-              variant="outline"
-              className="w-full sm:w-auto text-xs px-6 py-3.5 rounded-full font-bold uppercase tracking-wider border-border hover:border-primary/50"
-            >
-              {lang === "it"
-                ? "Richiedi un preventivo"
-                : lang === "fr"
-                ? "Demander un devis"
-                : lang === "es"
-                ? "Solicitar presupuesto"
-                : "Request a quote"}
-            </BookingButton>
           </div>
         </div>
       </section>
