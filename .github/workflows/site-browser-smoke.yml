@@ -164,6 +164,28 @@ jobs:
                 if(alts!==5) throw new Error('Expected five hreflang references at '+check.path+', got '+alts);
                 console.log('PASS translated article + language + canonical + hreflang '+check.path);
               }
+              // Check the 23 November 2026 issue in all four languages,
+              // including the long-form continuation loaded only on article routes.
+              const november2026Cases = [
+                {lang:'it',path:'/blog/follow-up-professionali-solleciti-senza-pressione',title:'Follow-up professionali',marker:'APP-027'},
+                {lang:'en',path:'/en/blog/professional-follow-ups-ask-for-update-without-pressure',title:'Professional follow-ups',marker:'APPT-027'},
+                {lang:'fr',path:'/fr/blog/relances-professionnelles-demander-mise-a-jour-sans-pression',title:'Relances professionnelles',marker:'RDV-027'},
+                {lang:'es',path:'/es/blog/seguimientos-profesionales-pedir-actualizacion-sin-presionar',title:'Seguimientos profesionales',marker:'CITA-027'}
+              ];
+              for(const issue of november2026Cases){
+                await page.goto('http://127.0.0.1:4173'+issue.path,{waitUntil:'networkidle'});
+                const title=await page.locator('article h1').innerText();
+                if(!title.includes(issue.title))throw Error('23 November heading missing: '+issue.path);
+                if(await page.locator('html').getAttribute('lang')!==issue.lang)throw Error('Wrong language: '+issue.path);
+                const body=await page.locator('article').innerText();
+                if(!body.includes(issue.marker) || body.length<2900)throw Error('23 November complete localized copy missing: '+issue.path);
+                if(await page.locator('link[rel="canonical"]').getAttribute('href')!=='https://www.noemitomassetti.it'+issue.path)throw Error('23 November canonical missing: '+issue.path);
+                if(await page.locator('link[rel="alternate"][hreflang]').count()!==5)throw Error('23 November hreflang missing: '+issue.path);
+                const photo=page.locator('article img[src*="photo-1683921062921-032fb775a346"]');
+                if(await photo.count()!==1)throw Error('23 November contextual photograph missing: '+issue.path);
+                if(!await photo.getAttribute('alt'))throw Error('23 November localized image alt missing: '+issue.path);
+                console.log('PASS 23 November complete localized article, image, canonical and hreflang '+issue.path);
+              }
               const itBlogArticle='http://127.0.0.1:4173/blog/supporto-multilingue-come-gestire-richieste-e-comunicazioni-in-inglese-francese-e-spagnolo';
               await page.goto(itBlogArticle,{waitUntil:'networkidle'});
               if(await page.locator('html').getAttribute('lang')!=='it') throw new Error('Original blog article must remain Italian');
