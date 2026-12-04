@@ -62,7 +62,7 @@ describe("Release: Italian-market virtual assistance first, complete scope in It
     expect(index).toContain("Italian-speaking virtual assistance");
     expect(index).toMatch(/assistante virtuelle|assistance virtuelle/i);
     expect(index).toMatch(/asistencia virtual/i);
-    expect(article).toContain("Need an Italian-speaking virtual assistant?");
+    expect(article).toContain("Need Italian-speaking virtual assistance?");
     expect(article).toMatch(/assistante virtuelle italophone/i);
     expect(article).toMatch(/asistente virtual/i);
   });
