@@ -79,7 +79,7 @@ export const frLocale: TranslationDictionary = {
   servicesSection: {
     tag: 'MES SERVICES',
     title: "Comment puis-je vous accompagner ?",
-    subtitle: "Assistance virtuelle en italien, secrétariat, back-office et communication professionnelle, avec des prestations linguistiques complémentaires. Découvrez les services et les réalisations complètes.",
+    subtitle: "Assistance virtuelle en italien, secrétariat, back-office et communication professionnelle, avec des prestations linguistiques complémentaires. Le devis précise le périmètre de la mission.",
     viewAllCta: 'Consulter le détail des services',
     categories: [
       {
@@ -87,7 +87,7 @@ export const frLocale: TranslationDictionary = {
         title: 'Secrétariat à distance et back-office opérationnel',
         subtitle: "Une aide pratique pour le secrétariat et le back-office au quotidien.",
         description:
-          "Je peux assurer le suivi convenu des courriels, rendez-vous, documents et commandes, ainsi que les réponses écrites aux clients existants, à partir d'informations validées. Je ne propose ni prospection commerciale, ni comptabilité, ni facturation.",
+          "Selon la mission, je peux gérer les courriels, rendez-vous, documents et commandes, ainsi que les réponses écrites aux clients existants, à partir d'informations validées. Je ne propose pas de télémarketing, de prospection commerciale, de comptabilité, de facturation ni de gestion administrative.",
         iconName: 'Mail',
         items: [
           'Tri et organisation des courriels professionnels',
@@ -103,7 +103,7 @@ export const frLocale: TranslationDictionary = {
         title: 'Traductions IT ↔ EN/FR/ES et localisation',
         subtitle: "La langue et le ton justes, adaptés à chaque destinataire.",
         description:
-          "Je traduis entre l'italien et l'anglais, le français ou l'espagnol, après avoir évalué le domaine et le sens de traduction. Pour le public italien, je veille à la fluidité du texte, au ton et à la cohérence terminologique.",
+          "Je peux traduire de l’italien vers l’anglais, le français et l’espagnol, ainsi que de ces langues vers l’italien. J'évalue chaque texte avant d'accepter la mission et veille à la fluidité, au ton et à la cohérence terminologique.",
         iconName: 'Globe',
         items: [
           'Localisation de sites web et pages de destination en italien',
@@ -119,7 +119,7 @@ export const frLocale: TranslationDictionary = {
         title: 'Rédaction et révision de contenus professionnels',
         subtitle: "Des textes clairs, naturels et fidèles à votre message.",
         description:
-          "Je rédige et révise des courriels professionnels, lettres d'information, descriptions de services, articles et documents d'information. Je travaille la clarté, la structure et le style, y compris à partir de brouillons rédigés avec l'IA.",
+          "Je peux rédiger et réviser des courriels professionnels, lettres d'information, descriptions de services, articles et documents d'information. Je travaille la clarté, la structure et le style, y compris à partir de brouillons rédigés avec l'IA.",
         iconName: 'PenTool',
         items: [
           'Révision de pages web et de contenus commerciaux',
@@ -135,7 +135,7 @@ export const frLocale: TranslationDictionary = {
         title: 'Recherche documentaire et comparaison d’informations',
         subtitle: "Des informations sélectionnées et organisées pour vos projets.",
         description:
-          "Je recherche des informations publiques, vérifie les sources et compare des outils ou fournisseurs pour des projets déjà définis. Je fournis des synthèses sourcées, sans recherche de prospects ni acquisition de clients.",
+          "Je peux rechercher des informations publiques, vérifier les sources et comparer des outils ou fournisseurs pour des projets déjà définis. Je fournis des synthèses sourcées, sans recherche de prospects ni acquisition de clients.",
         iconName: 'Search',
         items: [
           'Comparaison documentée de concurrents et tarifs publics',
@@ -151,7 +151,7 @@ export const frLocale: TranslationDictionary = {
         title: 'Organisation et outils numériques',
         subtitle: "Des documents et des outils de travail plus faciles à utiliser.",
         description:
-          "J'organise des documents, dossiers partagés et procédures de travail simples, avec les outils numériques déjà utilisés. Le développement logiciel et l'assistance informatique spécialisée ne font pas partie de mes prestations.",
+          "Je peux organiser des documents, dossiers partagés et procédures de travail simples, avec les outils numériques déjà utilisés. Le développement logiciel et l'assistance informatique spécialisée ne font pas partie de mes prestations.",
         iconName: 'Cpu',
         items: [
           'Organisation de Google Workspace et des dossiers partagés',
@@ -162,7 +162,7 @@ export const frLocale: TranslationDictionary = {
           'Assistance numérique courante et paramétrages',
         ],
       },
-      { id: 'web-landing', title: 'Contenus pour sites web et pages de destination', subtitle: "Des textes web plus clairs, adaptés à votre public.", description: "Je révise et adapte les textes de sites existants : pages de services, titres, FAQ et appels à l'action. Je peux localiser les contenus pour le marché italien, sans développement, hébergement ni maintenance technique.", iconName: 'Layout', items: ['Révision des textes des pages principales', 'Localisation de contenus web pour le marché italien', 'Titres, FAQ et appels à l’action', 'Cohérence terminologique', 'Remise de textes prêts pour le CMS', 'Révision de contenus multilingues'] },
+      { id: 'web-landing', title: 'Contenus pour sites web et pages de destination', subtitle: "Des textes web plus clairs, adaptés à votre public.", description: "Je peux réviser et adapter les textes de sites existants : pages de services, titres, FAQ et appels à l'action. Je peux aussi localiser les contenus pour le marché italien, sans développement, hébergement ni maintenance technique.", iconName: 'Layout', items: ['Révision des textes des pages principales', 'Localisation de contenus web pour le marché italien', 'Titres, FAQ et appels à l’action', 'Cohérence terminologique', 'Remise de textes prêts pour le CMS', 'Révision de contenus multilingues'] },
     ],
   },
   multilingualAdvantage: {
