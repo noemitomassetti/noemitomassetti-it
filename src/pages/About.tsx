@@ -3,7 +3,6 @@ import { Layout } from "@/components/Layout";
 import { useSEO } from "@/hooks/useSEO";
 import { BookingButton } from "@/components/BookingButton";
 import {
-  Language,
   getLanguageFromPath,
   getDictionary,
   getHreflangAlternates,
@@ -11,16 +10,9 @@ import {
 } from "@/lib/i18n";
 import {
   GraduationCap,
-  Briefcase,
-  Globe,
-  Sparkles,
   CheckCircle2,
   Calendar,
-  HeartHandshake,
-  ArrowRight,
-  ShieldCheck,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
 
 export default function AboutPage() {
   const location = useLocation();
