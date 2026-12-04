@@ -14,16 +14,18 @@ describe("VA hourly package discounts across all site languages", () => {
       const twenty = items.find(item => /(?:20 ore|20-hour|20 heures|20 horas)/i.test(item))!;
       expect(five, lang).toContain(lang === "en" ? "€120" : "120 €");
       expect(five, lang).toContain(lang === "en" ? "€5" : "5 €");
-      expect(ten, lang).toMatch(/240\s*€|€240/);
-      expect(twenty, lang).toMatch(/460\s*€|€460/);
+      expect(ten, lang).toMatch(/230\s*€|€230/);
+      expect(ten, lang).toContain(lang === "en" ? "€20" : "20 €");
+      expect(twenty, lang).toMatch(/440\s*€|€440/);
+      expect(twenty, lang).toContain(lang === "en" ? "€60" : "60 €");
       expect(getServicePricingSummary("va", lang)).toContain(five);
     }
     const hourlyRate = 25;
     expect(120 / 5).toBeLessThan(hourlyRate);
-    expect(240 / 10).toBe(120 / 5);
-    expect(460 / 20).toBeLessThan(240 / 10);
+    expect(230 / 10).toBeLessThan(120 / 5);
+    expect(440 / 20).toBeLessThan(230 / 10);
     expect(5 * hourlyRate - 120).toBe(5);
-    expect(10 * hourlyRate - 240).toBe(10);
-    expect(20 * hourlyRate - 460).toBe(40);
+    expect(10 * hourlyRate - 230).toBe(20);
+    expect(20 * hourlyRate - 440).toBe(60);
   });
 });
