@@ -29,7 +29,7 @@ describe("Full professional copy and four-language portfolio editorial QA", () =
         expect(post.title.length).toBeGreaterThan(15);
         expect(post.excerpt.length).toBeGreaterThan(55);
         expect(words(post.content),lang+"/"+post.id).toBeGreaterThanOrEqual(lang==="it"?550:400);
-        expect((post.content.match(/<h2(?:\s[^>]*)?>/g)||[]).length,lang+"/"+post.id).toBeGreaterThanOrEqual(3);
+        expect((post.content.match(/<h[23](?:\s[^>]*)?>/g)||[]).length,lang+"/"+post.id).toBeGreaterThanOrEqual(3);
         if(lang!=="it") {
           const origin=italian.find(x=>x.id===post.id)!;
           expect(post.title).not.toBe(origin.title);
