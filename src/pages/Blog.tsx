@@ -1,4 +1,5 @@
 import { Layout } from "@/components/Layout";
+import { EditorialWorkPreview } from "@/components/EditorialWorkPreview";
 import { Link, useLocation } from "react-router-dom";
 import { getBlogPosts, getBlogIndexPath, getBlogIndexAlternates, getBlogPostPath } from "@/lib/blogData";
 import { alignLegacyBlogCopy } from "@/lib/blogEditorialOverrides";
@@ -71,10 +72,10 @@ export default function Blog() {
           <p className="text-lg md:text-xl text-foreground/80">{copy.introduction}</p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {posts.map((post,index) => (
+          {posts.map((post) => (
             <Card key={post.id} className="flex flex-col h-full bg-card border-border/50 hover:border-primary/50 transition-colors overflow-hidden">
-              <div className="h-48 w-full bg-muted overflow-hidden">
-                <img src={post.image} alt={post.alt || post.title} loading={index < 2 ? "eager" : "lazy"} width="600" height="300" className="w-full h-full object-cover bg-background" decoding="async" referrerPolicy="no-referrer" />
+              <div className="h-48 w-full overflow-hidden">
+                <EditorialWorkPreview title={post.title} category={post.category} excerpt={post.excerpt} lang={lang} compact />
               </div>
               <CardHeader className="pt-4">
                 <div className="flex items-center justify-between mb-2 gap-2">
