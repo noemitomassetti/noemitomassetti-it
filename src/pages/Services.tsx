@@ -2,14 +2,11 @@ import { useState, useEffect } from "react";
 import { useLocation, Link } from "react-router-dom";
 import { Layout } from "@/components/Layout";
 import { useSEO } from "@/hooks/useSEO";
-import { BookingButton } from "@/components/BookingButton";
 import { ContactForm } from "@/components/ContactForm";
 import { PricingSection } from "@/components/PricingSection";
 import { SERVICE_DECISION_PATHS } from "@/lib/serviceDecisionPaths";
-import { COLLABORATION_GUIDANCE } from "@/lib/collaborationGuidance";
 import { getDeepPortfolioPath } from "@/lib/portfolioDeepCatalog";
 import {
-  Language,
   getLanguageFromPath,
   getDictionary,
   getHreflangAlternates,
@@ -23,10 +20,7 @@ import {
   Cpu,
   Layout as LayoutIcon,
   CheckCircle2,
-  Clock,
   ArrowRight,
-  ShieldCheck,
-  Calendar,
   Sparkles,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -45,7 +39,6 @@ export default function ServicesPage() {
   const lang = getLanguageFromPath(location.pathname);
   const dict = getDictionary(lang);
   const s = dict.servicesSection;
-  const p = dict.productized;
   const canonicalUrl = `https://www.noemitomassetti.it${getLocalizedPath("services", lang)}`;
 
   useSEO({
