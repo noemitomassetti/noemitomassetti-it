@@ -79,7 +79,7 @@ export const itLocale: TranslationDictionary = {
   servicesSection: {
     tag: 'COSA FACCIO',
     title: "Come posso aiutarti",
-    subtitle: "Segreteria, back office, comunicazione professionale e servizi linguistici. Scopri le attività disponibili e gli esempi di lavoro.",
+    subtitle: "Segreteria, back office, comunicazione professionale e servizi linguistici. Le attività richieste vengono definite nel preventivo.",
     viewAllCta: 'Approfondisci tutti i servizi',
     categories: [
       {
@@ -87,7 +87,7 @@ export const itLocale: TranslationDictionary = {
         title: 'Segreteria organizzativa e back office operativo',
         subtitle: "Un supporto pratico per le attività organizzative e operative quotidiane.",
         description:
-          "Organizzo corrispondenza, appuntamenti, documenti e dati e supporto la gestione operativa di ordini e preventivi seguendo istruzioni approvate. Non offro servizi contabili, fiscali o di acquisizione clienti.",
+          "Posso organizzare corrispondenza, appuntamenti, documenti e dati e supportare la gestione operativa di ordini e preventivi secondo istruzioni approvate. Sono esclusi amministrazione aziendale, contabilità, fatturazione e acquisizione commerciale.",
         iconName: 'Mail',
         items: [
           'Gestione e organizzazione delle email',
@@ -103,7 +103,7 @@ export const itLocale: TranslationDictionary = {
         title: 'Traduzioni IT ↔ EN/FR/ES e localizzazione',
         subtitle: "Comunicare nella lingua giusta, con attenzione al contesto e al destinatario.",
         description:
-          "Traduco tra l'italiano e l'inglese, il francese e lo spagnolo, dopo aver valutato ambito, direzione linguistica ed eventuale revisione aggiuntiva. Per il pubblico italiano curo tono, lessico e naturalezza.",
+          "Posso tradurre dall’italiano verso l’inglese, il francese e lo spagnolo e da queste lingue verso l’italiano. Valuto ogni testo e l’eventuale revisione aggiuntiva; per il pubblico italiano curo tono, lessico e naturalezza.",
         iconName: 'Globe',
         items: [
           'Localizzazione di siti e landing page per il pubblico italiano',
@@ -119,7 +119,7 @@ export const itLocale: TranslationDictionary = {
         title: 'Scrittura e revisione testi',
         subtitle: "Contenuti chiari, naturali e coerenti con il messaggio da trasmettere.",
         description:
-          "Scrivo e revisiono comunicazioni professionali, newsletter, descrizioni di servizi, articoli e materiali informativi. Lavoro su chiarezza, struttura e tono, anche a partire da bozze realizzate con strumenti di intelligenza artificiale.",
+          "Posso scrivere e revisionare comunicazioni professionali, newsletter, descrizioni di servizi, articoli e materiali informativi. Lavoro su chiarezza, struttura e tono, anche a partire da bozze realizzate con strumenti di intelligenza artificiale.",
         iconName: 'PenTool',
         items: [
           'Revisione e preparazione di testi per siti web e landing page',
@@ -135,7 +135,7 @@ export const itLocale: TranslationDictionary = {
         title: 'Ricerche informative a supporto',
         subtitle: "Informazioni selezionate e organizzate per supportare le tue attività.",
         description:
-          "Raccolgo informazioni pubbliche, verifico le fonti e confronto strumenti o fornitori per progetti già definiti. Consegno sintesi e tabelle con riferimenti verificabili. Non svolgo ricerca di contatti commerciali o acquisizione clienti.",
+          "Posso raccogliere informazioni pubbliche, verificare le fonti e preparare schede comparative per progetti già definiti. Consegno sintesi con riferimenti verificabili. Non svolgo ricerca di contatti commerciali o acquisizione clienti.",
         iconName: 'Search',
         items: [
           'Analisi dei concorrenti e benchmark delle tariffe',
@@ -151,7 +151,7 @@ export const itLocale: TranslationDictionary = {
         title: 'Supporto digitale',
         subtitle: "Documenti, cartelle e strumenti di lavoro più facili da utilizzare.",
         description:
-          "Organizzo documenti, archivi condivisi e semplici procedure di lavoro, anche con strumenti digitali già utilizzati dal cliente. Non offro sviluppo software né assistenza informatica specialistica.",
+          "Posso organizzare documenti, archivi condivisi e semplici procedure di lavoro, anche con strumenti digitali già utilizzati dal cliente. Non offro sviluppo software né assistenza informatica specialistica.",
         iconName: 'Cpu',
         items: [
           'Organizzazione di cartelle e documenti in Google Workspace e cloud drive',
@@ -162,7 +162,7 @@ export const itLocale: TranslationDictionary = {
           'Supporto operativo e impostazioni di base',
         ],
       },
-      { id: 'web-landing', title: 'Contenuti per siti web e landing page', subtitle: "Testi web più chiari, coerenti e adatti al tuo pubblico.", description: "Revisiono e adatto testi per siti esistenti: pagine servizi, titoli, FAQ e inviti all'azione. Posso localizzare i contenuti per il mercato italiano; sviluppo, hosting e manutenzione tecnica non sono inclusi.", iconName: 'Layout', items: ['Revisione dei testi di home e pagine servizi', 'Localizzazione italiana di contenuti web', 'Organizzazione di titoli, FAQ e call to action', 'Controllo terminologico e coerenza', 'Consegna di testi pronti per il CMS', 'Supporto alla revisione di contenuti multilingue'] },
+      { id: 'web-landing', title: 'Contenuti per siti web e landing page', subtitle: "Testi web più chiari, coerenti e adatti al tuo pubblico.", description: "Posso revisionare e adattare testi per siti esistenti: pagine servizi, titoli, FAQ e inviti all'azione. Localizzo contenuti per il mercato italiano; sviluppo, hosting e manutenzione tecnica non sono inclusi.", iconName: 'Layout', items: ['Revisione dei testi di home e pagine servizi', 'Localizzazione italiana di contenuti web', 'Organizzazione di titoli, FAQ e call to action', 'Controllo terminologico e coerenza', 'Consegna di testi pronti per il CMS', 'Supporto alla revisione di contenuti multilingue'] },
     ],
   },
   multilingualAdvantage: {
