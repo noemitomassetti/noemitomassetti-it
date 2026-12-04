@@ -129,29 +129,12 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
     setMobileOpen(false);
   };
 
+  // Keep the main navigation intentionally small; detail routes remain accessible from the footer.
   const navLinks = [
-    { href: "#home", label: "Home" },
-    { href: "#chi-sono", label: currentLang === "it" ? "Chi Sono" : currentLang === "fr" ? "À Propos" : currentLang === "es" ? "Sobre Mí" : "About" },
-    { href: "#servizi", label: currentLang === "it" ? "Servizi" : currentLang === "fr" ? "Services" : currentLang === "es" ? "Servicios" : "Services" },
-    {
-      href: italianLocalisationPath,
-      label:
-        currentLang === "it"
-          ? "Localizzazione IT"
-          : currentLang === "fr"
-          ? "Localisation en italien"
-          : currentLang === "es"
-          ? "Localización al italiano"
-          : "Italian Localisation",
-      isPage: true,
-      badge: undefined,
-    },
-    { href: portfolioPath, label: currentLang === "it" ? "Esempi di Lavoro" : currentLang === "fr" ? "Exemples de Projets" : currentLang === "es" ? "Ejemplos de Trabajo" : "Work Examples", isPage: true },
-    { href: resourcesPath, label: currentLang === "it" ? "Risorse" : currentLang === "fr" ? "Ressources" : currentLang === "es" ? "Recursos" : "Resources", isPage: true },
-    ...(PUBLICATIONS_VISIBLE ? [{ href: getLocalizedPath("publications", currentLang),
-      label: currentLang === "it" ? "Libri e pubblicazioni" : currentLang === "fr" ? "Livres et publications" : currentLang === "es" ? "Libros y publicaciones" : "Books & publications",
-      isPage: true }] : []),
-    { href: "#contatti", label: currentLang === "it" ? "Contatti" : currentLang === "fr" ? "Contact" : currentLang === "es" ? "Contacto" : "Contact" },
+    { href: getLocalizedPath("services", currentLang), label: dict.nav.services, isPage: true },
+    { href: getLocalizedPath("about", currentLang), label: dict.nav.about, isPage: true },
+    { href: portfolioPath, label: "Portfolio", isPage: true },
+    { href: getLocalizedPath("contact", currentLang), label: dict.nav.contact, isPage: true },
   ];
 
   const vatLabel =
@@ -197,21 +180,8 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
             <BrandLogo />
           </Link>
 
-          {/* Laptop navigation: keep the most requested paths visible before the full desktop breakpoint. */}
-          <nav
-            aria-label={currentLang === "it" ? "Navigazione principale" : currentLang === "fr" ? "Navigation principale" : currentLang === "es" ? "Navegación principal" : "Primary navigation"}
-            className="hidden xl:flex 2xl:hidden items-center gap-3 text-sm whitespace-nowrap"
-          >
-            <Link to={getLocalizedPath("services", currentLang)} className="font-medium text-foreground/80 hover:text-primary">{dict.nav.services}</Link>
-            {currentLang === "it" && (
-              <Link to="/it/tutor-apprendimento" className="font-medium text-foreground/80 hover:text-primary">Tutor dell’apprendimento</Link>
-            )}
-            <Link to={portfolioPath} className="font-medium text-foreground/80 hover:text-primary">{navLinks.find(item => item.href === portfolioPath)?.label}</Link>
-            <Link to={getLocalizedPath("contact", currentLang)} className="font-medium text-foreground/80 hover:text-primary">{dict.nav.contact}</Link>
-          </nav>
-
           {/* Desktop Navigation Links */}
-          <nav className="hidden 2xl:flex items-center gap-4 text-sm">
+          <nav className="hidden xl:flex items-center gap-4 text-sm whitespace-nowrap">
             {navLinks.map((item) => {
               if (item.isPage) {
                 return (
@@ -327,7 +297,7 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
             <Button
               variant="default"
               size="icon"
-              className="2xl:hidden h-10 w-10 rounded-full bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground shadow-sm"
+              className="xl:hidden h-10 w-10 rounded-full bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground shadow-sm"
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-expanded={mobileOpen}
               aria-controls="noetom-navigation-drawer"
@@ -340,7 +310,7 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
 
         {/* Mobile Dropdown Menu */}
         {mobileOpen && (
-          <div id="noetom-navigation-drawer" className="2xl:hidden border-t border-border/50 bg-background/98 backdrop-blur-md px-6 py-6 space-y-5 animate-in slide-in-from-top-3 duration-200">
+          <div id="noetom-navigation-drawer" className="xl:hidden border-t border-border/50 bg-background/98 backdrop-blur-md px-6 py-6 space-y-5 animate-in slide-in-from-top-3 duration-200">
             {/* Mobile Language Switcher */}
             <div className="flex items-center justify-between pb-3 border-b border-border/40">
               <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
@@ -567,6 +537,14 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
             <Link to={portfolioPath} className="hover:text-primary transition-colors">
               {currentLang === "it" ? "Esempi di Lavoro" : currentLang === "fr" ? "Exemples de Projets" : currentLang === "es" ? "Ejemplos de Trabajo" : "Work Examples"}
             </Link>
+            {currentLang === "it" && (
+              <>
+                <span className="opacity-30">|</span>
+                <Link to="/it/tutor-apprendimento" className="hover:text-primary transition-colors">
+                  Tutor dell’apprendimento
+                </Link>
+              </>
+            )}
             <span className="opacity-30">|</span>
             {PUBLICATIONS_VISIBLE && (
               <>
