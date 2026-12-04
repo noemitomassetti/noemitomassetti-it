@@ -66,11 +66,11 @@ describe("Release: Italian-market virtual assistance first, complete scope in It
     expect(article).toMatch(/assistante virtuelle italophone/i);
     expect(article).toMatch(/asistente virtual/i);
   });
-  it("preserves all 16 blog posts and original document assets in every interface language",()=>{
+  it("preserves all 17 blog posts and original document assets in every interface language",()=>{
     for (const lang of langs) {
       const posts=getBlogPosts(lang);
-      expect(posts,lang).toHaveLength(16);
-      expect(new Set(posts.map(p=>p.id)).size,lang).toBe(16);
+      expect(posts,lang).toHaveLength(17);
+      expect(new Set(posts.map(p=>p.id)).size,lang).toBe(17);
       for(const post of posts){
         expect(post.content.length,`${lang} post ${post.id}`).toBeGreaterThan(1700);
         expect(post.title.length,`${lang} post ${post.id}`).toBeGreaterThan(12);
@@ -78,7 +78,7 @@ describe("Release: Italian-market virtual assistance first, complete scope in It
     }
     const fortnightly=[
       [12,"2026-09-14"],[13,"2026-09-28"],[14,"2026-10-12"],
-      [15,"2026-10-26"],[16,"2026-11-09"],
+      [15,"2026-10-26"],[16,"2026-11-09"],[17,"2026-11-23"],
     ] as const;
     for(const lang of langs){
       const posts=getBlogPosts(lang);
@@ -97,7 +97,7 @@ describe("Release: Italian-market virtual assistance first, complete scope in It
   it("keeps all translated blog articles relevant to current and prospective Italian-market operations",()=>{
     for(const lang of ["en","fr","es"] as const){
       const posts=getBlogPosts(lang);
-      expect(posts,lang).toHaveLength(16);
+      expect(posts,lang).toHaveLength(17);
       for(const post of posts){
         const introduction=post.content.split(/<h[23][^>]*>/i)[0];
         expect(introduction,`${lang} post ${post.id}: Italian-market relevance`).toMatch(/itali/i);
