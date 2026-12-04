@@ -15,9 +15,12 @@ describe("Site copy editorial alignment", () => {
       expect(text).toMatch(/60 CFU/);
     }
     const home = source("src/pages/Index.tsx");
-    // Homepage biographies are rendered from the reviewed per-language dictionaries.
-    expect(home).toContain("dict.aboutSection.bioParagraphs.map");
-    expect(home).not.toMatch(/summa cum laude|félicitations du jury|matrícula de honor/i);
+    const about = source("src/pages/About.tsx");
+    // The concise homepage points to a dedicated About page where qualifications are detailed.
+    expect(home).toContain('getLocalizedPath("about",lang)');
+    expect(about).toContain("sec.credentials.map");
+    expect(about).toContain("a.storyParagraphs.map");
+    expect(home + about).not.toMatch(/summa cum laude|félicitations du jury|matrícula de honor/i);
   });
 
   it("does not recycle old client testimonials or unsupported verified-customer claims",()=>{
