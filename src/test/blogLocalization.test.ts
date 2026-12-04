@@ -9,8 +9,8 @@ const italian = getAllBlogPosts();
 describe('Four-language blog release integrity', () => {
   it('preserves the Italian original URLs and article identity', () => {
     const published = italian.filter(p => p.published !== false);
-    expect(italian.length).toBe(16);
-    expect(published).toHaveLength(15);
+    expect(italian.length).toBe(17);
+    expect(published).toHaveLength(16);
     expect(getBlogPostPath('sito-web-o-landing-page','it')).toBe('/blog/sito-web-o-landing-page');
     expect(getBlogIndexPath('it')).toBe('/blog');
   });
@@ -45,7 +45,7 @@ describe('Four-language blog release integrity', () => {
     const unpublished = italian.filter(p=>p.published === false);
     expect(unpublished).toHaveLength(1);
     for(const lang of LANGUAGES) {
-      expect(getBlogPosts(lang).filter(p=>p.published !== false)).toHaveLength(15);
+      expect(getBlogPosts(lang).filter(p=>p.published !== false)).toHaveLength(16);
       expect(getBlogPosts(lang).find(p=>p.id===unpublished[0].id)?.published).toBe(false);
     }
   });
