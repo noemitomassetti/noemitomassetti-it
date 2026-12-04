@@ -47,14 +47,14 @@ describe("Editorial cohesion of the multilingual portfolio",()=>{
   const corpus: unknown[] = [...OPERATIONAL_DEEP_CASES,...TRANSLATION_DEEP_CASES,...PORTFOLIO_CASES,...PORTFOLIO_DOCUMENTS,
    ...LANGS.flatMap(lang=>getBlogPosts(lang).map(p=>({...p,content:p.content+getReviewedBlogAddition(p.id,lang)}))),
    itLocale,enLocale,frLocale,esLocale];
-  const duplicate=/(?<![\\p{L}])([\\p{L}]{3,})\\s+\\1(?![\\p{L}])/giu;
+  const duplicate=/(?<![\p{L}])([\p{L}]{3,})\s+\1(?![\p{L}])/giu;
   const unexpected:string[]=[];
   let reviewed=0;
   function walk(value:unknown,path:string):void {
    if(typeof value==="string"){
     reviewed++;
     for(const match of value.matchAll(duplicate)){
-     const token=match[0].toLocaleLowerCase().replace(/\\s+/g," ");
+     const token=match[0].toLocaleLowerCase().replace(/\s+/g," ");
      const isAccessMatrix=token==="titolare titolare" && value.includes("MATRICE DI ACCESSO");
      const isBeforeCorrection=token==="chers chers" && value.includes("AVANT — BROUILLON À RÉVISER");
      if(!isAccessMatrix && !isBeforeCorrection)unexpected.push(path+" "+match[0]);
