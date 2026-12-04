@@ -31,7 +31,7 @@ export const PUBLIC_PROFESSIONAL_PROFILE = {
     "Reclutamento di intervistati e partecipanti e incarichi retribuiti a risultato",
   ],
   transparency: [
-    "I casi studio e i documenti dimostrativi del portfolio sono esempi realizzati con dati fittizi, non progetti commissionati da clienti reali.",
+    "I casi studio e i documenti dimostrativi del portfolio sono esempi realizzati a scopo dimostrativo, non progetti commissionati da clienti reali.",
     "I libri non sono ancora pubblicati: la sezione libri deve restare nascosta e non va citata ai visitatori.",
     "Una conversazione nella chat non equivale a un messaggio o preventivo inviato a Noemi: la richiesta deve essere confermata nel modulo contatti.",
     "Tariffe soltanto indicative, condizioni e attività concordate per iscritto; eventuali approvazioni o consegne richiedono sempre il controllo di Noemi.",
