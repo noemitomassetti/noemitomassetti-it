@@ -76,6 +76,7 @@ export function ContactForm({ lang: explicitLang, selectedService, initialMessag
     clientEmail: string;
   } | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [errorKind, setErrorKind] = useState<"validation" | "delivery" | null>(null);
   const [honeypot, setHoneypot] = useState("");
   const [manualCopyVisible, setManualCopyVisible] = useState(false);
 
@@ -103,7 +104,7 @@ export function ContactForm({ lang: explicitLang, selectedService, initialMessag
 
   const handleChange = (field: keyof FormDataState, value: string | boolean) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
-    if (errorMessage) setErrorMessage(null);
+    if (errorMessage) { setErrorMessage(null); setErrorKind(null); }
   };
 
   // These draft details remain in memory after an ambiguous provider outcome.
@@ -137,28 +138,45 @@ export function ContactForm({ lang: explicitLang, selectedService, initialMessag
     e.preventDefault();
     if (isSubmitting) return; // Prevent double-submission
     setErrorMessage(null);
+    setErrorKind(null);
     setManualCopyVisible(false);
 
     // Basic validations
-    if (!formData.nome.trim() || !formData.cognome.trim() || !formData.email.trim() || !formData.oggetto.trim() || !formData.messaggio.trim()) {
+    const missingField: Array<[string,string]> = [
+      ["form-firstName",formData.nome],
+      ["form-lastName",formData.cognome],
+      ["form-email",formData.email],
+      ["form-service",formData.oggetto],
+      ["form-message",formData.messaggio],
+    ];
+    const firstMissing = missingField.find(([_,value]) => !value.trim());
+    if (firstMissing) {
+      setErrorKind("validation");
       setErrorMessage(t.errorMsg);
+      document.getElementById(firstMissing[0])?.focus();
       return;
     }
 
     if (!formData.gdpr) {
+      setErrorKind("validation");
       setErrorMessage(t.errorMsg);
+      document.getElementById("form-gdprConsent")?.focus();
       return;
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(formData.email.trim())) {
+      setErrorKind("validation");
       setErrorMessage(INVALID_EMAIL[lang]);
+      document.getElementById("form-email")?.focus();
       return;
     }
 
     const outsideScope = detectExcludedService(formData.messaggio);
     if (outsideScope) {
+      setErrorKind("validation");
       setErrorMessage(SCOPE_EXCLUDED_REPLY[outsideScope][lang]);
+      document.getElementById("form-message")?.focus();
       return;
     }
 
@@ -214,6 +232,7 @@ export function ContactForm({ lang: explicitLang, selectedService, initialMessag
       }
     } catch (err: unknown) {
       const errorMsg = localizeContactError(err, lang);
+      setErrorKind("delivery");
       setErrorMessage(errorMsg);
       toast({
         title: CONTACT_ERROR_TITLES[lang],
@@ -361,6 +380,8 @@ export function ContactForm({ lang: explicitLang, selectedService, initialMessag
                 <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                 <p>{errorMessage}</p>
               </div>
+              {errorKind === "delivery" && (
+              <>
               <p className="text-foreground/90 text-xs leading-relaxed">
                 {lang === 'it'
                   ? 'I dati compilati sono stati conservati. Per non rischiare richieste duplicate, non ritentare subito: puoi inviare personalmente la stessa richiesta dal tuo programma email.'
@@ -390,6 +411,8 @@ export function ContactForm({ lang: explicitLang, selectedService, initialMessag
                   ? 'El correo NO se envía automáticamente: pulsa Enviar en tu aplicación.'
                   : 'The email is NOT sent automatically: press Send in your email app.'}
               </p>
+              </>
+              )}
               {manualCopyVisible && (
                 <textarea
                   readOnly
