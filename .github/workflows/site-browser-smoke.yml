@@ -373,7 +373,7 @@ jobs:
               // deliverables and horizontal overflow in parallel translation panels.
               const sitemapText=require('fs').readFileSync('public/sitemap.xml','utf8');
               const dossierSlugs=[...sitemapText.matchAll(/<loc>https:\/\/www\.noemitomassetti\.it\/work-examples\/dossier\/([a-z0-9-]+)<\/loc>/g)].map(match=>match[1]);
-              if(dossierSlugs.length!==65 || new Set(dossierSlugs).size!==65) throw Error('Expected all 65 unique dossier routes in sitemap');
+              if(dossierSlugs.length!==70 || new Set(dossierSlugs).size!==70) throw Error('Expected all 70 unique dossier routes in sitemap');
               const dossierPrefixes={
                 it:'/it/esempi-di-lavoro/dossier/',
                 en:'/work-examples/dossier/',
@@ -408,9 +408,9 @@ jobs:
               if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+3))
                 throw Error('Deep portfolio card previews create horizontal overflow on mobile');
               await page.screenshot({path:'/tmp/noemi-smoke/deep_dossiers_it_390.png',fullPage:false});
-              await deepDirectory.getByRole('button',{name:'Esplora tutti i dossier (65)'}).click();
-              await page.waitForFunction(()=>document.querySelectorAll('#portfolio-complete-dossiers article').length===65,null,{timeout:10000});
-              if(await deepDirectory.locator('article').count()!==65) throw Error('Deep dossier directory not complete');
+              await deepDirectory.getByRole('button',{name:'Esplora tutti i dossier (70)'}).click();
+              await page.waitForFunction(()=>document.querySelectorAll('#portfolio-complete-dossiers article').length===70,null,{timeout:10000});
+              if(await deepDirectory.locator('article').count()!==70) throw Error('Deep dossier directory not complete');
               await deepDirectory.getByRole('button',{name:'EN → IT'}).click();
               if(await deepDirectory.locator('article').count()!==4) throw Error('EN to IT dossier filter should show four samples');
               await deepDirectory.getByRole('button',{name:'IT → EN'}).click();
