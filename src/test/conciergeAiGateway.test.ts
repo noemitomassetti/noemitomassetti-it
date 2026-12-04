@@ -97,7 +97,7 @@ describe('OpenAI server-only generative assistant', () => {
       expect(body.instructions).toContain('110 e lode');
       expect(body.instructions).toContain('25 € / ora');
       expect(body.instructions).toContain('prospecting');
-      expect(body.instructions).toContain('fittizi');
+      expect(body.instructions).toMatch(/dimostrativ/i);
       expect(body.input).toEqual([{role:'user',content:'Can you organise my existing customer email enquiries?'}]);
       expect(JSON.stringify(body)).not.toContain('fake-local-openai-key');
       return providerResponse('I can help with existing customer enquiries. Could you estimate the weekly volume?');
