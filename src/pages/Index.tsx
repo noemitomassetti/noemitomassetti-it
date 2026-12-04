@@ -3,6 +3,7 @@ import { Layout } from "@/components/Layout";
 import { useSEO } from "@/hooks/useSEO";
 import { BookingButton } from "@/components/BookingButton";
 import { ContactForm } from "@/components/ContactForm";
+import { EditorialWorkPreview } from "@/components/EditorialWorkPreview";
 import { PUBLICATIONS_VISIBLE, getPublishedBooks } from "@/lib/publicationsCatalog";
 import {
   Language,
@@ -433,21 +434,13 @@ export default function IndexPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {blogPosts.map((post, idx) => (
+            {blogPosts.map((post) => (
               <div
                 key={post.id}
                 className="flex flex-col h-full bg-background border border-border/50 rounded-2xl hover:border-primary/50 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-primary/5 overflow-hidden group"
               >
-                <div className="h-44 w-full bg-muted overflow-hidden">
-                  <img
-                    src={post.image}
-                    alt={post.alt || `Copertina: ${post.title}`}
-                    loading={idx === 0 ? "eager" : "lazy"}
-                    decoding="async"
-                    width="400"
-                    height="200"
-                    className="w-full h-full object-cover opacity-90 transition-transform duration-500 group-hover:scale-105"
-                  />
+                <div className="h-44 w-full overflow-hidden">
+                  <EditorialWorkPreview title={post.title} category={post.category} excerpt={post.excerpt} lang={lang} compact/>
                 </div>
                 <div className="p-6 flex-grow flex flex-col justify-between space-y-4">
                   <div>
