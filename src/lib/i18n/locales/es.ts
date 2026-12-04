@@ -5,7 +5,7 @@ export const esLocale: TranslationDictionary = {
   meta: {
     siteName: 'Noemi Tomassetti',
     homeTitle: "Asistente virtual multilingüe para trabajar con Italia | Noemi Tomassetti",
-    homeDesc: "Asistente virtual multilingüe para profesionales y pequeñas empresas que trabajan con Italia. Secretaría en italiano, back office, comunicación profesional y servicios lingüísticos.",
+    homeDesc: "Asistente virtual multilingüe para profesionales y pequeñas empresas que trabajan con Italia. Secretaría en italiano, back office, comunicación profesional, traducción y revisión de textos.",
     servicesTitle: "Asistencia virtual en italiano y comunicación | Noemi Tomassetti",
     servicesDesc: "Asistencia virtual en italiano, secretaría, back office y comunicación profesional, con traducción, revisión e investigación documental complementarias.",
     noetomTitle: 'NoeTom | Proyecto operativo interno',
@@ -79,7 +79,7 @@ export const esLocale: TranslationDictionary = {
   servicesSection: {
     tag: 'QUÉ HAGO',
     title: "Cómo puedo ayudarte",
-    subtitle: "Asistencia virtual en italiano, secretaría, back office y comunicación profesional, con servicios lingüísticos complementarios. Conoce los servicios y consulta trabajos completos.",
+    subtitle: "Asistencia virtual en italiano, secretaría, back office y comunicación profesional, con servicios lingüísticos complementarios. El presupuesto define el alcance del encargo.",
     viewAllCta: 'Ver todos los servicios',
     categories: [
       {
@@ -87,7 +87,7 @@ export const esLocale: TranslationDictionary = {
         title: 'Secretaría a distancia y apoyo operativo de back office',
         subtitle: "Apoyo práctico para las tareas diarias de secretaría y back office.",
         description:
-          "Puedo ocuparme de tareas acordadas de correo, agenda, documentos y pedidos, así como de la atención escrita a clientes actuales, utilizando información e instrucciones aprobadas. No ofrezco prospección comercial, contabilidad ni facturación.",
+          "Antes de empezar acordamos las tareas, las instrucciones y las autorizaciones. Puedo gestionar correo, agenda, documentos y pedidos, así como responder por escrito a clientes actuales. No realizo telemarketing ni prospección comercial, contabilidad, facturación ni trámites fiscales.",
         iconName: 'Mail',
         items: [
           'Clasificación y organización del correo profesional',
@@ -103,7 +103,7 @@ export const esLocale: TranslationDictionary = {
         title: 'Traducción IT ↔ EN/FR/ES y localización',
         subtitle: "El idioma y el tono adecuados para cada destinatario.",
         description:
-          "Traduzco entre el italiano y el inglés, el francés o el español, tras evaluar el tema y la dirección de cada encargo. Para el público italiano, cuido la naturalidad, el tono y la coherencia terminológica.",
+          "Puedo traducir entre el italiano y el inglés, francés o español, en ambos sentidos. Evalúo cada encargo antes de aceptarlo y cuido especialmente la naturalidad, el tono y la terminología de los textos dirigidos al público italiano.",
         iconName: 'Globe',
         items: [
           'Localización al italiano de sitios web y páginas de destino',
@@ -119,7 +119,7 @@ export const esLocale: TranslationDictionary = {
         title: 'Redacción y revisión de contenidos profesionales',
         subtitle: "Textos claros, naturales y fieles a tu mensaje.",
         description:
-          "Redacto y reviso comunicaciones profesionales, boletines, descripciones de servicios, artículos y materiales informativos. Me centro en la claridad, la estructura y el estilo, también al revisar borradores creados con herramientas de IA.",
+          "Puedo redactar y revisar comunicaciones profesionales, boletines, descripciones de servicios, artículos y materiales informativos. Me centro en la claridad, la estructura y el estilo, también al revisar borradores creados con herramientas de IA.",
         iconName: 'PenTool',
         items: [
           'Revisión de textos web y páginas de destino',
@@ -135,7 +135,7 @@ export const esLocale: TranslationDictionary = {
         title: 'Búsqueda documental y comparación de información',
         subtitle: "Información seleccionada y organizada para tus proyectos.",
         description:
-          "Busco información pública, compruebo las fuentes y comparo herramientas o proveedores para proyectos ya definidos. Entrego resúmenes con referencias verificables; no busco contactos comerciales ni capto clientes.",
+          "Puedo buscar información pública, comprobar las fuentes y comparar herramientas o proveedores para proyectos ya definidos. Entrego resúmenes con referencias verificables; no busco contactos comerciales ni capto clientes.",
         iconName: 'Search',
         items: [
           'Comparación de competidores y precios públicos para proyectos existentes',
@@ -151,7 +151,7 @@ export const esLocale: TranslationDictionary = {
         title: 'Organización y herramientas digitales',
         subtitle: "Documentos y herramientas de trabajo más fáciles de utilizar.",
         description:
-          "Organizo documentos, carpetas compartidas y procedimientos sencillos utilizando herramientas digitales ya implantadas. No ofrezco desarrollo de software ni asistencia informática especializada.",
+          "Puedo organizar documentos, carpetas compartidas y procedimientos sencillos utilizando herramientas digitales ya implantadas. No ofrezco desarrollo de software ni asistencia informática especializada.",
         iconName: 'Cpu',
         items: [
           'Organización de Google Workspace y carpetas compartidas en la nube',
@@ -162,7 +162,7 @@ export const esLocale: TranslationDictionary = {
           'Soporte operativo y configuraciones básicas',
         ],
       },
-      { id: 'web-landing', title: 'Contenidos para webs y páginas de destino', subtitle: "Textos web más claros y adaptados a tus destinatarios.", description: "Reviso y adapto textos de webs existentes: páginas de servicios, títulos, preguntas frecuentes y llamadas a la acción. Puedo localizar contenidos para Italia, pero no ofrezco desarrollo, alojamiento ni mantenimiento técnico.", iconName: 'Layout', items: ['Revisión de textos de páginas principales', 'Localización de contenido web para el mercado italiano', 'Títulos, preguntas frecuentes y llamadas a la acción', 'Coherencia terminológica', 'Entrega de textos listos para CMS', 'Revisión de contenidos multilingües'] },
+      { id: 'web-landing', title: 'Contenidos para webs y páginas de destino', subtitle: "Textos web más claros y adaptados a tus destinatarios.", description: "Puedo revisar y adaptar textos de webs existentes: páginas de servicios, títulos, preguntas frecuentes y llamadas a la acción. También puedo localizar contenidos para Italia, pero no ofrezco desarrollo, alojamiento ni mantenimiento técnico.", iconName: 'Layout', items: ['Revisión de textos de páginas principales', 'Localización de contenido web para el mercado italiano', 'Títulos, preguntas frecuentes y llamadas a la acción', 'Coherencia terminológica', 'Entrega de textos listos para CMS', 'Revisión de contenidos multilingües'] },
     ],
   },
   multilingualAdvantage: {
