@@ -10,7 +10,7 @@ describe('Public professional AI knowledge: consistency and privacy', () => {
     expect(text).toContain('Traduzione Specialistica');
     expect(text).toMatch(/customer care/i);
     expect(text).toContain('Lead generation');
-    expect(text).toContain('fittizi');
+    expect(text).toMatch(/dimostrativ/i);
     expect(text).not.toMatch(/figlia|partner|famiglia|ricover|salute|depressione|codice fiscale|password/i);
   });
 
