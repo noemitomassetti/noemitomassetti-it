@@ -87,7 +87,7 @@ const copy: Record<Language, {
 }> = {
   it:{
     title:"Un portfolio per ogni servizio",
-    intro:"Scegli un servizio e apri lavori completi: documenti, comunicazioni, traduzioni, ricerche e contenuti già redatti a scopo dimostrativo.",
+    intro:"Scegli un servizio e consulta elaborati completi: documenti, comunicazioni, traduzioni, ricerche e contenuti originali a scopo dimostrativo.",
     doc:"Apri il documento completo",
     dossier:"Leggi il dossier integrale",
     more:"Altri lavori completi",
@@ -95,7 +95,7 @@ const copy: Record<Language, {
   },
   en:{
     title:"Complete work for every service",
-    intro:"Choose a service and open finished examples of Italian-speaking virtual assistance, written communication, translations, research and content.",
+    intro:"Explore original, complete work samples in Italian-speaking virtual assistance, professional communication, translation, research and content writing.",
     doc:"Open the complete document",
     dossier:"Read the complete work sample",
     more:"More complete work samples",
@@ -103,7 +103,7 @@ const copy: Record<Language, {
   },
   fr:{
     title:"Des réalisations complètes pour chaque service",
-    intro:"Choisissez une prestation et consultez des documents complets de secrétariat en italien, de communication, de traduction, de recherche et de rédaction.",
+    intro:"Choisissez une prestation et consultez des réalisations complètes en secrétariat italophone, communication, traduction, recherche et rédaction.",
     doc:"Consulter le document complet",
     dossier:"Lire le dossier intégral",
     more:"Autres dossiers complets",
@@ -111,7 +111,7 @@ const copy: Record<Language, {
   },
   es:{
     title:"Trabajos completos para cada servicio",
-    intro:"Elige un servicio y consulta documentos completos de asistencia virtual en italiano, comunicación, traducción, investigación y redacción.",
+    intro:"Elige un servicio y consulta trabajos completos de asistencia virtual en italiano, comunicación, traducción, investigación y redacción.",
     doc:"Abrir el documento completo",
     dossier:"Leer el dosier completo",
     more:"Otros trabajos completos",
