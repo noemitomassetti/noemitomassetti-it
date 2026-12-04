@@ -86,9 +86,13 @@ describe("Detailed portfolio: complete service coverage",()=>{
   it("keeps the full searchable dossier catalogue while using task-first navigation in all four languages", () => {
     expect(DEEP_PORTFOLIO_ITEMS).toHaveLength(TRANSLATION_DEEP_CASES.length + OPERATIONAL_DEEP_CASES.length);
     const page = read("src/pages/Portfolio.tsx");
-    for (const label of ["Traduzioni e attività operative", "Translations and operational tasks", "Traductions et tâches pratiques", "Traducciones y tareas prácticas"]) {
-      expect(page).toContain(label);
-    }
+    expect(page).toContain("<PortfolioServiceCoverage lang={lang} />");
+    expect(page).toContain("<PortfolioDeepShowcase lang={lang} />");
+    const coverage = read("src/components/PortfolioServiceCoverage.tsx");
+    expect(coverage).toContain("PORTFOLIO_PRIMARY_SERVICE_EVIDENCE");
+    expect(coverage).toContain("getPortfolioDocumentPath");
+    expect(coverage).toContain("getDeepPortfolioPath");
+    expect(coverage).toContain('getDictionary(lang).servicesSection.categories');
     const showcase = read("src/components/PortfolioDeepShowcase.tsx");
     expect(showcase).toContain("DEEP_PORTFOLIO_ITEMS.filter");
     expect(showcase).toContain("{displayed.length} / {visible.length}");
