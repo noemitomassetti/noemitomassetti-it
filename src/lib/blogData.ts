@@ -1,5 +1,4 @@
 import { getBlogVisual } from "./blogPhotoCatalog";
-import { getReviewedBlogAddition } from "./blogEditorialReviewAddenda";
 
 
 export const itPosts = [
@@ -1132,7 +1131,7 @@ export function getBlogPosts(language: string = 'it') {
     const local = dictionary[base.id];
     // Never silently advertise Italian copy as translated content.
     if (!local) throw new Error(`Missing ${language} editorial adaptation for article ${base.id}`);
-    return withEditorialPhoto({ ...base, ...local, content:local.content + getReviewedBlogAddition(base.id,language) },language);
+    return withEditorialPhoto({ ...base, ...local },language);
   });
 }
 
