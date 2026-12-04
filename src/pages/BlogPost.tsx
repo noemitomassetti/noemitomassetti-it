@@ -1,3 +1,4 @@
+import { getReviewedBlogAddition } from "@/lib/blogEditorialReviewAddenda";
 import { Layout } from "@/components/Layout";
 import { BlogCoverImage } from "@/components/BlogCoverImage";
 import { useParams, useLocation, Link, Navigate } from "react-router-dom";
@@ -61,7 +62,10 @@ export default function BlogPost() {
   const { pathname } = useLocation();
   const lang: Language = pathname.startsWith("/blog/") ? "it" : getLanguageFromPath(pathname);
   const post = slug ? getBlogPostBySlug(slug,lang) : undefined;
-  const visible = post && post.published !== false ? alignLegacyBlogCopy(post) : undefined;
+  const editorialPost = post && post.published !== false ? alignLegacyBlogCopy(post) : undefined;
+  const visible = editorialPost
+    ? {...editorialPost, content: editorialPost.content + getReviewedBlogAddition(editorialPost.id,lang)}
+    : undefined;
   const copy = COPY[lang];
   const canonical = visible
     ? "https://www.noemitomassetti.it" + getBlogPostPath(visible.slug,lang)
