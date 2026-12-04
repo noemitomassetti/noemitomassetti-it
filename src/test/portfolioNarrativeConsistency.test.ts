@@ -1,13 +1,14 @@
 import {describe,it,expect} from "vitest";
 import {OPERATIONAL_DEEP_CASES,TRANSLATION_DEEP_CASES} from "../lib/portfolioDeepCatalog";
-import {PORTFOLIO_CASES} from "../lib/portfolioData";
+import {PORTFOLIO_CASES,PORTFOLIO_DOCUMENTS} from "../lib/portfolioData";
 import {getBlogPosts} from "../lib/blogData";
 const LANGS=["it","en","fr","es"] as const;
 describe("Editorial cohesion of the multilingual portfolio",()=>{
  it("keeps all complete dossiers and archive work samples intact",()=>{
   expect(OPERATIONAL_DEEP_CASES).toHaveLength(42);
   expect(TRANSLATION_DEEP_CASES).toHaveLength(29);
-  expect(PORTFOLIO_CASES).toHaveLength(22);
+  expect(PORTFOLIO_CASES).toHaveLength(18);
+  expect(PORTFOLIO_DOCUMENTS).toHaveLength(22);
   for(const c of OPERATIONAL_DEEP_CASES)for(const lang of LANGS)
    for(const prop of ["title","scenario","objective","inputs","limits","handoff"] as const)
     expect(c[prop][lang].length,c.id+"/"+lang+"/"+prop).toBeGreaterThan(18);
