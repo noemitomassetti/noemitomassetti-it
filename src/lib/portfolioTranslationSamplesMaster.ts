@@ -425,4 +425,101 @@ export const TRANSLATION_SAMPLES_MASTER: TranslationDeepCase[] = [
       "es": "Informe didáctico completo en inglés e italiano, sin afirmaciones de investigación real."
     }
   }
+,
+  {
+  "id": "master-medical-en-it-medication-reconciliation-protocol",
+  "direction": "EN-IT",
+  "domain": {
+    "it": "Traduzione medico-scientifica – procedura informativa",
+    "en": "Medical and scientific translation – information protocol",
+    "fr": "Traduction médico-scientifique – protocole d’information",
+    "es": "Traducción médico-científica – protocolo informativo"
+  },
+  "title": {
+    "it": "Riconciliazione terapeutica: protocollo informativo EN → IT",
+    "en": "Medication reconciliation: full information protocol EN → IT",
+    "fr": "Conciliation médicamenteuse : protocole complet EN → IT",
+    "es": "Conciliación de la medicación: protocolo completo EN → IT"
+  },
+  "context": {
+    "it": "Traduzione integrale di un testo originale medico-scientifico, con metodo, passaggi informativi e limiti. Elaborato dimostrativo di ambito linguistico: non costituisce istruzione clinica o consulenza sanitaria.",
+    "en": "Complete English-to-Italian translation of an original medical information protocol, focusing on accuracy, terminology and limits. It demonstrates language work, not clinical advice or treatment instructions.",
+    "fr": "Traduction intégrale d’un protocole d’information médico-scientifique original ; il s’agit d’un travail linguistique démonstratif, sans conseil médical ni consigne thérapeutique.",
+    "es": "Traducción íntegra de un protocolo informativo médico-científico original; trabajo lingüístico de demostración, sin asesoramiento médico ni instrucciones terapéuticas."
+  },
+  "source": [
+    "TITLE AND PURPOSE — INFORMATION REVIEW AT AN OUTPATIENT VISIT. Medication reconciliation is the structured process of comparing the medicines recorded in a patient's file with the medicines that the patient says they currently use. The purpose of this illustrative document is to describe how information is gathered, checked and handed over for clinical review. This text does not instruct a patient to start, stop or change treatment, and it does not describe the procedures of an actual healthcare provider.",
+    "INFORMATION TO BE CONFIRMED. At the appointment, an authorised healthcare professional may ask the patient to bring an up-to-date list of prescribed medicines, over-the-counter products and relevant supplements. The professional records the names and other details supplied by the patient and checks them against available clinical records. If information is unclear, the discrepancy must be flagged for verification rather than silently corrected. Patients should not be asked to make a medical decision on the basis of an administrative list.",
+    "REVIEW AND RESPONSIBILITIES. The example workflow separates information collection, discrepancy reporting and clinical validation. An administrative assistant may help arrange documents or confirm that a required form has been received, but cannot assess the safety of a medicine, interpret symptoms or approve a treatment plan. Only appropriately qualified healthcare personnel can evaluate the clinical significance of the information. An unresolved item remains marked as pending until the responsible professional has reviewed it.",
+    "DATA HANDLING AND COMMUNICATION. The working document should contain only information necessary for the agreed purpose and should be shared solely through authorised channels. Access permissions, retention arrangements and any patient communication must follow the healthcare organisation's applicable procedures and privacy obligations. A draft list is not the final clinical record. If the patient reports a possible adverse reaction or an urgent concern, the administrative process must direct the issue to the appropriate healthcare professional without attempting to provide medical advice.",
+    "LIMITATIONS AND FINAL OUTPUT. A completed comparison does not, by itself, demonstrate that a treatment is appropriate or that medication-related risks have been eliminated. The final output of this language example is a clearly structured report stating which information has been provided, which discrepancies need clarification and which decisions are reserved for clinical review. No patient data have been used. The original source and its Italian translation are presented in full so that terminology, conditions and qualifications can be checked side by side."
+  ],
+  "target": [
+    "TITOLO E FINALITÀ — VERIFICA DELLE INFORMAZIONI DURANTE UNA VISITA AMBULATORIALE. La riconciliazione terapeutica è un processo strutturato che consiste nel confrontare i medicinali riportati nella documentazione del paziente con quelli che il paziente dichiara di assumere attualmente. Questo documento illustrativo descrive le modalità di raccolta, verifica e trasmissione delle informazioni al personale sanitario responsabile della valutazione clinica. Non contiene indicazioni per iniziare, sospendere o modificare una terapia e non rappresenta le procedure di una struttura sanitaria reale.",
+    "INFORMAZIONI DA CONFERMARE. Durante la visita, un professionista sanitario autorizzato può chiedere al paziente di portare un elenco aggiornato dei medicinali prescritti, dei prodotti senza obbligo di prescrizione e degli integratori pertinenti. Il professionista registra le denominazioni e gli altri dati comunicati dal paziente e li confronta con la documentazione clinica disponibile. Le eventuali discrepanze o informazioni poco chiare devono essere segnalate per la verifica, senza correzioni arbitrarie. Un elenco amministrativo non deve indurre il paziente a prendere decisioni terapeutiche.",
+    "VERIFICA E RESPONSABILITÀ. Il flusso di lavoro dell'esempio distingue la raccolta delle informazioni, la segnalazione delle discrepanze e la validazione clinica. Il personale di supporto amministrativo può contribuire all'organizzazione dei documenti o verificare la ricezione di un modulo, ma non può valutare la sicurezza di un medicinale, interpretare sintomi o approvare un piano terapeutico. Il significato clinico delle informazioni può essere valutato soltanto da professionisti sanitari adeguatamente qualificati. Le questioni irrisolte restano segnalate come in sospeso fino alla verifica del responsabile.",
+    "TRATTAMENTO DEI DATI E COMUNICAZIONI. Il documento di lavoro deve contenere esclusivamente le informazioni necessarie alla finalità concordata ed essere condiviso soltanto attraverso canali autorizzati. Permessi di accesso, tempi di conservazione ed eventuali comunicazioni al paziente devono rispettare le procedure applicabili della struttura e gli obblighi in materia di riservatezza. Una bozza di elenco non coincide con la documentazione clinica definitiva. Se un paziente segnala una possibile reazione avversa o una situazione urgente, il personale di supporto deve indirizzare la segnalazione al professionista sanitario competente, senza formulare consigli medici.",
+    "LIMITI ED ELABORATO FINALE. Il completamento del confronto non dimostra, di per sé, l'appropriatezza di una terapia né l'assenza di rischi correlati ai medicinali. Il risultato di questo esempio linguistico è una relazione strutturata che distingue le informazioni fornite, le discrepanze da chiarire e le decisioni riservate alla valutazione clinica. Non sono stati utilizzati dati di pazienti. Il testo di partenza e la traduzione italiana sono riportati integralmente, così da permettere il confronto diretto della terminologia, delle condizioni e delle cautele."
+  ],
+  "terminology": [
+    {
+      "source": "medication reconciliation",
+      "target": "riconciliazione terapeutica",
+      "explanation": {
+        "it": "La formulazione indica il confronto strutturato delle terapie dichiarate e registrate, non una modifica autonoma della prescrizione.",
+        "en": "This denotes a structured comparison of reported and recorded medication, not authority to change prescriptions.",
+        "fr": "Il s'agit du rapprochement des traitements déclarés et consignés, sans décision autonome de prescription.",
+        "es": "Se refiere a comparar la medicación declarada y registrada, sin cambiar prescripciones por cuenta propia."
+      }
+    },
+    {
+      "source": "over-the-counter products",
+      "target": "prodotti senza obbligo di prescrizione",
+      "explanation": {
+        "it": "Esplicita in modo comprensibile la categoria, evitando l'anglicismo OTC in un testo destinato a lettori italiani.",
+        "en": "The Italian wording spells out the category rather than leaving the unexplained English abbreviation OTC.",
+        "fr": "La version italienne explicite la catégorie sans conserver une abréviation anglaise.",
+        "es": "La versión italiana explica la categoría en lugar de dejar una sigla inglesa sin aclarar."
+      }
+    },
+    {
+      "source": "discrepancy",
+      "target": "discrepanza",
+      "explanation": {
+        "it": "Mantiene il significato di differenza da verificare, senza qualificarla automaticamente come errore clinico.",
+        "en": "A discrepancy is a difference requiring verification, not necessarily a clinical error.",
+        "fr": "Une divergence à clarifier n'est pas nécessairement une erreur clinique.",
+        "es": "Una discrepancia requiere verificación y no implica necesariamente un error clínico."
+      }
+    },
+    {
+      "source": "adverse reaction",
+      "target": "reazione avversa",
+      "explanation": {
+        "it": "Il termine tecnico è reso senza aggiungere interpretazioni o suggerimenti di trattamento.",
+        "en": "The established term is preserved without suggesting a diagnosis or treatment.",
+        "fr": "Le terme spécialisé est conservé sans introduire de diagnostic ni de traitement.",
+        "es": "Se mantiene el término técnico sin sugerir diagnósticos ni tratamientos."
+      }
+    }
+  ],
+  "method": {
+    "it": "Traduzione medico-scientifica per paragrafi paralleli, con controllo delle definizioni, delle responsabilità professionali, delle negazioni e delle indicazioni di riservatezza.",
+    "en": "Parallel medical-scientific translation with checks on definitions, professional responsibilities, negatives and confidentiality conditions.",
+    "fr": "Traduction médico-scientifique parallèle avec contrôle des définitions, responsabilités, négations et clauses de confidentialité.",
+    "es": "Traducción médico-científica paralela con revisión de definiciones, responsabilidades, negaciones y confidencialidad."
+  },
+  "review": {
+    "it": "Controllo sistematico della corrispondenza tra originale e traduzione, senza aggiungere raccomandazioni cliniche. Verificati termini, limiti, responsabilità e completezza dei cinque paragrafi.",
+    "en": "Source-target comparison without introducing clinical advice; terminology, limits, responsibilities and all five sections are reviewed.",
+    "fr": "Comparaison des deux textes sans ajout de recommandations médicales ; contrôle de la terminologie, des limites et des cinq sections.",
+    "es": "Comparación bilingüe sin añadir consejos clínicos; revisión de términos, límites, responsabilidades y las cinco secciones."
+  },
+  "output": {
+    "it": "Protocollo informativo completo con cinque sezioni, testo originale inglese e traduzione italiana integrale, esclusivamente dimostrativo.",
+    "en": "Complete five-section information protocol with full English source and Italian translation, for demonstration only.",
+    "fr": "Protocole informatif complet en cinq sections, avec original anglais et traduction intégrale en italien.",
+    "es": "Protocolo informativo completo de cinco secciones, con original inglés y traducción íntegra al italiano."
+  }
+}
 ];
