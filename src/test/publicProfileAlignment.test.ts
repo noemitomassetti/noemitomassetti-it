@@ -71,7 +71,7 @@ describe("Public profile, website and portfolio: one commercial perimeter",()=>{
     expect(esLocale.servicesSection.categories[0].description).toMatch(/Antes de empezar acordamos las tareas/i);
   });
   it("has real demonstrative deliverables for each offer, with no client-testimonial claims",()=>{
-    expect(TRANSLATION_DEEP_CASES.length).toBe(23);
+    expect(TRANSLATION_DEEP_CASES.length).toBe(28);
     expect(OPERATIONAL_DEEP_CASES.length).toBe(42);
     expect(DEEP_PORTFOLIO_ITEMS.length).toBe(70);
     expect(PORTFOLIO_CASES.length).toBe(18);

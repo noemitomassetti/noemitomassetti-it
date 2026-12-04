@@ -16,7 +16,7 @@ describe("Deep portfolio user experience", () => {
     expect(screen.getAllByRole("link", { name: /Esplora il dossier completo:/ })).toHaveLength(8);
 
     fireEvent.click(screen.getByRole("button", { name: /Esplora tutti i dossier/ }));
-    expect(status).toHaveTextContent("65 / 70");
+    expect(status).toHaveTextContent("70 / 70");
     expect(screen.getAllByRole("link", { name: /Esplora il dossier completo:/ })).toHaveLength(70);
   });
 
@@ -25,7 +25,7 @@ describe("Deep portfolio user experience", () => {
     fireEvent.click(screen.getByRole("button", { name: /Esplora tutti i dossier/ }));
     fireEvent.click(screen.getByRole("button", { name: "Traduzioni a fronte" }));
     expect(screen.getByRole("button", { name: "Traduzioni a fronte" })).toHaveAttribute("aria-pressed", "true");
-    expect(screen.getByRole("status")).toHaveTextContent("23 / 23");
+    expect(screen.getByRole("status")).toHaveTextContent("28 / 28");
 
     fireEvent.click(screen.getByRole("button", { name: "Tutti i dossier" }));
     expect(screen.getByRole("status")).toHaveTextContent("8 / 70");
