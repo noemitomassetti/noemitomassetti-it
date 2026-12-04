@@ -1096,11 +1096,24 @@ export function getBlogPostPath(slug: string, lang: Language): string {
   return `${getBlogIndexPath(lang)}/${slug}`;
 }
 
+/** Format the publication date in the reader's actual language.
+ * The Italian human-readable source date must never leak into EN/FR/ES cards.
+ */
+export function formatBlogDate(iso: string,lang: Language): string {
+  const d=new Date(iso+"T12:00:00Z");
+  if (Number.isNaN(d.getTime())) throw new Error("Invalid blog publication date: "+iso);
+  return new Intl.DateTimeFormat(
+    {it:"it-IT",en:"en-GB",fr:"fr-FR",es:"es-ES"}[lang],
+    {day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}
+  ).format(d);
+}
+
 /** Attach the same topic-specific licensed image to each locale's complete article. */
 function withEditorialPhoto<T extends {id:number}>(post:T,lang:Language) {
   const visual = getBlogVisual(post.id,lang);
   return {
     ...post,
+    date:formatBlogDate(post.dateISO,lang),
     image:visual.src,
     alt:visual.alt,
     photoSource:visual.source,
