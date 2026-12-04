@@ -40,10 +40,11 @@ describe("Service activities are possibilities, not an all-inclusive package", (
       expect(code).not.toContain("What is included:");
       expect(code).not.toContain("Qué incluye:");
     }
-    expect(home).toContain("Esempi di attività possibili:");
-    expect(home).toContain("Examples of tasks I can take on:");
+    // The homepage presents service categories succinctly; detailed activity examples live on the Services page.
+    expect(home).toContain("svc.description");
+    expect(home).toContain("Dettagli del servizio");
     expect(services).toContain("Attività che posso svolgere:");
-    expect(services).toContain("Examples of possible deliverables:");
+    expect(services).toContain("Examples of available services:");
     expect(services).not.toContain("Expected deliverables:");
     expect(services).not.toContain("Risultati previsti:");
   });
