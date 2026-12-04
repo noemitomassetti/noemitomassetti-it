@@ -315,12 +315,33 @@ export const PORTFOLIO_SERVICE_TRACKS: ServiceTrack[] = [
     ]
   },
   {
+    "id": "localisation",
+    "title": {
+      "it": "Localizzazione web, e-commerce e microtesti",
+      "en": "Website, e-commerce and interface localisation",
+      "fr": "Localisation de sites, de boutiques et de microtextes",
+      "es": "Localización web, comercio electrónico y microtextos"
+    },
+    "description": {
+      "it": "Testi completi e affiancati per pagine, schede prodotto e interfacce: adattamento di tono, istruzioni, FAQ e inviti all'azione.",
+      "en": "Full source and target texts for web pages, product descriptions and interfaces, with adapted tone, guidance, FAQs and calls to action.",
+      "fr": "Textes sources et adaptés complets pour pages web, fiches produit et interfaces, avec un ton, des FAQ et des boutons naturels.",
+      "es": "Textos originales y adaptados completos para páginas web, fichas de producto e interfaces, con tono, preguntas frecuentes y botones naturales."
+    },
+    "ids": [
+      "en-it-service-landing-localisation-complete",
+      "fr-it-product-information-full",
+      "en-it-digital-onboarding",
+      "it-es-complete-service-information-and-faq"
+    ]
+  },
+  {
     "id": "translations",
     "title": {
-      "it": "Traduzione e localizzazione IT ↔ EN/FR/ES",
-      "en": "IT ↔ EN/FR/ES translation and localisation",
-      "fr": "Traduction et localisation IT ↔ EN/FR/ES",
-      "es": "Traducción y localización IT ↔ EN/FR/ES"
+      "it": "Traduzione IT ↔ EN/FR/ES",
+      "en": "IT ↔ EN/FR/ES translation",
+      "fr": "Traduction IT ↔ EN/FR/ES",
+      "es": "Traducción IT ↔ EN/FR/ES"
     },
     "description": {
       "it": "Sei direzioni linguistiche, testi originali e traduzioni integrali.",
@@ -340,8 +361,8 @@ export const PORTFOLIO_SERVICE_TRACKS: ServiceTrack[] = [
 ];
 
 const COPY: Record<Language,{eyebrow:string;title:string;intro:string;open:string;count:string}> = {
-  it:{eyebrow:"Portfolio per competenza",title:"Più esempi per ogni servizio",intro:"Scegli l'attività che ti interessa. Ogni collegamento apre un dossier con il contesto del lavoro, i documenti integrali e i controlli effettuati o da approvare.",open:"Leggi il dossier",count:"elaborati"},
-  en:{eyebrow:"Explore by service",title:"Several full work examples for every service",intro:"Choose a service and open the full dossiers. Each one includes the working context, complete documents and the checks or approvals involved.",open:"Read the full dossier",count:"work examples"},
+  it:{eyebrow:"Portfolio per competenza",title:"Lavori completi per ogni servizio",intro:"Scegli l'attività che ti interessa. Ogni collegamento apre un dossier con il contesto del lavoro, i documenti integrali e i controlli effettuati o da approvare.",open:"Leggi il dossier",count:"elaborati"},
+  en:{eyebrow:"Explore by service",title:"Complete work for every service",intro:"Choose a service and open the full dossiers. Each one includes the working context, complete documents and the checks or approvals involved.",open:"Read the full dossier",count:"work examples"},
   fr:{eyebrow:"Par prestation",title:"Plusieurs réalisations pour chaque prestation",intro:"Choisissez une prestation et ouvrez les dossiers complets : contexte, documents intégraux, choix professionnels et contrôles.",open:"Consulter le dossier",count:"exemples"},
   es:{eyebrow:"Por servicio",title:"Varios trabajos completos por cada servicio",intro:"Elige un servicio y consulta los dosieres completos, con contexto, documentos íntegros, decisiones y comprobaciones.",open:"Leer el dosier",count:"ejemplos"}
 };
