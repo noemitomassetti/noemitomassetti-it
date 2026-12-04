@@ -365,7 +365,7 @@ export const TRANSLATION_SAMPLES_MASTER: TranslationDeepCase[] = [
     "source": [
       "TITLE AND PURPOSE. Illustrative observations of water temperature in an urban stream. This report is an original educational sample created to demonstrate scientific translation. All observations and measurements below are hypothetical. The objective is to show how a short scientific note distinguishes an observation method from its findings and avoids drawing conclusions that the data cannot support.",
       "METHOD. A hypothetical observer selected 3 accessible sampling locations along the same stream and scheduled measurements at the same time of day. At each location, 4 readings would be taken with a calibrated digital thermometer after the sensor had stabilised. The observer would record the date, recent rainfall, shading and any visible disturbance. These conditions matter because they can affect comparisons between sampling points.",
-      "ILLUSTRATIVE RESULTS. The example dataset contains 12 readings. Average temperatures for the 3 locations are reported as 17.2 °C, 18.1 °C and 17.8 °C. These values are invented for language practice and are not measurements of any actual stream. A higher illustrative value at one point cannot, by itself, establish pollution, a persistent trend or a causal connection with nearby urban activity.",
+      "ILLUSTRATIVE RESULTS. The example dataset contains 12 readings. Average temperatures for the 3 locations are reported as 17.2 °C, 18.1 °C and 17.8 °C. These values were created solely for this translation exercise and are not measurements of any actual stream. A higher illustrative value at one point cannot, by itself, establish pollution, a persistent trend or a causal connection with nearby urban activity.",
       "LIMITATIONS AND CONCLUSION. A single time window does not describe seasonal variation, and limited observations cannot establish long-term ecological conditions. Repeated sampling, documented instrument checks and independent evaluation would be needed before any environmental interpretation. The note therefore reports only what the hypothetical table contains. Its scientific value here lies in transparent wording, consistent measurement units and a clear separation between results and interpretation."
     ],
     "target": [
@@ -390,9 +390,9 @@ export const TRANSLATION_SAMPLES_MASTER: TranslationDeepCase[] = [
         "target": "dopo la stabilizzazione del sensore",
         "explanation": {
           "it": "La resa mantiene la condizione metodologica senza introdurre tempi non specificati.",
-          "en": "The procedural condition is preserved without inventing a waiting period.",
+          "en": "The procedural condition is preserved without adding a waiting period absent from the source.",
           "fr": "La condition de stabilité est conservée sans ajouter de délai arbitraire.",
-          "es": "Se conserva la condición de estabilidad sin inventar tiempos."
+          "es": "Se conserva la condición de estabilidad sin introducir plazos que el original no indica."
         }
       },
       {
@@ -415,7 +415,7 @@ export const TRANSLATION_SAMPLES_MASTER: TranslationDeepCase[] = [
     "review": {
       "it": "Verifica numerica bilingue, distinzione tra dati ipotetici e reali, controllo di terminologia ambientale e limiti inferenziali.",
       "en": "Bilingual numerical check, explicit hypothetical-data labelling, environmental terms and limits on inference.",
-      "fr": "Contrôle bilingue des chiffres, des données fictives, des termes et des limites d'interprétation.",
+      "fr": "Contrôle bilingue des chiffres, des données hypothétiques, de la terminologie et des limites d'interprétation.",
       "es": "Revisión bilingüe de cifras, datos hipotéticos, terminología y límites de inferencia."
     },
     "output": {
