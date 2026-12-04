@@ -1,4 +1,5 @@
 import { getBlogVisual } from "./blogPhotoCatalog";
+import { getReviewedBlogAddition } from "./blogEditorialReviewAddenda";
 
 
 export const itPosts = [
@@ -1109,7 +1110,7 @@ export function formatBlogDate(iso: string,lang: Language): string {
 }
 
 /** Attach the same topic-specific licensed image to each locale's complete article. */
-function withEditorialPhoto<T extends {id:number}>(post:T,lang:Language) {
+function withEditorialPhoto<T extends {id:number;dateISO:string}>(post:T,lang:Language) {
   const visual = getBlogVisual(post.id,lang);
   return {
     ...post,
@@ -1131,7 +1132,7 @@ export function getBlogPosts(language: string = 'it') {
     const local = dictionary[base.id];
     // Never silently advertise Italian copy as translated content.
     if (!local) throw new Error(`Missing ${language} editorial adaptation for article ${base.id}`);
-    return withEditorialPhoto({ ...base, ...local },language);
+    return withEditorialPhoto({ ...base, ...local, content:local.content + getReviewedBlogAddition(base.id,language) },language);
   });
 }
 
