@@ -5,6 +5,7 @@ on:
       - 'chatgpt/site-release-audit-2026-10-29'
       - 'chatgpt/editorial-accuracy-multilingual-2026-12-03'
       - 'chatgpt/alternative-human-copy-2026-12-03'
+      - 'chatgpt/noetom-full-copy-portfolio-audit-2026-12-04'
       - 'chatgpt/blog-photography-portfolio-audit-2026-12-04'
   pull_request:
     branches:
@@ -373,7 +374,7 @@ jobs:
               // deliverables and horizontal overflow in parallel translation panels.
               const sitemapText=require('fs').readFileSync('public/sitemap.xml','utf8');
               const dossierSlugs=[...sitemapText.matchAll(/<loc>https:\/\/www\.noemitomassetti\.it\/work-examples\/dossier\/([a-z0-9-]+)<\/loc>/g)].map(match=>match[1]);
-              if(dossierSlugs.length!==70 || new Set(dossierSlugs).size!==70) throw Error('Expected all 70 unique dossier routes in sitemap');
+              if(dossierSlugs.length!==71 || new Set(dossierSlugs).size!==71) throw Error('Expected all 71 unique dossier routes in sitemap');
               const dossierPrefixes={
                 it:'/it/esempi-di-lavoro/dossier/',
                 en:'/work-examples/dossier/',
@@ -408,11 +409,11 @@ jobs:
               if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+3))
                 throw Error('Deep portfolio card previews create horizontal overflow on mobile');
               await page.screenshot({path:'/tmp/noemi-smoke/deep_dossiers_it_390.png',fullPage:false});
-              await deepDirectory.getByRole('button',{name:'Esplora tutti i dossier (70)'}).click();
-              await page.waitForFunction(()=>document.querySelectorAll('#portfolio-complete-dossiers article').length===70,null,{timeout:10000});
-              if(await deepDirectory.locator('article').count()!==70) throw Error('Deep dossier directory not complete');
+              await deepDirectory.getByRole('button',{name:'Esplora tutti i dossier (71)'}).click();
+              await page.waitForFunction(()=>document.querySelectorAll('#portfolio-complete-dossiers article').length===71,null,{timeout:10000});
+              if(await deepDirectory.locator('article').count()!==71) throw Error('Deep dossier directory not complete');
               await deepDirectory.getByRole('button',{name:'EN → IT'}).click();
-              if(await deepDirectory.locator('article').count()!==7) throw Error('EN to IT dossier filter should show seven samples');
+              if(await deepDirectory.locator('article').count()!==8) throw Error('EN to IT dossier filter should show eight samples');
               await deepDirectory.getByRole('button',{name:'IT → EN'}).click();
               if(await deepDirectory.locator('article').count()!==6) throw Error('IT to EN dossier filter should show six full samples');
               await deepDirectory.getByRole('button',{name:'IT → FR'}).click();
@@ -436,7 +437,7 @@ jobs:
               await searchDossiers.clear();
               if(await deepDirectory.locator('article').count()!==8)
                 throw Error('Clearing search did not restore featured portfolio');
-              console.log('PASS 70 public dossier directory, bidirectional translation filters and keyword search');
+              console.log('PASS 71 public dossier directory, bidirectional translation filters and keyword search');
 
               // The same tool article is independently localised; verify the dated plan notice
               // and the correct provider links in all four languages.
