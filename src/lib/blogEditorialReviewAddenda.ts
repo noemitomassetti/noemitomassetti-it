@@ -1,4 +1,5 @@
 import type { Language } from "./i18n/types";
+import { november2026FollowUpContinuation } from "./blog20261123Article";
 
 /**
  * Individually revised, subject-specific editorial additions for foreign-language
@@ -31,6 +32,7 @@ const ADDITIONS: Partial<Record<Exclude<Language,"it">,Record<number,string>>> =
 };
 
 export function getReviewedBlogAddition(articleId:number,lang:Language):string {
+  if(articleId===17) return november2026FollowUpContinuation[lang];
   if(lang==="it") return "";
   return ADDITIONS[lang]?.[articleId] ?? "";
 }
