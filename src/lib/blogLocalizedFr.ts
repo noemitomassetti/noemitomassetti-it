@@ -1,6 +1,8 @@
 import type { LocalizedBlogCopy } from './blogLocalizationTypes';
+import { novemberFollowUpTranslations } from './blog20261123Summary';
 /** Adaptations éditoriales françaises des articles originaux en italien. */
 export const frBlogContent: Record<number, LocalizedBlogCopy> =   {
+  "17": novemberFollowUpTranslations.fr,
   "1": {
     "slug": "organiser-son-agenda-en-cinq-etapes",
     "title": "Organiser son agenda en cinq étapes concrètes",
