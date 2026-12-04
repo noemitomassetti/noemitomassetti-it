@@ -5,17 +5,17 @@ export const esLocale: TranslationDictionary = {
   meta: {
     siteName: 'Noemi Tomassetti',
     homeTitle: "Asistente virtual multilingüe para trabajar con Italia | Noemi Tomassetti",
-    homeDesc: "Asistente virtual multilingüe: secretaría, back office y comunicación profesional en italiano para profesionales y pequeñas empresas que trabajan con Italia. Traducción y revisión de textos.",
+    homeDesc: "Asistente virtual multilingüe para profesionales y pequeñas empresas que trabajan con Italia. Secretaría en italiano, back office, comunicación profesional y servicios lingüísticos.",
     servicesTitle: "Asistencia virtual en italiano y comunicación | Noemi Tomassetti",
-    servicesDesc: "Asistencia virtual en italiano: secretaría, back office y comunicación profesional. También traducción, revisión y adaptación de textos.",
+    servicesDesc: "Asistencia virtual en italiano, secretaría, back office y comunicación profesional, con traducción, revisión e investigación documental complementarias.",
     noetomTitle: 'NoeTom | Proyecto operativo interno',
     noetomDesc: 'NoeTom es el proyecto operativo interno de Noemi Tomassetti, actualmente en desarrollo y en pruebas privadas.',
     aboutTitle: 'Sobre mí | Noemi Tomassetti',
-    aboutDesc: "Asistente virtual en italiano para correo, agenda, atención escrita al cliente y back office, con experiencia laboral en distintos puestos y formación en idiomas.",
-    resourcesTitle: 'Recursos y artículos | Noemi Tomassetti',
-    resourcesDesc: 'Perspectivas prácticas sobre delegación, comunicación multilingüe, claridad operativa y productividad con IA para profesionales independientes.',
-    contactTitle: "Solicita asistencia virtual en italiano | Noemi Tomassetti",
-    contactDesc: 'Descríbeme tus necesidades por escrito y solicita un presupuesto personalizado, sin llamadas obligatorias.',
+    aboutDesc: "Asistente virtual multilingüe con experiencia en atención al cliente y back office, y formación universitaria en Mediación Lingüística y Traducción Especializada.",
+    resourcesTitle: "Blog y recursos | Noemi Tomassetti",
+    resourcesDesc: "Artículos prácticos sobre asistencia virtual en italiano, comunicación profesional, organización del trabajo y herramientas digitales.",
+    contactTitle: "Contacto y solicitud de presupuesto | Noemi Tomassetti",
+    contactDesc: "Cuéntame qué apoyo necesitas para trabajar con Italia y solicita un presupuesto por escrito, sin llamada previa obligatoria.",
     privacyTitle: 'Política de privacidad | Noemi Tomassetti',
     privacyDesc: 'Tratamiento de datos personales de conformidad con el Reglamento General de Protección de Datos de la UE (RGPD 2016/679).',
     cookieTitle: 'Política de cookies | Noemi Tomassetti',
@@ -38,7 +38,7 @@ export const esLocale: TranslationDictionary = {
     titleHighlight: 'para trabajar con Italia',
     subtitle: "Ayudo a profesionales y pequeñas empresas con tareas de secretaría, back office y comunicación profesional, especialmente cuando trabajan con Italia.",
     headline: "Soy asistente virtual multilingüe.",
-    desc1: "Gracias a mi formación lingüística, también ofrezco servicios de traducción, revisión y adaptación de textos, con especial atención al público italiano.",
+    desc1: "Gracias a mi formación lingüística especializada, también ofrezco traducción, revisión y adaptación de textos, especialmente para comunicarte con el público italiano.",
     desc2: "",
     ctaButton: 'SOLICITAR UN PRESUPUESTO',
     callReassurance: 'Solicitud sin compromiso',
@@ -79,7 +79,7 @@ export const esLocale: TranslationDictionary = {
   servicesSection: {
     tag: 'QUÉ HAGO',
     title: "Cómo puedo ayudarte",
-    subtitle: "Mi trabajo se centra en la asistencia virtual en italiano, la secretaría, el back office y la comunicación profesional. La traducción, la revisión y la adaptación de textos son servicios complementarios. Cada presupuesto define las tareas acordadas.",
+    subtitle: "Asistencia virtual en italiano, secretaría, back office y comunicación profesional, con servicios lingüísticos complementarios. Conoce los servicios y consulta trabajos completos.",
     viewAllCta: 'Ver todos los servicios',
     categories: [
       {
@@ -87,7 +87,7 @@ export const esLocale: TranslationDictionary = {
         title: 'Secretaría a distancia y apoyo operativo de back office',
         subtitle: "Apoyo práctico para las tareas diarias de secretaría y back office.",
         description:
-          "Puedo organizar el correo, la agenda y los documentos, actualizar datos, hacer el seguimiento operativo de pedidos y preparar borradores de presupuestos con información previamente aprobada. Antes de empezar acordamos las tareas y las decisiones que requieren tu autorización. No realizo telemarketing ni prospección comercial, ni me encargo de la contabilidad, la facturación o los trámites fiscales.",
+          "Puedo ocuparme de tareas acordadas de correo, agenda, documentos y pedidos, así como de la atención escrita a clientes actuales, utilizando información e instrucciones aprobadas. No ofrezco prospección comercial, contabilidad ni facturación.",
         iconName: 'Mail',
         items: [
           'Clasificación y organización del correo profesional',
@@ -103,7 +103,7 @@ export const esLocale: TranslationDictionary = {
         title: 'Traducción IT ↔ EN/FR/ES y localización',
         subtitle: "El idioma y el tono adecuados para cada destinatario.",
         description:
-          "Puedo ofrecer traducción entre el italiano y el inglés, francés o español, en ambos sentidos, tras valorar el tema, la dirección lingüística y si se necesita una revisión adicional. Para quienes se dirigen al mercado italiano, cuido especialmente la naturalidad, el tono y el contexto de la comunicación. Traducción, localización, revisión y correspondencia se detallan en el presupuesto.",
+          "Traduzco entre el italiano y el inglés, el francés o el español, tras evaluar el tema y la dirección de cada encargo. Para el público italiano, cuido la naturalidad, el tono y la coherencia terminológica.",
         iconName: 'Globe',
         items: [
           'Localización al italiano de sitios web y páginas de destino',
@@ -119,7 +119,7 @@ export const esLocale: TranslationDictionary = {
         title: 'Redacción y revisión de contenidos profesionales',
         subtitle: "Textos claros, naturales y fieles a tu mensaje.",
         description:
-          "Puedo redactar o revisar comunicaciones profesionales, boletines, presentaciones de servicios, artículos y materiales informativos. Trabajo la estructura, la claridad, el tono y la coherencia, también a partir de borradores existentes o generados con IA.",
+          "Redacto y reviso comunicaciones profesionales, boletines, descripciones de servicios, artículos y materiales informativos. Me centro en la claridad, la estructura y el estilo, también al revisar borradores creados con herramientas de IA.",
         iconName: 'PenTool',
         items: [
           'Revisión de textos web y páginas de destino',
@@ -135,7 +135,7 @@ export const esLocale: TranslationDictionary = {
         title: 'Búsqueda documental y comparación de información',
         subtitle: "Información seleccionada y organizada para tus proyectos.",
         description:
-          "Puedo recopilar información pública, comparar fuentes, herramientas y proveedores y preparar resúmenes para tareas operativas y proyectos ya definidos. No busco clientes potenciales, no elaboro listas de contactos comerciales ni realizo actividades de captación.",
+          "Busco información pública, compruebo las fuentes y comparo herramientas o proveedores para proyectos ya definidos. Entrego resúmenes con referencias verificables; no busco contactos comerciales ni capto clientes.",
         iconName: 'Search',
         items: [
           'Comparación de competidores y precios públicos para proyectos existentes',
@@ -151,7 +151,7 @@ export const esLocale: TranslationDictionary = {
         title: 'Organización y herramientas digitales',
         subtitle: "Documentos y herramientas de trabajo más fáciles de utilizar.",
         description:
-          "Puedo organizar carpetas y archivos digitales, ayudar a configurar funciones básicas de herramientas ya utilizadas y preparar procedimientos sencillos. No ofrezco desarrollo de software ni asistencia informática especializada.",
+          "Organizo documentos, carpetas compartidas y procedimientos sencillos utilizando herramientas digitales ya implantadas. No ofrezco desarrollo de software ni asistencia informática especializada.",
         iconName: 'Cpu',
         items: [
           'Organización de Google Workspace y carpetas compartidas en la nube',
@@ -162,7 +162,7 @@ export const esLocale: TranslationDictionary = {
           'Soporte operativo y configuraciones básicas',
         ],
       },
-      { id: 'web-landing', title: 'Contenidos para webs y páginas de destino', subtitle: "Textos web más claros y adaptados a tus destinatarios.", description: "Para sitios web existentes, puedo revisar y estructurar textos, títulos, preguntas frecuentes y llamadas a la acción, o localizar contenidos para el mercado italiano. Es un servicio editorial: no incluye desarrollo técnico, alojamiento ni mantenimiento del sitio.", iconName: 'Layout', items: ['Revisión de textos de páginas principales', 'Localización de contenido web para el mercado italiano', 'Títulos, preguntas frecuentes y llamadas a la acción', 'Coherencia terminológica', 'Entrega de textos listos para CMS', 'Revisión de contenidos multilingües'] },
+      { id: 'web-landing', title: 'Contenidos para webs y páginas de destino', subtitle: "Textos web más claros y adaptados a tus destinatarios.", description: "Reviso y adapto textos de webs existentes: páginas de servicios, títulos, preguntas frecuentes y llamadas a la acción. Puedo localizar contenidos para Italia, pero no ofrezco desarrollo, alojamiento ni mantenimiento técnico.", iconName: 'Layout', items: ['Revisión de textos de páginas principales', 'Localización de contenido web para el mercado italiano', 'Títulos, preguntas frecuentes y llamadas a la acción', 'Coherencia terminológica', 'Entrega de textos listos para CMS', 'Revisión de contenidos multilingües'] },
     ],
   },
   multilingualAdvantage: {
@@ -351,7 +351,7 @@ export const esLocale: TranslationDictionary = {
   aboutSection: {
     tag: 'SOBRE MÍ',
     title: 'Hola, soy Noemi Tomassetti.',
-    lead: "Soy asistente virtual multilingüe. Ayudo a profesionales y pequeñas empresas con tareas de secretaría, back office y comunicación con Italia, además de ofrecer servicios lingüísticos.",
+    lead: "Ofrezco apoyo de secretaría, back office y comunicación profesional en italiano, además de traducción y revisión de textos.",
     bioParagraphs: [
       "Soy asistente virtual multilingüe, con formación especializada en idiomas y más de veinte años de experiencia laboral en distintos ámbitos.",
       "Mi trayectoria incluye, entre otras actividades, atención al cliente, back office, gestión de pedidos, organización y apoyo operativo.",
@@ -369,7 +369,7 @@ export const esLocale: TranslationDictionary = {
   },
   aboutPage: {
     title: "Trayectoria, formación lingüística y forma de trabajar",
-    subtitle: "Asistencia virtual, back office y comunicación profesional, con experiencia operativa y formación lingüística especializada.",
+    subtitle: "Experiencia operativa y formación lingüística especializada al servicio de tu actividad con Italia.",
     storyTitle: "Experiencia profesional adquirida en distintas funciones",
     storyParagraphs: [
       "Cuento con más de veinte años de experiencia laboral en distintos ámbitos, entre ellos la atención al cliente, la gestión de pedidos, el back office y la organización.",
@@ -420,7 +420,7 @@ export const esLocale: TranslationDictionary = {
   contactSection: {
     tag: 'CONTACTO',
     title: "Cuéntame qué necesitas",
-    subtitle: "¿Buscas apoyo para tu actividad con Italia, para tus comunicaciones profesionales o para traducir o revisar un texto? Escríbeme y te responderé por escrito, sin necesidad de una llamada previa.",
+    subtitle: "Cuéntame qué tipo de apoyo necesitas para trabajar con Italia. Te responderé por escrito para concretar las tareas, los plazos y el presupuesto, sin llamada previa obligatoria.",
     form: {
       name: 'Nombre *',
       surname: 'Apellidos *',
@@ -464,8 +464,8 @@ export const esLocale: TranslationDictionary = {
   },
   resourcesPage: {
     tag: 'RECURSOS Y CONSEJOS',
-    title: 'Guías y consejos prácticos',
-    subtitle: 'Consejos sobre organización, atención a clientes y comunicación en italiano para profesionales y pequeñas empresas.',
+    title: "Guías y recursos prácticos",
+    subtitle: "Artículos sobre organización, comunicación profesional y trabajo con Italia.",
     categories: ['Todos', 'Organización y delegación', 'Comunicación multilingüe', 'Presencia en línea', 'Herramientas digitales y organización'],
     articles: [
       {
@@ -508,7 +508,7 @@ export const esLocale: TranslationDictionary = {
   },
   footer: {
     brandBio:
-      'Asistencia virtual, secretaría, back office, atención escrita a clientes, revisión de contenidos y traducción profesional IT ↔ EN/FR/ES, con localización para el mercado italiano cuando corresponda.',
+      "Asistencia virtual en italiano, secretaría, back office y comunicación profesional, con servicios complementarios de traducción y revisión.",
     servicesTitle: 'Servicios',
     noetomTitle: 'NoeTom · en desarrollo',
     companyTitle: 'Sobre mí y recursos',
