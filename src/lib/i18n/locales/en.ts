@@ -5,17 +5,17 @@ export const enLocale: TranslationDictionary = {
   meta: {
     siteName: 'Noemi Tomassetti',
     homeTitle: "Italian-speaking Multilingual Virtual Assistant | Noemi Tomassetti",
-    homeDesc: "Multilingual virtual assistant providing Italian-speaking secretarial, back-office and professional communication support for small businesses working with Italy. Translation, editing and localisation also available.",
+    homeDesc: "Italian-speaking multilingual virtual assistant for professionals and small businesses working with Italy. Secretarial support, back-office work, professional communication and language services.",
     servicesTitle: "Italian-speaking Virtual Assistance & Communication | Noemi Tomassetti",
-    servicesDesc: "Italian-speaking virtual assistance, secretarial and back-office support and professional communication. Translation, editing and localisation services also available.",
+    servicesDesc: "Italian-speaking virtual assistance, secretarial and back-office support, professional communication, translation, editing and research for defined projects.",
     noetomTitle: 'NoeTom | Internal operations project',
     noetomDesc: 'NoeTom is Noemi Tomassetti’s internal operations project, currently in private development and testing.',
     aboutTitle: 'About Noemi Tomassetti | Background & Philosophy',
-    aboutDesc: "Italian-speaking virtual assistant for emails, appointments, written customer care and back-office tasks, drawing on a varied professional background and language training.",
-    resourcesTitle: 'Resources & Insights | Noemi Tomassetti',
-    resourcesDesc: 'Actionable perspectives on delegation, multilingual communication, operational clarity, and AI-assisted workflows for solopreneurs.',
-    contactTitle: "Request Italian-speaking Virtual Assistance | Noemi Tomassetti",
-    contactDesc: 'Request a quote for virtual assistance, operational back office, customer care, digital content, translation and localisation.',
+    aboutDesc: "Multilingual virtual assistant with experience in customer support and back-office roles, and specialist training in language mediation and translation.",
+    resourcesTitle: "Blog and resources | Noemi Tomassetti",
+    resourcesDesc: "Practical articles on virtual assistance, professional communication, working with Italy and digital organisation.",
+    contactTitle: "Contact and request a quote | Noemi Tomassetti",
+    contactDesc: "Tell me what Italian-speaking support you need and request a written quote. No introductory call is required.",
     privacyTitle: 'Privacy Policy | Noemi Tomassetti',
     privacyDesc: 'Transparent privacy and personal data protection policy in accordance with EU Regulation 2016/679 (GDPR).',
     cookieTitle: 'Cookie Policy | Noemi Tomassetti',
@@ -38,7 +38,7 @@ export const enLocale: TranslationDictionary = {
     titleHighlight: 'for your work with Italy',
     subtitle: "I support professionals and small businesses with secretarial work, back-office tasks and professional communication, particularly when working with Italy.",
     headline: "I'm a multilingual virtual assistant.",
-    desc1: "Thanks to my language training, I also offer translation, editing and localisation services, with particular attention to communication in Italian.",
+    desc1: "Drawing on my specialist language training, I also offer translation, editing and localisation, with particular attention to clear, natural communication in Italian.",
     desc2: "",
     ctaButton: 'REQUEST A QUOTE',
     callReassurance: 'No-obligation enquiry',
@@ -79,7 +79,7 @@ export const enLocale: TranslationDictionary = {
   servicesSection: {
     tag: 'WHAT I DO',
     title: "How I can support your business",
-    subtitle: "My main services are Italian-speaking virtual assistance, secretarial work, back-office support and professional communication. I also offer translation, editing and localisation. Each assignment is defined in a written quote.",
+    subtitle: "Italian-speaking virtual assistance, back-office support and professional communication, complemented by translation, editing and information research. Explore the services and finished work samples.",
     viewAllCta: 'View Full Service Details',
     categories: [
       {
@@ -87,7 +87,7 @@ export const enLocale: TranslationDictionary = {
         title: 'Virtual Secretarial Support & Operational Back Office',
         subtitle: "Practical support with everyday secretarial and back-office tasks.",
         description:
-          "I can organise correspondence, calendars and documents, update records, handle operational orders and prepare quotes using approved information and instructions. Scope and approvals are agreed in advance. Depending on the brief, I can assist with clearly agreed operational tasks. No telemarketing, customer acquisition, bookkeeping, invoicing or company administration services are provided.",
+          "I can manage agreed email, calendar, document and order-related tasks, including written replies to existing customers. I work from approved information and instructions. Sales prospecting, accounting and invoicing are excluded.",
         iconName: 'Mail',
         items: [
           'Email triage & structured inbox management',
@@ -103,7 +103,7 @@ export const enLocale: TranslationDictionary = {
         title: 'IT ↔ EN/FR/ES Translation and Italian Localisation',
         subtitle: "The right language, tone and context for your audience.",
         description:
-          "Depending on the assignment, I offer translation between Italian and English, French and Spanish in both directions. Before accepting a text, I assess its subject, language direction and whether additional native-language review is appropriate. For organisations communicating with Italy, I pay particular attention to natural Italian wording, appropriate tone and the intended readership. Translation, localisation, revision and correspondence are scoped separately in the quote.",
+          "I translate between Italian and English, French and Spanish, assessing the subject and language direction before accepting each brief. For audiences in Italy, I focus on idiomatic Italian, appropriate tone and consistent terminology.",
         iconName: 'Globe',
         items: [
           'Italian website and landing page localisation',
@@ -119,7 +119,7 @@ export const enLocale: TranslationDictionary = {
         title: 'Professional Content Writing & Editing',
         subtitle: "Clear, natural writing that fits your message.",
         description:
-          "I can draft or revise business correspondence, newsletters, service descriptions, articles and informational materials. My editorial work focuses on structure, clarity, tone and consistency, including the revision of existing or AI-generated drafts.",
+          "I draft and edit professional correspondence, newsletters, service descriptions, articles and information materials. My focus is clarity, natural style and consistency, including when reviewing AI-assisted drafts.",
         iconName: 'PenTool',
         items: [
           'Website and landing-page copy review',
@@ -135,7 +135,7 @@ export const enLocale: TranslationDictionary = {
         title: 'Informational Research Support',
         subtitle: "Useful information, carefully selected and organised.",
         description:
-          "I can gather publicly available information, compare sources, tools and suppliers, and prepare concise reports for established projects or operational needs. I do not source sales leads, compile prospect lists or carry out client-acquisition activity.",
+          "I research public information for defined projects, compare sources, tools or suppliers and prepare summaries with verifiable references. I do not build prospect lists, source sales leads or carry out customer acquisition.",
         iconName: 'Search',
         items: [
           'Competitor and public pricing comparisons for existing projects',
@@ -151,7 +151,7 @@ export const enLocale: TranslationDictionary = {
         title: 'Digital Support',
         subtitle: "Documents and everyday tools that are easier to use.",
         description:
-          "I can organise shared folders and digital records, help with basic settings in tools already in use and prepare straightforward operating procedures. Software development and specialist IT support are not included.",
+          "I organise shared files, folders and everyday digital workflows, and prepare clear instructions for tools already in use. Software development and specialist IT support are outside my service scope.",
         iconName: 'Cpu',
         items: [
           'Organising Google Workspace and shared cloud folders',
@@ -162,7 +162,7 @@ export const enLocale: TranslationDictionary = {
           'Basic digital assistance & setup support',
         ],
       },
-      { id: 'web-landing', title: 'Website & Landing Page Content', subtitle: "Clearer website copy for the audience you want to reach.", description: "For existing websites, I can revise and organise copy, headings, FAQs and calls to action, and localise content for readers in Italy. This is an editorial service: website development, hosting and technical maintenance are excluded.", iconName: 'Layout', items: ['Homepage and service-page copy editing', 'Italian-market localisation of web content', 'Headings, FAQs and calls to action', 'Terminology and consistency checks', 'CMS-ready copy handover', 'Multilingual content revision support'] },
+      { id: 'web-landing', title: 'Website & Landing Page Content', subtitle: "Clearer website copy for the audience you want to reach.", description: "I edit and localise copy for existing websites and landing pages, including headings, FAQs and calls to action. This is an editorial service, not website development, hosting or technical maintenance.", iconName: 'Layout', items: ['Homepage and service-page copy editing', 'Italian-market localisation of web content', 'Headings, FAQs and calls to action', 'Terminology and consistency checks', 'CMS-ready copy handover', 'Multilingual content revision support'] },
     ],
   },
   multilingualAdvantage: {
@@ -351,7 +351,7 @@ export const enLocale: TranslationDictionary = {
   aboutSection: {
     tag: 'BEHIND THE WORK',
     title: 'Hello, I am Noemi Tomassetti.',
-    lead: "I'm a multilingual virtual assistant supporting professionals and small businesses with Italian-speaking secretarial, back-office and communication work. I also provide language services.",
+    lead: "I provide Italian-speaking secretarial, back-office and professional communication support, alongside translation and editing informed by specialist language training.",
     bioParagraphs: [
       "I am a multilingual virtual assistant with specialist language training and over twenty years of professional experience across different roles and sectors.",
       "My work experience includes customer service, back-office operations, order handling, organisation and practical operational support.",
@@ -369,7 +369,7 @@ export const enLocale: TranslationDictionary = {
   },
   aboutPage: {
     title: "Experience, language training and working approach",
-    subtitle: "Virtual assistance, back-office support and professional communication, backed by operational experience and specialist language training.",
+    subtitle: "Practical experience in operations and customer communication, supported by specialist language training.",
     storyTitle: "A professional background built across different roles",
     storyParagraphs: [
       "I have over twenty years of professional experience across different workplaces and roles, including customer care, order handling, back-office work and organisation.",
@@ -420,7 +420,7 @@ export const enLocale: TranslationDictionary = {
   contactSection: {
     tag: 'GET IN TOUCH',
     title: "Tell me how I can help",
-    subtitle: "Looking for Italian-speaking support with your day-to-day operations or professional communication, or need a text translated or edited? Send me your enquiry and I'll reply in writing; no introductory call is required.",
+    subtitle: "Tell me what kind of Italian-speaking support you need. I'll reply in writing about the scope, timing and quote; no introductory call is required.",
     form: {
       name: 'First Name *',
       surname: 'Last Name *',
@@ -464,8 +464,8 @@ export const enLocale: TranslationDictionary = {
   },
   resourcesPage: {
     tag: 'INSIGHTS & GUIDES',
-    title: 'Practical Guides for Independent Professionals',
-    subtitle: 'Practical guidance on managing customers, organising operational tasks and communicating effectively with Italian audiences.',
+    title: "Guides and insights",
+    subtitle: "Practical articles on organisation, professional communication and working with Italy.",
     categories: ['All', 'Operations & Delegation', 'Multilingual & Localisation', 'Digital Presence & Web', 'Digital Tools & Organisation'],
     articles: [
       {
@@ -508,7 +508,7 @@ export const enLocale: TranslationDictionary = {
   },
   footer: {
     brandBio:
-      'Multilingual virtual assistance, operational back office, written customer care, editorial support and professional translation in both directions between Italian and English, French and Spanish; Italian-market localisation is also available.',
+      "Italian-speaking virtual assistance, back-office support and professional communication, with complementary translation and editing services.",
     servicesTitle: 'Services',
     noetomTitle: 'NoeTom · in development',
     companyTitle: 'About & Insights',
