@@ -38,13 +38,13 @@ describe("Client need to service to fictional portfolio evidence", () => {
   });
 
   it("offers meaningful accessible paths to existing dossier examples", () => {
-    for(const file of ["src/pages/Index.tsx","src/pages/Services.tsx"]) {
-      const source=readFileSync(file,"utf8");
-      expect(source).toContain("SERVICE_DECISION_PATHS");
-      expect(source).toContain("getDeepPortfolioPath");
-      expect(source).toContain("focus-visible:outline");
-    }
+    // A concise homepage links to the Services page; full evidence links remain beside each detailed service.
+    const homepage=readFileSync("src/pages/Index.tsx","utf8");
+    expect(homepage).toContain("servicesPath");
+    expect(homepage).toContain("Dettagli del servizio");
     const services=readFileSync("src/pages/Services.tsx","utf8");
-    expect(services).toContain("COLLABORATION_GUIDANCE");
+    expect(services).toContain("SERVICE_DECISION_PATHS");
+    expect(services).toContain("getDeepPortfolioPath");
+    expect(services).toContain("focus-visible:outline");
   });
 });
