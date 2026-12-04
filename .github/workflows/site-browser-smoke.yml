@@ -412,9 +412,9 @@ jobs:
               await page.waitForFunction(()=>document.querySelectorAll('#portfolio-complete-dossiers article').length===70,null,{timeout:10000});
               if(await deepDirectory.locator('article').count()!==70) throw Error('Deep dossier directory not complete');
               await deepDirectory.getByRole('button',{name:'EN → IT'}).click();
-              if(await deepDirectory.locator('article').count()!==4) throw Error('EN to IT dossier filter should show four samples');
+              if(await deepDirectory.locator('article').count()!==7) throw Error('EN to IT dossier filter should show seven samples');
               await deepDirectory.getByRole('button',{name:'IT → EN'}).click();
-              if(await deepDirectory.locator('article').count()!==4) throw Error('IT to EN dossier filter should show four full samples');
+              if(await deepDirectory.locator('article').count()!==6) throw Error('IT to EN dossier filter should show six full samples');
               await deepDirectory.getByRole('button',{name:'IT → FR'}).click();
               if(await deepDirectory.locator('article').count()!==3) throw Error('IT to FR dossier filter should show three full samples');
               await deepDirectory.getByRole('button',{name:'IT → ES'}).click();
