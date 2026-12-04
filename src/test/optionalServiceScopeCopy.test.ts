@@ -41,7 +41,8 @@ describe("Service activities are possibilities, not an all-inclusive package", (
       expect(code).not.toContain("Qué incluye:");
     }
     // The homepage presents service categories succinctly; detailed activity examples live on the Services page.
-    expect(home).toContain("svc.description");
+    expect(home).toContain("svc.subtitle");
+    expect(home).toContain("portfolio-");
     expect(home).toContain("Dettagli del servizio");
     expect(services).toContain("Attività che posso svolgere:");
     expect(services).toContain("Examples of available services:");
