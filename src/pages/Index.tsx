@@ -156,85 +156,6 @@ export default function IndexPage() {
     },
   ];
 
-  const experienceItems = [
-    {
-      icon: Clock,
-      title:
-        lang === "it"
-          ? "Oltre 20 anni di esperienza"
-          : lang === "fr"
-          ? "Plus de 20 ans d'expérience"
-          : lang === "es"
-          ? "Más de 20 años de experiencia"
-          : "Over 20 years of experience",
-      description:
-        lang === "it"
-          ? "Un percorso professionale maturato attraverso attività organizzative, linguistiche e di supporto."
-          : lang === "fr"
-          ? "Un parcours professionnel varié, comprenant des fonctions organisationnelles, opérationnelles et linguistiques."
-          : lang === "es"
-          ? "Experiencia laboral en funciones organizativas, operativas y lingüísticas."
-          : "A professional background spanning organisational, customer-facing and language-related roles.",
-    },
-    {
-      icon: GraduationCap,
-      title:
-        lang === "it"
-          ? "Una formazione specialistica"
-          : lang === "fr"
-          ? "Une formation spécialisée"
-          : lang === "es"
-          ? "Una formación especializada"
-          : "Specialist language training",
-      description:
-        lang === "it"
-          ? "Laurea in Mediazione Linguistica – 110 e lode\nMaster in Traduzione Specialistica"
-          : lang === "fr"
-          ? "Diplôme en Médiation Linguistique – 110/110 e lode\nMaster en Traduction Spécialisée"
-          : lang === "es"
-          ? "Título universitario en Mediación Lingüística – 110/110 e lode (máxima distinción italiana)\nMáster de especialización en Traducción Especializada"
-          : "Degree in Language Mediation – 110/110 e lode (Italian honours)\nPostgraduate training in Specialised Translation",
-    },
-    {
-      icon: Globe,
-      title:
-        lang === "it"
-          ? "Quattro lingue di lavoro"
-          : lang === "fr"
-          ? "Quatre langues de travail"
-          : lang === "es"
-          ? "Cuatro idiomas de trabajo"
-          : "Four working languages",
-      description:
-        lang === "it"
-          ? "Italiano, inglese, francese e spagnolo."
-          : lang === "fr"
-          ? "Italien, anglais, français et espagnol."
-          : lang === "es"
-          ? "Italiano, inglés, francés y español."
-          : "Italian, English, French, and Spanish.",
-    },
-    {
-      icon: CheckCircle2,
-      title:
-        lang === "it"
-          ? "Un approccio concreto"
-          : lang === "fr"
-          ? "Une méthode concrète"
-          : lang === "es"
-          ? "Un enfoque práctico"
-          : "A pragmatic approach",
-      description:
-        lang === "it"
-          ? "Organizzazione, precisione, attenzione alle comunicazioni e alle esigenze delle persone con cui lavoro."
-          : lang === "fr"
-          ? "Rigueur, discrétion et écoute attentive pour tenir compte de vos besoins et de vos habitudes."
-          : lang === "es"
-          ? "Organización, rigor y atención a los detalles y necesidades de cada persona."
-          : "Precision, discretion, clear communication, and genuine care for your distinct workflows.",
-    },
-  ];
-
   const targets = [
     {
       icon: Briefcase,
@@ -654,29 +575,7 @@ export default function IndexPage() {
               : lang === "fr" ? "Mon rôle n’est pas de vous remplacer, mais de vous aider à mieux organiser votre travail." : lang === "es" ? "Mi objetivo no es sustituirte, sino ayudarte a organizar mejor tu trabajo." : "My goal is not to replace you. It is to help you operate with greater ease and focus."}
           </p>
 
-          <div className="border-t border-border/40 pt-10">
-            <h3 className="text-xl md:text-2xl font-bold text-primary mb-6">
-              {lang === "it" ? "Competenze costruite nel tempo" : lang === "fr" ? "Des compétences acquises au fil des années" : lang === "es" ? "Competencias desarrolladas con la experiencia" : "Skills Built Over Time"}
-            </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              {experienceItems.map((item, i) => {
-                const IconComp = item.icon;
-                return (
-                  <div key={i} className="p-5 bg-card border border-border rounded-xl">
-                    <div className="flex items-center gap-3 mb-2">
-                      <IconComp className="w-5 h-5 text-primary flex-shrink-0" />
-                      <h4 className="font-semibold text-primary text-base md:text-lg">
-                        {item.title}
-                      </h4>
-                    </div>
-                    <p className="text-foreground/80 text-base whitespace-pre-line leading-relaxed">
-                      {item.description}
-                    </p>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
+
         </div>
       </section>
 
