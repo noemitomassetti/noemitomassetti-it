@@ -125,11 +125,11 @@ export const itPosts = [
       <p>Spesso il problema non è <em>quanto</em> lavori, ma <em>come</em> distribuisci il carico di lavoro. Lavorare in proprio significa dover gestire non solo i clienti, ma anche la contabilità, il marketing, le email e la formazione. Lavorare 10 ore al giorno avendo la sensazione di non aver concluso nulla di importante è il sintomo principale di una cattiva <strong>gestione del tempo</strong>. Se non hai un sistema solido per <strong>organizzare l'agenda di lavoro</strong>, quest'ultima finirà per governare le tue giornate, invece di essere tu a guidarla.</p>
       <p>Come fare per ottimizzare l'organizzazione aziendale e le tue ore lavorative? Ecco un metodo pratico, concreto e collaudato in 5 step per riprendere il controllo del tuo tempo, aumentare la produttività e ritrovare spazio per respirare.</p>
 
-      <h2>1. Fai pulizia e centralizza tutto (il potere del calendario unico)</h2>
+      <h2>1. Riunisci gli impegni in un solo calendario</h2>
       <p>Il primo grande nemico dell'organizzazione è la frammentazione. Se hai appuntamenti segnati su un'agenda cartacea, scadenze su un'app, note vocali su WhatsApp e post-it attaccati al monitor, stai disperdendo energie preziose e aumentando il rischio di dimenticanze.</p>
       <p><strong>L'azione pratica:</strong> Scegli un unico strumento digitale (come <strong>Google Calendar</strong>) e inserisci <em>tutto</em> lì. Il digitale non si perde, ti invia notifiche in tempo reale e si sincronizza tra smartphone e computer. Avere un'unica "fonte di verità" riduce drasticamente l'ansia. <em>Consiglio extra:</em> usa i colori! Assegna un colore ai clienti, uno all'amministrazione e uno al tempo personale. Con un solo colpo d'occhio capirai l'andamento della tua settimana.</p>
 
-      <h2>2. Il "Time Blocking" (Blocchi di tempo tematici)</h2>
+      <h2>2. Dedica fasce orarie alle attività importanti</h2>
       <p>L'errore più comune nella <strong>gestione dell'agenda</strong>? Inserire solo gli appuntamenti con i clienti e lasciare il resto "a quando avrò tempo". Il problema è che, senza una pianificazione, quel tempo non arriva mai.</p>
       <p><strong>L'azione pratica:</strong> Assegna uno slot temporale specifico a ogni singola attività. Blocca in agenda anche il "lavoro invisibile":</p>
       <ul>
@@ -139,11 +139,11 @@ export const itPosts = [
       </ul>
       <p>Ricorda la regola d'oro: se non è in agenda, semplicemente non esiste.</p>
 
-      <h2>3. I "Buffer" (Cuscinetti di sicurezza per gli imprevisti)</h2>
+      <h2>3. Prevedi margini tra un impegno e l’altro</h2>
       <p>Un'agenda programmata al minuto, senza respiro, è una bomba a orologeria. Basta una consulenza che dura 10 minuti in più, una telefonata inaspettata, o le classiche <a href="/blog/disdette-ultimo-minuto-come-gestirle-senza-stress" class="text-primary hover:underline">disdette dell'ultimo minuto</a> per farti accumulare ritardo su tutta la giornata, facendoti arrivare a sera esausto/a.</p>
       <p><strong>L'azione pratica:</strong> Inserisci sempre un "buffer" (cuscinetto) di <strong>15-30 minuti tra un impegno e l'altro</strong>. Questo spazio ti permette di assorbire i ritardi fisiologici, riordinare gli appunti dopo una call, bere un bicchiere d'acqua o semplicemente staccare gli occhi dallo schermo. La tua mente ha bisogno di transizioni tra un compito e l'altro.</p>
 
-      <h2>4. Il "Task Batching" (Raggruppa le attività per ottimizzare)</h2>
+      <h2>4. Raggruppa le attività simili</h2>
       <p>Il nostro cervello consuma tantissima energia quando passa da un'attività creativa (come scrivere un post) a una analitica (come fare una fattura) per poi passare a una relazionale (una call con un cliente). Questo continuo cambio di contesto rallenta drasticamente la tua produttività.</p>
       <p><strong>L'azione pratica:</strong> Raggruppa le attività simili nello stesso giorno o nella stessa mezza giornata. Ad esempio:</p>
       <ul>
@@ -153,7 +153,7 @@ export const itPosts = [
       </ul>
       <p>Riducendo i cambi di contesto, lavorerai molto più velocemente e con una qualità superiore.</p>
 
-      <h2>5. La "Weekly Review" (La pianificazione strategica settimanale)</h2>
+      <h2>5. Dedica un momento alla revisione settimanale</h2>
       <p>Non puoi iniziare la settimana lavorativa il lunedì mattina chiedendoti: "E adesso cosa devo fare?". La produttività si costruisce in anticipo, quando la mente è lucida.</p>
       <p><strong>L'azione pratica:</strong> Dedica gli ultimi 20 minuti del tuo venerdì lavorativo a pianificare la settimana successiva. Rivedi gli appuntamenti, sposta ciò che non sei riuscito/a a finire e imposta le tue <strong>3 priorità assolute</strong> per i giorni a venire. In questo modo chiuderai il computer con la mente leggera, godendoti il weekend, e inizierai il lunedì con una mappa chiara da seguire.</p>
 
