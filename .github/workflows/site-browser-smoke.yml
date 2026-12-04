@@ -6,6 +6,7 @@ on:
       - 'chatgpt/editorial-accuracy-multilingual-2026-12-03'
       - 'chatgpt/alternative-human-copy-2026-12-03'
       - 'chatgpt/noetom-full-copy-portfolio-audit-2026-12-04'
+      - 'chatgpt/noetom-portfolio-multilingual-copyedit-2026-12-04'
       - 'chatgpt/blog-photography-portfolio-audit-2026-12-04'
   pull_request:
     branches:
