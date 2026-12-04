@@ -474,9 +474,9 @@ export const OPERATIONAL_SAMPLES_A: OperationalDeepCase[] = [
     },
     "scenario": {
       "it": "Uno studio professionale conserva presentazioni, cataloghi e comunicazioni in cartelle con nomi incoerenti e versioni duplicate.",
-      "en": "A professional practice has inconsistent folder names and duplicate versions of catalogues, communications and presentations.",
-      "fr": "Un cabinet professionnel retrouve difficilement ses documents, avec doublons et versions incertaines.",
-      "es": "Un despacho profesional tiene carpetas desordenadas y documentos duplicados."
+      "en": "A professional practice stores presentations, catalogues and correspondence in folders with inconsistent names and duplicate versions.",
+      "fr": "Un cabinet professionnel conserve des présentations, des catalogues et de la correspondance dans des dossiers aux noms incohérents, avec des versions en double.",
+      "es": "Un despacho profesional guarda presentaciones, catálogos y comunicaciones en carpetas con nombres incoherentes y versiones duplicadas."
     },
     "objective": {
       "it": "Definire una struttura semplice per i materiali operativi e ridurre il rischio di usare file non approvati, senza richiedere accesso a dati non necessari.",
@@ -629,9 +629,9 @@ export const OPERATIONAL_SAMPLES_A: OperationalDeepCase[] = [
     },
     "scenario": {
       "it": "Una formatrice deve organizzare un webinar per partecipanti già iscritti: inviti, link, materiali, domande frequenti e follow-up informativo.",
-      "en": "A trainer needs operational assistance for a webinar with already registered participants, not marketing or recruitment.",
-      "fr": "Une formatrice prépare un webinaire pour des participants déjà inscrits, sans recrutement.",
-      "es": "Una formadora organiza un webinar para personas ya inscritas, sin captación."
+      "en": "A trainer needs help organising a webinar for people who have already registered: invitations, access links, materials, FAQs and an informational follow-up. No participant recruitment is involved.",
+      "fr": "Une formatrice prépare un webinaire pour des personnes déjà inscrites : invitations, liens d'accès, supports, questions fréquentes et suivi informatif, sans recherche de nouveaux participants.",
+      "es": "Una formadora organiza un seminario web para personas ya inscritas: invitaciones, enlaces de acceso, materiales, preguntas frecuentes y un seguimiento informativo, sin captar nuevos participantes."
     },
     "objective": {
       "it": "Consegne corrette, comunicazioni puntuali e informazioni coerenti, senza assumere il ruolo di docente o reclutare partecipanti.",
