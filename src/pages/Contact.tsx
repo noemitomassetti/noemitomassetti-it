@@ -2,9 +2,7 @@ import { useLocation } from "react-router-dom";
 import { Layout } from "@/components/Layout";
 import { useSEO } from "@/hooks/useSEO";
 import { ContactForm } from "@/components/ContactForm";
-import { BookingButton } from "@/components/BookingButton";
 import {
-  Language,
   getLanguageFromPath,
   getDictionary,
   getHreflangAlternates,
@@ -14,11 +12,7 @@ import {
   Mail,
   Phone,
   MapPin,
-  Calendar,
-  CheckCircle2,
-  Clock,
   Sparkles,
-  ShieldCheck,
 } from "lucide-react";
 
 export default function ContactPage() {
