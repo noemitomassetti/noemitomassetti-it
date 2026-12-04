@@ -304,6 +304,13 @@ export default function Portfolio() {
     setActiveTab((prev) => ({ ...prev, [id]: tab }));
   };
 
+  const [documentSearch, setDocumentSearch] = useState("");
+  const normalizedDocumentSearch = documentSearch.trim().toLocaleLowerCase(lang);
+  const filteredDocuments = PORTFOLIO_DOCUMENTS.filter(doc => (
+    !normalizedDocumentSearch ||
+    [doc.title[lang], doc.subtitle[lang], doc.category, doc.num].some(value =>
+      String(value).toLocaleLowerCase(lang).includes(normalizedDocumentSearch))
+  ));
   const contactPath = getLocalizedPath("contact", lang);
   const browseSections = [
     { id:"tangible-work", number:"01",
@@ -923,8 +930,29 @@ export default function Portfolio() {
             </div>
           </div>
 
+          <div className="mb-6">
+            <label htmlFor="portfolio-document-search" className="block text-sm font-semibold text-foreground mb-2">
+              {lang === "it" ? "Cerca un esempio di lavoro" : lang === "fr" ? "Rechercher un exemple de travail" : lang === "es" ? "Buscar una muestra de trabajo" : "Find a work sample"}
+            </label>
+            <div className="flex items-center gap-2 rounded-xl border border-border/70 bg-background px-4 focus-within:ring-2 focus-within:ring-primary/45">
+              <Search className="w-5 h-5 text-primary shrink-0" aria-hidden="true"/>
+              <input id="portfolio-document-search" type="search" autoComplete="off"
+                value={documentSearch} onChange={(e) => setDocumentSearch(e.target.value)}
+                placeholder={lang === "it" ? "Es. email, ordini, traduzione..." : lang === "fr" ? "Ex. courriels, commandes, traduction..." : lang === "es" ? "P. ej. correo, pedidos, traducción..." : "e.g. email, orders, translation..."}
+                className="w-full bg-transparent py-3.5 text-base text-foreground placeholder:text-muted-foreground focus:outline-none"
+              />
+            </div>
+            <p className="text-xs text-muted-foreground mt-2" role="status" aria-live="polite">
+              {lang === "it" ? `${filteredDocuments.length} documenti disponibili` : lang === "fr" ? `${filteredDocuments.length} documents disponibles` : lang === "es" ? `${filteredDocuments.length} documentos disponibles` : `${filteredDocuments.length} documents available`}
+            </p>
+          </div>
+          {filteredDocuments.length === 0 && (
+            <p className="rounded-xl border border-border/70 p-6 text-sm text-foreground/80">
+              {lang === "it" ? "Nessun documento trovato. Prova con un altro termine." : lang === "fr" ? "Aucun document trouvé. Essayez un autre terme." : lang === "es" ? "No se han encontrado documentos. Prueba con otro término." : "No matching documents. Try another search term."}
+            </p>
+          )}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-4">
-            {PORTFOLIO_DOCUMENTS.map((doc) => (
+            {filteredDocuments.map((doc) => (
               <a
                 key={doc.num}
                 href={getPortfolioDocumentPath(doc.num,lang)}
