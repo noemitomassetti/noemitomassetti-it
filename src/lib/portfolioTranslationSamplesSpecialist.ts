@@ -17,7 +17,7 @@ export const TRANSLATION_SAMPLES_SPECIALIST: TranslationDeepCase[] = [
       "es": "Instrucciones de audio: italiano a inglés"
     },
     "context": {
-      "it": "Caso dimostrativo dimostrativo: traduzione di istruzioni di consegna di tracce vocali. Il servizio mostrato è la traduzione di documentazione, non la produzione audio.",
+      "it": "Caso dimostrativo: traduzione di istruzioni di consegna di tracce vocali. Il servizio mostrato è la traduzione di documentazione, non la produzione audio.",
       "en": "An illustrative translation brief for vocal-track delivery instructions. The service demonstrated is document translation, not audio production.",
       "fr": "Exemple illustratif de traduction de consignes pour la livraison de pistes vocales, sans prestation de production audio.",
       "es": "Ejemplo de ejemplo de traducción de instrucciones para entregar pistas vocales, sin prestar servicios de producción de audio."
