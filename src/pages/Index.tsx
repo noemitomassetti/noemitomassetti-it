@@ -284,6 +284,17 @@ export default function IndexPage() {
                   <p className="font-light text-white/95 text-sm sm:text-base md:text-base lg:text-lg drop-shadow-sm">{dict.hero.desc2}</p>
                 )}
               </div>
+              <p className="text-sm sm:text-base leading-relaxed text-white/95 pt-1" aria-label={lang === "it" ? "Lingue di lavoro: italiano, inglese, francese e spagnolo" : lang === "fr" ? "Langues de travail : italien, anglais, français et espagnol" : lang === "es" ? "Idiomas de trabajo: italiano, inglés, francés y español" : "Working languages: Italian, English, French and Spanish"}>
+                <span className="font-semibold text-[#e5c0a1]">
+                  {lang === "it" ? "Lingue di lavoro:" : lang === "fr" ? "Langues de travail :" : lang === "es" ? "Idiomas de trabajo:" : "Working languages:"}
+                </span>{" "}
+                <span>
+                  {lang === "it" ? "Italiano · Inglese · Francese · Spagnolo"
+                    : lang === "fr" ? "Italien · Anglais · Français · Espagnol"
+                    : lang === "es" ? "Italiano · Inglés · Francés · Español"
+                    : "Italian · English · French · Spanish"}
+                </span>
+              </p>
             </div>
 
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
