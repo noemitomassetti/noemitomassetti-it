@@ -435,7 +435,7 @@ jobs:
               await searchDossiers.clear();
               if(await deepDirectory.locator('article').count()!==8)
                 throw Error('Clearing search did not restore featured portfolio');
-              console.log('PASS 65 public dossier directory, bidirectional translation filters and keyword search');
+              console.log('PASS 70 public dossier directory, bidirectional translation filters and keyword search');
 
               // The same tool article is independently localised; verify the dated plan notice
               // and the correct provider links in all four languages.

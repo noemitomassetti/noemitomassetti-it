@@ -73,7 +73,7 @@ describe("Public profile, website and portfolio: one commercial perimeter",()=>{
   it("has real demonstrative deliverables for each offer, with no client-testimonial claims",()=>{
     expect(TRANSLATION_DEEP_CASES.length).toBe(23);
     expect(OPERATIONAL_DEEP_CASES.length).toBe(42);
-    expect(DEEP_PORTFOLIO_ITEMS.length).toBe(65);
+    expect(DEEP_PORTFOLIO_ITEMS.length).toBe(70);
     expect(PORTFOLIO_CASES.length).toBe(18);
     expect(PORTFOLIO_DOCUMENTS.length).toBe(22);
     const operations=OPERATIONAL_DEEP_CASES;

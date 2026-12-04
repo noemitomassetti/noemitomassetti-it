@@ -22,8 +22,8 @@ describe("Full professional-depth dossier checks", () => {
       }
     }
   });
-  it("keeps all 23 translation dossiers as parallel, extended original-source work", () => {
-    expect(TRANSLATION_DEEP_CASES).toHaveLength(23);
+  it("keeps all 28 translation dossiers as parallel, extended original-source work", () => {
+    expect(TRANSLATION_DEEP_CASES).toHaveLength(28);
     for (const item of TRANSLATION_DEEP_CASES) {
       expect(item.source.length, item.id + " source blocks").toBeGreaterThanOrEqual(4);
       expect(item.target.length, item.id + " translation blocks").toBe(item.source.length);
