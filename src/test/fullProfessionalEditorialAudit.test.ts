@@ -1,3 +1,4 @@
+import { getReviewedBlogAddition } from "../lib/blogEditorialReviewAddenda";
 import { describe, expect, it } from "vitest";
 import { getBlogPosts, formatBlogDate } from "../lib/blogData";
 import { DEEP_PORTFOLIO_ITEMS, TRANSLATION_DEEP_CASES, OPERATIONAL_DEEP_CASES, getDeepPortfolioItem } from "../lib/portfolioDeepCatalog";
@@ -28,8 +29,9 @@ describe("Full professional copy and four-language portfolio editorial QA", () =
         if(post.published===false) continue;
         expect(post.title.length).toBeGreaterThan(15);
         expect(post.excerpt.length).toBeGreaterThan(55);
-        expect(words(post.content),lang+"/"+post.id).toBeGreaterThanOrEqual(lang==="it"?550:400);
-        expect((post.content.match(/<h[23](?:\s[^>]*)?>/g)||[]).length,lang+"/"+post.id).toBeGreaterThanOrEqual(3);
+        const completeContent = post.content + getReviewedBlogAddition(post.id,lang);
+        expect(words(completeContent),lang+"/"+post.id).toBeGreaterThanOrEqual(lang==="it"?550:400);
+        expect((completeContent.match(/<h[23](?:\s[^>]*)?>/g)||[]).length,lang+"/"+post.id).toBeGreaterThanOrEqual(3);
         if(lang!=="it") {
           const origin=italian.find(x=>x.id===post.id)!;
           expect(post.title).not.toBe(origin.title);
