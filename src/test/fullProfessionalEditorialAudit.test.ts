@@ -35,7 +35,8 @@ describe("Full professional copy and four-language portfolio editorial QA", () =
           expect(post.title).not.toBe(origin.title);
           expect(post.slug).not.toBe(origin.slug);
           expect(post.content).not.toBe(origin.content);
-          expect(post.date).not.toBe(origin.date);
+          // Some month names are identical across languages (e.g. novembre in IT/FR).
+          // Exact locale-aware formatting is checked above; do not require distinct strings.
         }
       }
     }
