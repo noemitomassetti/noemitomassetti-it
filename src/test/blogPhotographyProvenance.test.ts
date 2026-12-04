@@ -6,13 +6,13 @@ import { getBlogPosts } from "../lib/blogData";
 const LANGUAGES = ["it","en","fr","es"] as const;
 
 describe("Blog photos: one licensed contextual photograph per article", () => {
-  it("provides 16 distinct photo URLs, localised alt text, provenance and an image for every article", () => {
-    expect(BLOG_IMAGE_IDS).toHaveLength(16);
+  it("provides 17 distinct photo URLs, localised alt text, provenance and an image for every article", () => {
+    expect(BLOG_IMAGE_IDS).toHaveLength(17);
     const all = LANGUAGES.map(lang => getBlogPosts(lang));
     for (const [i,lang] of LANGUAGES.entries()) {
-      expect(all[i]).toHaveLength(16);
-      expect(new Set(all[i].map(post => post.id)).size).toBe(16);
-      expect(new Set(all[i].map(post => post.image)).size).toBe(16);
+      expect(all[i]).toHaveLength(17);
+      expect(new Set(all[i].map(post => post.id)).size).toBe(17);
+      expect(new Set(all[i].map(post => post.image)).size).toBe(17);
       for (const post of all[i]) {
         const visual = getBlogVisual(post.id,lang);
         expect(post.image).toBe(visual.src);
