@@ -5,7 +5,7 @@ export const enLocale: TranslationDictionary = {
   meta: {
     siteName: 'Noemi Tomassetti',
     homeTitle: "Italian-speaking Multilingual Virtual Assistant | Noemi Tomassetti",
-    homeDesc: "Italian-speaking multilingual virtual assistant for professionals and small businesses working with Italy. Secretarial support, back-office work, professional communication and language services.",
+    homeDesc: "Italian-speaking multilingual virtual assistant for professionals and small businesses working with Italy. Secretarial support, back-office work, professional communication, translation and editing.",
     servicesTitle: "Italian-speaking Virtual Assistance & Communication | Noemi Tomassetti",
     servicesDesc: "Italian-speaking virtual assistance, secretarial and back-office support, professional communication, translation, editing and research for defined projects.",
     noetomTitle: 'NoeTom | Internal operations project',
@@ -79,7 +79,7 @@ export const enLocale: TranslationDictionary = {
   servicesSection: {
     tag: 'WHAT I DO',
     title: "How I can support your business",
-    subtitle: "Italian-speaking virtual assistance, back-office support and professional communication, complemented by translation, editing and information research. Explore the services and finished work samples.",
+    subtitle: "Italian-speaking virtual assistance, back-office work and professional communication, with complementary language services. The written quote defines the agreed scope.",
     viewAllCta: 'View Full Service Details',
     categories: [
       {
@@ -87,7 +87,7 @@ export const enLocale: TranslationDictionary = {
         title: 'Virtual Secretarial Support & Operational Back Office',
         subtitle: "Practical support with everyday secretarial and back-office tasks.",
         description:
-          "I can manage agreed email, calendar, document and order-related tasks, including written replies to existing customers. I work from approved information and instructions. Sales prospecting, accounting and invoicing are excluded.",
+          "Depending on the brief, I can manage agreed email, calendar, document and order-related tasks, including written replies to existing customers. I use approved information and instructions. No telemarketing, customer acquisition, bookkeeping, invoicing or company administration services are provided.",
         iconName: 'Mail',
         items: [
           'Email triage & structured inbox management',
@@ -103,7 +103,7 @@ export const enLocale: TranslationDictionary = {
         title: 'IT ↔ EN/FR/ES Translation and Italian Localisation',
         subtitle: "The right language, tone and context for your audience.",
         description:
-          "I translate between Italian and English, French and Spanish, assessing the subject and language direction before accepting each brief. For audiences in Italy, I focus on idiomatic Italian, appropriate tone and consistent terminology.",
+          "I can provide translation between Italian and English, French and Spanish in both directions. I assess the subject before accepting each brief and pay particular attention to idiomatic Italian, tone and terminology when writing for audiences in Italy.",
         iconName: 'Globe',
         items: [
           'Italian website and landing page localisation',
@@ -119,7 +119,7 @@ export const enLocale: TranslationDictionary = {
         title: 'Professional Content Writing & Editing',
         subtitle: "Clear, natural writing that fits your message.",
         description:
-          "I draft and edit professional correspondence, newsletters, service descriptions, articles and information materials. My focus is clarity, natural style and consistency, including when reviewing AI-assisted drafts.",
+          "I can draft and edit correspondence, newsletters, service descriptions, articles and informational materials. My focus is clarity, natural style and consistency, including when reviewing AI-assisted drafts.",
         iconName: 'PenTool',
         items: [
           'Website and landing-page copy review',
@@ -135,7 +135,7 @@ export const enLocale: TranslationDictionary = {
         title: 'Informational Research Support',
         subtitle: "Useful information, carefully selected and organised.",
         description:
-          "I research public information for defined projects, compare sources, tools or suppliers and prepare summaries with verifiable references. I do not build prospect lists, source sales leads or carry out customer acquisition.",
+          "I can research public information for defined projects, compare sources, tools or suppliers and prepare summaries with verifiable references. I do not build prospect lists, source sales leads or carry out customer acquisition.",
         iconName: 'Search',
         items: [
           'Competitor and public pricing comparisons for existing projects',
@@ -151,7 +151,7 @@ export const enLocale: TranslationDictionary = {
         title: 'Digital Support',
         subtitle: "Documents and everyday tools that are easier to use.",
         description:
-          "I organise shared files, folders and everyday digital workflows, and prepare clear instructions for tools already in use. Software development and specialist IT support are outside my service scope.",
+          "I can organise shared files, folders and everyday digital workflows, and prepare clear instructions for tools already in use. Software development and specialist IT support are outside my service scope.",
         iconName: 'Cpu',
         items: [
           'Organising Google Workspace and shared cloud folders',
@@ -162,7 +162,7 @@ export const enLocale: TranslationDictionary = {
           'Basic digital assistance & setup support',
         ],
       },
-      { id: 'web-landing', title: 'Website & Landing Page Content', subtitle: "Clearer website copy for the audience you want to reach.", description: "I edit and localise copy for existing websites and landing pages, including headings, FAQs and calls to action. This is an editorial service, not website development, hosting or technical maintenance.", iconName: 'Layout', items: ['Homepage and service-page copy editing', 'Italian-market localisation of web content', 'Headings, FAQs and calls to action', 'Terminology and consistency checks', 'CMS-ready copy handover', 'Multilingual content revision support'] },
+      { id: 'web-landing', title: 'Website & Landing Page Content', subtitle: "Clearer website copy for the audience you want to reach.", description: "I can edit and localise copy for existing websites and landing pages, including headings, FAQs and calls to action. This is editorial support, not website development, hosting or technical maintenance.", iconName: 'Layout', items: ['Homepage and service-page copy editing', 'Italian-market localisation of web content', 'Headings, FAQs and calls to action', 'Terminology and consistency checks', 'CMS-ready copy handover', 'Multilingual content revision support'] },
     ],
   },
   multilingualAdvantage: {
