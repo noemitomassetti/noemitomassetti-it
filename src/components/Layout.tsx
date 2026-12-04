@@ -130,7 +130,7 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
   };
 
   // Keep the main navigation intentionally small; detail routes remain accessible from the footer.
-  const navLinks = [
+  const navLinks: Array<{ href: string; label: string; isPage: boolean; badge?: string }> = [
     { href: getLocalizedPath("services", currentLang), label: dict.nav.services, isPage: true },
     { href: getLocalizedPath("about", currentLang), label: dict.nav.about, isPage: true },
     { href: portfolioPath, label: "Portfolio", isPage: true },
