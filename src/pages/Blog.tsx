@@ -13,25 +13,25 @@ const COPY: Record<Language, {title: string; heading: string; introduction: stri
   it: {
     title: "Blog e approfondimenti | Noemi Tomassetti",
     heading: "Organizzazione e comunicazione: risorse pratiche",
-    introduction: "Articoli e approfondimenti sull’organizzazione del lavoro, la comunicazione professionale, le lingue e gli strumenti digitali. Spunti pratici per professionisti e piccole attività.",
+    introduction: "Spunti pratici su organizzazione del lavoro, comunicazione professionale, lingue e strumenti digitali.",
     read: "Leggi l’articolo"
   },
   en: {
     title: "Italian Virtual Assistant | Business Support & Communication Blog | Noemi Tomassetti",
     heading: "Virtual assistance and business communication with Italy",
-    introduction: "Practical articles about Italian-speaking virtual assistance, professional communication and working with Italy. Explore back-office organisation, clear Italian-language content, translation and localisation.",
+    introduction: "Practical insights into Italian-speaking virtual assistance, professional communication, organisation and localisation.",
     read: "Read article"
   },
   fr: {
     title: "Assistante virtuelle italophone | Blog et conseils | Noemi Tomassetti",
     heading: "Assistance virtuelle et communication professionnelle avec l’Italie",
-    introduction: "Des articles pratiques sur l’assistance virtuelle en italien, l’organisation du travail et la communication professionnelle avec l’Italie. Découvrez également des conseils sur la traduction et l’adaptation de contenus.",
+    introduction: "Des conseils pratiques sur l’assistance virtuelle en italien, la communication professionnelle et l’organisation du travail.",
     read: "Lire l’article"
   },
   es: {
     title: "Asistencia virtual en italiano | Blog y recursos | Noemi Tomassetti",
     heading: "Asistencia virtual y comunicación profesional con Italia",
-    introduction: "Artículos prácticos sobre asistencia virtual en italiano, organización del trabajo y comunicación profesional con Italia. También encontrarás recursos sobre traducción, revisión y adaptación de contenidos.",
+    introduction: "Consejos prácticos sobre asistencia virtual en italiano, comunicación profesional, organización y traducción.",
     read: "Leer el artículo"
   }
 };
