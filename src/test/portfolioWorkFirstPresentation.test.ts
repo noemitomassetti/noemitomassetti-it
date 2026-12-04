@@ -6,9 +6,10 @@ import { CUSTOMER_CARE_SAMPLES } from "../lib/portfolioCustomerCareSample";
 describe("Portfolio showcases tangible work before explaining methodology", () => {
   it("links clearly from seven offered services to existing work examples in all four languages", () => {
     const page = readFileSync("src/pages/Portfolio.tsx", "utf8");
-    for (const heading of ["Come lavoro", "How I work", "Ma méthode de travail", "Cómo trabajo"]) {
-      expect(page,heading).toContain(heading);
-    }
+    // The portfolio now opens with original documents rather than a second step-by-step method section.
+    expect(page).not.toContain("PORTFOLIO_WORK_STEPS");
+    expect(page).toContain("PORTFOLIO_SERVICE_EXAMPLES.map");
+    expect(page).toContain('aria-labelledby="tangible-work"');
     for (const heading of ["Che cosa faccio, attraverso esempi di lavoro", "What I do, shown through original work samples", "Mes prestations, illustrées par des exemples", "Qué hago: ejemplos de trabajo concretos"]) {
       expect(page,heading).toContain(heading);
     }
