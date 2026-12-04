@@ -1,3 +1,4 @@
+import { getReviewedBlogAddition } from "@/lib/blogEditorialReviewAddenda";
 import { BlogCoverImage } from "@/components/BlogCoverImage";
 import { useState, useEffect } from "react";
 import { getBlogPosts, getBlogPostPath } from "@/lib/blogData";
@@ -318,7 +319,7 @@ export default function ResourcesPage() {
                     </span>
                     <div className="flex items-center gap-1">
                       <Clock className="w-3.5 h-3.5" />
-                      <span>{Math.max(2, Math.round(article.content.replace(/<[^>]*>/g, " ").trim().split(/\s+/).length / 200))} {lang === "it" ? "min" : lang === "fr" ? "min" : lang === "es" ? "min" : "min"}</span>
+                      <span>{Math.max(2, Math.round((article.content + getReviewedBlogAddition(article.id,lang)).replace(/<[^>]*>/g, " ").trim().split(/\s+/).length / 200))} {lang === "it" ? "min" : lang === "fr" ? "min" : lang === "es" ? "min" : "min"}</span>
                     </div>
                   </div>
 
