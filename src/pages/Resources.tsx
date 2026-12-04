@@ -1,3 +1,4 @@
+import { BlogCoverImage } from "@/components/BlogCoverImage";
 import { useState, useEffect } from "react";
 import { getBlogPosts, getBlogPostPath } from "@/lib/blogData";
 import { useLocation, Link } from "react-router-dom";
@@ -308,6 +309,9 @@ export default function ResourcesPage() {
                 className="bg-card border border-border/60 rounded-2xl p-7 sm:p-8 flex flex-col justify-between shadow-sm hover:border-primary/50 transition-all hover:shadow-md group"
               >
                 <div className="space-y-3">
+                  <Link to={getBlogPostPath(article.slug, lang)} className="block aspect-video overflow-hidden rounded-xl" aria-label={article.title}>
+                    <BlogCoverImage post={article} lang={lang} compact />
+                  </Link>
                   <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
                     <span className="font-semibold uppercase tracking-wider text-primary">
                       {article.category}
