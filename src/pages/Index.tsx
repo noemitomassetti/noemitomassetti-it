@@ -3,7 +3,7 @@ import { Layout } from "@/components/Layout";
 import { useSEO } from "@/hooks/useSEO";
 import { BookingButton } from "@/components/BookingButton";
 import { ContactForm } from "@/components/ContactForm";
-import { EditorialWorkPreview } from "@/components/EditorialWorkPreview";
+import { BlogCoverImage } from "@/components/BlogCoverImage";
 import { PUBLICATIONS_VISIBLE, getPublishedBooks } from "@/lib/publicationsCatalog";
 import {
   Language,
@@ -446,7 +446,7 @@ export default function IndexPage() {
                 className="flex flex-col h-full bg-background border border-border/50 rounded-2xl hover:border-primary/50 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-primary/5 overflow-hidden group"
               >
                 <div className="h-44 w-full overflow-hidden">
-                  <EditorialWorkPreview title={post.title} category={post.category} excerpt={post.excerpt} lang={lang} compact/>
+                  <BlogCoverImage post={post} lang={lang} compact/>
                 </div>
                 <div className="p-6 flex-grow flex flex-col justify-between space-y-4">
                   <div>

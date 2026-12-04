@@ -1,5 +1,5 @@
 import { Layout } from "@/components/Layout";
-import { EditorialWorkPreview } from "@/components/EditorialWorkPreview";
+import { BlogCoverImage } from "@/components/BlogCoverImage";
 import { useParams, useLocation, Link, Navigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
@@ -115,7 +115,7 @@ export default function BlogPost() {
           <p className="text-lg md:text-xl text-foreground/70 leading-relaxed mb-7">{visible.excerpt}</p>
           {copy.sample && <p className="text-xs text-muted-foreground mb-6">{copy.sample}</p>}
           <div className="w-full rounded-2xl overflow-hidden shadow-sm">
-            <EditorialWorkPreview title={visible.title} category={visible.category} excerpt={visible.excerpt} lang={lang}/>
+            <BlogCoverImage post={visible} lang={lang}/>
           </div>
         </header>
         <div className="prose prose-invert prose-lg max-w-none text-foreground/90 prose-headings:text-primary prose-strong:text-primary prose-a:text-primary prose-p:leading-relaxed prose-ul:list-disc prose-ul:pl-6 prose-ol:list-decimal prose-ol:pl-6" dangerouslySetInnerHTML={{__html:visible.content}} />
@@ -141,7 +141,7 @@ export default function BlogPost() {
             {related.map(item => (
               <Link key={item.id} to={getBlogPostPath(item.slug,lang)} className="group bg-card border border-border/50 rounded-xl overflow-hidden hover:border-primary/50 transition-all">
                 <div className="h-40 overflow-hidden">
-                  <EditorialWorkPreview title={item.title} category={item.category} excerpt={item.excerpt} lang={lang} compact/>
+                  <BlogCoverImage post={item} lang={lang} compact/>
                 </div>
                 <div className="p-4">
                   <span className="text-xs font-medium text-primary block mb-2">{item.category}</span>

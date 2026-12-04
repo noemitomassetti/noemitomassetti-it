@@ -1,5 +1,5 @@
 import { Layout } from "@/components/Layout";
-import { EditorialWorkPreview } from "@/components/EditorialWorkPreview";
+import { BlogCoverImage } from "@/components/BlogCoverImage";
 import { Link, useLocation } from "react-router-dom";
 import { getBlogPosts, getBlogIndexPath, getBlogIndexAlternates, getBlogPostPath } from "@/lib/blogData";
 import { alignLegacyBlogCopy } from "@/lib/blogEditorialOverrides";
@@ -75,7 +75,7 @@ export default function Blog() {
           {posts.map((post) => (
             <Card key={post.id} className="flex flex-col h-full bg-card border-border/50 hover:border-primary/50 transition-colors overflow-hidden">
               <div className="h-48 w-full overflow-hidden">
-                <EditorialWorkPreview title={post.title} category={post.category} excerpt={post.excerpt} lang={lang} compact />
+                <BlogCoverImage post={post} lang={lang} compact />
               </div>
               <CardHeader className="pt-4">
                 <div className="flex items-center justify-between mb-2 gap-2">

@@ -1,3 +1,4 @@
+import { getBlogVisual } from "./blogPhotoCatalog";
 
 
 export const itPosts = [
@@ -1095,25 +1096,16 @@ export function getBlogPostPath(slug: string, lang: Language): string {
   return `${getBlogIndexPath(lang)}/${slug}`;
 }
 
-/**
- * The visible blog cards use original branded previews made from article copy.
- * The author portrait is the only real image used as social-share fallback.
- * Do not substitute stock photographs or artificial images of people/offices.
- */
+/** Attach the same topic-specific licensed image to each locale's complete article. */
 function withEditorialPhoto<T extends {id:number}>(post:T,lang:Language) {
-  const alt: Record<Language,string> = {
-    it: "Ritratto di Noemi Tomassetti, assistente virtuale multilingue",
-    en: "Portrait of Noemi Tomassetti, multilingual virtual assistant",
-    fr: "Portrait de Noemi Tomassetti, assistante virtuelle multilingue",
-    es: "Retrato de Noemi Tomassetti, asistente virtual multilingüe",
-  };
+  const visual = getBlogVisual(post.id,lang);
   return {
     ...post,
-    image:"/noemi-tomassetti.png",
-    alt:alt[lang],
-    photoSource:"",
-    photoCredit:"",
-    photoLicense:"Site portrait",
+    image:visual.src,
+    alt:visual.alt,
+    photoSource:visual.source,
+    photoCredit:visual.credit,
+    photoLicense:visual.license,
   };
 }
 export const getAllBlogPosts = () => getBlogPosts('it');

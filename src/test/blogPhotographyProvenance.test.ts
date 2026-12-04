@@ -1,41 +1,47 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
+import { BLOG_IMAGE_IDS, getBlogVisual } from "../lib/blogPhotoCatalog";
 import { getBlogPosts } from "../lib/blogData";
 
 const LANGUAGES = ["it","en","fr","es"] as const;
 
-describe("Original branded blog visuals, without stock photography", () => {
-  it("uses the existing site portrait only for social-sharing metadata", () => {
-    for (const lang of LANGUAGES) {
-      const posts = getBlogPosts(lang);
-      expect(posts).toHaveLength(16);
-      expect(new Set(posts.map(post => post.id)).size).toBe(16);
-      for (const post of posts) {
-        expect(post.image).toBe("/noemi-tomassetti.png");
-        expect(post.alt.trim().length).toBeGreaterThan(30);
-        expect(post.image).not.toMatch(/unsplash|pexels|filesafe|pixabay|shutterstock/i);
+describe("Blog photos: one licensed contextual photograph per article", () => {
+  it("provides 16 distinct photo URLs, localised alt text, provenance and an image for every article", () => {
+    expect(BLOG_IMAGE_IDS).toHaveLength(16);
+    const all = LANGUAGES.map(lang => getBlogPosts(lang));
+    for (const [i,lang] of LANGUAGES.entries()) {
+      expect(all[i]).toHaveLength(16);
+      expect(new Set(all[i].map(post => post.id)).size).toBe(16);
+      expect(new Set(all[i].map(post => post.image)).size).toBe(16);
+      for (const post of all[i]) {
+        const visual = getBlogVisual(post.id,lang);
+        expect(post.image).toBe(visual.src);
+        expect(post.alt).toBe(visual.alt);
+        expect(post.alt.length).toBeGreaterThan(35);
+        expect(post.photoLicense).toBe("Unsplash License");
+        expect(post.photoSource).toMatch(/^https:\/\/images\.unsplash\.com\/photo-/);
         expect(post.title.length).toBeGreaterThan(8);
         expect(post.excerpt.length).toBeGreaterThan(20);
       }
     }
-  });
-  it("creates distinct, accessible cover visuals from genuine article text", () => {
-    const component = readFileSync("src/components/EditorialWorkPreview.tsx","utf8");
-    expect(component).toContain("{title}");
-    expect(component).toContain("{excerpt}");
-    expect(component).toContain("{category}");
-    expect(component).toContain("PREVIEW_LABEL");
-    for (const path of ["src/pages/Blog.tsx","src/pages/BlogPost.tsx","src/pages/Index.tsx"]) {
-      const page = readFileSync(path,"utf8");
-      expect(page).toContain("EditorialWorkPreview");
-      expect(page).not.toMatch(/<img[^>]*src=\{(?:post|visible|item)\.image\}/);
+    for (let i=1;i<LANGUAGES.length;i++) {
+      expect(all[i].map(p=>p.image)).toEqual(all[0].map(p=>p.image));
     }
-    const blog = readFileSync("src/lib/blogData.ts","utf8");
-    expect(blog).not.toMatch(/images\.unsplash|vibe\.filesafe\.space|source\.unsplash/i);
   });
-  it("keeps the existing portrait in the hero without inventing photo scenes", () => {
+
+  it("shows a real contextual image in index, listing and article pages with a clear fallback", () => {
+    const component = readFileSync("src/components/BlogCoverImage.tsx","utf8");
+    expect(component).toContain("<img");
+    expect(component).toContain("onError");
+    expect(component).toContain("EditorialWorkPreview");
+    for (const path of ["src/pages/Blog.tsx","src/pages/BlogPost.tsx","src/pages/Index.tsx"]) {
+      const source = readFileSync(path,"utf8");
+      expect(source).toContain("<BlogCoverImage");
+    }
+  });
+
+  it("preserves the authentic author portrait on the homepage", () => {
     const home = readFileSync("src/pages/Index.tsx","utf8");
     expect(home).toContain('src="/noemi-tomassetti.png"');
-    expect(home).not.toContain("unsplash.com");
   });
 });
