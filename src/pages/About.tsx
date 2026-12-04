@@ -159,45 +159,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* ── CORE PRINCIPLES & VALUES ── */}
-      <section className="py-16 md:py-24">
-        <div className="container max-w-5xl px-4 sm:px-6">
-          <div className="text-center max-w-2xl mx-auto mb-14">
-            <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-3">
-              {a.valuesTitle}
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {a.values.map((v, i) => (
-              <div
-                key={i}
-                className="bg-card border border-border/60 rounded-2xl p-7 shadow-sm flex flex-col justify-between"
-              >
-                <div className="space-y-3">
-                  <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary font-bold">
-                    {i + 1}
-                  </div>
-                  <h3 className="text-lg font-bold text-foreground">{v.title}</h3>
-                  <p className="text-xs sm:text-sm text-foreground/75 leading-relaxed">
-                    {v.desc}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-14 text-center">
-            <BookingButton
-              size="lg"
-              className="px-8 py-6 rounded-full font-bold text-sm uppercase tracking-wider shadow-md"
-            >
-              <Calendar className="w-4 h-4 mr-2" />
-              {dict.nav.bookCall}
-            </BookingButton>
-          </div>
-        </div>
-      </section>
     </Layout>
   );
 }
