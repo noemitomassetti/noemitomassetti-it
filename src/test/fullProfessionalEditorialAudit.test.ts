@@ -12,16 +12,16 @@ const words = (value:string) => value.replace(/<[^>]*>/g," ").trim().split(/\s+/
 const figures = (value:string) => [...value.matchAll(/\d+(?:[.,]\d+)?/g)].map(m=>m[0].replace(",",".")).sort();
 
 describe("Full professional copy and four-language portfolio editorial QA", () => {
-  it("preserves the complete set of 15 published articles in all four languages without Italian fallbacks", () => {
+  it("preserves the complete set of 16 published articles in all four languages without Italian fallbacks", () => {
     const italian = getBlogPosts("it");
-    expect(italian).toHaveLength(16);
+    expect(italian).toHaveLength(17);
     for(const lang of LANGS) {
       const posts = getBlogPosts(lang);
       expect(posts.map(p=>p.id)).toEqual(italian.map(p=>p.id));
-      expect(posts.filter(p=>p.published!==false)).toHaveLength(15);
+      expect(posts.filter(p=>p.published!==false)).toHaveLength(16);
       expect(posts.filter(p=>p.published===false)).toHaveLength(1);
-      expect(new Set(posts.map(p=>p.slug)).size).toBe(16);
-      expect(new Set(posts.map(p=>p.image)).size).toBe(16);
+      expect(new Set(posts.map(p=>p.slug)).size).toBe(17);
+      expect(new Set(posts.map(p=>p.image)).size).toBe(17);
       for(const post of posts) {
         expect(post.date).toBe(formatBlogDate(post.dateISO,lang));
         expect(post.image).toBe(getBlogVisual(post.id,lang).src);
