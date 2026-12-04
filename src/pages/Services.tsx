@@ -150,46 +150,20 @@ export default function ServicesPage() {
             {s.subtitle}
           </p>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <BookingButton
-              size="lg"
-              className="w-full sm:w-auto px-8 py-6 rounded-full font-bold text-sm uppercase tracking-wider hover:scale-105 transition-all shadow-md"
-            >
-              <Calendar className="w-4 h-4 mr-2" />
-              {dict.nav.bookCall}
-            </BookingButton>
-            <Button
-              variant="outline"
-              size="lg"
-              asChild
-              className="w-full sm:w-auto px-8 py-6 rounded-full font-semibold text-sm"
-            >
-              <a href="#contact-section">
-                {dict.nav.getInTouch}
-                <ArrowRight className="w-4 h-4 ml-2" />
-              </a>
-            </Button>
-          </div>
+          <a href="#service-list" className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-md bg-primary text-primary-foreground font-semibold text-sm hover:opacity-90">
+            {lang === "it" ? "Esplora i servizi" : lang === "fr" ? "Découvrir les services" : lang === "es" ? "Ver los servicios" : "Explore services"}
+            <ArrowRight className="w-4 h-4" aria-hidden="true"/>
+          </a>
         </div>
       </section>
 
       {/* ── DETAILED SERVICES BREAKDOWN ── */}
-      <section className="py-16 md:py-24 border-b border-border/40">
+      <section id="service-list" className="py-12 md:py-16 border-b border-border/40 scroll-mt-24">
         <div className="container max-w-6xl px-4 sm:px-6">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {s.categories.map((cat) => {
               const IconComponent = getServiceIcon(cat.id);
               const decision = SERVICE_DECISION_PATHS[cat.id];
-              const macroTags: Record<string, Record<Language, string>> = {
-                "virtual-assistance": { it: "Back office operativo", en: "Virtual assistance & back office", fr: "Secrétariat et back-office", es: "Secretaría y back office" },
-                "digital-support": { it: "Organizzazione digitale", en: "Digital organisation", fr: "Organisation numérique", es: "Organización digital" },
-                "translation-localization": { it: "Traduzioni IT ↔ EN/FR/ES", en: "IT ↔ EN/FR/ES Translation", fr: "Traduction IT ↔ EN/FR/ES", es: "Traducción IT ↔ EN/FR/ES" },
-                "content-writing": { it: "Scrittura e revisione testi", en: "Content writing & editing", fr: "Rédaction et révision", es: "Redacción y revisión" },
-                "online-research": { it: "Ricerche informative", en: "Informational research", fr: "Recherche documentaire", es: "Investigación informativa" },
-                "web-landing": { it: "Contenuti per il web", en: "Website content", fr: "Contenus pour sites web", es: "Contenidos web" },
-              };
-              const macroTag = macroTags[cat.id]?.[lang] ?? cat.title;
-
               return (
                 <div
                   key={cat.id}
@@ -201,9 +175,6 @@ export default function ServicesPage() {
                       <div className="w-12 h-12 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
                         <IconComponent className="w-6 h-6" />
                       </div>
-                      <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-secondary text-muted-foreground border border-border/40">
-                        {macroTag}
-                      </span>
                     </div>
 
                     <div>
@@ -215,11 +186,6 @@ export default function ServicesPage() {
                       </p>
                     </div>
 
-                    {decision && (
-                      <p className="text-sm font-semibold text-foreground/90 bg-secondary/25 rounded-lg p-3">
-                        {decision.need[lang]}
-                      </p>
-                    )}
                     <p className="text-sm text-foreground/80 leading-relaxed">
                       {cat.description}
                     </p>
@@ -243,11 +209,6 @@ export default function ServicesPage() {
                         ))}
                       </ul>
                     </div>
-                    {decision && (
-                      <p className="text-xs sm:text-sm text-muted-foreground border-l-2 border-primary/40 pl-3">
-                        {decision.possibleOutcome[lang]}
-                      </p>
-                    )}
                   </div>
 
                   <div className="pt-6 mt-4 border-t border-border/30 space-y-3">
@@ -283,86 +244,6 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* ── PRODUCTIZED PACKAGES ── */}
-      <section className="py-16 md:py-24 bg-secondary/15 border-b border-border/40">
-        <div className="container max-w-6xl px-4 sm:px-6">
-          <div className="text-center max-w-3xl mx-auto mb-14">
-            <div className="inline-flex items-center gap-2 text-xs font-bold text-primary uppercase tracking-wider mb-2">
-              <ShieldCheck className="w-4 h-4" />
-              <span>{p.tag}</span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground mb-3">
-              {p.title}
-            </h2>
-            <p className="text-base text-muted-foreground leading-relaxed">
-              {p.subtitle}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {p.packages.map((pkg) => (
-              <div
-                key={pkg.id}
-                className="bg-card border border-border/60 rounded-2xl p-7 sm:p-8 flex flex-col justify-between shadow-sm hover:border-primary/40 transition-all"
-              >
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-primary/10 text-primary border border-primary/20">
-                      {pkg.badge}
-                    </span>
-                    <div className="flex items-center gap-1.5 text-xs text-muted-foreground font-medium">
-                      <Clock className="w-3.5 h-3.5 text-primary" />
-                      <span>{pkg.turnaround}</span>
-                    </div>
-                  </div>
-
-                  <h3 className="text-xl font-bold text-foreground">{pkg.title}</h3>
-                  <div className="rounded-lg bg-secondary/25 px-3 py-2">
-                    <p className="text-xs font-bold uppercase tracking-wide text-primary mb-1">
-                      {lang === "it" ? "A chi può essere utile" : lang === "fr" ? "Pour qui ?" : lang === "es" ? "¿A quién puede ayudar?" : "Who it may help"}
-                    </p>
-                    <p className="text-sm text-foreground/85">{COLLABORATION_GUIDANCE[pkg.id]?.[lang]}</p>
-                  </div>
-                  <p className="text-sm text-foreground/80 leading-relaxed">{pkg.description}</p>
-
-                  <div className="pt-3 border-t border-border/40">
-                    <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-2.5">
-                      {lang === "it"
-                        ? "Esempi di risultati possibili:"
-                        : lang === "fr"
-                        ? "Exemples de livrables possibles :"
-                        : lang === "es"
-                        ? "Ejemplos de entregables posibles:"
-                        : "Examples of possible deliverables:"}
-                    </p>
-                    <ul className="space-y-2">
-                      {pkg.deliverables.map((d, idx) => (
-                        <li key={idx} className="flex items-start gap-2 text-xs sm:text-sm text-foreground/85">
-                          <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                          <span>{d}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-
-                <div className="pt-6 mt-6 border-t border-border/40">
-                  <BookingButton
-                    className="w-full py-5 rounded-xl font-bold text-xs uppercase tracking-wider"
-                  >
-                    {dict.nav.bookCall}
-                  </BookingButton>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <p className="mt-8 text-center text-xs sm:text-sm text-muted-foreground max-w-xl mx-auto">
-            {p.customScopeNote}
-          </p>
-        </div>
-      </section>
-
       {/* ── TRANSPARENT REFERENCE PRICING ── */}
       <PricingSection lang={lang} />
 
@@ -375,33 +256,6 @@ export default function ServicesPage() {
             </div>
 
             <div className="lg:col-span-5 space-y-6">
-              <div className="bg-card border border-border/60 rounded-2xl p-6 sm:p-8 shadow-sm">
-                <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary mb-4">
-                  <Calendar className="w-5 h-5" />
-                </div>
-                <h3 className="text-xl font-bold text-foreground mb-2">
-                  {dict.contactSection.directBooking.title}
-                </h3>
-                <p className="text-sm text-foreground/80 leading-relaxed mb-6">
-                  {dict.contactSection.directBooking.desc}
-                </p>
-
-                <ul className="space-y-2 mb-6">
-                  {dict.contactSection.directBooking.specs.map((item, i) => (
-                    <li key={i} className="flex items-center gap-2 text-xs text-foreground/85">
-                      <CheckCircle2 className="w-4 h-4 text-primary shrink-0" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <BookingButton
-                  className="w-full py-6 rounded-xl font-bold text-xs uppercase tracking-wider"
-                >
-                  {dict.contactSection.directBooking.btnLabel}
-                </BookingButton>
-              </div>
-
               <div className="bg-secondary/20 border border-border/40 rounded-2xl p-6 text-xs text-muted-foreground space-y-2">
                 <p className="font-semibold text-foreground">
                   {lang === "it" ? "Informativa sull'ambito delle prestazioni:" : lang === "fr" ? "Précisions sur le périmètre des prestations :" : lang === "es" ? "Información sobre el alcance de los servicios:" : "Scope and compliance disclosure:"}
