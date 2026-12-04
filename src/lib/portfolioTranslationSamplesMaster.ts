@@ -190,12 +190,12 @@ export const TRANSLATION_SAMPLES_MASTER: TranslationDeepCase[] = [
     },
     "context": {
       "it": "Traduzione integrale di una breve relazione gestionale originale con indicatori esemplificativi, scostamenti e azioni operative. I dati sono creati per questa dimostrazione, non appartengono ad alcuna azienda.",
-      "en": "Complete English-to-Italian rendering of an original operational performance briefing with illustrative indicators and action points. All figures are fictional examples.",
+      "en": "Complete English-to-Italian rendering of an original operational performance briefing with illustrative indicators and action points. All figures are illustrative and do not describe an actual organisation.",
       "fr": "Traduction intégrale d'une note économique de gestion avec indicateurs et actions. Tous les chiffres sont des exemples et ne représentent aucune entreprise réelle.",
       "es": "Traducción completa de un informe económico operativo con indicadores y acciones. Todas las cifras son ejemplos y no corresponden a empresas reales."
     },
     "source": [
-      "OPERATING PERFORMANCE BRIEF — ILLUSTRATIVE DATA. This note summarises the order-processing activity of a fictional small wholesaler over a review period. It was prepared as a complete translation sample rather than a statement of actual financial performance. The focus is on operational accuracy: which figures have been confirmed, what changed and which follow-up actions require approval.",
+      "OPERATING PERFORMANCE BRIEF — ILLUSTRATIVE DATA. This note summarises the order-processing activity of an illustrative small wholesaler over a review period. It was prepared as a complete translation sample rather than a statement of actual financial performance. The focus is on operational accuracy: which figures have been confirmed, what changed and which follow-up actions require approval.",
       "ORDERS AND SERVICE LEVEL. The demonstration register records 120 incoming orders, of which 96 were processed within the agreed window. A further 18 required clarification of product codes, while 6 remained open because the supplier had not confirmed availability. The figures describe work status, not recognised revenue. No order is counted as fulfilled until dispatch confirmation is recorded in the approved system.",
       "COST AND VARIANCE OBSERVATIONS. Illustrative handling costs rose mainly because several requests arrived without complete delivery details. The operations team proposes a standard pre-check of item code, recipient address and requested delivery window. This may reduce rework, but the note does not claim that a measurable saving has already been achieved. Any price adjustment or commercial commitment requires separate authorisation.",
       "DECISIONS AND NEXT REVIEW. The owner should first validate the list of outstanding orders and identify the person responsible for supplier follow-up. The team will then prepare written updates for existing customers, making clear which dates are confirmed and which remain estimates. At the next review, the same definitions will be applied to compare processed, pending and cancelled orders. This draft is for internal discussion only; it must not be used as an audited statement."
@@ -247,8 +247,8 @@ export const TRANSLATION_SAMPLES_MASTER: TranslationDeepCase[] = [
     "review": {
       "it": "Riconciliazione di ordini ricevuti, gestiti e in sospeso; revisione di termini economici, condizioni e natura dimostrativa dei dati.",
       "en": "Cross-check of received, processed and pending orders, financial terminology and the explicitly illustrative nature of data.",
-      "fr": "Rapprochement des commandes et vérification des termes économiques et des chiffres fictifs.",
-      "es": "Conciliación de pedidos y revisión de términos económicos y cifras ficticias."
+      "fr": "Rapprochement des commandes et vérification des termes économiques et des chiffres présentés à titre d’exemple.",
+      "es": "Conciliación de pedidos y revisión de términos económicos y cifras presentadas como ejemplo."
     },
     "output": {
       "it": "Relazione economico-operativa autonoma completa, in testo originale inglese e traduzione italiana integrale.",
@@ -274,9 +274,9 @@ export const TRANSLATION_SAMPLES_MASTER: TranslationDeepCase[] = [
     },
     "context": {
       "it": "Traduzione integrale di una guida originale per un portale web dimostrativo, dalla prima attivazione alla gestione degli errori. Nessun sistema commerciale reale viene descritto.",
-      "en": "Complete Italian-to-English translation of an original guide for a fictional client portal, covering activation, access and troubleshooting without describing a real product.",
-      "fr": "Traduction intégrale d'un guide de portail client fictif, de l'activation à la résolution de problèmes ; aucun produit réel n'est décrit.",
-      "es": "Traducción completa de una guía para un portal ficticio, desde la activación hasta la resolución de problemas, sin describir productos reales."
+      "en": "Complete Italian-to-English translation of an original guide for a demonstration client portal, covering activation, access and troubleshooting without describing a real product.",
+      "fr": "Traduction intégrale d'un guide de portail client conçu pour cet exemple, de l'activation à la résolution de problèmes ; aucun produit réel n'est décrit.",
+      "es": "Traducción completa de una guía para un portal de demostración, desde la activación hasta la resolución de problemas, sin describir productos reales."
     },
     "source": [
       "GUIDA AL PRIMO ACCESSO — PORTALE CLIENTI DIMOSTRATIVO. Questa procedura descrive come attivare un account, consultare i documenti condivisi e chiedere assistenza. Il servizio indicato è un esempio creato per il portfolio. Prima di iniziare, verificare di disporre dell'indirizzo email comunicato al referente e di un collegamento personale di attivazione ancora valido.",
@@ -285,7 +285,7 @@ export const TRANSLATION_SAMPLES_MASTER: TranslationDeepCase[] = [
       "PROBLEMI FREQUENTI E SUPPORTO. Se il collegamento è scaduto, richiederne uno nuovo attraverso il recapito indicato nell'invito; evitare di inoltrare il vecchio collegamento ad altre persone. Se la pagina non si carica, controllare la connessione e riprovare con un browser aggiornato. In caso di difficoltà persistenti, contattare l'assistenza indicando l'errore visualizzato e l'ora approssimativa. Non inviare password, codici di verifica o dati di pagamento."
     ],
     "target": [
-      "FIRST-TIME ACCESS GUIDE — DEMONSTRATION CUSTOMER PORTAL. This procedure explains how to activate an account, view shared documents and request assistance. The service described here is a fictional example created for the portfolio. Before starting, make sure you have access to the email address provided to your contact person and a valid personal activation link.",
+      "FIRST-TIME ACCESS GUIDE — DEMONSTRATION CUSTOMER PORTAL. This procedure explains how to activate an account, view shared documents and request assistance. The service described here is a demonstration scenario created for the portfolio. Before starting, make sure you have access to the email address provided to your contact person and a valid personal activation link.",
       "ACCOUNT ACTIVATION. Open the link in your invitation email and check that the organisation's name is correct. Create a personal password using the rules displayed on screen. If a verification code is required, enter it only in the official interface. When the process is complete, the portal displays a confirmation message. Do not treat activation as complete until that message appears.",
       "DOCUMENTS AND PERMISSIONS. The Documents section lets you view files shared with your profile. Being able to see a file does not authorise you to modify it or forward it to anyone outside the organisation. To request additional permissions, select Request access and specify the document's name. Permission changes take effect only after confirmation by the authorised contact person.",
       "COMMON ISSUES AND SUPPORT. If your activation link has expired, request a new one through the contact details provided in the invitation. Do not forward the old link to anyone else. If the page does not load, check your connection and try an up-to-date browser. If the problem persists, contact support and include the displayed error and approximate time. Never send passwords, verification codes or payment information."
@@ -371,7 +371,7 @@ export const TRANSLATION_SAMPLES_MASTER: TranslationDeepCase[] = [
     "target": [
       "TITOLO E OBIETTIVO. Osservazioni illustrative sulla temperatura dell'acqua in un corso d'acqua urbano. Questa relazione è un esempio didattico originale, creato per mostrare le scelte di traduzione scientifica. Tutte le osservazioni e misurazioni riportate sono ipotetiche. L'obiettivo è illustrare come una breve nota scientifica distingua il metodo osservativo dai risultati senza trarre conclusioni che i dati non possono sostenere.",
       "METODO. Un osservatore ipotetico individua 3 punti di campionamento accessibili lungo lo stesso corso d'acqua e programma le misurazioni alla medesima ora del giorno. In ciascun punto si effettuerebbero 4 letture con un termometro digitale calibrato, dopo la stabilizzazione del sensore. L'osservatore registrerebbe data, precipitazioni recenti, ombreggiamento ed eventuali disturbi visibili. Tali condizioni sono rilevanti perché possono influenzare il confronto tra i punti.",
-      "RISULTATI ILLUSTRATIVI. Il set di dati di esempio comprende 12 letture. Le temperature medie dei 3 punti sono riportate come 17.2 °C, 18.1 °C e 17.8 °C. I valori sono stati inventati per un esercizio linguistico e non corrispondono a misurazioni effettuate su un corso d'acqua reale. Un valore esemplificativo più elevato in un punto non è sufficiente, da solo, a dimostrare inquinamento, una tendenza persistente o un nesso causale con l'attività urbana circostante.",
+      "RISULTATI ILLUSTRATIVI. Il set di dati di esempio comprende 12 letture. Le temperature medie dei 3 punti sono riportate come 17,2 °C, 18,1 °C e 17,8 °C. I valori sono riportati esclusivamente a scopo didattico e non corrispondono a misurazioni effettuate su un corso d'acqua reale. Un valore esemplificativo più elevato in un punto non è sufficiente, da solo, a dimostrare inquinamento, una tendenza persistente o un nesso causale con l'attività urbana circostante.",
       "LIMITI E CONCLUSIONE. Un'unica finestra temporale non descrive la variabilità stagionale e un numero limitato di osservazioni non consente di stabilire condizioni ecologiche di lungo periodo. Prima di qualsiasi interpretazione ambientale sarebbero necessari campionamenti ripetuti, controlli documentati degli strumenti e una valutazione indipendente. La nota si limita quindi a riportare quanto contiene la tabella ipotetica. Il suo valore scientifico, in questa sede, risiede nella trasparenza del linguaggio, nella coerenza delle unità di misura e nella distinzione tra risultati e interpretazione."
     ],
     "terminology": [
