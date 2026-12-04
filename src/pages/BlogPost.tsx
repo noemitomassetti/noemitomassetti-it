@@ -12,37 +12,37 @@ import type { Language } from "@/lib/i18n/types";
 const COPY: Record<Language, {back: string; ctaTitle: string; ctaDesc: string; ctaBtn: string; authorBio: string; related: string; sample: string}> = {
   it: {
     back: "Torna al blog",
-    ctaTitle: "Hai un'attività da delegare o un testo da tradurre?",
-    ctaDesc: "Scrivimi spiegandomi di cosa hai bisogno. Valuterò la richiesta e, se rientra nei miei servizi, preparerò una proposta personalizzata.",
+    ctaTitle: "Hai bisogno di un'assistente virtuale multilingue?",
+    ctaDesc: "Per segreteria, back office, comunicazioni professionali o servizi linguistici, descrivimi ciò che ti serve. Valuterò la richiesta e ti risponderò con una proposta personalizzata.",
     ctaBtn: "Richiedi un preventivo",
-    authorBio: "Assistente virtuale multilingue e traduttrice tra italiano e inglese, francese e spagnolo in entrambe le direzioni. Oltre vent'anni di esperienza professionale, laurea in Mediazione Linguistica e master in Traduzione Specialistica.",
+    authorBio: "Assistente virtuale multilingue, con esperienza in assistenza clienti, organizzazione e back office. Laureata in Mediazione Linguistica, con un master in Traduzione Specialistica.",
     related: "Altri articoli",
     sample: ""
   },
   en: {
     back: "Back to the blog",
-    ctaTitle: "Need an Italian-speaking virtual assistant?",
-    ctaDesc: "Whether you already work with Italy or are preparing to do so, I can help organise Italian-language email, calendar and back-office tasks, set up approved customer communication templates and support written enquiries from existing customers. Translation and localisation are also available as standalone services, without requiring virtual assistance. Tell me what you need for a tailored quote.",
+    ctaTitle: "Need Italian-speaking virtual assistance?",
+    ctaDesc: "I support professionals and small businesses with agreed secretarial, back-office and written communication tasks involving Italy. Translation and editing are also available separately. Tell me what you need for a written quote.",
     ctaBtn: "Request a quote",
-    authorBio: "Italian-speaking virtual assistant with professional experience across customer care, back office and organisational roles. A native Italian speaker, with a Language Mediation degree (110 e lode) and specialist training in translation.",
+    authorBio: "Multilingual virtual assistant based in Italy, with experience in customer service and back-office roles and specialist training in language mediation and translation.",
     related: "Related reading",
     sample: "This article is an editorial adaptation for English-language readers."
   },
   fr: {
     back: "Retour au blog",
-    ctaTitle: "Vous recherchez une assistante virtuelle italophone ?",
-    ctaDesc: "Que vous travailliez déjà avec l’Italie ou prépariez votre activité sur le marché italien, je peux vous accompagner dans l’organisation des courriels, de l’agenda et du back-office en italien, ainsi que dans la préparation de modèles de communication et le suivi écrit des clients existants. La traduction et la localisation peuvent aussi faire l’objet de missions indépendantes, selon le devis.",
+    ctaTitle: "Besoin d'une assistante virtuelle italophone ?",
+    ctaDesc: "J'accompagne les professionnels dans leurs tâches de secrétariat, de back-office et de communication écrite en italien. Je propose également la traduction et la révision de textes. Décrivez votre besoin pour recevoir un devis.",
     ctaBtn: "Demander un devis",
-    authorBio: "Assistante virtuelle italophone, je m’appuie sur une expérience professionnelle variée en relation client, back-office et organisation, ainsi que sur une formation spécialisée en langues et en traduction.",
+    authorBio: "Assistante virtuelle multilingue, avec une expérience en relation client et en back-office et une formation spécialisée en médiation linguistique et en traduction.",
     related: "À lire également",
     sample: "Cet article a été adapté pour les lecteurs francophones."
   },
   es: {
     back: "Volver al blog",
-    ctaTitle: "¿Buscas una asistente virtual que trabaje en italiano?",
-    ctaDesc: "Tanto si ya trabajas con Italia como si te preparas para entrar en el mercado italiano, puedo ayudarte a organizar el correo, la agenda y el back office en italiano, preparar modelos de comunicación y atender por escrito las consultas de clientes actuales. La traducción y la localización también pueden contratarse como servicios independientes. Cuéntame qué necesitas delegar.",
+    ctaTitle: "¿Necesitas asistencia virtual en italiano?",
+    ctaDesc: "Ayudo a profesionales y pequeñas empresas con tareas de secretaría, back office y comunicación escrita relacionadas con Italia. También ofrezco traducción y revisión por separado. Cuéntame qué necesitas para recibir un presupuesto.",
     ctaBtn: "Solicitar un presupuesto",
-    authorBio: "Asistente virtual de lengua materna italiana, con experiencia profesional en atención al cliente, back office y organización, además de formación especializada en idiomas y traducción.",
+    authorBio: "Asistente virtual multilingüe, con experiencia en atención al cliente y back office y formación especializada en Mediación Lingüística y Traducción.",
     related: "Otros artículos",
     sample: "Este artículo se ha adaptado editorialmente para lectores hispanohablantes."
   }
