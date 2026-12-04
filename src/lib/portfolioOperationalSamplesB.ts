@@ -167,10 +167,10 @@ export const OPERATIONAL_SAMPLES_B: OperationalDeepCase[] = [
       "es": "Contenidos para sitios y páginas de destino"
     },
     "scenario": {
-      "it": "Una microimpresa che ha già dei clienti ha una pagina servizi con promesse vaghe e nessuna spiegazione delle richieste gestibili.",
-      "en": "A small business has vague service copy and no useful information about supporting existing customers.",
-      "fr": "Une microentreprise utilise une présentation imprécise pour ses clients existants.",
-      "es": "Una microempresa tiene mensajes vagos sobre la atención a sus clientes actuales."
+      "it": "Una microimpresa con una clientela già consolidata presenta una pagina servizi con promesse vaghe, ma senza spiegare quali richieste può gestire.",
+      "en": "A small business serving established customers has a services page full of vague promises but no clear explanation of which enquiries it can handle.",
+      "fr": "Une microentreprise qui accompagne déjà ses clients présente ses services de manière vague, sans préciser quelles demandes elle peut traiter.",
+      "es": "Una microempresa que ya atiende a su clientela describe sus servicios con promesas vagas, sin explicar qué solicitudes puede gestionar."
     },
     "objective": {
       "it": "Riscrivere la pagina in modo chiaro e utile, con destinatari, limiti, modalità, FAQ e richiesta di contatto, senza inventare tempi garantiti.",
@@ -465,10 +465,10 @@ export const OPERATIONAL_SAMPLES_B: OperationalDeepCase[] = [
       "es": "Organización de herramientas digitales"
     },
     "scenario": {
-      "it": "Una professionista che lavora già con clienti riceve richieste da email e moduli, ma non dispone di un registro condiviso e teme di confondere bozze e messaggi inviati.",
-      "en": "A self-employed professional receives messages through forms and email and needs a simple tracker with approval rules.",
-      "fr": "Une professionnelle souhaite centraliser les demandes de ses clients existants.",
-      "es": "Una profesional necesita un registro para correos y formularios."
+      "it": "Una professionista che lavora già con clienti riceve richieste via email e attraverso moduli online, ma non dispone di un registro condiviso e teme di confondere bozze e messaggi inviati.",
+      "en": "A self-employed professional serving existing clients receives requests by email and through online forms but has no shared tracker to distinguish draft replies from messages already sent.",
+      "fr": "Une professionnelle qui travaille déjà avec des clients reçoit des demandes par courriel et via des formulaires en ligne, mais ne dispose pas d'un registre partagé distinguant brouillons et messages envoyés.",
+      "es": "Una profesional que ya atiende a sus clientes recibe solicitudes por correo electrónico y formularios, pero no dispone de un registro compartido que distinga borradores de mensajes enviados."
     },
     "objective": {
       "it": "Definire un processo leggero e verificabile: ogni richiesta ha un ID, un responsabile, uno stato e un passo successivo.",
