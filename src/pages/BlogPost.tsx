@@ -1,5 +1,5 @@
 import { Layout } from "@/components/Layout";
-import { BLOG_PHOTO_ATTRIBUTION_LABEL } from "@/lib/blogPhotography";
+import { EditorialWorkPreview } from "@/components/EditorialWorkPreview";
 import { useParams, useLocation, Link, Navigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
@@ -114,12 +114,9 @@ export default function BlogPost() {
           <h1 className="text-3xl md:text-4xl font-bold text-primary leading-tight mb-6">{visible.title}</h1>
           <p className="text-lg md:text-xl text-foreground/70 leading-relaxed mb-7">{visible.excerpt}</p>
           {copy.sample && <p className="text-xs text-muted-foreground mb-6">{copy.sample}</p>}
-          <div className="w-full rounded-2xl overflow-hidden shadow-lg border border-border/50 bg-muted/10">
-            <img src={visible.image} alt={visible.alt || visible.title} width="800" height="500" loading="eager" decoding="async" referrerPolicy="no-referrer" className="w-full aspect-[8/5] object-cover" />
+          <div className="w-full rounded-2xl overflow-hidden shadow-sm">
+            <EditorialWorkPreview title={visible.title} category={visible.category} excerpt={visible.excerpt} lang={lang}/>
           </div>
-          <p className="text-xs text-muted-foreground mt-2 text-right">
-            {BLOG_PHOTO_ATTRIBUTION_LABEL[lang]}: <a href={visible.photoSource} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer" className="underline underline-offset-2 hover:text-primary">{visible.photoCredit} · Unsplash</a>
-          </p>
         </header>
         <div className="prose prose-invert prose-lg max-w-none text-foreground/90 prose-headings:text-primary prose-strong:text-primary prose-a:text-primary prose-p:leading-relaxed prose-ul:list-disc prose-ul:pl-6 prose-ol:list-decimal prose-ol:pl-6" dangerouslySetInnerHTML={{__html:visible.content}} />
         {visible.id===3 && <aside aria-label={FREE_PLAN_NOTICE[lang].title} className="mt-8 rounded-xl border border-border/70 bg-card px-5 py-5 text-sm leading-relaxed text-foreground/85">
@@ -143,7 +140,9 @@ export default function BlogPost() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {related.map(item => (
               <Link key={item.id} to={getBlogPostPath(item.slug,lang)} className="group bg-card border border-border/50 rounded-xl overflow-hidden hover:border-primary/50 transition-all">
-                <img src={item.image} alt={item.alt || item.title} loading="lazy" className="w-full h-32 object-cover" />
+                <div className="h-40 overflow-hidden">
+                  <EditorialWorkPreview title={item.title} category={item.category} excerpt={item.excerpt} lang={lang} compact/>
+                </div>
                 <div className="p-4">
                   <span className="text-xs font-medium text-primary block mb-2">{item.category}</span>
                   <h3 className="text-base font-bold text-foreground group-hover:text-primary">{item.title}</h3>
