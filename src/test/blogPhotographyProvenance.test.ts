@@ -34,6 +34,8 @@ describe("Blog photos: one licensed contextual photograph per article", () => {
     expect(component).toContain("<img");
     expect(component).toContain("onError");
     expect(component).toContain("EditorialWorkPreview");
+    const build = readFileSync("scripts/build-portfolio-social-pages.ts","utf8");
+    expect(build).toContain('"BlogPosting",LANGS,post.image');
     for (const path of ["src/pages/Blog.tsx","src/pages/BlogPost.tsx","src/pages/Index.tsx"]) {
       const source = readFileSync(path,"utf8");
       expect(source).toContain("<BlogCoverImage");

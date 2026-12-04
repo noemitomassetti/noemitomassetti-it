@@ -11,7 +11,7 @@ for(const url of urls){
  for(const tag of [`<link rel="canonical" href="${url}"`,`<meta property="og:url" content="${url}"`,`hreflang="it"`,`hreflang="en"`,`hreflang="fr"`,`hreflang="es"`,`hreflang="x-default"`])if(!html.includes(tag))throw Error("Missing "+tag+" in "+file);
  if(route.includes("/dossier/"))dossiers++;
  if(/\/(?:sample|esempio|exemple|ejemplo)\/\d{2}$/.test(route)) {documents++;if(!html.includes("Original work sample created for demonstration")&&!html.includes("Elaborato originale a scopo dimostrativo")&&!html.includes("Travail original préparé à titre de démonstration")&&!html.includes("Trabajo original preparado como muestra"))throw Error("Missing honest non-commissioned sample notice: "+url);}
- if(route.includes("/blog/")&&route!=="/blog"&&route!=="/en/blog"&&route!=="/fr/blog"&&route!=="/es/blog"){ blogs++;if(!html.includes(`og:type" content="article"`))throw Error("Blog OG type absent: "+url);}
+ if(route.includes("/blog/")&&route!=="/blog"&&route!=="/en/blog"&&route!=="/fr/blog"&&route!=="/es/blog"){ blogs++;if(!html.includes(`og:type" content="article"`))throw Error("Blog OG type absent: "+url);if(!html.includes(`property="og:image" content="https://images.unsplash.com/photo-`))throw Error("Missing contextual blog photo OG metadata: "+url);}
 }
 if(dossiers!==280||blogs!==60||documents!==88)throw Error("Unexpected dossier/blog/document coverage "+dossiers+"/"+blogs+"/"+documents);
 console.log("PASS: 472/472 sitemap pages have static social/SEO HTML; 280 public dossier pages; 60 articles; 88 document pages.");

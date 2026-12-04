@@ -69,8 +69,9 @@ function updateMeta(html:string, attr:string, key:string, value:string) {
   return html.replace(rex,replacement);
 }
 
-function render(path:string, lang:Language, title:string, description:string, alternates:(l:Language)=>string, summary:string, pageType:"WebPage"|"BlogPosting"="WebPage", supportedAlternates:readonly Language[]=LANGS) {
+function render(path:string, lang:Language, title:string, description:string, alternates:(l:Language)=>string, summary:string, pageType:"WebPage"|"BlogPosting"="WebPage", supportedAlternates:readonly Language[]=LANGS, socialImage?:string) {
   const canonical = BASE + path;
+  const resolvedImage = socialImage?.startsWith("https://images.unsplash.com/photo-") ? socialImage : OG_IMAGE;
   let html = template.replace(/<html lang="[^"]+"/, '<html lang="'+lang+'"');
   html = html.replace(/<title>[\s\S]*?<\/title>/, "<title>"+esc(title)+"</title>");
   html = updateMeta(html,"name","description",description);
@@ -80,10 +81,10 @@ function render(path:string, lang:Language, title:string, description:string, al
   html = updateMeta(html,"property","og:description",description);
   html = updateMeta(html,"property","og:url",canonical);
   html = updateMeta(html,"property","og:locale",LOCALES[lang]);
-  html = updateMeta(html,"property","og:image",OG_IMAGE);
+  html = updateMeta(html,"property","og:image",resolvedImage);
   html = updateMeta(html,"name","twitter:title",title);
   html = updateMeta(html,"name","twitter:description",description);
-  html = updateMeta(html,"name","twitter:image",OG_IMAGE);
+  html = updateMeta(html,"name","twitter:image",resolvedImage);
   html = html.replace(/<link rel="canonical"[^>]+>/i,'<link rel="canonical" href="'+canonical+'">');
   html = html.replace(/\s*<link rel="alternate"[^>]+>/g,"");
   const defaultLocale:Language=supportedAlternates.includes("en") ? "en" : lang;
@@ -94,6 +95,7 @@ function render(path:string, lang:Language, title:string, description:string, al
     "@context":"https://schema.org",
     "@type":isFictionalExample ? "CreativeWork" : pageType, name:title,description,
     inLanguage:lang,url:canonical,
+    ...(pageType==="BlogPosting" ? {image:resolvedImage} : {}),
     ...(isFictionalExample ? {genre:"Original independent portfolio demonstration; not client-commissioned work"} : {}),
     author:{"@type":"Person",name:"Noemi Tomassetti"}
   };
@@ -180,7 +182,7 @@ for (const id of publishedIds) {
       if(!counterpart) throw new Error("Missing blog alternate "+id+"/"+l);
       return getBlogPostPath(counterpart.slug,l);
     };
-    render(getBlogPostPath(post.slug,lang),lang,post.title+" | Noemi Tomassetti",post.excerpt,alt,post.excerpt,"BlogPosting");
+    render(getBlogPostPath(post.slug,lang),lang,post.title+" | Noemi Tomassetti",post.excerpt,alt,post.excerpt,"BlogPosting",LANGS,post.image);
     count++;
   }
 }
