@@ -137,6 +137,12 @@ export default function Portfolio() {
     [doc.title[lang], doc.subtitle[lang], doc.category, doc.num].some(value =>
       String(value).toLocaleLowerCase(lang).includes(normalizedDocumentSearch))
   ));
+  const portfolioSections = [
+    {id:"portfolio-services",label:{it:"Per servizio",en:"By service",fr:"Par prestation",es:"Por servicio"}},
+    {id:"portfolio-complete-dossiers",label:{it:"Dossier completi",en:"Full dossiers",fr:"Dossiers complets",es:"Dosieres completos"}},
+    {id:"portfolio-legacy-cases",label:{it:"Casi studio",en:"Case studies",fr:"Études de cas",es:"Casos prácticos"}},
+    {id:"portfolio-document-library",label:{it:"Archivio documenti",en:"Document library",fr:"Bibliothèque de documents",es:"Archivo de documentos"}},
+  ] as const;
   const contactPath = getLocalizedPath("contact", lang);
   return (
     <Layout lang={lang}>
@@ -184,6 +190,16 @@ export default function Portfolio() {
 
         </div>
       </section>
+
+      <nav aria-label={lang === "it" ? "Esplora il portfolio" : lang === "fr" ? "Explorer le portfolio" : lang === "es" ? "Explorar el portfolio" : "Explore the portfolio"} className="container max-w-6xl mx-auto px-4 md:px-6 py-5">
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
+          {portfolioSections.map(section=>(
+            <a key={section.id} href={`#${section.id}`} className="inline-flex items-center justify-center rounded-lg border border-border/70 bg-card px-3 py-2.5 text-sm font-medium text-primary hover:border-primary/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+              {section.label[lang]}
+            </a>
+          ))}
+        </div>
+      </nav>
 
       {/* All six real service areas, with original complete documents and dossiers. */}
       <PortfolioServiceCoverage lang={lang} />
