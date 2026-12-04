@@ -2,8 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Layout } from "@/components/Layout";
 import { PortfolioDeepShowcase } from "@/components/PortfolioDeepShowcase";
-import { PortfolioServiceIndex } from "@/components/PortfolioServiceIndex";
-import { PortfolioServiceLibrary } from "@/components/PortfolioServiceLibrary";
+import { PortfolioServiceCoverage } from "@/components/PortfolioServiceCoverage";
 import { useSEO } from "@/hooks/useSEO";
 import { getLanguageFromPath, getLocalizedPath } from "@/lib/i18n/routes";
 import { getPortfolioDocumentPath } from "@/lib/portfolioDocumentPaths";
@@ -35,170 +34,6 @@ import {
   ExternalLink,
 } from "lucide-react";
 
-
-const PORTFOLIO_SERVICE_EXAMPLES = [
-  {
-    "it": [
-      "Assistenza clienti scritta",
-      "Tre richieste dei clienti, tre risposte email scritte integralmente e un registro dei controlli.",
-      "Leggi le tre risposte"
-    ],
-    "en": [
-      "Written customer care",
-      "Three customer enquiries, three full Italian replies and a case log with the necessary checks.",
-      "Read the three replies"
-    ],
-    "fr": [
-      "Relation client écrite",
-      "Trois demandes, trois réponses complètes en italien et un registre des vérifications.",
-      "Lire les trois réponses"
-    ],
-    "es": [
-      "Atención escrita al cliente",
-      "Tres consultas, tres respuestas completas en italiano y un registro de comprobaciones.",
-      "Leer las tres respuestas"
-    ],
-    "doc": "11"
-  },
-  {
-    "it": [
-      "Segreteria, email e agenda",
-      "Un piano settimanale, messaggi da classificare, appuntamenti da verificare e una bozza di conferma.",
-      "Vedi agenda e corrispondenza"
-    ],
-    "en": [
-      "Secretarial support, email and calendar",
-      "A sample weekly plan, messages to prioritise, appointments to check and a confirmation draft.",
-      "View calendar and correspondence"
-    ],
-    "fr": [
-      "Secrétariat, courriels et agenda",
-      "Planning hebdomadaire, courriels à classer, rendez-vous à confirmer et brouillon de réponse.",
-      "Voir l’agenda et les courriels"
-    ],
-    "es": [
-      "Secretaría, correo y agenda",
-      "Agenda semanal, correos clasificados, citas por confirmar y un borrador de respuesta.",
-      "Ver agenda y correos"
-    ],
-    "doc": "12"
-  },
-  {
-    "it": [
-      "Ordini e back office",
-      "Schede cliente di esempio, registro ordini, controllo del listino e anomalie da segnalare prima dell'approvazione.",
-      "Esamina il registro ordini"
-    ],
-    "en": [
-      "Orders and back-office operations",
-      "Sample customer records, order tracking, price-list checks and discrepancies to flag before approval.",
-      "Inspect the order register"
-    ],
-    "fr": [
-      "Commandes et back-office",
-      "Fiches de suivi, contrôle des commandes et tarifs, anomalies à faire valider.",
-      "Consulter le suivi des commandes"
-    ],
-    "es": [
-      "Pedidos y back office",
-      "Fichas de seguimiento, registro de pedidos, control de precios y discrepancias por validar.",
-      "Consultar el registro de pedidos"
-    ],
-    "doc": "13"
-  },
-  {
-    "it": [
-      "Traduzioni e localizzazione",
-      "Un testo originale in francese, la versione italiana, un glossario e le scelte terminologiche spiegate.",
-      "Confronta le due versioni"
-    ],
-    "en": [
-      "Translation and localisation",
-      "A French source text, its Italian translation, a glossary and explanations of terminology choices.",
-      "Compare source and translation"
-    ],
-    "fr": [
-      "Traduction et localisation",
-      "Un texte original français, sa traduction italienne, un glossaire et les choix terminologiques expliqués.",
-      "Comparer les deux versions"
-    ],
-    "es": [
-      "Traducción y localización",
-      "Un texto original en francés, su traducción italiana, un glosario y explicaciones terminológicas.",
-      "Comparar ambas versiones"
-    ],
-    "doc": "17"
-  },
-  {
-    "it": [
-      "Scrittura e revisione testi",
-      "Una bozza iniziale, il testo revisionato e le correzioni spiegate, per capire come miglioro chiarezza e tono.",
-      "Guarda il prima e dopo"
-    ],
-    "en": [
-      "Writing and editorial revision",
-      "An original draft, the edited version and explanations of the changes to clarity and tone.",
-      "See the before-and-after"
-    ],
-    "fr": [
-      "Rédaction et révision",
-      "Un brouillon initial, le texte révisé et des explications sur les choix de clarté et de ton.",
-      "Voir l’avant et l’après"
-    ],
-    "es": [
-      "Redacción y revisión",
-      "Un borrador inicial, la versión revisada y comentarios sobre claridad y tono.",
-      "Ver el antes y el después"
-    ],
-    "doc": "10"
-  },
-  {
-    "it": [
-      "Ricerche e confronti informativi",
-      "Una tabella con criteri di confronto, valori di esempio e dati da verificare prima di prendere decisioni.",
-      "Apri la tabella comparativa"
-    ],
-    "en": [
-      "Information research and comparisons",
-      "A criteria-based comparison table with example figures and checks required before any decision.",
-      "Open the comparison table"
-    ],
-    "fr": [
-      "Recherche et comparatifs",
-      "Un tableau de critères, de valeurs d'exemple et de contrôles nécessaires.",
-      "Ouvrir le tableau comparatif"
-    ],
-    "es": [
-      "Investigación y comparativas",
-      "Una tabla de criterios, valores de ejemplo y verificaciones pendientes.",
-      "Abrir la tabla comparativa"
-    ],
-    "doc": "07"
-  },
-  {
-    "it": [
-      "Contenuti per siti web",
-      "Titoli, descrizioni, domande frequenti e inviti all'azione, dal testo inglese alla proposta italiana.",
-      "Leggi i testi prima e dopo"
-    ],
-    "en": [
-      "Website copy and localisation",
-      "Headings, descriptions, FAQs and calls to action, compared between English source and Italian version.",
-      "Read the original and adapted copy"
-    ],
-    "fr": [
-      "Contenus web et adaptation",
-      "Titres, descriptions, FAQ et appels à l’action : comparaison de l’anglais et de l’italien.",
-      "Voir les textes comparés"
-    ],
-    "es": [
-      "Textos web y adaptación",
-      "Títulos, descripciones, preguntas frecuentes y llamadas a la acción en inglés e italiano.",
-      "Ver los textos comparados"
-    ],
-    "doc": "21"
-  }
-] as const;
 
 export default function Portfolio() {
   const location = useLocation();
@@ -269,15 +104,6 @@ export default function Portfolio() {
     "16-order-data-and-price-list":"13", "17-online-course-operations":"15",
     "18-product-catalogue-copy-review":"19",
   };
-  const highlights: Record<Language,string[]> = {
-    it:["11","13","17","18","19","14"],
-    en:["16","17","18","11","13","19"],
-    fr:["17","16","11","18","13","19"],
-    es:["18","16","11","17","13","19"],
-  };
-  const featured = highlights[lang]
-    .map(num => PORTFOLIO_DOCUMENTS.find(doc => doc.num === num))
-    .filter((doc): doc is (typeof PORTFOLIO_DOCUMENTS)[number] => !!doc);
   const labelForCategory = (category: PortfolioCase["category"]) =>
     categories.find(item => item.id === category)?.label[lang] ?? category;
 
@@ -312,22 +138,6 @@ export default function Portfolio() {
       String(value).toLocaleLowerCase(lang).includes(normalizedDocumentSearch))
   ));
   const contactPath = getLocalizedPath("contact", lang);
-  const browseSections = [
-    { id:"tangible-work", number:"01",
-      labels:{it:"Lavori da leggere",en:"Open work samples",fr:"Consulter les exemples",es:"Leer las muestras de trabajo"},
-      details:{it:"Email, traduzioni e documenti concreti",en:"Emails, translations and documents",fr:"Courriels, traductions et documents",es:"Correos, traducciones y documentos"} },
-    { id:"portfolio-complete-dossiers", number:"02",
-      labels:{it:"Traduzioni e attività operative",en:"Translations and operational tasks",fr:"Traductions et tâches pratiques",es:"Traducciones y tareas prácticas"},
-      details:{it:"Elaborati completi, con ricerca per attività",en:"Search work samples by service",fr:"Recherchez des exemples par prestation",es:"Busca ejemplos por servicio"} },
-    { id:"portfolio-legacy-cases", number:"03",
-      labels:{it:"Altri esempi commentati",en:"Further annotated examples",fr:"Autres exemples commentés",es:"Más ejemplos comentados"},
-      details:{it:"Contesto, scelte e documenti collegati",en:"Context, decisions and linked documents",fr:"Contexte, choix et documents liés",es:"Contexto, decisiones y documentos relacionados"} },
-    { id:"portfolio-document-library", number:"04",
-      labels:{it:"Archivio completo dei documenti",en:"Complete document library",fr:"Bibliothèque des documents",es:"Archivo completo de documentos"},
-      details:{it:"Apri ogni elaborato nella sua versione integrale",en:"Open any complete sample document",fr:"Ouvrez les documents complets",es:"Abre cada documento completo"} }
-  ] as const;
-
-
   return (
     <Layout lang={lang}>
       {/* ── HEADER BANNER ── */}
@@ -375,74 +185,10 @@ export default function Portfolio() {
         </div>
       </section>
 
-      {/* Tangible work and the services it demonstrates come before long methodology sections. */}
-      <section aria-labelledby="portfolio-what-i-do" className="py-12 md:py-16 border-b border-border/40 bg-background">
-        <div className="container px-4 md:px-6 max-w-5xl mx-auto">
-          <h2 id="portfolio-what-i-do" className="text-2xl md:text-3xl font-bold text-foreground mb-3">
-            {({it:"Che cosa faccio, attraverso esempi di lavoro",en:"What I do, shown through original work samples",fr:"Mes prestations, illustrées par des exemples",es:"Qué hago: ejemplos de trabajo concretos"} as const)[lang]}
-          </h2>
-          <p className="text-foreground/80 leading-relaxed max-w-3xl mb-7">
-            {({it:"Seleziona il servizio che ti interessa e consulta i documenti: testi completi, registri, procedure, traduzioni a fronte e controlli. Ogni dossier spiega contesto, metodo ed elaborati prodotti.",en:"Choose the service you need and read the actual documents: complete correspondence, registers, procedures, side-by-side translations and quality checks. Each dossier explains the work and its context.",fr:"Choisissez la prestation souhaitée et consultez les dossiers complets : courriels, registres, procédures, traductions en regard et contrôles. Chaque exemple présente son contexte et sa méthode.",es:"Elige un servicio y consulta documentos completos: correos, registros, procedimientos, traducciones en paralelo y controles. Cada dossier presenta el contexto y el método."} as const)[lang]}
-          </p>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {PORTFOLIO_SERVICE_EXAMPLES.map((item) => (
-              <Link key={item.doc} to={getPortfolioDocumentPath(item.doc,lang)}
-                className="group block p-5 rounded-xl border border-border/70 bg-card hover:border-primary/60 hover:shadow-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
-                <h3 className="font-bold text-lg text-foreground group-hover:text-primary mb-2">{item[lang][0]}</h3>
-                <p className="text-sm leading-relaxed text-foreground/80 mb-3">{item[lang][1]}</p>
-                <span className="inline-flex gap-1 items-center text-sm font-semibold text-primary">{item[lang][2]}<ArrowRight className="w-4 h-4"/></span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* All six real service areas, with original complete documents and dossiers. */}
+      <PortfolioServiceCoverage lang={lang} />
 
-      <section className="py-6 bg-secondary/10 border-b border-border/40" aria-label={({it:"Esplora gli altri esempi",en:"Browse more work samples",fr:"Découvrir d’autres exemples",es:"Explorar otras muestras"} as const)[lang]}>
-        <div className="container px-4 md:px-6 max-w-5xl mx-auto">
-          <nav aria-label={({it:"Esplora il portfolio",en:"Explore the portfolio",fr:"Explorer le portfolio",es:"Explorar el portfolio"} as const)[lang]}
-            className="grid grid-cols-2 md:grid-cols-4 gap-2">
-            {browseSections.map(section=>(
-              <a key={section.id} href={"#"+section.id}
-                className="rounded-lg border border-border/70 bg-background/80 px-3 py-3 text-center text-xs sm:text-sm font-medium text-primary hover:border-primary/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
-                {section.labels[lang]}
-              </a>
-            ))}
-          </nav>
-        </div>
-      </section>
-
-      <section aria-labelledby="tangible-work" className="scroll-mt-24 py-12 border-b border-border/40 bg-card/30">
-        <div className="container px-4 md:px-6 max-w-5xl mx-auto">
-          <h2 id="tangible-work" className="text-2xl md:text-3xl font-bold text-primary mb-3">
-            {lang === "it" ? "Esempi concreti da consultare" : lang === "fr" ? "Exemples concrets à consulter" : lang === "es" ? "Consulta ejemplos de trabajo completos" : "Explore the sample documents"}
-          </h2>
-          <p className="text-foreground/75 mb-8 max-w-3xl">
-            {lang === "it" ? "Email, registri operativi, traduzioni a fronte, schede prodotto e procedure. Apri i documenti e valuta direttamente chiarezza, terminologia e organizzazione."
-              : lang === "fr" ? "Traductions en regard, courriels, tableaux de suivi et procédures : consultez les documents et les choix de formulation, dont plusieurs exemples en italien."
-              : lang === "es" ? "Traducciones comparadas, correos, registros y procedimientos: consulta los documentos completos y las decisiones lingüísticas, incluidos varios ejemplos en italiano."
-              : "Side-by-side translations, customer emails, trackers and procedures. Read the documents and evaluate the wording, including complete samples in Italian."}
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {featured.map(doc => (
-              <a key={doc.num} href={getPortfolioDocumentPath(doc.num,lang)} target="_blank" rel="noopener noreferrer"
-                 className="group rounded-xl border border-border/60 bg-card p-5 hover:border-primary/60 hover:shadow-md transition-all">
-                <div className="flex justify-between items-center mb-3">
-                  <span className="text-xs font-bold text-primary">DOC {doc.num}</span>
-                  <ExternalLink className="w-4 h-4 text-primary" aria-hidden="true" />
-                </div>
-                <h3 className="font-bold text-foreground group-hover:text-primary">{doc.title[lang]}</h3>
-                <p className="text-sm text-foreground/75 mt-2">{doc.subtitle[lang]}</p>
-                <span className="inline-block text-sm font-semibold text-primary mt-4">
-                  {lang === "it" ? "Apri il documento" : lang === "fr" ? "Voir l’exemple" : lang === "es" ? "Abrir la muestra" : "View work sample"}
-                </span>
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <PortfolioServiceLibrary lang={lang} />
-      <PortfolioServiceIndex lang={lang} />
+      {/* Full, searchable library of every source/target translation and operational dossier. */}
       <PortfolioDeepShowcase lang={lang} />
 
       {/* ── FILTER BUTTONS ── */}
