@@ -5,6 +5,7 @@ on:
       - 'chatgpt/site-release-audit-2026-10-29'
       - 'chatgpt/noetom-responsive-2026-12-05'
       - 'chatgpt/noetom-blog-original-covers-2026-12-05'
+      - 'chatgpt/noetom-blog-specific-covers-2026-12-05'
   pull_request:
     branches:
       - main
