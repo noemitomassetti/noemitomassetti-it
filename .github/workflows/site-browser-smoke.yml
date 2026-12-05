@@ -12,6 +12,7 @@ on:
       - 'chatgpt/noetom-blog-original-covers-2026-12-05'
       - 'chatgpt/noetom-blog-approved-photo-covers-2026-12-05'
       - 'chatgpt/noetom-full-audit-responsive-footer-2026-12-05'
+      - 'chatgpt/noetom-adaptive-portrait-2026-12-05'
   pull_request:
     branches:
       - main
@@ -239,8 +240,25 @@ jobs:
                   });
                   if(!dimensions.naturalWidth || !dimensions.width || !dimensions.height)
                     throw Error('Portrait not displayed at '+width+'px '+item.lang);
-                  if(width>=1024 && dimensions.width>Math.min(width*0.41,590)+4)
+                  if(width>=1024 && dimensions.width>Math.min(width*0.36,510)+4)
                     throw Error('Portrait too large at '+width+'px '+item.lang+' width='+dimensions.width);
+                  if(width<1024 && dimensions.width>Math.min(width*0.67,365)+6)
+                    throw Error('Portrait too large on tablet or phone '+width+'px '+item.lang+' width='+dimensions.width);
+                  const portraitVisible = await portrait.evaluate(img => {
+                    const css=getComputedStyle(img);
+                    return css.maskImage!=='none' || css.webkitMaskImage!=='none';
+                  });
+                  if(!portraitVisible) throw Error('Portrait feathering missing '+item.lang+' '+width+'px');
+                  const textRect = await page.locator('#home > .container > div').evaluate(el => {
+                    const rect=el.getBoundingClientRect();return {left:rect.left,right:rect.right,bottom:rect.bottom};
+                  });
+                  const imageRect = await portrait.evaluate(img => {
+                    const rect=img.getBoundingClientRect();return {left:rect.left,top:rect.top};
+                  });
+                  if(width>=1024 && imageRect.left < textRect.right-8)
+                    throw Error('Portrait overlaps homepage copy '+item.lang+' '+width+'px');
+                  if(width<1024 && imageRect.top < textRect.bottom-8)
+                    throw Error('Mobile portrait should follow introductory copy '+item.lang+' '+width+'px');
                   if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+3))
                     throw Error('Horizontal homepage overflow '+item.lang+' '+width+'px');
                   if(width===390 || width===1440)
