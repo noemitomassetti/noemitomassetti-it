@@ -7,6 +7,7 @@ import {
   Facebook,
   Mail,
   Phone,
+  MapPin,
   Menu,
   X,
 } from "lucide-react";
@@ -157,6 +158,8 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
       : currentLang === "es"
       ? "N.º de IVA italiano 03050740426"
       : "Italian VAT No. 03050740426";
+
+  const footerCountry = ({ it: "Italia", en: "Italy", fr: "Italie", es: "Italia" } as const)[currentLang];
 
   const copyrightLabel =
     currentLang === "it"
@@ -447,7 +450,7 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
           </div>
 
           <address
-            className="flex flex-col items-center lg:items-end gap-2.5 not-italic text-center lg:text-right"
+            className="flex min-w-0 flex-col items-center lg:items-end gap-2.5 not-italic text-center lg:text-right"
             itemScope
             itemType="https://schema.org/LocalBusiness"
           >
@@ -455,7 +458,7 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
             <a
               href="mailto:info@noemitomassetti.it"
               itemProp="email"
-              className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors"
+              className="flex min-h-11 items-center gap-2 break-all text-sm text-muted-foreground hover:text-primary transition-colors"
             >
               <Mail className="h-4 w-4 text-primary" />
               info@noemitomassetti.it
@@ -463,21 +466,25 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
             <a
               href="tel:+393884718600"
               itemProp="telephone"
-              className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors"
+              className="flex min-h-11 items-center gap-2 break-all text-sm text-muted-foreground hover:text-primary transition-colors"
             >
               <Phone className="h-4 w-4 text-primary" />
               +39 388 471 8600
             </a>
             <div
-              className="flex flex-col items-center lg:items-end text-xs text-muted-foreground/80 leading-relaxed"
+              className="flex flex-col items-center lg:items-end text-xs text-muted-foreground/80 leading-relaxed max-w-full"
               itemProp="address"
               itemScope
               itemType="https://schema.org/PostalAddress"
             >
-              <span>
-                📍 <span itemProp="addressLocality">Castelfidardo</span> (
-                <span itemProp="addressRegion">AN</span>)
+              <span className="inline-flex items-center gap-1.5">
+                <MapPin aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-primary" />
+                <span>
+                  <span itemProp="addressLocality">Castelfidardo</span>
+                  {" ("}<span itemProp="addressRegion">AN</span>{"), "}{footerCountry}
+                </span>
               </span>
+              <meta itemProp="addressCountry" content="IT" />
               <span>
                 {currentLang === "it"
                   ? "Assistente virtuale multilingue · Da remoto"
@@ -543,7 +550,7 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
         <div className="border-t border-border/30 py-4 text-center text-xs text-muted-foreground space-y-2 px-4">
           <div className="flex flex-wrap justify-center items-center gap-4">
             <Link to={italianLocalisationPath} className="hover:text-primary transition-colors font-medium">
-              {currentLang === "it" ? "Localizzazione in italiano" : currentLang === "fr" ? "Localisation en italien" : currentLang === "es" ? "Localización al italiano" : "Italian Localisation"}
+              {currentLang === "it" ? "Localizzazione per il mercato italiano" : currentLang === "fr" ? "Localisation pour le marché italien" : currentLang === "es" ? "Localización para el mercado italiano" : "Localisation for the Italian Market"}
             </Link>
             <span className="opacity-30">|</span>
             <Link to={portfolioPath} className="hover:text-primary transition-colors">
@@ -581,7 +588,7 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
             <button
               type="button"
               onClick={openCookiePreferences}
-              className="hover:text-primary transition-colors cursor-pointer"
+              className="min-h-11 inline-flex items-center hover:text-primary transition-colors cursor-pointer"
             >
               {currentLang === "it"
                 ? "Preferenze dei cookie"
