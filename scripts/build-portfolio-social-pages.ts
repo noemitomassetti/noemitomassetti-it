@@ -71,7 +71,7 @@ function updateMeta(html:string, attr:string, key:string, value:string) {
 
 function render(path:string, lang:Language, title:string, description:string, alternates:(l:Language)=>string, summary:string, pageType:"WebPage"|"BlogPosting"="WebPage", supportedAlternates:readonly Language[]=LANGS, socialImage?:string) {
   const canonical = BASE + path;
-  const resolvedImage = socialImage?.startsWith("https://images.unsplash.com/photo-") ? socialImage : OG_IMAGE;
+  const resolvedImage = socialImage?.startsWith("/blog/covers/") ? BASE + socialImage : OG_IMAGE;
   let html = template.replace(/<html lang="[^"]+"/, '<html lang="'+lang+'"');
   html = html.replace(/<title>[\s\S]*?<\/title>/, "<title>"+esc(title)+"</title>");
   html = updateMeta(html,"name","description",description);
