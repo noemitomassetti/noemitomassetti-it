@@ -184,9 +184,10 @@ jobs:
                 if(!body.includes(issue.marker) || body.length<2900)throw Error('23 November complete localized copy missing: '+issue.path);
                 if(await page.locator('link[rel="canonical"]').getAttribute('href')!=='https://www.noemitomassetti.it'+issue.path)throw Error('23 November canonical missing: '+issue.path);
                 if(await page.locator('link[rel="alternate"][hreflang]').count()!==5)throw Error('23 November hreflang missing: '+issue.path);
-                const photo=page.locator('article img[src*="photo-1683921062921-032fb775a346"]');
+                const photo=page.locator('article img[src="/blog/covers/articolo-17.webp"]');
                 if(await photo.count()!==1)throw Error('23 November contextual photograph missing: '+issue.path);
                 if(!await photo.getAttribute('alt'))throw Error('23 November localized image alt missing: '+issue.path);
+                if(!await photo.evaluate(img => img instanceof HTMLImageElement && img.complete && img.naturalWidth > 0)) throw Error('23 November original cover failed to load: '+issue.path);
                 console.log('PASS 23 November complete localized article, image, canonical and hreflang '+issue.path);
               }
               const itBlogArticle='http://127.0.0.1:4173/blog/supporto-multilingue-come-gestire-richieste-e-comunicazioni-in-inglese-francese-e-spagnolo';
