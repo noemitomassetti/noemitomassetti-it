@@ -9,6 +9,7 @@ on:
       - 'chatgpt/noetom-portfolio-multilingual-copyedit-2026-12-04'
       - 'chatgpt/blog-photography-portfolio-audit-2026-12-04'
       - 'chatgpt/noetom-responsive-2026-12-05'
+      - 'chatgpt/noetom-blog-original-covers-2026-12-05'
   pull_request:
     branches:
       - main
