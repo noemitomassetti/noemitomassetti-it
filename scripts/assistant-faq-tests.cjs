@@ -19,7 +19,7 @@ const cases=[
  ['Siete disponibili h24?', 'it','fuori orario'],
  ['Available 24/7?', 'en','online'],
  ['Come funziona il servizio?', 'it','preventivo scritto'],
- ['Do you have a portfolio?', 'en','fictional data'],
+ ['Do you have a portfolio?', 'en','illustrative information'],
  ['Quali sono le modalità di pagamento?', 'it','pagamento anticipato'],
  ['Quanto costa il servizio?', 'it','stima indicativa'],
  ['Vorrei la dichiarazione dei redditi', 'it','Non offro contabilità'],
