@@ -68,7 +68,7 @@ export default function AboutPage() {
             <div className="lg:col-span-5 space-y-6">
               <div className="bg-card border border-border/60 rounded-3xl p-6 sm:p-8 shadow-sm">
                 <img
-                  src="/noemi-tomassetti.png"
+                  src="/noemi-tomassetti.webp"
                   alt="Noemi Tomassetti - Assistente Virtuale"
                   width="96"
                   height="96"
