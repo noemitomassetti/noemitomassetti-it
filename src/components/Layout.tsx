@@ -193,7 +193,7 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
           </Link>
 
           {/* Desktop Navigation Links */}
-          <nav aria-label="Main navigation" className="hidden 2xl:flex items-center gap-3 text-[13px] whitespace-nowrap">
+          <nav aria-label={currentLang === "it" ? "Navigazione principale" : currentLang === "fr" ? "Navigation principale" : currentLang === "es" ? "Navegación principal" : "Main navigation"} className="hidden 2xl:flex items-center gap-3 text-[13px] whitespace-nowrap">
             {navLinks.map((item) => {
               if (item.isPage) {
                 return (

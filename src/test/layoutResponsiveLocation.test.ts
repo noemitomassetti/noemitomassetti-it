@@ -1,0 +1,46 @@
+import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import { itLocale } from "../lib/i18n/locales/it";
+import { enLocale } from "../lib/i18n/locales/en";
+import { frLocale } from "../lib/i18n/locales/fr";
+import { esLocale } from "../lib/i18n/locales/es";
+
+const LOCALES = {
+  it: { dict: itLocale, country: "Italia", nav: "Navigazione principale" },
+  en: { dict: enLocale, country: "Italy", nav: "Main navigation" },
+  fr: { dict: frLocale, country: "Italie", nav: "Navigation principale" },
+  es: { dict: esLocale, country: "Italia", nav: "Navegación principal" },
+} as const;
+
+describe("NoeTom homepage portrait, footer locality and four-language navigation", () => {
+  const layout = readFileSync("src/components/Layout.tsx", "utf8");
+  const home = readFileSync("src/pages/Index.tsx", "utf8");
+
+  it("shows Castelfidardo (AN) with the locally translated country on all pages", () => {
+    expect(layout).toContain('itemProp="addressLocality">Castelfidardo');
+    expect(layout).toContain('itemProp="addressRegion">AN');
+    expect(layout).toContain('itemProp="addressCountry" content="IT"');
+    for (const [lang, { dict, country }] of Object.entries(LOCALES)) {
+      expect(dict.contactSection.directInfo.location, lang).toContain("Castelfidardo (AN), " + country);
+      expect(layout, lang).toContain(lang + ': "' + country + '"');
+    }
+    expect(layout).not.toContain('📍 <span itemProp="addressLocality">Castelfidardo</span>');
+  });
+
+  it("localises the navigation accessibility label without translating the brand name", () => {
+    for (const { nav } of Object.values(LOCALES)) {
+      expect(layout).toContain(nav);
+    }
+    expect(layout).toContain("Noemi Tomassetti Virtual Assistant");
+  });
+
+  it("keeps the approved portrait below copy on mobile, smaller on desktop and softly blended", () => {
+    expect(home).toContain('src="/noemi-tomassetti.webp"');
+    expect(home).toContain("order-2 lg:order-none");
+    expect(home).toContain("lg:items-center");
+    expect(home).toContain("lg:w-[min(40vw,560px)]");
+    expect(home).toContain("xl:max-w-[580px]");
+    expect(home).toContain("lg:[mask-image:radial-gradient");
+    expect(home).not.toContain("lg:w-[46%] xl:w-[43%]");
+  });
+});

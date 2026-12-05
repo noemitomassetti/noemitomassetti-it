@@ -213,25 +213,25 @@ export default function IndexPage() {
       {/* Service-led hero: retain the original palette and portrait, but put work first on small screens. */}
       <section
         id="home"
-        className="relative isolate flex flex-col lg:flex-row lg:items-center overflow-hidden lg:min-h-[680px] xl:min-h-[740px] bg-background border-b border-primary/15"
+        className="relative isolate flex flex-col lg:flex-row lg:items-center overflow-hidden lg:min-h-[680px] xl:min-h-[710px] bg-background border-b border-primary/15"
       >
-        {/* Authentic photograph remains prominent, but does not precede the service message on mobile. */}
+        {/* Portrait follows the service copy on mobile; on desktop it is slightly smaller, vertically centred and softly blended into the brand background. */}
         <div aria-hidden="true" className="absolute inset-0 pointer-events-none z-0 opacity-40" style={{ backgroundImage: "linear-gradient(rgba(229,192,161,0.075) 1px, transparent 1px), linear-gradient(90deg, rgba(229,192,161,0.075) 1px, transparent 1px)", backgroundSize: "36px 36px", maskImage: "linear-gradient(to right, transparent 12%, black 95%)" }} />
-        <div className="relative order-2 lg:order-none lg:absolute lg:inset-0 w-full h-[320px] sm:h-[390px] md:h-[430px] lg:h-full z-0 flex justify-center lg:justify-end overflow-hidden bg-gradient-to-b from-background to-background/50 lg:bg-none">
+        <div className="relative order-2 lg:order-none lg:absolute lg:inset-0 w-full h-[280px] sm:h-[350px] md:h-[400px] lg:h-full z-0 flex justify-center lg:justify-end lg:items-center lg:pr-[clamp(24px,4vw,72px)] overflow-hidden bg-gradient-to-b from-background to-background/50 lg:bg-none">
           <img
             src="/noemi-tomassetti.webp"
             alt={lang === "it" ? "Noemi Tomassetti, assistente virtuale multilingue" : lang === "fr" ? "Portrait de Noemi Tomassetti, assistante virtuelle italophone" : lang === "es" ? "Retrato de Noemi Tomassetti, asistente virtual en italiano" : "Portrait of Noemi Tomassetti, Italian-speaking virtual assistant"}
             width="1200"
             height="1200"
             loading="eager"
-            className="block h-full w-full max-w-[500px] object-contain object-center lg:max-w-none lg:w-[46%] xl:w-[43%] lg:object-cover lg:object-[center_18%] [mask-image:linear-gradient(to_bottom,black_84%,transparent_100%)] lg:[mask-image:linear-gradient(to_right,transparent_0%,black_20%,black_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_84%,transparent_100%)] lg:[-webkit-mask-image:linear-gradient(to_right,transparent_0%,black_20%,black_100%)]"
+            className="block h-full w-full max-w-[460px] object-contain object-center sm:max-w-[490px] lg:h-auto lg:w-[min(40vw,560px)] lg:max-w-[560px] lg:aspect-square lg:object-cover lg:object-center xl:w-[min(38vw,580px)] xl:max-w-[580px] [mask-image:linear-gradient(to_bottom,black_83%,transparent_100%)] lg:[mask-image:radial-gradient(ellipse_78%_82%_at_54%_47%,black_66%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_83%,transparent_100%)] lg:[-webkit-mask-image:radial-gradient(ellipse_78%_82%_at_54%_47%,black_66%,transparent_100%)]"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/90 to-transparent z-10 lg:w-[65%] hidden lg:block pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/75 to-transparent z-10 lg:w-[57%] hidden lg:block pointer-events-none" />
         </div>
 
         {/* Left Hero typography and CTA */}
         <div className="container relative order-1 lg:order-none z-10 px-4 md:px-6 pb-7 pt-10 sm:pt-12 lg:py-16 flex flex-col justify-center">
-          <div className="w-full max-w-2xl lg:max-w-[54%] xl:max-w-[55%] animate-in fade-in slide-in-from-bottom-4 duration-700">
+          <div className="w-full max-w-2xl lg:max-w-[54%] xl:max-w-[56%] animate-in fade-in slide-in-from-bottom-4 duration-700">
             {/* SVG Logo: Noemi Tomassetti / VIRTUAL ASSISTANT */}
             <div className="mb-6 md:mb-8 w-full max-w-[280px] sm:max-w-[420px] md:max-w-[520px] lg:max-w-[600px]">
               <svg

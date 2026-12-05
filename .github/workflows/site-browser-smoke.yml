@@ -11,6 +11,7 @@ on:
       - 'chatgpt/noetom-responsive-2026-12-05'
       - 'chatgpt/noetom-blog-original-covers-2026-12-05'
       - 'chatgpt/noetom-blog-approved-photo-covers-2026-12-05'
+      - 'chatgpt/noetom-full-audit-responsive-footer-2026-12-05'
   pull_request:
     branches:
       - main
@@ -195,6 +196,44 @@ jobs:
               await page.goto(itBlogArticle,{waitUntil:'networkidle'});
               if(await page.locator('html').getAttribute('lang')!=='it') throw new Error('Original blog article must remain Italian');
               console.log('PASS original Italian blog slug preserved');
+
+              // Locale-specific footer, portrait scale and overflow on phones, tablets and desktops.
+              const heroLocaleCases = [
+                {lang:'it',path:'/it',country:'Italia',nav:'Navigazione principale'},
+                {lang:'en',path:'/',country:'Italy',nav:'Main navigation'},
+                {lang:'fr',path:'/fr',country:'Italie',nav:'Navigation principale'},
+                {lang:'es',path:'/es',country:'Italia',nav:'Navegación principal'},
+              ];
+              for (const item of heroLocaleCases) {
+                for (const width of [320,390,768,1024,1440,1920]) {
+                  await page.setViewportSize({width,height:900});
+                  await page.goto('http://127.0.0.1:4173'+item.path,{waitUntil:'networkidle'});
+                  const actualLanguage = await page.locator('html').getAttribute('lang');
+                  if(actualLanguage!==item.lang) throw Error('Homepage locale mismatch '+item.path+' '+actualLanguage);
+                  const address = (await page.locator('footer [itemprop="address"]').innerText()).replace(/\s+/g,' ');
+                  if(!address.includes('Castelfidardo (AN), '+item.country))
+                    throw Error('Footer location not localised: '+item.lang+' '+address);
+                  if(await page.locator('footer meta[itemprop="addressCountry"][content="IT"]').count()!==1)
+                    throw Error('Machine-readable Italian country missing '+item.lang);
+                  if(await page.locator('header nav[aria-label="'+item.nav+'"]').count()!==1)
+                    throw Error('Navigation ARIA label incorrect '+item.lang);
+                  const portrait = page.locator('#home img[src="/noemi-tomassetti.webp"]');
+                  if(await portrait.count()!==1) throw Error('Portrait missing on '+item.path);
+                  const dimensions = await portrait.evaluate(img => {
+                    const b=img.getBoundingClientRect();
+                    return {width:b.width,height:b.height,naturalWidth:img.naturalWidth,top:b.top};
+                  });
+                  if(!dimensions.naturalWidth || !dimensions.width || !dimensions.height)
+                    throw Error('Portrait not displayed at '+width+'px '+item.lang);
+                  if(width>=1024 && dimensions.width>Math.min(width*0.41,590)+4)
+                    throw Error('Portrait too large at '+width+'px '+item.lang+' width='+dimensions.width);
+                  if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+3))
+                    throw Error('Horizontal homepage overflow '+item.lang+' '+width+'px');
+                  if(width===390 || width===1440)
+                    await page.screenshot({path:'/tmp/noemi-smoke/hero_'+item.lang+'_'+width+'.png',fullPage:false});
+                  console.log('PASS footer, portrait, header and responsive layout: '+item.lang+' '+width+'px');
+                }
+              }
 
               // Specifically guard against clipped header links on narrow mobile/laptop/wide screens.
               for (const width of [320, 390, 768, 1365, 1536, 1920]) {
