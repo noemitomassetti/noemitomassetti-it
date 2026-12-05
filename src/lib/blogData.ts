@@ -12,7 +12,7 @@ export const itPosts = [
     date: "31 agosto 2026",
     dateISO: "2026-08-31",
     category: "Comunicazione e Presenza Online",
-    image: "/noemi-tomassetti.png",
+    image: "/blog/covers/articolo-11.webp",
     alt: "Sito web o landing page: quale scegliere per la tua attività",
     content: `
       <p>Quando si decide di costruire o rinnovare la propria presenza online, una delle prime domande che ci si pone è:</p>
@@ -120,7 +120,7 @@ export const itPosts = [
     date: "04 maggio 2026", 
     dateISO: "2026-05-04",
     category: "Organizzazione",
-    image: "/noemi-tomassetti.png",
+    image: "/blog/covers/articolo-01.webp",
     content: `
       <p>Avere un’agenda piena di appuntamenti è il traguardo di ogni <strong>libero professionista</strong>, freelance e piccola attività. Ma attenzione: quando il calendario si riempie in modo disordinato, il successo si trasforma rapidamente in una corsa a ostacoli fatta di ritardi, stress e la sensazione costante di non avere mai tempo per te.</p>
       <p>Spesso il problema non è <em>quanto</em> lavori, ma <em>come</em> distribuisci il carico di lavoro. Lavorare in proprio significa dover gestire non solo i clienti, ma anche la contabilità, il marketing, le email e la formazione. Lavorare 10 ore al giorno avendo la sensazione di non aver concluso nulla di importante è il sintomo principale di una cattiva <strong>gestione del tempo</strong>. Se non hai un sistema solido per <strong>organizzare l'agenda di lavoro</strong>, quest'ultima finirà per governare le tue giornate, invece di essere tu a guidarla.</p>
@@ -173,7 +173,7 @@ export const itPosts = [
     date: "20 aprile 2026", 
     dateISO: "2026-04-20",
     category: "Mindset",
-    image: "/noemi-tomassetti.png",
+    image: "/blog/covers/articolo-02.webp",
     content: `
       <p>Quando avvii un'attività in proprio, sei abituato a gestire ogni singolo aspetto: dal servizio ai clienti, fino alla contabilità, passando per le email e la pianificazione. È il famoso "mito del tuttofare". Ma man mano che la tua attività cresce, questo approccio diventa il più grande ostacolo al tuo successo.</p>
       <p>Molti liberi professionisti si ritrovano intrappolati in un paradosso: lavorano ore extra per gestire l'amministrazione e le urgenze, togliendo tempo prezioso al cuore della loro professione e alla propria vita privata.</p>
@@ -218,7 +218,7 @@ export const itPosts = [
     date: "06 aprile 2026", 
     dateISO: "2026-04-06",
     category: "Strumenti",
-    image: "/noemi-tomassetti.png",
+    image: "/blog/covers/articolo-03.webp",
     content: `
       <p>Molti professionisti e professioniste temono che la tecnologia complichi il lavoro invece di semplificarlo. In realtà, esistono strumenti gratuiti, intuitivi e facili da imparare che possono davvero trasformare la tua organizzazione quotidiana, automatizzando i compiti ripetitivi e liberando spazio per la tua attività principale.</p>
       <p>Ecco 5 tipologie di strumenti fondamentali che ti permetteranno di gestire clienti, appuntamenti e attività in modo molto più veloce, accurato e professionale, senza bisogno di essere un esperto di informatica. Sono alleati preziosi per chi vuole lavorare con più ordine e meno fatica.</p>
@@ -276,7 +276,7 @@ export const itPosts = [
     date: "18 maggio 2026", 
     dateISO: "2026-05-18",
     category: "Organizzazione",
-    image: "/noemi-tomassetti.png",
+    image: "/blog/covers/articolo-04.webp",
     content: `
       <p>La tua casella email è diventata una lista infinita di messaggi, richieste e notifiche?</p>
       <p>Se lavori come libero professionista o gestisci una piccola attività, probabilmente la posta elettronica è uno degli strumenti che utilizzi di più ogni giorno. Clienti, appuntamenti, preventivi, fatture, follow-up, newsletter, richieste urgenti: tutto passa da lì.</p>
@@ -372,7 +372,7 @@ export const itPosts = [
     date: "01 giugno 2026",
     dateISO: "2026-06-01",
     category: "Comunicazione",
-    image: "/noemi-tomassetti.png",
+    image: "/blog/covers/articolo-05.webp",
     content: `
       <p>Hai mai ricevuto una richiesta di informazioni, un messaggio da un potenziale cliente o una proposta di collaborazione in inglese, francese o spagnolo e ti sei trovato davanti allo schermo senza sapere bene come rispondere?</p>
       <p>Magari comprendi il senso generale del messaggio, ma quando arriva il momento di scrivere una risposta chiara, cortese e professionale, possono emergere dubbi: quale tono usare? Come formulare un preventivo? Come evitare errori o traduzioni troppo letterali?</p>
@@ -431,7 +431,7 @@ export const itPosts = [
     dateISO: "2026-06-15",
     category: "Organizzazione",
     published: false,
-    image: "/noemi-tomassetti.png",
+    image: "/blog/covers/articolo-06.webp",
     content: `
       <p>Trasformare le proprie competenze in un corso online è un traguardo entusiasmante per ogni professionista. Tuttavia, dietro il valore dei contenuti si nasconde una mole di <strong>lavoro operativo e di back-office</strong> che può facilmente diventare schiacciante: gestione delle iscrizioni, pagamenti, invio dei materiali, configurazione dei link e assistenza continua agli studenti.</p>
       <p>Per far sì che l'esperienza dei tuoi allievi sia impeccabile e professionale fin dal primo momento, l'organizzazione deve essere invisibile ma perfetta. Ecco gli elementi chiave della tua <strong>checklist operativa per lanciare un corso online senza stress</strong>.</p>
@@ -475,7 +475,7 @@ export const itPosts = [
     date: "15 giugno 2026", 
     dateISO: "2026-06-15",
     category: "Organizzazione",
-    image: "/noemi-tomassetti.png",
+    image: "/blog/covers/articolo-07.webp",
     content: `
       <p>L’estate si avvicina e, per molti liberi professionisti e piccole attività, l’idea delle ferie porta con sé una domanda: <em>posso davvero staccare?</em></p>
 
@@ -560,7 +560,7 @@ export const itPosts = [
     date: "29 giugno 2026", 
     dateISO: "2026-06-29",
     category: "Gestione Clienti",
-    image: "/noemi-tomassetti.png",
+    image: "/blog/covers/articolo-08.webp",
     content: `
       <p>Ogni cliente si fa un'idea di te molto prima di acquistare un tuo servizio.</p>
       <p>Basta una semplice email, un messaggio su WhatsApp o una richiesta inviata dal tuo sito per iniziare a costruire fiducia… oppure per perderla.</p>
@@ -692,7 +692,7 @@ export const itPosts = [
     date: "13 luglio 2026", 
     dateISO: "2026-07-13",
     category: "Gestione Clienti",
-    image: "/noemi-tomassetti.png",
+    image: "/blog/covers/articolo-09.webp",
     content: `
       <p><em>Le disdette improvvise possono creare vuoti in agenda, farti perdere tempo e incidere sul fatturato della tua attività. Con qualche accorgimento e un'organizzazione efficace puoi ridurre gli imprevisti, lavorare con più serenità e offrire un servizio ancora più professionale ai tuoi clienti.</em></p>
 
@@ -805,7 +805,7 @@ export const itPosts = [
     date: "27 luglio 2026",
     dateISO: "2026-07-27",
     category: "Organizzazione",
-    image: "/noemi-tomassetti.png",
+    image: "/blog/covers/articolo-10.webp",
     content: `
       <h3>Ti riconosci in questa situazione?</h3>
       <p>Arrivi a fine giornata stanco, hai lavorato senza fermarti, ma molte delle attività veramente importanti sono ancora da fare. Hai passato ore a saltare da una consulenza all'altra, rispondere a email urgenti, incastrare un appuntamento spostato all'ultimo minuto e cercare di recuperare il tempo perso.</p>
@@ -856,7 +856,7 @@ export const itPosts = [
     date: "14 settembre 2026",
     dateISO: "2026-09-14",
     category: "Ricerche e Dati",
-    image: "/noemi-tomassetti.png",
+    image: "/blog/covers/articolo-12.webp",
     alt: "Desk research e ricerche online: metodo e strumenti",
     content: `
       <p>Oggi non abbiamo un problema di scarsità di informazioni: abbiamo un problema di <strong>sovraccarico e rumore informativo</strong>. Quando devi valutare un nuovo fornitore, analizzare i prezzi della concorrenza, raccogliere dati per un articolo o verificare una normativa per un cliente, una rapida ricerca su Google produce spesso migliaia di risultati contraddittori, sponsorizzati o privi di fondamento verificato.</p>
@@ -899,7 +899,7 @@ export const itPosts = [
     date: "28 settembre 2026",
     dateISO: "2026-09-28",
     category: "Organizzazione e Processi",
-    image: "/noemi-tomassetti.png",
+    image: "/blog/covers/articolo-13.webp",
     alt: "Procedure operative standard e documentazione di processo",
     content: `
       <p>Hai mai provato a delegare un'attività a un collaboratore o a un'assistente, per poi scoprire che il risultato era diverso da come lo immaginavi? Oppure ti capita di perdere tempo a rispiegare ogni volta le stesse istruzioni per fatturare un cliente o gestire un appuntamento?</p>
@@ -944,7 +944,7 @@ export const itPosts = [
     date: "12 ottobre 2026",
     dateISO: "2026-10-12",
     category: "Supporto Digitale e Sicurezza",
-    image: "/noemi-tomassetti.png",
+    image: "/blog/covers/articolo-14.webp",
     alt: "Collaborazione remota sicura e protezione dati aziendali",
     content: `
       <p>Lavorare con un'assistente virtuale da remoto offre una flessibilità straordinaria: puoi contare su supporto qualificato senza vincoli di spazio, orari rigidi o costi fissi d'ufficio. Tuttavia, una delle preoccupazioni più frequenti per chi non ha mai delegato prima è:</p>
@@ -990,7 +990,7 @@ export const itPosts = [
     date: "26 ottobre 2026",
     dateISO: "2026-10-26",
     category: "Assistenza clienti e Comunicazione",
-    image: "/noemi-tomassetti.png",
+    image: "/blog/covers/articolo-15.webp",
     alt: "Persona che prepara una risposta scritta accanto al computer",
     content: `
       <p>Quando un cliente scrive per avere aggiornamenti su una consegna, chiarire una condizione già concordata o spostare un appuntamento, la qualità del servizio dipende anche da come viene gestito il messaggio. Una risposta rapida ma imprecisa può creare più lavoro di una risposta preparata con metodo.</p>
@@ -1027,7 +1027,7 @@ export const itPosts = [
     date: "9 novembre 2026",
     dateISO: "2026-11-09",
     category: "Back office e Organizzazione",
-    image: "/noemi-tomassetti.png",
+    image: "/blog/covers/articolo-16.webp",
     alt: "Persona che controlla documenti e appunti su una scrivania",
     content: `
       <p>Un listino aggiornato, una richiesta d'ordine o una bozza di preventivo possono sembrare documenti semplici. Eppure, quando i dati sono distribuiti fra email, file e annotazioni, basta utilizzare una versione superata per creare un'informazione incoerente.</p>

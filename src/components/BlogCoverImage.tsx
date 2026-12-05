@@ -18,7 +18,7 @@ interface BlogCoverImageProps {
   compact?: boolean;
 }
 
-/** One relevant photograph per article; text-based accessible fallback on image failure. */
+/** Original locally hosted cover for each article; accessible editorial fallback on image failure. */
 export function BlogCoverImage({ post, lang, compact = false }: BlogCoverImageProps) {
   const [unavailable, setUnavailable] = useState(false);
   if (!post.image || unavailable) {
@@ -44,7 +44,7 @@ export function BlogCoverImage({ post, lang, compact = false }: BlogCoverImagePr
       {!compact && (
         <figcaption className="absolute bottom-0 right-0 bg-background/85 px-3 py-1 text-[11px] text-foreground/80">
           {lang === "it" ? "Immagine illustrativa" : lang === "en" ? "Illustrative image" : lang === "fr" ? "Image d’illustration" : "Imagen ilustrativa"}
-          {" · "}{post.photoCredit || "Unsplash"}
+          {" · "}{post.photoCredit || "NoeTom"}
         </figcaption>
       )}
     </figure>

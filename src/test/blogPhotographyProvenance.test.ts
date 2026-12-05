@@ -5,8 +5,8 @@ import { getBlogPosts } from "../lib/blogData";
 
 const LANGUAGES = ["it","en","fr","es"] as const;
 
-describe("Blog photos: one licensed contextual photograph per article", () => {
-  it("provides 17 distinct photo URLs, localised alt text, provenance and an image for every article", () => {
+describe("Blog covers: original locally hosted digital-workspace visuals", () => {
+  it("provides 17 distinct NoeTom image URLs and localised alt text for every article", () => {
     expect(BLOG_IMAGE_IDS).toHaveLength(17);
     const all = LANGUAGES.map(lang => getBlogPosts(lang));
     for (const [i,lang] of LANGUAGES.entries()) {
@@ -18,8 +18,9 @@ describe("Blog photos: one licensed contextual photograph per article", () => {
         expect(post.image).toBe(visual.src);
         expect(post.alt).toBe(visual.alt);
         expect(post.alt.length).toBeGreaterThan(35);
-        expect(post.photoLicense).toBe("Unsplash License");
-        expect(post.photoSource).toMatch(/^https:\/\/images\.unsplash\.com\/photo-/);
+        expect(post.photoLicense).toBe("Original NoeTom visual");
+        expect(post.photoSource.startsWith("/blog/covers/articolo-")).toBe(true);
+        expect(post.photoSource.endsWith(".webp")).toBe(true);
         expect(post.title.length).toBeGreaterThan(8);
         expect(post.excerpt.length).toBeGreaterThan(20);
       }
@@ -29,7 +30,7 @@ describe("Blog photos: one licensed contextual photograph per article", () => {
     }
   });
 
-  it("shows a real contextual image in index, listing and article pages with a clear fallback", () => {
+  it("shows topic-specific local visuals in listing and article pages with an accessible fallback", () => {
     const component = readFileSync("src/components/BlogCoverImage.tsx","utf8");
     expect(component).toContain("<img");
     expect(component).toContain("onError");
