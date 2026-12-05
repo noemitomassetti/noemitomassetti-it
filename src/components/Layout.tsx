@@ -155,7 +155,7 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
       : currentLang === "fr"
       ? "N° de TVA italienne 03050740426"
       : currentLang === "es"
-      ? "NIF-IVA italiano 03050740426"
+      ? "N.º de IVA italiano 03050740426"
       : "Italian VAT No. 03050740426";
 
   const copyrightLabel =
@@ -482,10 +482,10 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
                 {currentLang === "it"
                   ? "Assistente virtuale multilingue · Da remoto"
                   : currentLang === "fr"
-                  ? "Assistante virtuelle multilingue · À distance"
+                  ? "Assistance virtuelle italophone · À distance"
                   : currentLang === "es"
-                  ? "Asistente virtual multilingüe · A distancia"
-                  : "Multilingual virtual assistant · Italian-speaking support"}
+                  ? "Asistencia virtual en italiano · A distancia"
+                   : "Italian-speaking virtual assistance · Remote support"}
               </span>
             </div>
             <p className="text-xs text-muted-foreground/80">{vatLabel}</p>
@@ -567,7 +567,7 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
               </>
             )}
             <Link to={questionnairePath} className="hover:text-primary transition-colors">
-              {currentLang === "it" ? "Questionario Operativo" : currentLang === "fr" ? "Questionnaire Opérationnel" : currentLang === "es" ? "Cuestionario Operativo" : "Assessment Questionnaire"}
+              {currentLang === "it" ? "Questionario operativo" : currentLang === "fr" ? "Questionnaire opérationnel" : currentLang === "es" ? "Cuestionario operativo" : "Assessment questionnaire"}
             </Link>
             <span className="opacity-30">|</span>
             <Link to={privacyPath} className="hover:text-primary transition-colors">
@@ -584,7 +584,7 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
               className="hover:text-primary transition-colors cursor-pointer"
             >
               {currentLang === "it"
-                ? "Preferenze Cookie"
+                ? "Preferenze dei cookie"
                 : currentLang === "fr"
                 ? "Préférences des cookies"
                 : currentLang === "es"

@@ -224,6 +224,8 @@ export default function IndexPage() {
             width="1200"
             height="1200"
             loading="eager"
+            decoding="async"
+            fetchPriority="high"
             className="block h-full w-full max-w-[460px] object-contain object-center sm:max-w-[490px] lg:h-auto lg:w-[min(40vw,560px)] lg:max-w-[560px] lg:aspect-square lg:object-cover lg:object-center xl:w-[min(38vw,580px)] xl:max-w-[580px] [mask-image:linear-gradient(to_bottom,black_83%,transparent_100%)] lg:[mask-image:radial-gradient(ellipse_78%_82%_at_54%_47%,black_66%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_83%,transparent_100%)] lg:[-webkit-mask-image:radial-gradient(ellipse_78%_82%_at_54%_47%,black_66%,transparent_100%)]"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-background via-background/75 to-transparent z-10 lg:w-[57%] hidden lg:block pointer-events-none" />
