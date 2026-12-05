@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - 'chatgpt/site-release-audit-2026-10-29'
+      - 'chatgpt/noetom-responsive-2026-12-05'
   pull_request:
     branches:
       - main

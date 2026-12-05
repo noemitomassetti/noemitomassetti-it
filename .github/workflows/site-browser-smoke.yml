@@ -8,6 +8,7 @@ on:
       - 'chatgpt/noetom-full-copy-portfolio-audit-2026-12-04'
       - 'chatgpt/noetom-portfolio-multilingual-copyedit-2026-12-04'
       - 'chatgpt/blog-photography-portfolio-audit-2026-12-04'
+      - 'chatgpt/noetom-responsive-2026-12-05'
   pull_request:
     branches:
       - main
@@ -239,7 +240,7 @@ jobs:
                 {lang:'es',path:'/es/ejemplos-de-trabajo'}
               ];
               for(const item of portfolioRoutes) {
-                for(const width of [320,390,1365,1920]) {
+                for(const width of [320,390,768,1024,1365,1920]) {
                   await page.setViewportSize({width,height:900});
                   await page.goto('http://127.0.0.1:4173'+item.path,{waitUntil:'networkidle'});
                   const rejectCookies=page.getByRole('button',{name:/^(Rifiuta|Decline|Refuser|Rechazar)$/i}).first();
