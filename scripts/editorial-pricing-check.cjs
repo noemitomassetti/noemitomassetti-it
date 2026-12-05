@@ -16,9 +16,9 @@ for(const lang of locales){
   assert.equal(dict.productized.packages.length,4);
   assert.equal(dict.productized.packages[0].id,'p1');
   assert.match(data.categories[0].rate[lang],/25/);
-  assert.match(data.categories[0].items[lang].join(' '),/125/);
-  assert.match(data.categories[0].items[lang].join(' '),/240/);
-  assert.match(data.categories[0].items[lang].join(' '),/460/);
+  assert.match(data.categories[0].items[lang].join(' '),/120/);
+  assert.match(data.categories[0].items[lang].join(' '),/230/);
+  assert.match(data.categories[0].items[lang].join(' '),/440/);
   assert.match(data.categories[2].rate[lang],/0[.,]09/);
   assert(!dict.productized.packages.some(x=>/guaranteed|garantiti|garantizado|garanti/i.test(x.turnaround)));
   assert(dict.servicesSection.categories.find(x=>x.id==='web-landing').description.length > 80);
