@@ -63,7 +63,7 @@ export default function AboutPage() {
       {/* ── BIO & STORY ── */}
       <section className="py-16 md:py-24 border-b border-border/40">
         <div className="container max-w-5xl px-4 sm:px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 md:gap-10 xl:gap-12 items-start">
             {/* Visual avatar / card */}
             <div className="lg:col-span-5 space-y-6">
               <div className="bg-card border border-border/60 rounded-3xl p-6 sm:p-8 shadow-sm">
@@ -74,7 +74,7 @@ export default function AboutPage() {
                   height="96"
                   loading="eager"
                   decoding="async"
-                  className="w-24 h-24 rounded-2xl object-cover border-2 border-primary/30 shadow-md mb-6"
+                  className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-cover object-[center_20%] border-2 border-primary/30 shadow-md mb-6"
                 />
                 <h2 className="text-2xl font-bold text-foreground">Noemi Tomassetti</h2>
                 <p className="text-xs font-semibold uppercase tracking-wider text-primary mt-1">

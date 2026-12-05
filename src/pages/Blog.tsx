@@ -71,20 +71,20 @@ export default function Blog() {
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-primary mb-4">{copy.heading}</h1>
           <p className="text-lg md:text-xl text-foreground/80">{copy.introduction}</p>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid min-w-0 grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5 md:gap-6">
           {posts.map((post) => (
-            <Card key={post.id} className="flex flex-col h-full bg-card border-border/50 hover:border-primary/50 transition-colors overflow-hidden">
-              <div className="h-48 w-full overflow-hidden">
+            <Card key={post.id} className="flex min-w-0 flex-col h-full bg-card border-border/50 hover:border-primary/50 transition-colors overflow-hidden">
+              <div className="aspect-[16/10] w-full overflow-hidden">
                 <BlogCoverImage post={post} lang={lang} compact />
               </div>
               <CardHeader className="pt-4">
-                <div className="flex items-center justify-between mb-2 gap-2">
+                <div className="flex flex-wrap items-baseline justify-between mb-2 gap-x-3 gap-y-1">
                   <span className="text-sm font-medium text-primary">{post.category}</span>
                   <time className="text-xs text-muted-foreground" dateTime={post.dateISO}>
                     {new Date(post.dateISO + "T12:00:00").toLocaleDateString({it:"it-IT",en:"en-GB",fr:"fr-FR",es:"es-ES"}[lang],{year:"numeric",month:"long",day:"numeric"})}
                   </time>
                 </div>
-                <h2 className="text-lg font-semibold tracking-tight text-primary leading-tight">{post.title}</h2>
+                <h2 className="text-lg font-semibold tracking-tight text-primary leading-snug break-words">{post.title}</h2>
               </CardHeader>
               <CardContent className="flex-grow flex flex-col justify-between">
                 <CardDescription className="text-sm text-card-foreground/80 mb-5">{post.excerpt}</CardDescription>

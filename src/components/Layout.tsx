@@ -29,7 +29,7 @@ interface LayoutProps {
   lang?: Language;
 }
 
-export const BrandLogo = ({ className = "w-[180px] sm:w-[240px] h-auto" }: { className?: string }) => (
+export const BrandLogo = ({ className = "w-[172px] sm:w-[205px] 2xl:w-[220px] h-auto" }: { className?: string }) => (
   <svg
     viewBox="0 0 240 46"
     className={className}
@@ -70,6 +70,17 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
   const location = useLocation();
   const navigate = useNavigate();
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  // Dismiss the drawer on navigation, Escape and a return to a wide desktop viewport.
+  useEffect(() => { setMobileOpen(false); }, [location.pathname]);
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => { if (event.key === "Escape") setMobileOpen(false); };
+    const onResize = () => { if (window.innerWidth >= 1536) setMobileOpen(false); };
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("resize", onResize);
+    return () => { window.removeEventListener("keydown", onKeyDown); window.removeEventListener("resize", onResize); };
+  }, [mobileOpen]);
 
   const currentLang = explicitLang || getLanguageFromPath(location.pathname);
   const dict = getDictionary(currentLang);
@@ -182,7 +193,7 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
           </Link>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden xl:flex items-center gap-4 text-sm whitespace-nowrap">
+          <nav aria-label="Main navigation" className="hidden 2xl:flex items-center gap-3 text-[13px] whitespace-nowrap">
             {navLinks.map((item) => {
               if (item.isPage) {
                 return (
@@ -265,7 +276,7 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
             </div>
 
             {/* Compact Language Selector: EN | IT | FR | ES */}
-            <div className="hidden xl:flex items-center text-xs font-semibold tracking-wider text-muted-foreground px-1">
+            <div className="hidden 2xl:flex items-center text-xs font-semibold tracking-wider text-muted-foreground px-1">
               {SUPPORTED_LANGUAGES.map((langCode, index) => (
                 <span key={langCode} className="flex items-center">
                   {index > 0 && <span className="text-border/60 mx-1">|</span>}
@@ -291,14 +302,14 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
               size="sm"
               lang={currentLang}
               aria-label={dict.nav.bookCall}
-              className="hidden xl:inline-flex ml-1 text-xs px-4 py-2 rounded-full font-bold uppercase tracking-wider hover:scale-105 hover:shadow-[0_0_15px_rgba(229,192,161,0.3)] transition-all duration-300 bg-primary text-primary-foreground"
+              className="hidden 2xl:inline-flex ml-1 text-xs px-4 py-2 rounded-full font-bold uppercase tracking-wider hover:scale-105 hover:shadow-[0_0_15px_rgba(229,192,161,0.3)] transition-all duration-300 bg-primary text-primary-foreground"
             />
 
             {/* Mobile Hamburger Menu */}
             <Button
               variant="default"
               size="icon"
-              className="xl:hidden h-10 w-10 rounded-full bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground shadow-sm"
+              className="2xl:hidden h-11 w-11 shrink-0 rounded-full bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground shadow-sm"
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-expanded={mobileOpen}
               aria-controls="noetom-navigation-drawer"
@@ -311,7 +322,7 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
 
         {/* Mobile Dropdown Menu */}
         {mobileOpen && (
-          <div id="noetom-navigation-drawer" className="xl:hidden border-t border-border/50 bg-background/98 backdrop-blur-md px-6 py-6 space-y-5 animate-in slide-in-from-top-3 duration-200">
+          <div id="noetom-navigation-drawer" className="2xl:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-border/50 bg-background/98 backdrop-blur-md px-4 sm:px-6 py-4 sm:py-6 space-y-3 sm:space-y-5 shadow-xl animate-in slide-in-from-top-3 duration-200">
             {/* Mobile Language Switcher */}
             <div className="flex items-center justify-between pb-3 border-b border-border/40">
               <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
@@ -324,7 +335,7 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
                     type="button"
                     onClick={() => handleLangChange(langCode)}
                     className={cn(
-                      "px-2.5 py-1 text-xs font-bold rounded-full uppercase transition-colors",
+                      "min-h-11 min-w-11 px-2.5 py-2 text-xs font-bold rounded-full uppercase transition-colors",
                       currentLang === langCode
                         ? "bg-primary text-primary-foreground"
                         : "text-muted-foreground hover:text-foreground"
@@ -345,7 +356,7 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
                       key={item.href}
                       to={item.href}
                       onClick={() => setMobileOpen(false)}
-                      className="flex items-center justify-between py-2 text-base font-medium text-foreground hover:text-primary transition-colors"
+                      className="flex min-h-11 items-center justify-between py-2 text-base font-medium text-foreground hover:text-primary transition-colors"
                     >
                       <span>{item.label}</span>
                       {item.badge && (
@@ -361,7 +372,7 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
                     key={item.href}
                     href={item.href}
                     onClick={(e) => handleNavClick(item.href, e)}
-                    className="flex items-center justify-between py-2 text-base font-medium text-foreground hover:text-primary transition-colors cursor-pointer"
+                    className="flex min-h-11 items-center justify-between py-2 text-base font-medium text-foreground hover:text-primary transition-colors cursor-pointer"
                   >
                     <span>{item.label}</span>
                   </a>
@@ -382,10 +393,10 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
             </div>
 
             {/* Direct contact and socials in mobile drawer */}
-            <div className="pt-4 border-t border-border/40 flex items-center justify-between text-xs text-muted-foreground">
+            <div className="pt-4 border-t border-border/40 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-xs text-muted-foreground">
               <a
                 href="mailto:info@noemitomassetti.it"
-                className="hover:text-primary transition-colors"
+                className="break-all hover:text-primary transition-colors"
               >
                 info@noemitomassetti.it
               </a>
@@ -424,11 +435,11 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
       </header>
 
       {/* ── MAIN CONTENT ── */}
-      <main id="contenuto-principale" tabIndex={-1} className="flex-1 scroll-mt-20">{children}</main>
+      <main id="contenuto-principale" tabIndex={-1} className="min-w-0 flex-1 scroll-mt-20">{children}</main>
 
       {/* ── FOOTER (EXACT MATCH TO LIVE SITE) ── */}
       <footer className="border-t border-border/40 bg-card/60 text-foreground">
-        <div className="container px-4 md:px-6 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="container px-4 md:px-6 py-10 flex flex-col lg:flex-row items-center justify-between gap-6">
           <div>
             <Link to={homePath} className="inline-block group">
               <BrandLogo className="w-[200px] sm:w-[240px] h-auto" />
@@ -436,7 +447,7 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
           </div>
 
           <address
-            className="flex flex-col items-center md:items-end gap-2.5 not-italic text-center md:text-right"
+            className="flex flex-col items-center lg:items-end gap-2.5 not-italic text-center lg:text-right"
             itemScope
             itemType="https://schema.org/LocalBusiness"
           >
@@ -458,7 +469,7 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
               +39 388 471 8600
             </a>
             <div
-              className="flex flex-col items-center md:items-end text-xs text-muted-foreground/80 leading-relaxed"
+              className="flex flex-col items-center lg:items-end text-xs text-muted-foreground/80 leading-relaxed"
               itemProp="address"
               itemScope
               itemType="https://schema.org/PostalAddress"

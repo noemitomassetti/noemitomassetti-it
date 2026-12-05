@@ -39,7 +39,7 @@ export function PricingSection({ lang }: PricingSectionProps) {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        <div className="grid min-w-0 grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 md:gap-6 xl:gap-8">
           {PRICING_DATA.categories.map((srv) => {
             const catTitle = srv.title[lang] || srv.title.en;
             const catRate = srv.rate[lang] || srv.rate.en;
@@ -50,7 +50,7 @@ export function PricingSection({ lang }: PricingSectionProps) {
             return (
               <div
                 key={srv.id}
-                className={`bg-card border rounded-2xl p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 shadow-sm hover:shadow-md ${
+                className={`min-w-0 bg-card border rounded-2xl p-5 sm:p-6 xl:p-7 flex flex-col justify-between transition-all duration-300 shadow-sm hover:shadow-md ${
                   catHighlight
                     ? "border-primary/50 ring-1 ring-primary/20 bg-primary/[0.02]"
                     : "border-border/60 hover:border-primary/40"

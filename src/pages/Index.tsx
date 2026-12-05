@@ -213,25 +213,25 @@ export default function IndexPage() {
       {/* Service-led hero: retain the original palette and portrait, but put work first on small screens. */}
       <section
         id="home"
-        className="relative isolate flex flex-col md:flex-row md:items-center overflow-hidden md:min-h-[620px] lg:min-h-[750px] bg-background border-b border-primary/15"
+        className="relative isolate flex flex-col lg:flex-row lg:items-center overflow-hidden lg:min-h-[680px] xl:min-h-[740px] bg-background border-b border-primary/15"
       >
         {/* Authentic photograph remains prominent, but does not precede the service message on mobile. */}
         <div aria-hidden="true" className="absolute inset-0 pointer-events-none z-0 opacity-40" style={{ backgroundImage: "linear-gradient(rgba(229,192,161,0.075) 1px, transparent 1px), linear-gradient(90deg, rgba(229,192,161,0.075) 1px, transparent 1px)", backgroundSize: "36px 36px", maskImage: "linear-gradient(to right, transparent 12%, black 95%)" }} />
-        <div className="relative order-2 md:order-none md:absolute md:inset-0 w-full h-[320px] sm:h-[390px] md:h-full z-0 flex justify-center md:justify-end overflow-hidden">
+        <div className="relative order-2 lg:order-none lg:absolute lg:inset-0 w-full h-[320px] sm:h-[390px] md:h-[430px] lg:h-full z-0 flex justify-center lg:justify-end overflow-hidden bg-gradient-to-b from-background to-background/50 lg:bg-none">
           <img
             src="/noemi-tomassetti.webp"
             alt={lang === "it" ? "Noemi Tomassetti, assistente virtuale multilingue" : lang === "fr" ? "Portrait de Noemi Tomassetti, assistante virtuelle italophone" : lang === "es" ? "Retrato de Noemi Tomassetti, asistente virtual en italiano" : "Portrait of Noemi Tomassetti, Italian-speaking virtual assistant"}
-            width="800"
+            width="1200"
             height="1200"
             loading="eager"
-            className="w-full h-full md:w-[48%] lg:w-[43%] xl:w-[40%] object-cover object-[center_14%] md:object-[center_18%] [mask-image:linear-gradient(to_bottom,black_72%,transparent_100%)] md:[mask-image:linear-gradient(to_right,transparent_0%,black_22%,black_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_72%,transparent_100%)] md:[-webkit-mask-image:linear-gradient(to_right,transparent_0%,black_22%,black_100%)]"
+            className="block h-full w-full max-w-[500px] object-contain object-center lg:max-w-none lg:w-[46%] xl:w-[43%] lg:object-cover lg:object-[center_18%] [mask-image:linear-gradient(to_bottom,black_84%,transparent_100%)] lg:[mask-image:linear-gradient(to_right,transparent_0%,black_20%,black_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_84%,transparent_100%)] lg:[-webkit-mask-image:linear-gradient(to_right,transparent_0%,black_20%,black_100%)]"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/90 to-transparent z-10 md:w-[60%] hidden md:block pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/90 to-transparent z-10 lg:w-[65%] hidden lg:block pointer-events-none" />
         </div>
 
         {/* Left Hero typography and CTA */}
-        <div className="container relative order-1 md:order-none z-10 px-4 md:px-6 pb-8 pt-10 sm:pt-14 md:py-16 flex flex-col justify-center">
-          <div className="max-w-2xl md:max-w-[57%] xl:max-w-[56%] animate-in fade-in slide-in-from-bottom-4 duration-700">
+        <div className="container relative order-1 lg:order-none z-10 px-4 md:px-6 pb-7 pt-10 sm:pt-12 lg:py-16 flex flex-col justify-center">
+          <div className="w-full max-w-2xl lg:max-w-[54%] xl:max-w-[55%] animate-in fade-in slide-in-from-bottom-4 duration-700">
             {/* SVG Logo: Noemi Tomassetti / VIRTUAL ASSISTANT */}
             <div className="mb-6 md:mb-8 w-full max-w-[280px] sm:max-w-[420px] md:max-w-[520px] lg:max-w-[600px]">
               <svg
@@ -298,15 +298,15 @@ export default function IndexPage() {
               </p>
             </div>
 
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
               <BookingButton
                 size="lg"
                 aria-label={dict.hero.ctaButton || "RICHIEDI UN PREVENTIVO"}
-                className="text-sm md:text-base px-6 py-6 sm:px-8 rounded-md font-semibold shadow-[0_0_15px_rgba(229,192,161,0.2)] w-full sm:w-auto bg-[#e5c0a1] text-[#0a2d26] hover:bg-[#e5c0a1] hover:scale-105 hover:shadow-[0_0_25px_rgba(229,192,161,0.4)] uppercase tracking-wide transition-all duration-300"
+                className="min-h-12 whitespace-normal text-center leading-snug text-sm md:text-base px-5 py-4 sm:px-8 rounded-md font-semibold shadow-[0_0_15px_rgba(229,192,161,0.2)] w-full sm:w-auto bg-[#e5c0a1] text-[#0a2d26] hover:bg-[#e5c0a1] hover:scale-105 hover:shadow-[0_0_25px_rgba(229,192,161,0.4)] uppercase tracking-wide transition-all duration-300"
               >
                 {dict.hero.ctaButton || "RICHIEDI UN PREVENTIVO"}
               </BookingButton>
-              <a href="#servizi" className="inline-flex items-center justify-center rounded-md border border-[#e5c0a1]/70 px-6 py-3.5 text-sm md:text-base font-semibold text-[#e5c0a1] hover:bg-[#e5c0a1]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e5c0a1]">
+              <a href="#servizi" className="inline-flex min-h-12 items-center justify-center rounded-md border border-[#e5c0a1]/70 px-6 py-3.5 text-center text-sm md:text-base font-semibold text-[#e5c0a1] hover:bg-[#e5c0a1]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e5c0a1]">
                 {lang === "it" ? "Scopri i servizi" : lang === "fr" ? "Découvrir les services" : lang === "es" ? "Ver los servicios" : "Explore services"}
               </a>
             </div>

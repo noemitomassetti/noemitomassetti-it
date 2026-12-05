@@ -191,10 +191,10 @@ export default function Portfolio() {
         </div>
       </section>
 
-      <nav aria-label={lang === "it" ? "Esplora il portfolio" : lang === "fr" ? "Explorer le portfolio" : lang === "es" ? "Explorar el portfolio" : "Explore the portfolio"} className="container max-w-6xl mx-auto px-4 md:px-6 py-5">
+      <nav aria-label={lang === "it" ? "Esplora il portfolio" : lang === "fr" ? "Explorer le portfolio" : lang === "es" ? "Explorar el portfolio" : "Explore the portfolio"} className="container max-w-6xl mx-auto px-4 md:px-6 py-5 min-w-0">
         <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
           {portfolioSections.map(section=>(
-            <a key={section.id} href={`#${section.id}`} className="inline-flex items-center justify-center rounded-lg border border-border/70 bg-card px-3 py-2.5 text-sm font-medium text-primary hover:border-primary/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <a key={section.id} href={`#${section.id}`} className="inline-flex min-h-11 items-center justify-center text-center leading-snug rounded-lg border border-border/70 bg-card px-3 py-2.5 text-sm font-medium text-primary hover:border-primary/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
               {section.label[lang]}
             </a>
           ))}
@@ -209,7 +209,7 @@ export default function Portfolio() {
 
       {/* ── FILTER BUTTONS ── */}
       <section className="sticky top-16 z-30 bg-background/95 backdrop-blur border-b border-border/40 py-3 sm:py-4 shadow-sm">
-        <div id="portfolio-category-filters" role="group" aria-label={({it:"Filtra i progetti per categoria",en:"Filter projects by category",fr:"Filtrer les projets par catégorie",es:"Filtrar proyectos por categoría"} as const)[lang]} className="container px-4 md:px-6 max-w-5xl mx-auto grid grid-cols-3 sm:flex sm:flex-wrap items-center gap-2">
+        <div id="portfolio-category-filters" role="group" aria-label={({it:"Filtra i progetti per categoria",en:"Filter projects by category",fr:"Filtrer les projets par catégorie",es:"Filtrar proyectos por categoría"} as const)[lang]} className="container px-4 md:px-6 max-w-5xl mx-auto grid grid-cols-2 sm:flex sm:flex-wrap items-stretch sm:items-center gap-2">
           {categories.map((cat) => (
             <button
               key={cat.id}
@@ -217,7 +217,7 @@ export default function Portfolio() {
               onClick={() => setSelectedCategory(cat.id)}
               aria-label={cat.label[lang]}
               aria-pressed={selectedCategory === cat.id}
-              className={`inline-flex min-h-11 w-full sm:w-auto justify-center items-center gap-1.5 px-2 sm:px-3 py-2 rounded-full text-[11px] sm:text-xs font-semibold whitespace-nowrap transition-all duration-200 ${
+              className={`inline-flex min-h-11 w-full sm:w-auto justify-center items-center gap-1.5 px-2 sm:px-3 py-2 rounded-xl sm:rounded-full text-[11px] sm:text-xs leading-snug text-center font-semibold whitespace-normal sm:whitespace-nowrap transition-all duration-200 ${
                 selectedCategory === cat.id
                   ? "bg-primary text-primary-foreground shadow-sm"
                   : "bg-secondary/60 text-muted-foreground hover:text-foreground hover:bg-secondary"
@@ -306,11 +306,11 @@ export default function Portfolio() {
                 {isExpanded && (
                   <div className="border-t border-border/40 p-6 md:p-8 space-y-8 animate-in fade-in-50 duration-200">
                     {/* Inner Tabs: Overview | Comparison / Deliverable | Key Decisions */}
-                    <div className="flex border-b border-border/40 gap-4 text-xs font-semibold uppercase tracking-wider">
+                    <div className="flex max-w-full overflow-x-auto overscroll-x-contain border-b border-border/40 gap-4 text-xs font-semibold uppercase tracking-wider">
                       <button
                         type="button"
                         onClick={() => setTabForCase(caseItem.id, "overview")}
-                        className={`pb-3 border-b-2 transition-colors ${
+                        className={`shrink-0 whitespace-nowrap min-h-11 pb-3 border-b-2 transition-colors ${
                           tab === "overview"
                             ? "border-primary text-primary"
                             : "border-transparent text-muted-foreground hover:text-foreground"
@@ -329,7 +329,7 @@ export default function Portfolio() {
                         <button
                           type="button"
                           onClick={() => setTabForCase(caseItem.id, "comparison")}
-                          className={`pb-3 border-b-2 transition-colors ${
+                          className={`shrink-0 whitespace-nowrap min-h-11 pb-3 border-b-2 transition-colors ${
                             tab === "comparison"
                               ? "border-primary text-primary"
                               : "border-transparent text-muted-foreground hover:text-foreground"
@@ -364,7 +364,7 @@ export default function Portfolio() {
                       <button
                         type="button"
                         onClick={() => setTabForCase(caseItem.id, "decisions")}
-                        className={`pb-3 border-b-2 transition-colors ${
+                        className={`shrink-0 whitespace-nowrap min-h-11 pb-3 border-b-2 transition-colors ${
                           tab === "decisions"
                             ? "border-primary text-primary"
                             : "border-transparent text-muted-foreground hover:text-foreground"

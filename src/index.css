@@ -92,3 +92,15 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Shared responsive guards: imported article content and long multilingual words. */
+html { overflow-wrap: anywhere; scroll-padding-top: 5rem; }
+img, video, iframe, svg { max-width: 100%; }
+:where(main, section, article, .container) { min-width: 0; }
+.article-body :where(img, video, iframe) { max-width: 100%; height: auto; }
+.article-body :where(pre, table) { display: block; max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; }
+.article-body :where(a, code) { overflow-wrap: anywhere; }
+@media (max-width: 639px) {
+  .article-body :where(h2, h3) { line-height: 1.3; }
+  .article-body :where(table, pre) { font-size: 0.875rem; }
+}

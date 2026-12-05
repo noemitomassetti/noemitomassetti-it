@@ -104,7 +104,7 @@ export default function BlogPost() {
 
   return (
     <Layout lang={lang}>
-      <article className="container px-4 md:px-6 py-10 md:py-16 max-w-3xl mx-auto">
+      <article className="container min-w-0 px-4 sm:px-6 py-8 sm:py-12 md:py-16 max-w-3xl mx-auto">
         <Button variant="ghost" asChild className="mb-8 -ml-4 text-foreground/70 hover:text-primary">
           <Link to={getBlogIndexPath(lang)}><ArrowLeft className="w-4 h-4 mr-2" />{copy.back}</Link>
         </Button>
@@ -115,14 +115,14 @@ export default function BlogPost() {
               {new Date(visible.dateISO + "T12:00:00").toLocaleDateString({it:"it-IT",en:"en-GB",fr:"fr-FR",es:"es-ES"}[lang],{day:"numeric",month:"long",year:"numeric"})}
             </time>
           </div>
-          <h1 className="text-3xl md:text-4xl font-bold text-primary leading-tight mb-6">{visible.title}</h1>
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-primary leading-tight mb-6 break-words">{visible.title}</h1>
           <p className="text-lg md:text-xl text-foreground/70 leading-relaxed mb-7">{visible.excerpt}</p>
           {copy.sample && <p className="text-xs text-muted-foreground mb-6">{copy.sample}</p>}
-          <div className="w-full rounded-2xl overflow-hidden shadow-sm">
+          <div className="w-full max-w-full rounded-xl sm:rounded-2xl overflow-hidden shadow-sm">
             <BlogCoverImage post={visible} lang={lang}/>
           </div>
         </header>
-        <div className="prose prose-invert prose-lg max-w-none text-foreground/90 prose-headings:text-primary prose-strong:text-primary prose-a:text-primary prose-p:leading-relaxed prose-ul:list-disc prose-ul:pl-6 prose-ol:list-decimal prose-ol:pl-6" dangerouslySetInnerHTML={{__html:visible.content}} />
+        <div className="article-body prose prose-invert prose-base sm:prose-lg max-w-none min-w-0 break-words text-foreground/90 prose-headings:text-primary prose-strong:text-primary prose-a:text-primary prose-p:leading-relaxed prose-ul:list-disc prose-ul:pl-6 prose-ol:list-decimal prose-ol:pl-6" dangerouslySetInnerHTML={{__html:visible.content}} />
         {visible.id===3 && <aside aria-label={FREE_PLAN_NOTICE[lang].title} className="mt-8 rounded-xl border border-border/70 bg-card px-5 py-5 text-sm leading-relaxed text-foreground/85">
           <h2 className="font-semibold text-base text-foreground mb-2">{FREE_PLAN_NOTICE[lang].title}</h2>
           <p>{FREE_PLAN_NOTICE[lang].body}</p>
@@ -144,7 +144,7 @@ export default function BlogPost() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {related.map(item => (
               <Link key={item.id} to={getBlogPostPath(item.slug,lang)} className="group bg-card border border-border/50 rounded-xl overflow-hidden hover:border-primary/50 transition-all">
-                <div className="h-40 overflow-hidden">
+                <div className="aspect-[16/10] overflow-hidden">
                   <BlogCoverImage post={item} lang={lang} compact/>
                 </div>
                 <div className="p-4">
