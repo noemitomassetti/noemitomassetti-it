@@ -12,6 +12,7 @@ on:
       - 'chatgpt/noetom-blog-original-covers-2026-12-05'
       - 'chatgpt/noetom-blog-approved-photo-covers-2026-12-05'
       - 'chatgpt/noetom-full-audit-responsive-footer-2026-12-05'
+      - 'chatgpt/noetom-hero-adaptive-refinement-2026-12-05'
   pull_request:
     branches:
       - main
@@ -239,7 +240,9 @@ jobs:
                   });
                   if(!dimensions.naturalWidth || !dimensions.width || !dimensions.height)
                     throw Error('Portrait not displayed at '+width+'px '+item.lang);
-                  if(width>=1024 && dimensions.width>Math.min(width*0.41,590)+4)
+                  if(width<1024 && dimensions.width>Math.min(width*0.65,370)+4)
+                    throw Error('Portrait oversize on phone or tablet '+width+'px '+item.lang);
+                  if(width>=1024 && dimensions.width>Math.min(width*0.37,535)+4)
                     throw Error('Portrait too large at '+width+'px '+item.lang+' width='+dimensions.width);
                   if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+3))
                     throw Error('Horizontal homepage overflow '+item.lang+' '+width+'px');

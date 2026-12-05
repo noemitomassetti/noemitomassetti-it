@@ -40,9 +40,12 @@ describe("NoeTom homepage portrait, footer locality and four-language navigation
     expect(home).toContain('src="/noemi-tomassetti.webp"');
     expect(home).toContain("order-2 lg:order-none");
     expect(home).toContain("lg:items-center");
-    expect(home).toContain("lg:w-[min(40vw,560px)]");
-    expect(home).toContain("xl:max-w-[580px]");
+    expect(home).toContain("lg:w-[min(36vw,510px)]");
+    expect(home).toContain("xl:max-w-[530px]");
     expect(home).toContain("noetom-hero-portrait");
+    expect(home).toContain("w-[min(64vw,290px)]");
+    expect(home).toContain("sm:w-[min(55vw,350px)]");
+    expect(home).toContain("md:w-[min(48vw,365px)]");
     const styles = readFileSync("src/index.css", "utf8");
     expect(styles).toContain(".noetom-hero-portrait");
     expect(styles).toContain("mask-image: radial-gradient(");

@@ -217,7 +217,7 @@ export default function IndexPage() {
       >
         {/* Portrait follows the service copy on mobile; on desktop it is slightly smaller, vertically centred and softly blended into the brand background. */}
         <div aria-hidden="true" className="absolute inset-0 pointer-events-none z-0 opacity-40" style={{ backgroundImage: "linear-gradient(rgba(229,192,161,0.075) 1px, transparent 1px), linear-gradient(90deg, rgba(229,192,161,0.075) 1px, transparent 1px)", backgroundSize: "36px 36px", maskImage: "linear-gradient(to right, transparent 12%, black 95%)" }} />
-        <div className="relative order-2 lg:order-none lg:absolute lg:inset-0 w-full h-[280px] sm:h-[350px] md:h-[400px] lg:h-full z-0 flex items-center justify-center lg:justify-end lg:pr-[clamp(24px,4vw,72px)] overflow-hidden bg-gradient-to-b from-background to-background/50 lg:bg-none">
+        <div className="relative order-2 lg:order-none lg:absolute lg:inset-0 w-full h-[250px] sm:h-[305px] md:h-[350px] lg:h-full z-0 flex items-center justify-center lg:justify-end lg:pr-[clamp(24px,4vw,72px)] overflow-hidden bg-gradient-to-b from-background to-background/50 lg:bg-none">
           <img
             src="/noemi-tomassetti.webp"
             alt={lang === "it" ? "Noemi Tomassetti, assistente virtuale multilingue" : lang === "fr" ? "Portrait de Noemi Tomassetti, assistante virtuelle italophone" : lang === "es" ? "Retrato de Noemi Tomassetti, asistente virtual en italiano" : "Portrait of Noemi Tomassetti, Italian-speaking virtual assistant"}
@@ -226,9 +226,9 @@ export default function IndexPage() {
             loading="eager"
             decoding="async"
             fetchPriority="high"
-            className="noetom-hero-portrait block h-auto w-[min(70vw,320px)] aspect-square object-cover object-center sm:w-[min(60vw,390px)] lg:w-[min(40vw,560px)] lg:max-w-[560px] xl:w-[min(38vw,580px)] xl:max-w-[580px]"
+            className="noetom-hero-portrait block h-auto w-[min(64vw,290px)] aspect-square object-cover object-center sm:w-[min(55vw,350px)] md:w-[min(48vw,365px)] lg:w-[min(36vw,510px)] lg:max-w-[510px] xl:w-[min(35vw,530px)] xl:max-w-[530px]"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/75 to-transparent z-10 lg:w-[57%] hidden lg:block pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/75 to-transparent z-10 lg:w-[55%] hidden lg:block pointer-events-none" />
         </div>
 
         {/* Left Hero typography and CTA */}

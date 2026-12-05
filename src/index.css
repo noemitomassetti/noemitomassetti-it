@@ -109,6 +109,6 @@ img, video, iframe, svg { max-width: 100%; }
    the forest-green hero on both narrow and wide screens. The mask is a genuine
    CSS gradient, avoiding a hard rectangular photograph frame. */
 .noetom-hero-portrait {
-  -webkit-mask-image: radial-gradient(ellipse 66% 68% at 50% 50%, #000 47%, transparent 76%);
-  mask-image: radial-gradient(ellipse 66% 68% at 50% 50%, #000 47%, transparent 76%);
+  -webkit-mask-image: radial-gradient(ellipse 72% 74% at 50% 48%, #000 48%, transparent 78%);
+  mask-image: radial-gradient(ellipse 72% 74% at 50% 48%, #000 48%, transparent 78%);
 }
