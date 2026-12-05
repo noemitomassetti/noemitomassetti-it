@@ -30,6 +30,15 @@ describe("Blog covers: original locally hosted digital-workspace visuals", () =>
     }
   });
 
+  it("serves 17 real WebP image files rather than missing placeholders", () => {
+    for (const id of BLOG_IMAGE_IDS) {
+      const image = readFileSync(`public/blog/covers/articolo-${String(id).padStart(2, "0")}.webp`);
+      expect(image.length).toBeGreaterThan(7000);
+      expect(image.subarray(0, 4).toString("ascii")).toBe("RIFF");
+      expect(image.subarray(8, 12).toString("ascii")).toBe("WEBP");
+    }
+  });
+
   it("shows topic-specific local visuals in listing and article pages with an accessible fallback", () => {
     const component = readFileSync("src/components/BlogCoverImage.tsx","utf8");
     expect(component).toContain("<img");
