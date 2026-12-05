@@ -32,6 +32,8 @@ describe("NoeTom homepage portrait, footer locality and four-language navigation
       expect(layout).toContain(nav);
     }
     expect(layout).toContain("Noemi Tomassetti Virtual Assistant");
+    expect(layout).toContain('className="hidden xl:flex items-center gap-3');
+    expect(layout).toContain('className="xl:hidden h-11 w-11');
   });
 
   it("keeps the approved portrait below copy on mobile, smaller on desktop and softly blended", () => {
@@ -40,7 +42,11 @@ describe("NoeTom homepage portrait, footer locality and four-language navigation
     expect(home).toContain("lg:items-center");
     expect(home).toContain("lg:w-[min(40vw,560px)]");
     expect(home).toContain("xl:max-w-[580px]");
-    expect(home).toContain("lg:[mask-image:radial-gradient");
+    expect(home).toContain("noetom-hero-portrait");
+    const styles = readFileSync("src/index.css", "utf8");
+    expect(styles).toContain(".noetom-hero-portrait");
+    expect(styles).toContain("mask-image: radial-gradient(");
+    expect(styles).toContain("-webkit-mask-image: radial-gradient(");
     expect(home).not.toContain("lg:w-[46%] xl:w-[43%]");
   });
 });

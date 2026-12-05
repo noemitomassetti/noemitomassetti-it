@@ -104,3 +104,11 @@ img, video, iframe, svg { max-width: 100%; }
   .article-body :where(h2, h3) { line-height: 1.3; }
   .article-body :where(table, pre) { font-size: 0.875rem; }
 }
+
+/* Preserve the real portrait while feathering its photographic backdrop into
+   the forest-green hero on both narrow and wide screens. The mask is a genuine
+   CSS gradient, avoiding a hard rectangular photograph frame. */
+.noetom-hero-portrait {
+  -webkit-mask-image: radial-gradient(ellipse 66% 68% at 50% 50%, #000 47%, transparent 76%);
+  mask-image: radial-gradient(ellipse 66% 68% at 50% 50%, #000 47%, transparent 76%);
+}

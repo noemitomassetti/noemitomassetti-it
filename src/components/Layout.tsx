@@ -77,7 +77,7 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
   useEffect(() => {
     if (!mobileOpen) return;
     const onKeyDown = (event: KeyboardEvent) => { if (event.key === "Escape") setMobileOpen(false); };
-    const onResize = () => { if (window.innerWidth >= 1536) setMobileOpen(false); };
+    const onResize = () => { if (window.innerWidth >= 1280) setMobileOpen(false); };
     window.addEventListener("keydown", onKeyDown);
     window.addEventListener("resize", onResize);
     return () => { window.removeEventListener("keydown", onKeyDown); window.removeEventListener("resize", onResize); };
@@ -196,7 +196,7 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
           </Link>
 
           {/* Desktop Navigation Links */}
-          <nav aria-label={currentLang === "it" ? "Navigazione principale" : currentLang === "fr" ? "Navigation principale" : currentLang === "es" ? "Navegación principal" : "Main navigation"} className="hidden 2xl:flex items-center gap-3 text-[13px] whitespace-nowrap">
+          <nav aria-label={currentLang === "it" ? "Navigazione principale" : currentLang === "fr" ? "Navigation principale" : currentLang === "es" ? "Navegación principal" : "Main navigation"} className="hidden xl:flex items-center gap-3 text-[13px] whitespace-nowrap">
             {navLinks.map((item) => {
               if (item.isPage) {
                 return (
@@ -279,7 +279,7 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
             </div>
 
             {/* Compact Language Selector: EN | IT | FR | ES */}
-            <div className="hidden 2xl:flex items-center text-xs font-semibold tracking-wider text-muted-foreground px-1">
+            <div className="hidden xl:flex items-center text-xs font-semibold tracking-wider text-muted-foreground px-1">
               {SUPPORTED_LANGUAGES.map((langCode, index) => (
                 <span key={langCode} className="flex items-center">
                   {index > 0 && <span className="text-border/60 mx-1">|</span>}
@@ -287,7 +287,7 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
                     type="button"
                     onClick={() => handleLangChange(langCode)}
                     className={cn(
-                      "uppercase px-1 py-0.5 transition-colors cursor-pointer",
+                      "uppercase min-h-9 min-w-8 px-1 py-1 transition-colors cursor-pointer",
                       currentLang === langCode
                         ? "text-primary font-bold"
                         : "text-muted-foreground hover:text-foreground"
@@ -312,7 +312,7 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
             <Button
               variant="default"
               size="icon"
-              className="2xl:hidden h-11 w-11 shrink-0 rounded-full bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground shadow-sm"
+              className="xl:hidden h-11 w-11 shrink-0 rounded-full bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground shadow-sm"
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-expanded={mobileOpen}
               aria-controls="noetom-navigation-drawer"
@@ -325,7 +325,7 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
 
         {/* Mobile Dropdown Menu */}
         {mobileOpen && (
-          <div id="noetom-navigation-drawer" className="2xl:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-border/50 bg-background/98 backdrop-blur-md px-4 sm:px-6 py-4 sm:py-6 space-y-3 sm:space-y-5 shadow-xl animate-in slide-in-from-top-3 duration-200">
+          <div id="noetom-navigation-drawer" className="xl:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-border/50 bg-background/98 backdrop-blur-md px-4 sm:px-6 py-4 sm:py-6 space-y-3 sm:space-y-5 shadow-xl animate-in slide-in-from-top-3 duration-200">
             {/* Mobile Language Switcher */}
             <div className="flex items-center justify-between pb-3 border-b border-border/40">
               <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">

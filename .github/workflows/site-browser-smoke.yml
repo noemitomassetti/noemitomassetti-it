@@ -205,7 +205,7 @@ jobs:
                 {lang:'es',path:'/es',country:'Italia',nav:'Navegación principal'},
               ];
               for (const item of heroLocaleCases) {
-                for (const width of [320,390,768,1024,1440,1920]) {
+                for (const width of [320,390,768,1024,1280,1365,1440,1536,1920]) {
                   await page.setViewportSize({width,height:900});
                   await page.goto('http://127.0.0.1:4173'+item.path,{waitUntil:'networkidle'});
                   const actualLanguage = await page.locator('html').getAttribute('lang');
@@ -217,6 +217,20 @@ jobs:
                     throw Error('Machine-readable Italian country missing '+item.lang);
                   if(await page.locator('header nav[aria-label="'+item.nav+'"]').count()!==1)
                     throw Error('Navigation ARIA label incorrect '+item.lang);
+                  const fullNavVisible = await page.locator('header nav[aria-label="'+item.nav+'"]').isVisible();
+                  const compactMenuVisible = await page.locator('header button[aria-controls="noetom-navigation-drawer"]').isVisible();
+                  if(width>=1280 && (!fullNavVisible || compactMenuVisible))
+                    throw Error('Full desktop menu not shown '+item.lang+' '+width+'px');
+                  if(width<1280 && (fullNavVisible || !compactMenuVisible))
+                    throw Error('Compact tablet and phone menu not shown '+item.lang+' '+width+'px');
+                  const clippedHeader = await page.locator('header a,header button').evaluateAll(elements =>
+                    elements.filter(el => {
+                      const b=el.getBoundingClientRect();
+                      const style=getComputedStyle(el);
+                      return style.display!=='none' && b.width>0 && (b.left< -2 || b.right>innerWidth+2);
+                    }).length
+                  );
+                  if(clippedHeader) throw Error('Header controls clipped '+item.lang+' '+width+'px');
                   const portrait = page.locator('#home img[src="/noemi-tomassetti.webp"]');
                   if(await portrait.count()!==1) throw Error('Portrait missing on '+item.path);
                   const dimensions = await portrait.evaluate(img => {
