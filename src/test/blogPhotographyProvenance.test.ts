@@ -42,8 +42,8 @@ describe("Blog photos: one licensed contextual photograph per article", () => {
     }
   });
 
-  it("preserves the authentic author portrait on the homepage", () => {
+  it("uses the approved professional portrait on the homepage", () => {
     const home = readFileSync("src/pages/Index.tsx","utf8");
-    expect(home).toContain('src="/noemi-tomassetti.png"');
+    expect(home).toContain('src="/noemi-tomassetti.webp"');
   });
 });

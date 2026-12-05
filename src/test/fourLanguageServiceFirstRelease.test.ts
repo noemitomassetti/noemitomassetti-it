@@ -48,11 +48,11 @@ describe("Release: Italian-market virtual assistance first, complete scope in It
       expect(c.servicesSection.categories[1].description,lang).toMatch(/itali|italien/i);
     }
   });
-  it("renders the authentic portrait after the service copy on mobile, with locale-specific alternative text",()=>{
+  it("renders the approved portrait after the service copy on mobile, with locale-specific alternative text",()=>{
     const hero=read("src/pages/Index.tsx");
-    expect(hero).toContain("relative order-2 md:order-none");
-    expect(hero).toContain("container relative order-1 md:order-none");
-    expect(hero).toContain('src="/noemi-tomassetti.png"');
+    expect(hero).toContain("relative order-2 lg:order-none");
+    expect(hero).toContain("container relative order-1 lg:order-none");
+    expect(hero).toContain('src="/noemi-tomassetti.webp"');
     expect(hero).toContain('alt={lang === "it"');
     expect(hero).toContain("backgroundSize: \"36px 36px\"");
   });
