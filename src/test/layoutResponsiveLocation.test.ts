@@ -37,13 +37,17 @@ describe("NoeTom homepage portrait, footer locality and four-language navigation
   });
 
   it("keeps the approved portrait below copy on mobile, smaller on desktop and softly blended", () => {
-    expect(home).toContain('src="/noemi-home-ritratto-2026-12-09.webp"');
+    expect(home).toContain('src="/noemi-home-ritratto-integrato-2026-12-09.webp"');
     const about = readFileSync("src/pages/About.tsx", "utf8");
     expect(about).toContain('src="/noemi-tomassetti.webp"');
     expect(home).toContain("order-2 lg:order-none");
     expect(home).toContain("lg:justify-start");
     expect(home).toContain("lg:ml-auto");
     expect(home).toContain("aspect-[3/4]");
+    const portraitBuffer = readFileSync("public/noemi-home-ritratto-integrato-2026-12-09.webp");
+    expect(portraitBuffer.length).toBeGreaterThan(100000);
+    expect(portraitBuffer.subarray(0, 4).toString("ascii")).toBe("RIFF");
+    expect(portraitBuffer.subarray(8, 12).toString("ascii")).toBe("WEBP");
     expect(home).toContain('width="1086"');
     expect(home).toContain('height="1448"');
     expect(home).toContain("lg:items-center");

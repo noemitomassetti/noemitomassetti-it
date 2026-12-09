@@ -9,6 +9,7 @@ on:
       - 'chatgpt/noetom-full-audit-responsive-footer-2026-12-05'
       - 'chatgpt/noetom-hero-adaptive-refinement-2026-12-05'
       - 'chatgpt/noetom-hero-portrait-left-2026-12-09'
+      - 'chatgpt/noetom-hero-background-blend-2026-12-09'
   pull_request:
     branches:
       - main

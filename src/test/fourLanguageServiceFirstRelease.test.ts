@@ -52,7 +52,7 @@ describe("Release: Italian-market virtual assistance first, complete scope in It
     const hero=read("src/pages/Index.tsx");
     expect(hero).toContain("relative order-2 lg:order-none");
     expect(hero).toContain("container relative order-1 lg:order-none");
-    expect(hero).toContain('src="/noemi-home-ritratto-2026-12-09.webp"');
+    expect(hero).toContain('src="/noemi-home-ritratto-integrato-2026-12-09.webp"');
     expect(hero).toContain('alt={lang === "it"');
     expect(hero).toContain("backgroundSize: \"36px 36px\"");
   });
