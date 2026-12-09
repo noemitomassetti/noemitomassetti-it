@@ -37,15 +37,22 @@ describe("NoeTom homepage portrait, footer locality and four-language navigation
   });
 
   it("keeps the approved portrait below copy on mobile, smaller on desktop and softly blended", () => {
-    expect(home).toContain('src="/noemi-tomassetti.webp"');
+    expect(home).toContain('src="/noemi-home-ritratto-2026-12-09.webp"');
+    const about = readFileSync("src/pages/About.tsx", "utf8");
+    expect(about).toContain('src="/noemi-tomassetti.webp"');
     expect(home).toContain("order-2 lg:order-none");
+    expect(home).toContain("lg:justify-start");
+    expect(home).toContain("lg:ml-auto");
+    expect(home).toContain("aspect-[3/4]");
+    expect(home).toContain('width="1086"');
+    expect(home).toContain('height="1448"');
     expect(home).toContain("lg:items-center");
-    expect(home).toContain("lg:w-[min(36vw,510px)]");
-    expect(home).toContain("xl:max-w-[530px]");
+    expect(home).toContain("lg:w-[min(34vw,460px)]");
+    expect(home).toContain("xl:max-w-[490px]");
     expect(home).toContain("noetom-hero-portrait");
-    expect(home).toContain("w-[min(64vw,290px)]");
-    expect(home).toContain("sm:w-[min(55vw,350px)]");
-    expect(home).toContain("md:w-[min(48vw,365px)]");
+    expect(home).toContain("w-[min(60vw,230px)]");
+    expect(home).toContain("sm:w-[min(52vw,280px)]");
+    expect(home).toContain("md:w-[min(43vw,295px)]");
     const styles = readFileSync("src/index.css", "utf8");
     expect(styles).toContain(".noetom-hero-portrait");
     expect(styles).toContain("mask-image: radial-gradient(");

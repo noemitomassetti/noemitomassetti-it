@@ -13,6 +13,7 @@ on:
       - 'chatgpt/noetom-blog-approved-photo-covers-2026-12-05'
       - 'chatgpt/noetom-full-audit-responsive-footer-2026-12-05'
       - 'chatgpt/noetom-hero-adaptive-refinement-2026-12-05'
+      - 'chatgpt/noetom-hero-portrait-left-2026-12-09'
   pull_request:
     branches:
       - main
@@ -232,7 +233,7 @@ jobs:
                     }).length
                   );
                   if(clippedHeader) throw Error('Header controls clipped '+item.lang+' '+width+'px');
-                  const portrait = page.locator('#home img[src="/noemi-tomassetti.webp"]');
+                  const portrait = page.locator('#home img[src="/noemi-home-ritratto-2026-12-09.webp"]');
                   if(await portrait.count()!==1) throw Error('Portrait missing on '+item.path);
                   const dimensions = await portrait.evaluate(img => {
                     const b=img.getBoundingClientRect();
@@ -244,6 +245,13 @@ jobs:
                     throw Error('Portrait oversize on phone or tablet '+width+'px '+item.lang);
                   if(width>=1024 && dimensions.width>Math.min(width*0.37,535)+4)
                     throw Error('Portrait too large at '+width+'px '+item.lang+' width='+dimensions.width);
+                  const photoBox = await portrait.boundingBox();
+                  const copyBox = await page.locator('#home [data-testid="noetom-hero-copy"]').boundingBox();
+                  if(!photoBox || !copyBox) throw Error('Hero element has no visible bounding box '+item.lang+' '+width);
+                  if(width>=1024 && !(photoBox.x+photoBox.width+16<=copyBox.x))
+                    throw Error('Desktop portrait must be LEFT of text '+item.lang+' '+width+' photoRight='+Math.round(photoBox.x+photoBox.width)+' copyLeft='+Math.round(copyBox.x));
+                  if(width<1024 && !(copyBox.y+copyBox.height<=photoBox.y+8))
+                    throw Error('Mobile and tablet text should precede portrait '+item.lang+' '+width);
                   if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+3))
                     throw Error('Horizontal homepage overflow '+item.lang+' '+width+'px');
                   if(width===390 || width===1440)
