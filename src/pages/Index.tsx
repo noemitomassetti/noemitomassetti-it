@@ -527,10 +527,16 @@ export default function IndexPage() {
   return (
     <Layout lang={lang}>
       {/* ── SECTION 1: HERO · ritratto a sinistra, testo a destra, responsive ── */}
-      <section id="home" className="relative isolate overflow-hidden bg-background">
-        <div className="container relative mx-auto grid max-w-[1180px] grid-cols-1 items-center gap-2 px-4 pb-12 pt-6 sm:px-6 md:min-h-[560px] md:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] md:gap-8 md:py-12 lg:min-h-[620px] lg:gap-12 xl:gap-16">
+      <section id="home" className="relative isolate overflow-hidden bg-[#05251e]">
+        {/* Decorative curves stay behind the content and never intercept interaction. */}
+        <svg aria-hidden="true" focusable="false" className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[100px] w-full md:h-[160px] lg:h-[190px]" viewBox="0 0 1440 190" preserveAspectRatio="none">
+          <path d="M0 148 C230 65 410 189 660 170 C940 151 1150 62 1440 6 V190 H0 Z" fill="#10382e" fillOpacity="0.62" />
+          <path d="M0 174 C250 104 410 197 660 181 C940 166 1190 86 1440 34 V190 H0 Z" fill="#082d25" fillOpacity="0.8" />
+          <path d="M690 172 C970 150 1170 69 1440 6" fill="none" stroke="#e5c0a1" strokeOpacity="0.38" strokeWidth="1.2" vectorEffect="non-scaling-stroke" />
+        </svg>
+        <div className="container relative mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-5 px-5 pb-20 pt-6 sm:px-8 md:min-h-[560px] md:grid-cols-[minmax(0,0.76fr)_minmax(0,1.24fr)] md:gap-8 md:pb-20 md:pt-12 lg:min-h-[650px] lg:gap-10 lg:pb-24 xl:gap-12">
           {/* Approved waist-up portrait, cropped above the belt with blended edges. */}
-          <div className="relative mx-auto flex w-full max-w-[240px] items-center justify-center sm:max-w-[280px] md:max-w-none">
+          <div className="relative mx-auto flex w-full max-w-[220px] items-center justify-center sm:max-w-[250px] md:max-w-[310px] lg:max-w-[350px] xl:max-w-[365px] md:justify-self-end">
             <img
               src="/noemi-mezzo-busto.webp"
               alt="Noemi Tomassetti, assistente virtuale multilingue"
@@ -544,13 +550,19 @@ export default function IndexPage() {
                 event.currentTarget.onerror = null;
                 event.currentTarget.src = "/noemi-ritratto-home-v2.webp";
               }}
-              className="block h-auto max-h-[220px] w-auto max-w-full object-contain object-bottom sm:max-h-[255px] md:max-h-[300px] lg:max-h-[350px] xl:max-h-[395px]"
+              className="block h-auto w-full max-w-full object-contain object-bottom"
+              style={{
+                maskImage: "linear-gradient(to right, transparent, black 10%, black 90%, transparent), linear-gradient(to bottom, transparent, black 7%, black 86%, transparent)",
+                maskComposite: "intersect",
+                WebkitMaskImage: "linear-gradient(to right, transparent, black 10%, black 90%, transparent), linear-gradient(to bottom, transparent, black 7%, black 86%, transparent)",
+                WebkitMaskComposite: "source-in",
+              }}
             />
           </div>
 
           {/* Keep the existing multilingual homepage copy and CTAs unchanged. */}
-          <div className="relative z-10 flex min-w-0 flex-col justify-center pb-2 pt-2 md:py-5">
-            <div className="w-full max-w-[650px] animate-in fade-in slide-in-from-bottom-4 duration-1000">
+          <div className="relative z-10 flex min-w-0 flex-col justify-center pb-2 pt-1 md:py-4">
+            <div className="w-full max-w-[660px]">
             <h1 className="sr-only">
               {lang === "it"
                 ? "Noemi Tomassetti - Assistente Virtuale per professionisti, consulenti e piccole attività. Segreteria, organizzazione, comunicazione multilingue, traduzione e contenuti per siti web."
@@ -562,7 +574,7 @@ export default function IndexPage() {
             </h1>
 
             {/* SVG Logo: Noemi Tomassetti / VIRTUAL ASSISTANT */}
-            <div className="mb-5 md:mb-7 w-full max-w-[280px] sm:max-w-[420px] md:max-w-[520px] lg:max-w-[560px]">
+            <div className="mb-4 md:mb-5 w-full max-w-[330px] sm:max-w-[430px] md:max-w-[520px] lg:max-w-[550px]">
               <svg
                 viewBox="0 0 400 68"
                 width="100%"
@@ -580,7 +592,7 @@ export default function IndexPage() {
                   fill="#e5c0a1"
                   textLength="400"
                   lengthAdjust="spacing"
-                  style={{ textShadow: "0 2px 4px rgba(0,0,0,0.3)" }}
+                  
                 >
                   Noemi Tomassetti
                 </text>
@@ -594,26 +606,27 @@ export default function IndexPage() {
                   letterSpacing="5"
                   textLength="400"
                   lengthAdjust="spacing"
-                  style={{ textShadow: "0 1px 2px rgba(0,0,0,0.3)" }}
+                  
                 >
                   VIRTUAL ASSISTANT
                 </text>
               </svg>
             </div>
 
-            <div className="text-base md:text-lg leading-relaxed text-white mb-8 md:mb-10 max-w-xl space-y-4 md:space-y-6">
-              <h2 className="font-normal text-[#e5c0a1] text-lg sm:text-xl md:text-2xl lg:text-3xl leading-tight drop-shadow-md">
+            <div aria-hidden="true" className="mb-5 h-px w-24 bg-[#e5c0a1]/75 md:mb-6" />
+            <div className="text-base md:text-lg leading-relaxed text-white mb-7 md:mb-8 max-w-[650px] space-y-4 md:space-y-5">
+              <h2 className="font-normal text-[#e5c0a1] text-xl sm:text-2xl lg:text-3xl leading-snug">
                 {dict.hero.headline || "Il supporto che ti aiuta a lavorare meglio, con più ordine."}
               </h2>
-              <p className="font-medium text-white text-base sm:text-lg drop-shadow-sm">
+              <p className="font-medium text-white text-base sm:text-lg">
                 {dict.hero.subtitle}
               </p>
               <div className="space-y-3">
-                <p className="font-light text-white/95 text-sm sm:text-base md:text-base lg:text-lg drop-shadow-sm">
+                <p className="font-light text-white/90 text-sm sm:text-base lg:text-lg">
                   {dict.hero.desc1 ||
                     "Metto a disposizione oltre vent'anni di esperienza lavorativa per aiutarti a gestire meglio il lavoro quotidiano."}
                 </p>
-                <p className="font-light text-white/95 text-sm sm:text-base md:text-base lg:text-lg drop-shadow-sm">
+                <p className="font-light text-white/90 text-sm sm:text-base lg:text-lg">
                   {dict.hero.desc2 ||
                     "Dalla gestione di email e appuntamenti alla comunicazione con i clienti, dalla traduzione alla revisione dei contenuti web: un supporto professionale e flessibile, costruito sulle tue esigenze."}
                 </p>
@@ -624,9 +637,9 @@ export default function IndexPage() {
               <BookingButton
                 size="lg"
                 aria-label={dict.hero.ctaButton || "RICHIEDI UN PREVENTIVO"}
-                className="text-sm md:text-base px-6 py-6 sm:px-8 rounded-md font-semibold shadow-[0_0_15px_rgba(229,192,161,0.2)] w-full sm:w-auto bg-[#e5c0a1] text-[#0a2d26] hover:bg-[#e5c0a1] hover:scale-105 hover:shadow-[0_0_25px_rgba(229,192,161,0.4)] uppercase tracking-wide transition-all duration-300"
+                className="text-sm md:text-base px-6 py-6 sm:px-8 rounded-md font-semibold shadow-sm w-full sm:w-auto bg-[#e5c0a1] text-[#0a2d26] hover:bg-[#efd0b4] uppercase tracking-wide transition-colors duration-200"
               >
-                {dict.hero.ctaButton || "RICHIEDI UN PREVENTIVO"}
+                {dict.hero.ctaButton || "RICHIEDI UN PREVENTIVO"} <ArrowRight className="ml-2 h-5 w-5 shrink-0" aria-hidden="true" />
               </BookingButton>
             </div>
           </div>
