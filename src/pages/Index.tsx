@@ -631,6 +631,7 @@ export default function IndexPage() {
             </div>
           </div>
         </div>
+        </div>
       </section>
 
       {/* ── SECTION 2: NON TUTTO QUELLO CHE DEVI FARE ── */}
