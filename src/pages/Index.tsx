@@ -529,13 +529,13 @@ export default function IndexPage() {
       {/* ── SECTION 1: HERO · ritratto a sinistra, testo a destra, responsive ── */}
       <section id="home" className="relative isolate overflow-hidden bg-background">
         <div className="container relative mx-auto grid min-h-[calc(100svh-4rem)] grid-cols-1 items-center px-4 pb-12 pt-4 sm:px-6 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-3 md:py-12 lg:min-h-[670px] lg:gap-6 xl:gap-8">
-          {/* Original portrait, transparent-edged with only a subtle fade at the base. */}
+          {/* Exact user-supplied face, half-bust crop and natural transparent edges. */}
           <div className="relative mx-auto flex w-full max-w-[280px] items-center justify-center sm:max-w-[330px] md:max-w-none">
             <img
-              src="/noemi-ritratto-home.webp"
+              src="/noemi-ritratto-home-v2.webp"
               alt="Noemi Tomassetti, assistente virtuale multilingue"
-              width="1050"
-              height="1400"
+              width="1040"
+              height="1219"
               loading="eager"
               decoding="async"
               fetchPriority="high"
