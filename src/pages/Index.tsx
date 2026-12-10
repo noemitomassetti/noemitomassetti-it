@@ -528,9 +528,9 @@ export default function IndexPage() {
     <Layout lang={lang}>
       {/* ── SECTION 1: HERO · ritratto a sinistra, testo a destra, responsive ── */}
       <section id="home" className="relative isolate overflow-hidden bg-background">
-        <div className="container relative mx-auto grid min-h-[calc(100svh-4rem)] grid-cols-1 items-center px-4 pb-12 pt-4 sm:px-6 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-3 md:py-12 lg:min-h-[670px] lg:gap-6 xl:gap-8">
+        <div className="container relative mx-auto grid max-w-[1180px] grid-cols-1 items-center gap-2 px-4 pb-12 pt-6 sm:px-6 md:min-h-[560px] md:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] md:gap-8 md:py-12 lg:min-h-[620px] lg:gap-12 xl:gap-16">
           {/* Exact user-supplied face, half-bust crop and natural transparent edges. */}
-          <div className="relative mx-auto flex w-full max-w-[280px] items-center justify-center sm:max-w-[330px] md:max-w-none">
+          <div className="relative mx-auto flex w-full max-w-[240px] items-center justify-center sm:max-w-[280px] md:max-w-none">
             <img
               src="/noemi-ritratto-home-v2.webp"
               alt="Noemi Tomassetti, assistente virtuale multilingue"
@@ -544,12 +544,12 @@ export default function IndexPage() {
                 event.currentTarget.onerror = null;
                 event.currentTarget.src = "/noemi-tomassetti.png";
               }}
-              className="block h-auto max-h-[245px] w-auto max-w-full object-contain object-bottom sm:max-h-[300px] md:max-h-[385px] lg:max-h-[440px] xl:max-h-[490px]"
+              className="block h-auto max-h-[205px] w-auto max-w-full object-contain object-bottom sm:max-h-[245px] md:max-h-[290px] lg:max-h-[335px] xl:max-h-[375px] [mask-image:linear-gradient(to_bottom,black_0%,black_88%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_0%,black_88%,transparent_100%)]"
             />
           </div>
 
           {/* Keep the existing multilingual homepage copy and CTAs unchanged. */}
-          <div className="relative z-10 flex min-w-0 flex-col justify-center pb-6 pt-2 md:py-8">
+          <div className="relative z-10 flex min-w-0 flex-col justify-center pb-2 pt-2 md:py-5">
             <div className="w-full max-w-[650px] animate-in fade-in slide-in-from-bottom-4 duration-1000">
             <h1 className="sr-only">
               {lang === "it"
@@ -562,7 +562,7 @@ export default function IndexPage() {
             </h1>
 
             {/* SVG Logo: Noemi Tomassetti / VIRTUAL ASSISTANT */}
-            <div className="mb-6 md:mb-8 w-full max-w-[280px] sm:max-w-[420px] md:max-w-[520px] lg:max-w-[600px]">
+            <div className="mb-5 md:mb-7 w-full max-w-[280px] sm:max-w-[420px] md:max-w-[520px] lg:max-w-[560px]">
               <svg
                 viewBox="0 0 400 68"
                 width="100%"
