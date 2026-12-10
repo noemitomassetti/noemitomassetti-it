@@ -10,6 +10,7 @@ on:
       - 'chatgpt/noetom-hero-adaptive-refinement-2026-12-05'
       - 'chatgpt/noetom-hero-portrait-left-2026-12-09'
       - 'chatgpt/noetom-hero-background-blend-2026-12-09'
+      - 'chatgpt/noetom-preview-portrait-user-2026-12-10'
   pull_request:
     branches:
       - main

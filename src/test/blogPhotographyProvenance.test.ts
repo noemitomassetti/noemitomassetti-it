@@ -54,6 +54,6 @@ describe("Blog covers: original locally hosted digital-workspace visuals", () =>
 
   it("uses the approved professional portrait on the homepage", () => {
     const home = readFileSync("src/pages/Index.tsx","utf8");
-    expect(home).toContain('src="/noemi-home-ritratto-integrato-2026-12-09.webp"');
+    expect(home).toContain('src="/noemi-home-ritratto-originale-2026-12-10.webp"');
   });
 });

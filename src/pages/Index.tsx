@@ -219,7 +219,7 @@ export default function IndexPage() {
         <div aria-hidden="true" className="absolute inset-0 pointer-events-none z-0 opacity-40" style={{ backgroundImage: "linear-gradient(rgba(229,192,161,0.075) 1px, transparent 1px), linear-gradient(90deg, rgba(229,192,161,0.075) 1px, transparent 1px)", backgroundSize: "36px 36px", maskImage: "linear-gradient(to right, transparent 12%, black 95%)" }} />
         <div className="relative order-2 lg:order-none lg:absolute lg:inset-y-0 lg:left-0 lg:right-auto w-full h-[315px] sm:h-[380px] md:h-[400px] lg:h-full z-0 flex items-center justify-center lg:justify-start lg:pl-[clamp(20px,4vw,86px)] overflow-hidden bg-gradient-to-b from-background to-background/50 lg:bg-none">
           <img
-            src="/noemi-home-ritratto-integrato-2026-12-09.webp"
+            src="/noemi-home-ritratto-originale-2026-12-10.webp"
             alt={lang === "it" ? "Noemi Tomassetti, assistente virtuale multilingue" : lang === "fr" ? "Portrait de Noemi Tomassetti, assistante virtuelle italophone" : lang === "es" ? "Retrato de Noemi Tomassetti, asistente virtual en italiano" : "Portrait of Noemi Tomassetti, Italian-speaking virtual assistant"}
             width="1086"
             height="1448"

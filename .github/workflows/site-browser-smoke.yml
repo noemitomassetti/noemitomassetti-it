@@ -15,6 +15,7 @@ on:
       - 'chatgpt/noetom-hero-adaptive-refinement-2026-12-05'
       - 'chatgpt/noetom-hero-portrait-left-2026-12-09'
       - 'chatgpt/noetom-hero-background-blend-2026-12-09'
+      - 'chatgpt/noetom-preview-portrait-user-2026-12-10'
   pull_request:
     branches:
       - main
@@ -234,7 +235,7 @@ jobs:
                     }).length
                   );
                   if(clippedHeader) throw Error('Header controls clipped '+item.lang+' '+width+'px');
-                  const portrait = page.locator('#home img[src="/noemi-home-ritratto-integrato-2026-12-09.webp"]');
+                  const portrait = page.locator('#home img[src="/noemi-home-ritratto-originale-2026-12-10.webp"]');
                   if(await portrait.count()!==1) throw Error('Portrait missing on '+item.path);
                   const dimensions = await portrait.evaluate(img => {
                     const b=img.getBoundingClientRect();
