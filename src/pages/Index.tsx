@@ -526,27 +526,31 @@ export default function IndexPage() {
 
   return (
     <Layout lang={lang}>
-      {/* ── SECTION 1: HERO (EXACT MATCH TO LIVE WEBSITE) ── */}
-      <section
-        id="home"
-        className="relative flex flex-col md:flex-row md:items-center overflow-hidden min-h-[100svh] md:min-h-[600px] lg:min-h-[750px] bg-transparent"
-      >
-        {/* Right authentic photograph with live site mask & scale */}
-        <div className="relative md:absolute md:inset-0 w-full md:h-full z-0 flex justify-center md:justify-end animate-in fade-in duration-1000">
-          <img
-            src="/noemi-tomassetti.png"
-            alt="Noemi Tomassetti Assistente Virtuale"
-            width="800"
-            height="1200"
-            loading="eager"
-            className="w-full md:w-[60%] lg:w-[50%] xl:w-[45%] h-auto md:h-full object-cover object-[center_12%] md:object-[center_18%] scale-105 md:scale-110 origin-top [mask-image:linear-gradient(to_bottom,black_75%,transparent_100%)] md:[mask-image:linear-gradient(to_right,transparent_0%,black_20%,black_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_75%,transparent_100%)] md:[-webkit-mask-image:linear-gradient(to_right,transparent_0%,black_20%,black_100%)]"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/90 to-transparent z-10 md:w-[60%] hidden md:block pointer-events-none" />
-        </div>
+      {/* ── SECTION 1: HERO · ritratto a sinistra, testo a destra, responsive ── */}
+      <section id="home" className="relative isolate overflow-hidden bg-background">
+        <div className="container relative mx-auto grid min-h-[calc(100svh-4rem)] grid-cols-1 items-center px-4 pb-12 pt-4 sm:px-6 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-6 md:py-12 lg:min-h-[690px] lg:gap-10 xl:gap-14">
+          {/* Transparent-edged portrait blends into the actual home background. */}
+          <div className="relative mx-auto flex w-full max-w-[410px] items-center justify-center sm:max-w-[460px] md:max-w-none">
+            <img
+              src="/noemi-ritratto-home.webp"
+              alt="Noemi Tomassetti, assistente virtuale multilingue"
+              width="1050"
+              height="1400"
+              loading="eager"
+              decoding="async"
+              fetchPriority="high"
+              onError={(event) => {
+                // Graceful fallback while the newly supplied asset is being deployed.
+                event.currentTarget.onerror = null;
+                event.currentTarget.src = "/noemi-tomassetti.png";
+              }}
+              className="block h-auto max-h-[360px] w-auto max-w-full object-contain object-bottom sm:max-h-[445px] md:max-h-[570px] lg:max-h-[650px] xl:max-h-[690px]"
+            />
+          </div>
 
-        {/* Left Hero typography and CTA */}
-        <div className="container relative z-10 px-4 md:px-6 pb-12 pt-4 md:pt-0 flex flex-col justify-center -mt-16 md:mt-0">
-          <div className="max-w-2xl animate-in fade-in slide-in-from-bottom-4 duration-1000">
+          {/* Keep the existing multilingual homepage copy and CTAs unchanged. */}
+          <div className="relative z-10 flex min-w-0 flex-col justify-center pb-6 pt-2 md:py-8">
+            <div className="w-full max-w-[650px] animate-in fade-in slide-in-from-bottom-4 duration-1000">
             <h1 className="sr-only">
               {lang === "it"
                 ? "Noemi Tomassetti - Assistente Virtuale per professionisti, consulenti e piccole attività. Segreteria, organizzazione, comunicazione multilingue, traduzione e contenuti per siti web."
