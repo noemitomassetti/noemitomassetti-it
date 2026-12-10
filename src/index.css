@@ -105,10 +105,22 @@ img, video, iframe, svg { max-width: 100%; }
   .article-body :where(table, pre) { font-size: 0.875rem; }
 }
 
-/* Preserve the real portrait while feathering its photographic backdrop into
-   the forest-green hero on both narrow and wide screens. The mask is a genuine
-   CSS gradient, avoiding a hard rectangular photograph frame. */
+/* A restrained deep-teal halo sits behind the *unchanged* original photograph.
+   Its gentle falloff connects the image lighting to the forest-green page.
+   The portrait itself is feathered before its rectangular source edges. */
+.noetom-hero-photo-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 38% 49% at 26% 50%, rgba(4, 71, 66, 0.22) 0%, transparent 84%);
+}
 .noetom-hero-portrait {
-  -webkit-mask-image: radial-gradient(ellipse 74% 77% at 50% 47%, #000 47%, transparent 82%);
-  mask-image: radial-gradient(ellipse 74% 77% at 50% 47%, #000 47%, transparent 82%);
+  -webkit-mask-image: radial-gradient(ellipse 66% 69% at 50% 51%, #000 43%, transparent 79%);
+  mask-image: radial-gradient(ellipse 66% 69% at 50% 51%, #000 43%, transparent 79%);
+}
+@media (max-width: 1023px) {
+  .noetom-hero-photo-wrap::before {
+    background: radial-gradient(ellipse 57% 54% at 50% 54%, rgba(4, 71, 66, 0.23) 0%, transparent 85%);
+  }
 }

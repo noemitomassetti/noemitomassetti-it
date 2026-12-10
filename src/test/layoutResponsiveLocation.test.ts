@@ -61,6 +61,8 @@ describe("NoeTom homepage portrait, footer locality and four-language navigation
     expect(home).toContain("md:w-[min(43vw,295px)]");
     const styles = readFileSync("src/index.css", "utf8");
     expect(styles).toContain(".noetom-hero-portrait");
+    expect(styles).toContain(".noetom-hero-photo-wrap::before");
+    expect(home).toContain("noetom-hero-photo-wrap");
     expect(styles).toContain("mask-image: radial-gradient(");
     expect(styles).toContain("-webkit-mask-image: radial-gradient(");
     expect(home).not.toContain("lg:w-[46%] xl:w-[43%]");
