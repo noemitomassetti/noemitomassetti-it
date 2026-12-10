@@ -452,6 +452,17 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
       {/* ── MAIN CONTENT ── */}
       <main id="contenuto-principale" tabIndex={-1} className="flex-1 scroll-mt-20">{children}</main>
 
+      {/* Site-wide brand wave: home already has this motif in its hero. */}
+      {!isHome && !/^\/(?:it|fr|es|en)\/?$/.test(location.pathname) && (
+        <div aria-hidden="true" className="pointer-events-none relative h-[76px] w-full shrink-0 overflow-hidden bg-background sm:h-[108px] lg:h-[150px] print:hidden">
+          <svg focusable="false" className="absolute inset-0 h-full w-full" viewBox="0 0 1440 190" preserveAspectRatio="none">
+            <path d="M0 148 C230 65 410 189 660 170 C940 151 1150 62 1440 6 V190 H0 Z" fill="#10382e" fillOpacity="0.62" />
+            <path d="M0 174 C250 104 410 197 660 181 C940 166 1190 86 1440 34 V190 H0 Z" fill="#082d25" fillOpacity="0.8" />
+            <path d="M690 172 C970 150 1170 69 1440 6" fill="none" stroke="#e5c0a1" strokeOpacity="0.38" strokeWidth="1.2" vectorEffect="non-scaling-stroke" />
+          </svg>
+        </div>
+      )}
+
       {/* ── FOOTER (EXACT MATCH TO LIVE SITE) ── */}
       <footer className="border-t border-border/40 bg-card/60 text-foreground">
         <div className="container px-4 md:px-6 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
