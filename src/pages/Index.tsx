@@ -528,9 +528,9 @@ export default function IndexPage() {
     <Layout lang={lang}>
       {/* ── SECTION 1: HERO · ritratto a sinistra, testo a destra, responsive ── */}
       <section id="home" className="relative isolate overflow-hidden bg-background">
-        <div className="container relative mx-auto grid min-h-[calc(100svh-4rem)] grid-cols-1 items-center px-4 pb-12 pt-4 sm:px-6 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-6 md:py-12 lg:min-h-[690px] lg:gap-10 xl:gap-14">
-          {/* Transparent-edged portrait blends into the actual home background. */}
-          <div className="relative mx-auto flex w-full max-w-[410px] items-center justify-center sm:max-w-[460px] md:max-w-none">
+        <div className="container relative mx-auto grid min-h-[calc(100svh-4rem)] grid-cols-1 items-center px-4 pb-12 pt-4 sm:px-6 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-3 md:py-12 lg:min-h-[670px] lg:gap-6 xl:gap-8">
+          {/* Original portrait, transparent-edged with only a subtle fade at the base. */}
+          <div className="relative mx-auto flex w-full max-w-[280px] items-center justify-center sm:max-w-[330px] md:max-w-none">
             <img
               src="/noemi-ritratto-home.webp"
               alt="Noemi Tomassetti, assistente virtuale multilingue"
@@ -540,11 +540,11 @@ export default function IndexPage() {
               decoding="async"
               fetchPriority="high"
               onError={(event) => {
-                // Graceful fallback while the newly supplied asset is being deployed.
+                // Preserve accessibility if an image request fails.
                 event.currentTarget.onerror = null;
                 event.currentTarget.src = "/noemi-tomassetti.png";
               }}
-              className="block h-auto max-h-[360px] w-auto max-w-full object-contain object-bottom sm:max-h-[445px] md:max-h-[570px] lg:max-h-[650px] xl:max-h-[690px]"
+              className="block h-auto max-h-[245px] w-auto max-w-full object-contain object-bottom sm:max-h-[300px] md:max-h-[385px] lg:max-h-[440px] xl:max-h-[490px]"
             />
           </div>
 
