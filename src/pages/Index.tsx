@@ -529,22 +529,22 @@ export default function IndexPage() {
       {/* ── SECTION 1: HERO · ritratto a sinistra, testo a destra, responsive ── */}
       <section id="home" className="relative isolate overflow-hidden bg-background">
         <div className="container relative mx-auto grid max-w-[1180px] grid-cols-1 items-center gap-2 px-4 pb-12 pt-6 sm:px-6 md:min-h-[560px] md:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] md:gap-8 md:py-12 lg:min-h-[620px] lg:gap-12 xl:gap-16">
-          {/* Exact user-supplied face, half-bust crop and natural transparent edges. */}
+          {/* Approved waist-up portrait, cropped above the belt with blended edges. */}
           <div className="relative mx-auto flex w-full max-w-[240px] items-center justify-center sm:max-w-[280px] md:max-w-none">
             <img
-              src="/noemi-ritratto-home-v2.webp"
+              src="/noemi-mezzo-busto.webp"
               alt="Noemi Tomassetti, assistente virtuale multilingue"
-              width="1040"
-              height="1219"
+              width="555"
+              height="790"
               loading="eager"
               decoding="async"
               fetchPriority="high"
               onError={(event) => {
                 // Preserve accessibility if an image request fails.
                 event.currentTarget.onerror = null;
-                event.currentTarget.src = "/noemi-tomassetti.png";
+                event.currentTarget.src = "/noemi-ritratto-home-v2.webp";
               }}
-              className="block h-auto max-h-[205px] w-auto max-w-full object-contain object-bottom sm:max-h-[245px] md:max-h-[290px] lg:max-h-[335px] xl:max-h-[375px] [mask-image:linear-gradient(to_bottom,black_0%,black_88%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_0%,black_88%,transparent_100%)]"
+              className="block h-auto max-h-[220px] w-auto max-w-full object-contain object-bottom sm:max-h-[255px] md:max-h-[300px] lg:max-h-[350px] xl:max-h-[395px]"
             />
           </div>
 
