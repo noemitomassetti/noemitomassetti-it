@@ -538,17 +538,20 @@ export default function IndexPage() {
           {/* Approved waist-up portrait, cropped above the belt with blended edges. */}
           <div className="relative mx-auto flex w-full max-w-[220px] items-center justify-center sm:max-w-[250px] md:max-w-[310px] lg:max-w-[350px] xl:max-w-[365px] md:justify-self-end">
             <img
-              src="/noemi-mezzo-busto.webp"
+              src="/noemi-mezzo-busto-hd.webp"
+              srcSet="/noemi-mezzo-busto.webp 555w, /noemi-mezzo-busto-hd.webp 1665w"
+              sizes="(min-width: 1280px) 365px, (min-width: 1024px) 350px, (min-width: 768px) 310px, (min-width: 640px) 250px, 220px"
               alt="Noemi Tomassetti"
-              width="555"
-              height="790"
+              width="1665"
+              height="2370"
               loading="eager"
               decoding="async"
               fetchPriority="high"
               onError={(event) => {
                 // Preserve accessibility if an image request fails.
                 event.currentTarget.onerror = null;
-                event.currentTarget.src = "/noemi-ritratto-home-v2.webp";
+                event.currentTarget.removeAttribute("srcset");
+                event.currentTarget.src = "/noemi-mezzo-busto.webp";
               }}
               className="block h-auto w-full max-w-full object-contain object-bottom"
               style={{
