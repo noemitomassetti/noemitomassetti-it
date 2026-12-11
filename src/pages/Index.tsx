@@ -539,7 +539,7 @@ export default function IndexPage() {
           <div className="relative mx-auto flex w-full max-w-[220px] items-center justify-center sm:max-w-[250px] md:max-w-[310px] lg:max-w-[350px] xl:max-w-[365px] md:justify-self-end">
             <img
               src="/noemi-mezzo-busto.webp"
-              alt="Noemi Tomassetti, assistente virtuale multilingue"
+              alt="Noemi Tomassetti"
               width="555"
               height="790"
               loading="eager"
@@ -560,17 +560,17 @@ export default function IndexPage() {
             />
           </div>
 
-          {/* Keep the existing multilingual homepage copy and CTAs unchanged. */}
+          {/* Homepage copy, working languages and quote CTA. */}
           <div className="relative z-10 flex min-w-0 flex-col justify-center pb-2 pt-1 md:py-4">
             <div className="w-full max-w-[660px]">
             <h1 className="sr-only">
               {lang === "it"
                 ? "Noemi Tomassetti - Assistente Virtuale per professionisti, consulenti e piccole attività. Segreteria, organizzazione, comunicazione multilingue, traduzione e contenuti per siti web."
                 : lang === "fr"
-                ? "Noemi Tomassetti - Assistante virtuelle multilingue et traductrice pour professionnels et petites entreprises. Secrétariat, back-office, relation client écrite et traduction IT ↔ EN/FR/ES."
+                ? "Noemi Tomassetti - Assistante virtuelle et traductrice pour professionnels et petites entreprises. Secrétariat, back-office, relation client écrite et traduction IT ↔ EN/FR/ES."
                 : lang === "es"
                 ? "Noemi Tomassetti - Asistente virtual para profesionales y pequeñas empresas. Traducción profesional IT ↔ EN/FR/ES, localización de contenidos y asistencia virtual operativa."
-                : "Noemi Tomassetti - Multilingual Virtual Assistant and Translator. Organisational secretarial work, operational back office, written customer care, digital content and professional translation IT ↔ EN/FR/ES."}
+                : "Noemi Tomassetti - Virtual Assistant and Translator. Organisational secretarial work, operational back office, written customer care, digital content and professional translation IT ↔ EN/FR/ES."}
             </h1>
 
             {/* SVG Logo: Noemi Tomassetti / VIRTUAL ASSISTANT */}
@@ -631,6 +631,10 @@ export default function IndexPage() {
                     "Dalla gestione di email e appuntamenti alla comunicazione con i clienti, dalla traduzione alla revisione dei contenuti web: un supporto professionale e flessibile, costruito sulle tue esigenze."}
                 </p>
               </div>
+              <p className="text-sm sm:text-base leading-relaxed text-[#e5c0a1]">
+                <span className="font-semibold">{lang === "it" ? "Lingue di lavoro:" : lang === "fr" ? "Langues de travail :" : lang === "es" ? "Idiomas de trabajo:" : "Working languages:"}</span>{" "}
+                {lang === "it" ? "italiano, inglese, francese e spagnolo" : lang === "fr" ? "italien, anglais, français et espagnol" : lang === "es" ? "italiano, inglés, francés y español" : "Italian, English, French and Spanish"}
+              </p>
             </div>
 
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">

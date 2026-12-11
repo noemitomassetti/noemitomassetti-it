@@ -4,8 +4,8 @@ export const frLocale: TranslationDictionary = {
   lang: 'fr',
   meta: {
     siteName: 'Noemi Tomassetti',
-    homeTitle: 'Assistante virtuelle multilingue et traductrice | Noemi Tomassetti',
-    homeDesc: 'Assistance virtuelle multilingue, secrétariat à distance, back-office, relation client, communication professionnelle, contenus numériques et traduction IT ↔ EN/FR/ES.',
+    homeTitle: 'Assistante virtuelle et traductrice | Noemi Tomassetti',
+    homeDesc: 'Assistance virtuelle, secrétariat à distance, back-office, relation client, communication professionnelle, contenus numériques et traduction IT ↔ EN/FR/ES.',
     servicesTitle: 'Assistance virtuelle et traduction professionnelle | Noemi Tomassetti',
     servicesDesc: 'Secrétariat à distance, back-office opérationnel, suivi écrit des clients, contenus numériques et traduction dans les deux sens entre l’italien et l’anglais, le français et l’espagnol.',
     noetomTitle: 'NoeTom | Projet opérationnel interne',
@@ -33,7 +33,7 @@ export const frLocale: TranslationDictionary = {
     language: 'Langue',
   },
   hero: {
-    badge: 'ASSISTANTE VIRTUELLE MULTILINGUE',
+    badge: 'ASSISTANTE VIRTUELLE',
     titleLine1: 'Assistance virtuelle, back-office et traduction',
     titleHighlight: 'pour accompagner votre activité',
     subtitle: "Secrétariat à distance, back-office, relation client, communication professionnelle, contenus numériques et traduction dans les deux sens entre l’italien et l’anglais, le français et l’espagnol.",

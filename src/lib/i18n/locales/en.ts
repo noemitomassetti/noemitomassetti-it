@@ -4,8 +4,8 @@ export const enLocale: TranslationDictionary = {
   lang: 'en',
   meta: {
     siteName: 'Noemi Tomassetti',
-    homeTitle: 'Multilingual Virtual Assistant & Translator | Noemi Tomassetti',
-    homeDesc: 'Multilingual virtual assistance, secretarial and back-office support, customer care, professional communications, digital content and IT ↔ EN/FR/ES translation.',
+    homeTitle: 'Virtual Assistant & Translator | Noemi Tomassetti',
+    homeDesc: 'Virtual assistance, secretarial and back-office support, customer care, professional communications, digital content and IT ↔ EN/FR/ES translation.',
     servicesTitle: 'Virtual Assistance & Translation Services | Noemi Tomassetti',
     servicesDesc: 'Multilingual virtual assistance, scheduling and email management, operational back office, written customer care, content editing and translation in both directions between Italian and English, French and Spanish.',
     noetomTitle: 'NoeTom | Internal operations project',
@@ -33,8 +33,8 @@ export const enLocale: TranslationDictionary = {
     language: 'Language',
   },
   hero: {
-    badge: 'MULTILINGUAL VIRTUAL ASSISTANT',
-    titleLine1: 'Virtual assistance, multilingual communication and translation',
+    badge: 'VIRTUAL ASSISTANT',
+    titleLine1: 'Virtual assistance, professional communication and translation',
     titleHighlight: 'for your day-to-day business',
     subtitle: "Virtual secretarial support, operational back office, customer care, professional communications, digital content and translation between Italian and English, French and Spanish.",
     headline: 'Clearer communication. More organised daily operations.',
