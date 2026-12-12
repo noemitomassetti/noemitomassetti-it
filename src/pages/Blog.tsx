@@ -12,25 +12,25 @@ const COPY: Record<Language, {title: string; heading: string; introduction: stri
   it: {
     title: "Blog e approfondimenti | Noemi Tomassetti",
     heading: "Blog e risorse professionali",
-    introduction: "Approfondimenti pratici su organizzazione, comunicazione, back office e traduzione. Gli articoli già pubblicati mantengono i loro indirizzi originali.",
+    introduction: "Articoli e guide per organizzare il lavoro, gestire le comunicazioni, delegare attività operative e curare i contenuti in più lingue.",
     read: "Leggi l’articolo"
   },
   en: {
     title: "Blog | Italian Translation and Operational Support | Noemi Tomassetti",
     heading: "Articles for businesses working with Italy",
-    introduction: "Practical guidance on Italian-language communication, localisation and organised customer operations. These articles are editorially adapted for international readers.",
+    introduction: "Practical articles on working with Italian customers, adapting content for Italy and organising everyday business tasks.",
     read: "Read article"
   },
   fr: {
     title: "Blog | Traduction vers l’italien et soutien opérationnel | Noemi Tomassetti",
     heading: "Articles pour les professionnels travaillant avec l’Italie",
-    introduction: "Des conseils concrets sur la communication avec les clients italiens, la localisation des contenus et l’organisation opérationnelle. Les articles sont adaptés aux lecteurs francophones.",
+    introduction: "Des conseils pour communiquer avec vos clients italiens, adapter vos contenus au marché italien et mieux organiser votre travail quotidien.",
     read: "Lire l’article"
   },
   es: {
     title: "Blog | Traducción al italiano y apoyo operativo | Noemi Tomassetti",
     heading: "Artículos para profesionales que trabajan con Italia",
-    introduction: "Consejos prácticos sobre comunicación en italiano, localización de contenidos y organización del trabajo. Los artículos están adaptados para lectores hispanohablantes.",
+    introduction: "Consejos para comunicarte con clientes italianos, adaptar contenidos al mercado italiano y organizar el trabajo diario.",
     read: "Leer el artículo"
   }
 };
