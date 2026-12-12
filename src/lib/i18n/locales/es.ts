@@ -6,11 +6,11 @@ export const esLocale: TranslationDictionary = {
     siteName: 'Noemi Tomassetti',
     homeTitle: 'Asistente virtual y traductora | Noemi Tomassetti',
     homeDesc: 'Asistencia virtual, secretaría, back office, atención al cliente, comunicación profesional, contenidos digitales y traducción IT ↔ EN/FR/ES.',
-    servicesTitle: 'Asistente virtual multilingüe y traductora | Noemi Tomassetti',
-    servicesDesc: 'Asistencia virtual multilingüe, secretaría, back office, atención escrita a clientes, contenidos digitales y traducción IT ↔ EN/FR/ES.',
+    servicesTitle: 'Asistente virtual y traductora | Noemi Tomassetti',
+    servicesDesc: 'Asistencia virtual, secretaría, back office, atención escrita a clientes, contenidos digitales y traducción IT ↔ EN/FR/ES.',
     noetomTitle: 'NoeTom | Proyecto operativo interno',
     noetomDesc: 'NoeTom es el proyecto operativo interno de Noemi Tomassetti, actualmente en desarrollo y en pruebas privadas.',
-    aboutTitle: 'Sobre Mí | Noemi Tomassetti',
+    aboutTitle: 'Sobre mí | Noemi Tomassetti',
     aboutDesc: 'Más de 20 años de experiencia profesional en organización, idiomas, atención al cliente y back office. Titulada en Mediación Lingüística con 110/110 e lode (distinción italiana).',
     resourcesTitle: 'Recursos y Artículos | Noemi Tomassetti',
     resourcesDesc: 'Perspectivas prácticas sobre delegación, comunicación multilingüe, claridad operativa y productividad con IA para profesionales independientes.',
@@ -25,7 +25,7 @@ export const esLocale: TranslationDictionary = {
     home: 'Inicio',
     services: 'Servicios',
     noetom: 'NoeTom (proyecto en desarrollo)',
-    about: 'Sobre Mí',
+    about: 'Sobre mí',
     resources: 'Recursos',
     contact: 'Contacto',
     bookCall: 'Solicitar un presupuesto',
@@ -37,25 +37,25 @@ export const esLocale: TranslationDictionary = {
     titleLine1: 'Asistencia virtual, back office y traducción',
     titleHighlight: 'para organizar mejor tu actividad',
     subtitle: "Secretaría organizativa, back office operativo y comercial, atención y comunicaciones con clientes y potenciales clientes facilitados, traducción y contenidos digitales.",
-    headline: "Asistencia virtual, traducción y apoyo operativo a distancia",
-    desc1: "Apoyo a profesionales, despachos, pequeñas empresas y entidades de formación en la gestión del correo, agenda, plazos, pedidos, documentos y comunicaciones.",
-    desc2: "Delega las tareas acordadas para disponer de más tiempo, reducir el trabajo pendiente y afrontar picos de actividad sin ampliar la plantilla. Colaboraciones puntuales o continuadas, con tareas y costes definidos en un presupuesto.",
+    headline: "Asistencia virtual, traducción y apoyo operativo",
+    desc1: "Colaboro con profesionales independientes, despachos, pequeñas empresas y entidades de formación en la gestión diaria del correo, las citas, los plazos, los pedidos, la documentación y las comunicaciones.",
+    desc2: "Puedes contar conmigo para un encargo puntual o una colaboración continuada, también en épocas de mayor actividad. Acordamos las prioridades, la forma de trabajar y los costes mediante un presupuesto escrito.",
     ctaButton: 'SOLICITAR UN PRESUPUESTO',
     callReassurance: 'Solicitud sin compromiso',
     description:
       'Traduzco del italiano al inglés, francés y español y también en sentido inverso. Además, reviso contenidos profesionales y presto apoyo organizativo dentro del alcance acordado.',
-    ctaServices: 'Explorar Servicios',
+    ctaServices: 'Ver los servicios',
     ctaNoeTom: 'Conocer NoeTom (en desarrollo)',
     quickStats: {
       experience: 'Amplia trayectoria profesional y organizativa',
       languages: 'Italiano nativo · EN y FR avanzados · ES intermedio-alto',
-      focus: 'Soporte a medida y flexible',
+      focus: 'Apoyo puntual o continuado',
     },
     callNote: 'Solicitud por escrito · Sin compromiso',
   },
   trust: {
     tagline: 'CLARIDAD OPERATIVA',
-    headline: 'No todo lo que tienes que hacer debes hacerlo tú en persona.',
+    headline: 'No tienes por qué ocuparte de todas las tareas personalmente.',
     paragraph:
       'Gestionar una actividad profesional también implica atender correos, citas, consultas de clientes, documentos y otras tareas que requieren tiempo y atención. Te ofrezco apoyo operativo organizado y discreto, dentro de un marco de trabajo acordado, para que puedas centrarte en tus prioridades.',
     pillars: [
@@ -368,7 +368,7 @@ export const esLocale: TranslationDictionary = {
     ctaReadMore: 'Conoce mi trayectoria',
   },
   aboutPage: {
-    title: 'Sobre Mí — Noemi Tomassetti',
+    title: 'Sobre mí — Noemi Tomassetti',
     subtitle: 'Experiencia profesional, sólida formación lingüística y cuidado operativo.',
     storyTitle: 'Una trayectoria asentada en la precisión, la cercanía y el compromiso',
     storyParagraphs: [
@@ -491,7 +491,7 @@ export const esLocale: TranslationDictionary = {
     tag: 'RECURSOS Y CONSEJOS',
     title: 'Guías y consejos prácticos',
     subtitle: 'Consejos sobre organización, atención a clientes y comunicación en italiano para profesionales y pequeñas empresas.',
-    categories: ['Todos', 'Organización y Delegación', 'Comunicación y Multilingüe', 'Presencia Web y Digital', 'Herramientas digitales y organización'],
+    categories: ['Todos', 'Organización y Delegación', 'Comunicación e idiomas', 'Presencia en línea', 'Herramientas digitales y organización'],
     articles: [
       {
         id: 'r1',
@@ -499,7 +499,7 @@ export const esLocale: TranslationDictionary = {
         title: '¿Sitio web o landing page? Cómo saber qué necesita realmente tu actividad',
         excerpt: 'Compara la utilidad de una web completa y una página específica según las necesidades de tu público italiano.',
         date: '31 de agosto de 2026',
-        category: 'Presencia Web y Digital',
+        category: 'Presencia en línea',
         readTime: '6 min de lectura',
       },
       {
@@ -517,7 +517,7 @@ export const esLocale: TranslationDictionary = {
         title: 'Tres errores de comunicación multilingüe al dirigirte al mercado italiano',
         excerpt: 'Por qué importan el contexto, la coherencia terminológica y la revisión profesional para comunicarte en italiano.',
         date: 'Septiembre de 2026',
-        category: 'Comunicación y Multilingüe',
+        category: 'Comunicación e idiomas',
         readTime: '7 min de lectura',
       },
       {
@@ -536,7 +536,7 @@ export const esLocale: TranslationDictionary = {
       'Asistencia virtual, secretaría, back office, atención escrita a clientes, revisión de contenidos y traducción profesional IT ↔ EN/FR/ES, con localización para el mercado italiano cuando corresponda.',
     servicesTitle: 'Servicios',
     noetomTitle: 'NoeTom · en desarrollo',
-    companyTitle: 'Sobre Mí & Recursos',
+    companyTitle: 'Sobre mí & Recursos',
     legalTitle: 'Aviso Legal',
     rights: 'Todos los derechos reservados.',
     disclaimer:
