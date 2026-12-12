@@ -1,3 +1,4 @@
+import { PUBLIC_SERVICE_COPY } from "@/lib/publicServiceCopy";
 import { useState, useEffect } from "react";
 import { useLocation, Link } from "react-router-dom";
 import { Layout } from "@/components/Layout";
@@ -149,6 +150,7 @@ export default function ServicesPage() {
           <p className="text-base sm:text-xl text-foreground/80 leading-relaxed max-w-3xl mx-auto mb-8">
             {s.subtitle}
           </p>
+          <p className="text-sm leading-relaxed text-muted-foreground max-w-3xl mx-auto mb-6">{PUBLIC_SERVICE_COPY[lang].scope}</p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <BookingButton

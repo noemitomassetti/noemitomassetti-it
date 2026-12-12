@@ -1,5 +1,6 @@
 import { useLocation, Link } from "react-router-dom";
 import { Layout } from "@/components/Layout";
+import { PUBLIC_SERVICE_COPY } from "@/lib/publicServiceCopy";
 import { useSEO } from "@/hooks/useSEO";
 import { BookingButton } from "@/components/BookingButton";
 import { ContactForm } from "@/components/ContactForm";
@@ -634,6 +635,7 @@ export default function IndexPage() {
                     "Dalla gestione di email e appuntamenti alla comunicazione con i clienti, dalla traduzione alla revisione dei contenuti web: un supporto professionale e flessibile, costruito sulle tue esigenze."}
                 </p>
               </div>
+              <p className="text-sm leading-relaxed text-white/90">{PUBLIC_SERVICE_COPY[lang].short}</p>
               <p className="text-sm sm:text-base leading-relaxed text-[#e5c0a1]">
                 <span className="font-semibold">{lang === "it" ? "Lingue di lavoro:" : lang === "fr" ? "Langues de travail :" : lang === "es" ? "Idiomas de trabajo:" : "Working languages:"}</span>{" "}
                 {lang === "it" ? "italiano, inglese, francese e spagnolo" : lang === "fr" ? "italien, anglais, français et espagnol" : lang === "es" ? "italiano, inglés, francés y español" : "Italian, English, French and Spanish"}
@@ -654,102 +656,21 @@ export default function IndexPage() {
         </div>
       </section>
 
-      {/* ── SECTION 2: NON TUTTO QUELLO CHE DEVI FARE ── */}
-      <section className="bg-muted/50 border-y border-border/30 scroll-mt-16 animate-in fade-in slide-in-from-bottom-8 duration-1000 fill-mode-both">
-        <div className="container px-4 md:px-6 py-12 md:py-20 max-w-4xl mx-auto">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-primary mb-6">
-            {lang === "it"
-              ? "Non tutto quello che devi fare deve necessariamente essere fatto da te."
-              : lang === "fr"
-              ? "Tout ce qui doit être fait ne doit pas nécessairement être fait par vous."
-              : lang === "es"
-              ? "No todo lo que tienes que hacer debe necesariamente ser hecho por ti."
-              : "Not everything that needs to get done has to be done by you."}
-          </h2>
-          <div className="text-base md:text-lg text-foreground/80 mb-6 leading-relaxed space-y-4">
-            <p>
-              {lang === "it"
-                ? "Gestire un'attività significa occuparsi del proprio lavoro, ma anche di tutto ciò che gli gira intorno."
-                : lang === "fr"
-                ? "Gérer une activité, c'est exercer son métier, mais aussi s'occuper de tout ce qui gravite autour."
-                : lang === "es"
-                ? "Gestionar un negocio significa realizar tu trabajo, pero también todo lo que lo rodea."
-                : "Running a business means doing what you love, but also managing everything that surrounds it."}
-            </p>
-            <p>
-              {lang === "it"
-                ? "Email, appuntamenti, richieste dei clienti, documenti, comunicazioni, organizzazione e tante piccole attività che, una dopo l'altra, finiscono per occupare tempo e attenzione."
-                : lang === "fr"
-                ? "E-mails, plannings, messages de clients, classement et micro-tâches qui, bout à bout, saturent vos journées."
-                : lang === "es"
-                ? "Emails, citas, consultas, documentos y micro-tareas que van acumulando horas y dispersando tu atención."
-                : "Emails, calendar coordination, existing-customer queries and documents that take up time and attention."}
-            </p>
-            <p className="font-semibold text-foreground">
-              {lang === "it"
-                ? "Sono importanti, ma non sempre richiedono la tua presenza."
-                : lang === "fr"
-                ? "Elles sont essentielles, mais ne nécessitent pas toujours votre présence directe."
-                : lang === "es"
-                ? "Son fundamentales, pero no requieren indispensablemente tu presencia directa."
-                : "They are essential, but they do not always require your direct presence."}
-            </p>
+      {/* ── SECTION 2: TASKS AND OUTCOMES ── */}
+      <section className="bg-muted/50 border-y border-border/30">
+        <div className="container px-4 md:px-6 py-12 md:py-16 max-w-6xl mx-auto">
+          <h2 className="text-2xl sm:text-3xl font-bold text-primary mb-3">{PUBLIC_SERVICE_COPY[lang].heading}</h2>
+          <p className="text-base text-foreground/80 mb-6">{PUBLIC_SERVICE_COPY[lang].intro}</p>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {PUBLIC_SERVICE_COPY[lang].items.map(([need, result]) => (
+              <Link key={need} to={servicesPath} className="block rounded-xl border border-border bg-card p-5 hover:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                <h3 className="text-lg font-semibold text-primary mb-2">{need}</h3>
+                <p className="text-sm leading-relaxed text-foreground/80">{result}</p>
+                <span className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-primary">{dict.hero.ctaServices}<ArrowRight className="h-4 w-4" aria-hidden="true" /></span>
+              </Link>
+            ))}
           </div>
-
-          <div className="mt-10 pt-8 border-t border-border/40">
-            <h3 className="text-xl md:text-2xl font-bold text-primary mb-4">
-              {lang === "it"
-                ? "È qui che posso offrirti il mio supporto."
-                : lang === "fr"
-                ? "C'est précisément là que mon intervention prend tout son sens."
-                : lang === "es"
-                ? "Es aquí donde mi apoyo marca la diferencia."
-                : "This is where my support steps in."}
-            </h3>
-            <div className="text-base md:text-lg text-foreground/80 mb-6 leading-relaxed space-y-3">
-              <p>
-                {lang === "it"
-                  ? "Posso occuparmi di alcune delle attività di segreteria, organizzazione, comunicazione e supporto operativo che fanno parte della gestione quotidiana della tua attività."
-                  : lang === "fr"
-                  ? "Je peux organiser vos courriels et votre agenda, assurer les tâches de back-office convenues, contribuer aux échanges écrits avec vos clients et traduire dans les deux sens entre l’italien et l’anglais, le français et l’espagnol."
-                  : lang === "es"
-                  ? "Puedo ayudarte con la organización del correo y la agenda, las tareas de back office acordadas, la atención escrita a clientes y la traducción en ambas direcciones entre el italiano y el inglés, francés y español."
-                  : "I can organise email and calendars, handle agreed operational back-office tasks, support customers in writing and translate in both directions between Italian and English, French and Spanish."}
-              </p>
-              <p>
-                {lang === "it"
-                  ? "L'obiettivo è semplice: aiutarti a lavorare con più ordine e avere più tempo e attenzione per le tue priorità."
-                  : lang === "fr"
-                  ? "L'objectif est limpide : vous aider à travailler avec plus de sérénité et libérer votre esprit pour vos priorités."
-                  : lang === "es"
-                  ? "El objetivo es simple: ayudarte a trabajar con más orden y disponer de más tiempo para tus prioridades."
-                  : "The objective is straightforward: bringing order to your workflows so you can focus on what matters most."}
-              </p>
-            </div>
-
-            <div className="bg-card border border-primary/20 p-6 rounded-xl flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
-              <div>
-                <p className="font-bold text-foreground text-base sm:text-lg">
-                  {lang === "it"
-                    ? "Vuoi scoprire cosa possiamo delegare e come posso aiutarti?"
-                    : lang === "fr" ? "Vous souhaitez savoir quelles tâches me confier ?" : lang === "es" ? "¿Quieres saber qué tareas puedes delegarme?" : "Curious about what you can delegate and how we can work together?"}
-                </p>
-                <p className="text-sm text-muted-foreground">
-                  {lang === "it"
-                    ? "Scopri tutte le aree di supporto e i servizi dedicati."
-                    : lang === "fr" ? "Découvrez les services et les domaines dans lesquels je peux vous accompagner." : lang === "es" ? "Descubre los servicios y las áreas en las que puedo ayudarte." : "Explore all dedicated areas of support and services."}
-                </p>
-              </div>
-              <Button
-                asChild
-                className="shrink-0 uppercase font-bold text-xs tracking-wider px-6 py-5 bg-primary text-primary-foreground hover:scale-105 transition-all"
-              >
-                <a href="#servizi">
-                  {lang === "it" ? "SCOPRI I SERVIZI" : lang === "fr" ? "DÉCOUVRIR LES SERVICES" : lang === "es" ? "DESCUBRIR LOS SERVICIOS" : "EXPLORE SERVICES"}
-                </a>
-              </Button>
-            </div>
-          </div>
+          <p className="mt-6 border-t border-border pt-4 text-sm leading-relaxed text-muted-foreground">{PUBLIC_SERVICE_COPY[lang].scope}</p>
         </div>
       </section>
 
