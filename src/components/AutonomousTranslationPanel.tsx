@@ -1,6 +1,6 @@
 import { useState, useRef } from 'react';
 import { LANGUAGES, listMemories, type Language } from '@/lib/translationMemory';
-import { LANGUAGE_NAMES, segmentDocument, reconstruct, translateRow, localAI, qualityChecks, type TranslationRow } from '@/lib/autonomousTranslation';
+import { LANGUAGE_NAMES, segmentDocument, reconstruct, translateRow, fetchIndexedEvidence, localAI, qualityChecks, type TranslationRow } from '@/lib/autonomousTranslation';
 export function AutonomousTranslationPanel(){
  const [source,setSource]=useState<Language>('en'),[target,setTarget]=useState<Language>('it');
  const [domain,setDomain]=useState(''),[input,setInput]=useState(''),[rows,setRows]=useState<TranslationRow[]>([]),[parts,setParts]=useState<string[]>([]);
@@ -19,11 +19,13 @@ export function AutonomousTranslationPanel(){
    for(let i=0;i<current.length;i++){
     if(c.signal.aborted)break;
     setStatus('Elaborazione segmento '+(i+1)+' di '+current.length+' · '+memories.length+' risorse locali');
-    current[i]=await translateRow(current[i],memories,source,target,domain,localAI,current[i-1]?.source,current[i+1]?.source,c.signal);
+    const indexed=await fetchIndexedEvidence(current[i].source,source,target,domain,c.signal);
+    current[i]=await translateRow(current[i],memories,source,target,domain,localAI,current[i-1]?.source,current[i+1]?.source,c.signal,indexed);
+    setStatus('Segmento '+(i+1)+'/'+current.length+' · '+(indexed.configured?'Indice SQLite consultato':'Indice SQLite non configurato; solo risorse del browser'));
     setRows([...current]);
     if(current[i].status==='error'){setStatus('Elaborazione interrotta: '+current[i].issues.join('; '));return;}
    }
-   setStatus(c.signal.aborted?'Elaborazione annullata.':'Bozza completata: revisionare e approvare i segmenti.');
+   setStatus(c.signal.aborted?'Elaborazione annullata.':'Bozza completata: revisionare e approvare i segmenti. Le fonti effettivamente recuperate sono riportate per segmento.');
   }catch(e){setStatus(c.signal.aborted?'Elaborazione annullata.':e instanceof Error?e.message:'Errore');}
   finally{setBusy(false);controller.current=null;}
  }
