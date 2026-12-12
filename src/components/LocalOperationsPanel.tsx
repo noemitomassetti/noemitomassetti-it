@@ -1,15 +1,17 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { addClient,addProject,addTask,toggleTask,setProjectState,logTime,radar,readVault,writeVault,encryptedBackup,vaultExists,type Workspace } from '@/lib/localOperations';
 const field='w-full rounded-lg border border-border bg-background p-2 text-sm';
 const button='rounded-lg bg-primary text-primary-foreground px-3 py-2 text-sm disabled:opacity-50';
 function today(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');}
-export function LocalOperationsPanel(){
+export function LocalOperationsPanel({request}:{request?:{id:number;tab:'today'|'clients'|'work'|'time'}} = {}){
  const [w,setW]=useState<Workspace|null>(null),[password,setPassword]=useState(''),[status,setStatus]=useState(''),[busy,setBusy]=useState(false);
  const [name,setName]=useState(''),[email,setEmail]=useState(''),[language,setLanguage]=useState('it');
  const [client,setClient]=useState(''),[projectTitle,setProjectTitle]=useState(''),[projectDue,setProjectDue]=useState('');
  const [project,setProject]=useState(''),[taskTitle,setTaskTitle]=useState(''),[taskDue,setTaskDue]=useState('');
  const [minutes,setMinutes]=useState('30'),[description,setDescription]=useState(''),[day,setDay]=useState(today);
  const [tab,setTab]=useState<'today'|'clients'|'work'|'time'>('today');
+ const applied=useRef(0);
+ useEffect(()=>{if(request&&!busy&&request.id!==applied.current){applied.current=request.id;setTab(request.tab);}},[request,busy]);
  async function unlock(){setBusy(true);try{const existing=vaultExists();if(!existing&&!window.confirm('Crea un nuovo archivio locale cifrato? Conserva la passphrase: non è recuperabile.'))return;const data=await readVault(password);if(!existing)await writeVault(data,password);setW(data);setStatus('Archivio aperto.');}catch{setStatus('Impossibile aprire l’archivio. Verificare passphrase, browser e spazio disponibile.');}finally{setBusy(false);}}
  async function change(f:(v:Workspace)=>Workspace){if(!w||busy)return;setBusy(true);try{const next=f(w);await writeVault(next,password);setW(next);setStatus('Salvato nell’archivio cifrato.');}catch(e){setStatus(e instanceof Error?e.message:'Salvataggio non riuscito.');}finally{setBusy(false);}}
  function backup(){const raw=encryptedBackup();if(!raw)return;const url=URL.createObjectURL(new Blob([raw],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='noetom-vault-cifrato.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
