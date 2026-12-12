@@ -57,10 +57,10 @@ export default function Portfolio() {
 
   // SEO configuration
   const titles = {
-    it: "Esempi di Lavoro e Progetti Dimostrativi | Noemi Tomassetti",
-    en: "Work Examples & Demonstration Cases | Noemi Tomassetti",
-    fr: "Exemples de Projets et Études de Cas | Noemi Tomassetti",
-    es: "Ejemplos de Trabajo y Casos Prácticos | Noemi Tomassetti",
+    it: "Esempi di lavoro e progetti dimostrativi | Noemi Tomassetti",
+    en: "Work samples and illustrative case studies | Noemi Tomassetti",
+    fr: "Exemples de travaux et études de cas fictives | Noemi Tomassetti",
+    es: "Muestras de trabajo y casos prácticos ficticios | Noemi Tomassetti",
   };
 
   const descriptions = {
@@ -79,12 +79,12 @@ export default function Portfolio() {
   });
 
   const categories: { id: PortfolioCategory; label: Record<Language, string>; shortLabel: Record<Language, string>; icon: React.ReactNode }[] = [
-    { id: "all", label: { it: "Tutti i progetti", en: "All Projects", fr: "Tous les projets", es: "Todos los proyectos" }, shortLabel: { it: "Tutti", en: "All", fr: "Tous", es: "Todos" }, icon: <SlidersHorizontal className="w-3.5 h-3.5" /> },
-    { id: "translation", label: { it: "Traduzione & Localizzazione", en: "Translation & Localisation", fr: "Traduction & Localisation", es: "Traducción y Localización" }, shortLabel: { it: "Traduzioni", en: "Translation", fr: "Traduction", es: "Traducción" }, icon: <Globe className="w-3.5 h-3.5" /> },
-    { id: "research", label: { it: "Ricerche informative & confronti", en: "Informational research & comparisons", fr: "Recherche documentaire et comparaisons", es: "Investigación informativa y comparativas" }, shortLabel: { it: "Ricerche", en: "Research", fr: "Recherche", es: "Investigación" }, icon: <Search className="w-3.5 h-3.5" /> },
-    { id: "backoffice", label: { it: "Segreteria & Back Office Operativo", en: "Customer support & operational back office", fr: "Relation client et back-office opérationnel", es: "Atención al cliente y back office operativo" }, shortLabel: { it: "Back office", en: "Back office", fr: "Back-office", es: "Back office" }, icon: <Briefcase className="w-3.5 h-3.5" /> },
-    { id: "writing", label: { it: "Scrittura & Revisione", en: "Writing & Revision", fr: "Rédaction & Révision", es: "Redacción y Corrección" }, shortLabel: { it: "Revisione", en: "Writing", fr: "Révision", es: "Redacción" }, icon: <PenTool className="w-3.5 h-3.5" /> },
-    { id: "web", label: { it: "Contenuti per Siti & Landing Page", en: "Website & Landing Page Copy", fr: "Contenus Web & Pages de Destination", es: "Contenidos Web y Landing Pages" }, shortLabel: { it: "Contenuti web", en: "Web copy", fr: "Contenus web", es: "Contenidos web" }, icon: <Layers className="w-3.5 h-3.5" /> },
+    { id: "all", label: { it: "Tutti gli esempi", en: "All work samples", fr: "Tous les exemples", es: "Todas las muestras" }, shortLabel: { it: "Tutti", en: "All", fr: "Tous", es: "Todos" }, icon: <SlidersHorizontal className="w-3.5 h-3.5" /> },
+    { id: "translation", label: { it: "Traduzione e localizzazione", en: "Translation & Localisation", fr: "Traduction & Localisation", es: "Traducción y localización" }, shortLabel: { it: "Traduzioni", en: "Translation", fr: "Traduction", es: "Traducción" }, icon: <Globe className="w-3.5 h-3.5" /> },
+    { id: "research", label: { it: "Ricerche documentali e confronti", en: "Informational research & comparisons", fr: "Recherche documentaire et comparaisons", es: "Investigación informativa y comparativas" }, shortLabel: { it: "Ricerche", en: "Research", fr: "Recherche", es: "Investigación" }, icon: <Search className="w-3.5 h-3.5" /> },
+    { id: "backoffice", label: { it: "Segreteria e back office operativo", en: "Customer support & operational back office", fr: "Relation client et back-office opérationnel", es: "Atención al cliente y back office operativo" }, shortLabel: { it: "Back office", en: "Back office", fr: "Back-office", es: "Back office" }, icon: <Briefcase className="w-3.5 h-3.5" /> },
+    { id: "writing", label: { it: "Redazione e revisione", en: "Writing & editing", fr: "Rédaction & Révision", es: "Redacción y revisión" }, shortLabel: { it: "Revisione", en: "Writing", fr: "Révision", es: "Redacción" }, icon: <PenTool className="w-3.5 h-3.5" /> },
+    { id: "web", label: { it: "Contenuti per siti e landing page", en: "Website & Landing Page Copy", fr: "Contenus web et pages de destination", es: "Contenidos web y landing pages" }, shortLabel: { it: "Contenuti web", en: "Web copy", fr: "Contenus web", es: "Contenidos web" }, icon: <Layers className="w-3.5 h-3.5" /> },
   ];
 
 
