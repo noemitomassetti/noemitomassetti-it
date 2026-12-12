@@ -36,7 +36,7 @@ export const itLocale: TranslationDictionary = {
     badge: 'ASSISTENTE VIRTUALE',
     titleLine1: 'Supporto operativo e organizzativo',
     titleHighlight: 'per la tua attività',
-    subtitle: "Segreteria organizzativa, back office operativo e commerciale, assistenza scritta ai clienti già acquisiti, traduzioni e contenuti digitali.",
+    subtitle: "Segreteria organizzativa, back office operativo e commerciale, assistenza scritta ai clienti, traduzioni e contenuti digitali.",
     headline: "Assistenza virtuale, traduzioni e supporto operativo da remoto",
     desc1: "Affianco professionisti, studi professionali, piccole imprese ed enti di formazione nella gestione di email, agenda, scadenze, ordini, documenti e comunicazioni.",
     desc2: "Delega le attività concordate per recuperare tempo, ridurre gli arretrati e gestire i picchi di lavoro senza ampliare l’organico. Collaborazioni occasionali o continuative, con costi e attività definiti nel preventivo.",

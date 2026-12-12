@@ -36,7 +36,7 @@ export const enLocale: TranslationDictionary = {
     badge: 'VIRTUAL ASSISTANT',
     titleLine1: 'Virtual assistance, professional communication and translation',
     titleHighlight: 'for your day-to-day business',
-    subtitle: "Organisational secretarial support, operational and commercial back office, written support for existing customers, translation and digital content.",
+    subtitle: "Organisational secretarial support, operational and commercial back office, written support for customers, translation and digital content.",
     headline: "Virtual assistance, translation and remote operational support",
     desc1: "I support professionals, small businesses, professional practices and training providers with email, calendars, deadlines, orders, documents and communications.",
     desc2: "Delegate agreed tasks to free up time, reduce backlogs and manage busy periods without expanding your team. One-off or ongoing support, with tasks and costs set out in a written quote.",
