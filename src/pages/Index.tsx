@@ -1,4 +1,5 @@
 import { useLocation, Link } from "react-router-dom";
+import { useState } from "react";
 import { Layout } from "@/components/Layout";
 import { PUBLIC_SERVICE_COPY } from "@/lib/publicServiceCopy";
 import { useSEO } from "@/hooks/useSEO";
@@ -47,6 +48,7 @@ import {
 
 export default function IndexPage() {
   const location = useLocation();
+  const [editorialPortraitUnavailable, setEditorialPortraitUnavailable] = useState(false);
   const lang: Language = getLanguageFromPath(location.pathname);
   const dict = getDictionary(lang);
   const canonicalUrl = `https://www.noemitomassetti.it${getLocalizedPath("home", lang)}`;
@@ -535,9 +537,13 @@ export default function IndexPage() {
             <span className="text-[#b9cbc2]">IT / EN / FR / ES</span>
           </div>
           <div className="grid items-center gap-8 py-9 md:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] md:gap-10 lg:gap-16 lg:py-14">
-            <figure className="relative mx-auto w-full max-w-[320px] md:max-w-none">
-              <div className="relative aspect-[4/5] overflow-hidden bg-[#082720]">
+            <figure className={editorialPortraitUnavailable ? "relative mx-auto w-full max-w-[320px] md:max-w-none" : "relative mx-auto w-full max-w-[290px] md:max-w-[340px] lg:max-w-[380px]"}>
+              <div className={editorialPortraitUnavailable ? "relative aspect-[4/5] overflow-hidden bg-[#082720]" : "relative aspect-[2/3] overflow-hidden bg-[#082720]"}>
+                {editorialPortraitUnavailable ? (
                 <img src="/noemi-ritratto-approvato.webp" alt="Noemi Tomassetti" width="1122" height="1402" loading="eager" decoding="async" fetchPriority="high" className="absolute inset-0 h-full w-full object-contain" style={{maskImage:"url('/noemi-ritratto-maschera.png')",WebkitMaskImage:"url('/noemi-ritratto-maschera.png')",maskSize:"100% 100%",WebkitMaskSize:"100% 100%",maskRepeat:"no-repeat",WebkitMaskRepeat:"no-repeat"}} />
+                ) : (
+                  <img src="/noemi-ritratto-editoriale.webp" alt="Noemi Tomassetti" width="1024" height="1536" loading="eager" decoding="async" fetchPriority="high" onError={() => setEditorialPortraitUnavailable(true)} className="absolute inset-0 h-full w-full object-contain" style={{maskImage:"linear-gradient(to right, transparent, black 7%, black 93%, transparent), linear-gradient(to bottom, transparent, black 4%, black 94%, transparent)",maskComposite:"intersect"}} />
+                )}
               </div>
               <figcaption className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#f5f2ea]/15 py-3 text-xs">
                 <span className="font-semibold">Noemi Tomassetti</span><span className="text-[#b9cbc2]">Virtual Assistant</span>
