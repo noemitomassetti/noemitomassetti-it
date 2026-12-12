@@ -7,13 +7,13 @@ export const enLocale: TranslationDictionary = {
     homeTitle: 'Virtual Assistant & Translator | Noemi Tomassetti',
     homeDesc: 'Virtual assistance, secretarial and back-office support, customer care, professional communications, digital content and IT ↔ EN/FR/ES translation.',
     servicesTitle: 'Virtual Assistance & Translation Services | Noemi Tomassetti',
-    servicesDesc: 'Multilingual virtual assistance, scheduling and email management, operational back office, written customer care, content editing and translation in both directions between Italian and English, French and Spanish.',
+    servicesDesc: 'Virtual assistance, scheduling and email management, operational back office, written customer care, content editing and translation in both directions between Italian and English, French and Spanish.',
     noetomTitle: 'NoeTom | Internal operations project',
     noetomDesc: 'NoeTom is Noemi Tomassetti’s internal operations project, currently in private development and testing.',
     aboutTitle: 'About Noemi Tomassetti | Background & Philosophy',
     aboutDesc: 'Over 20 years of experience in back office, customer care and professional communication, supported by specialist language training.',
     resourcesTitle: 'Resources & Insights | Noemi Tomassetti',
-    resourcesDesc: 'Actionable perspectives on delegation, multilingual communication, operational clarity, and AI-assisted workflows for solopreneurs.',
+    resourcesDesc: 'Practical articles on delegation, professional communication, organisation and digital tools for independent professionals and small businesses.',
     contactTitle: 'Contact & Quotes | Noemi Tomassetti',
     contactDesc: 'Request a quote for virtual assistance, operational back office, customer care, digital content, translation and localisation.',
     privacyTitle: 'Privacy Policy | Noemi Tomassetti',
@@ -37,14 +37,14 @@ export const enLocale: TranslationDictionary = {
     titleLine1: 'Virtual assistance, professional communication and translation',
     titleHighlight: 'for your day-to-day business',
     subtitle: "Organisational secretarial support, operational and commercial back office, support and communications with customers and client-supplied prospects, translation and digital content.",
-    headline: "Virtual assistance, translation and remote operational support",
-    desc1: "I support professionals, small businesses, professional practices and training providers with email, calendars, deadlines, orders, documents and communications.",
-    desc2: "Delegate agreed tasks to free up time, reduce backlogs and manage busy periods without expanding your team. One-off or ongoing support, with tasks and costs set out in a written quote.",
+    headline: "Virtual assistance, translation and operational support",
+    desc1: "I work with independent professionals, small businesses, professional practices and training providers to manage email, appointments, deadlines, orders, documents and correspondence.",
+    desc2: "Whether you need help with a specific task or ongoing support during busy periods, we agree priorities, working arrangements and costs in writing before work begins.",
     ctaButton: 'REQUEST A QUOTE',
     callReassurance: 'No-obligation enquiry',
     description:
       'I translate both from Italian into English, French and Spanish and from these languages into Italian. I also refine Italian-language content and support agreed written communication with customers in Italian, English, French and Spanish.',
-    ctaServices: 'Explore Services',
+    ctaServices: 'Explore services',
     ctaNoeTom: 'Explore NoeTom (in development)',
     quickStats: {
       experience: 'Experience across different professional roles',
@@ -55,7 +55,7 @@ export const enLocale: TranslationDictionary = {
   },
   trust: {
     tagline: 'OPERATIONAL CLARITY',
-    headline: 'You do not have to carry every operational burden alone.',
+    headline: 'You don't have to manage every task yourself.',
     paragraph:
       'Running an independent business means balancing your core work with email, scheduling, customer correspondence, documentation and international communication. I provide discreet, well-organised support for clearly agreed tasks, so you can focus on your clients and priorities.',
     pillars: [
@@ -183,7 +183,7 @@ export const enLocale: TranslationDictionary = {
         desc: 'I adapt terminology, tone and cultural references so Italian-language content sounds natural and appropriate to its audience.',
       },
       {
-        title: 'Unified Multilingual Operations',
+        title: 'Professional communication across languages',
         desc: 'From multilingual correspondence and content editing to written support for customers, I help keep communication clear, consistent and appropriate to its audience.',
       },
     ],
@@ -374,7 +374,7 @@ export const enLocale: TranslationDictionary = {
     storyTitle: 'A Career Built on Precision, Communication, and Care',
     storyParagraphs: [
       'My professional path has always developed around three constants: organisational clarity, linguistic precision, and genuine dedication to the people I work alongside.',
-      'My career spans more than two decades across different roles. I have developed skills in customer care, operational coordination, back office and multilingual communication. This journey taught me that operational excellence is not about rigid bureaucracy; it is about listening closely, simplifying workflows, and removing friction from daily business life.',
+      'Over more than twenty years in different professional roles, I have developed experience in customer service, operational coordination, back-office work and communication across languages. My approach is to understand how each client works and make agreed tasks easier to manage.',
       'My qualifications include a three-year degree in Language Mediation from the Università degli Studi di Macerata (110/110 e lode, the highest Italian honours) and an Italian first-level university master’s programme in Specialised Translation at the Scuola Superiore per Mediatori Linguistici di Ancona (1,500 hours, 60 CFU/ECTS credits, final assessment passed). The programme covered literary, legal, economic, technological and scientific material. Legal texts are assessed case by case; I do not provide sworn or officially certified translations.',
       'My approach is practical and transparent: clearly agreed tasks, well-organised files, consistent communication and regular progress updates.',
     ],
