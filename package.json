@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "tsx server.ts",
+    "dev:noetom": "vite --config vite.noetom-local.config.ts",
     "start": "tsx server.ts",
     "build": "vite build && tsx scripts/build-portfolio-social-pages.ts",
     "build:dev": "vite build --mode development",
