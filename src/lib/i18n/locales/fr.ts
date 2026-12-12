@@ -10,8 +10,8 @@ export const frLocale: TranslationDictionary = {
     servicesDesc: 'Secrétariat à distance, back-office opérationnel, suivi écrit des clients, contenus numériques et traduction dans les deux sens entre l’italien et l’anglais, le français et l’espagnol.',
     noetomTitle: 'NoeTom | Projet opérationnel interne',
     noetomDesc: 'NoeTom est le projet opérationnel interne de Noemi Tomassetti, actuellement en développement et en phase de test privé.',
-    aboutTitle: 'À Propos | Noemi Tomassetti',
-    aboutDesc: 'Plus de 20 ans d’expérience opérationnelle, linguistique et relation client. Diplômée en médiation linguistique avec la note italienne 110/110 e lode.',
+    aboutTitle: 'À propos | Noemi Tomassetti',
+    aboutDesc: 'Plus de vingt ans d’expérience dans l’organisation du travail, les langues et la relation client. Diplômée en médiation linguistique avec la note italienne 110/110 e lode.',
     resourcesTitle: 'Ressources & Guides | Noemi Tomassetti',
     resourcesDesc: 'Conseils pratiques sur la délégation, la gestion du temps, la communication multilingue et l’IA au service des indépendants.',
     contactTitle: 'Contact & Devis | Noemi Tomassetti',
@@ -25,7 +25,7 @@ export const frLocale: TranslationDictionary = {
     home: 'Accueil',
     services: 'Services',
     noetom: 'NoeTom (projet en développement)',
-    about: 'À Propos',
+    about: 'À propos',
     resources: 'Ressources',
     contact: 'Contact',
     bookCall: 'Demander un devis',
@@ -37,14 +37,14 @@ export const frLocale: TranslationDictionary = {
     titleLine1: 'Assistance virtuelle, back-office et traduction',
     titleHighlight: 'pour accompagner votre activité',
     subtitle: "Secrétariat organisationnel, back-office opérationnel et commercial, assistance et échanges avec les clients et les contacts potentiels fournis, traduction et contenus numériques.",
-    headline: "Assistance virtuelle, traduction et soutien opérationnel à distance",
-    desc1: "J’accompagne les indépendants, cabinets professionnels, petites entreprises et organismes de formation dans la gestion des courriels, agendas, échéances, commandes, documents et échanges.",
-    desc2: "Déléguez les tâches convenues pour gagner du temps, réduire les retards et absorber les pics d’activité sans agrandir votre équipe. Missions ponctuelles ou régulières, avec prestations et tarifs définis dans un devis.",
+    headline: "Assistance virtuelle, traduction et soutien opérationnel",
+    desc1: "J’accompagne les indépendants, les cabinets professionnels, les petites entreprises et les organismes de formation dans la gestion quotidienne des courriels, des rendez-vous, des échéances, des commandes et des documents.",
+    desc2: "Je peux intervenir pour une mission ponctuelle ou un accompagnement régulier, notamment lors des périodes de forte activité. Nous définissons ensemble les priorités, les modalités de travail et les tarifs dans un devis écrit.",
     ctaButton: 'DEMANDER UN DEVIS',
     callReassurance: 'Demande sans engagement',
     description:
       'Je traduis de l’italien vers l’anglais, le français et l’espagnol, ainsi que dans le sens inverse. Je propose également un accompagnement organisationnel et la révision de contenus professionnels dans le cadre convenu.',
-    ctaServices: 'Explorer les Services',
+    ctaServices: 'Découvrir les services',
     ctaNoeTom: 'Découvrir NoeTom (en développement)',
     quickStats: {
       experience: 'Solide expérience professionnelle et opérationnelle',
@@ -54,8 +54,8 @@ export const frLocale: TranslationDictionary = {
     callNote: 'Demande par écrit · Sans engagement',
   },
   trust: {
-    tagline: 'SÉRÉNITÉ OPÉRATIONNELLE',
-    headline: 'Vous n’avez pas à porter seul l’ensemble de vos tâches quotidiennes.',
+    tagline: 'ORGANISATION DU TRAVAIL',
+    headline: 'Vous n’avez pas à tout gérer vous-même.',
     paragraph:
       'Gérer une activité, c’est aussi consacrer du temps aux courriels, aux rendez-vous, aux demandes des clients et aux documents professionnels. Je vous apporte un soutien opérationnel structuré et discret, dans un cadre défini ensemble, pour vous aider à vous concentrer sur vos priorités.',
     pillars: [
@@ -368,7 +368,7 @@ export const frLocale: TranslationDictionary = {
     ctaReadMore: 'En savoir plus sur mon approche',
   },
   aboutPage: {
-    title: 'À Propos — Noemi Tomassetti',
+    title: 'À propos — Noemi Tomassetti',
     subtitle: 'Expérience professionnelle, solide formation linguistique et soin opérationnel.',
     storyTitle: 'Un engagement fondé sur la rigueur, le relationnel et le soin',
     storyParagraphs: [
@@ -491,7 +491,7 @@ export const frLocale: TranslationDictionary = {
     tag: 'RESSOURCES & CONSEILS',
     title: 'Guides et Réflexions Opérationnelles',
     subtitle: 'Des clés concrètes pour déléguer, rayonner à l’international et optimiser votre organisation.',
-    categories: ['Tous', 'Organisation & Délégation', 'Communication & Multilingue', 'Présence Web & Digitale', 'Outils numériques et organisation'],
+    categories: ['Tous', 'Organisation & Délégation', 'Communication et langues', 'Présence en ligne', 'Outils numériques et organisation'],
     articles: [
       {
         id: 'r1',
@@ -499,7 +499,7 @@ export const frLocale: TranslationDictionary = {
         title: 'Site web ou landing page ? Comment choisir la formule adaptée à votre activité',
         excerpt: 'Comparez les usages d’un site complet et d’une page ciblée selon les besoins de vos visiteurs italiens.',
         date: '31 août 2026',
-        category: 'Présence Web & Digitale',
+        category: 'Présence en ligne',
         readTime: '6 min de lecture',
       },
       {
@@ -517,13 +517,13 @@ export const frLocale: TranslationDictionary = {
         title: 'Trois erreurs de communication multilingue à éviter pour le marché italien',
         excerpt: 'Pourquoi le contexte, le registre et la révision humaine sont essentiels pour communiquer avec un public italien.',
         date: 'Septembre 2026',
-        category: 'Communication & Multilingue',
+        category: 'Communication et langues',
         readTime: '7 min de lecture',
       },
       {
         id: 'r4',
         slug: 'guide-de-la-delegation',
-        title: 'Le guide pratique de la délégation pour solopreneurs : par où commencer ?',
+        title: 'Déléguer quand on travaille à son compte : par où commencer ?',
         excerpt: 'Une méthode progressive pour identifier les tâches de back-office chronophages à transmettre en priorité.',
         date: 'Septembre 2026',
         category: 'Organisation & Délégation',
@@ -536,7 +536,7 @@ export const frLocale: TranslationDictionary = {
       'Assistance virtuelle, secrétariat à distance, back-office, relation client écrite, révision de contenus et traduction professionnelle IT ↔ EN/FR/ES, avec localisation pour le marché italien lorsque nécessaire.',
     servicesTitle: 'Services',
     noetomTitle: 'NoeTom · en développement',
-    companyTitle: 'À Propos & Ressources',
+    companyTitle: 'À propos & Ressources',
     legalTitle: 'Informations Légales',
     rights: 'Tous droits réservés.',
     disclaimer:
