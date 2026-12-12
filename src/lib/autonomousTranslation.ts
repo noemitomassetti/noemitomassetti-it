@@ -5,6 +5,7 @@ export type Evidence = {source:string;target:string;name:string;provenance:strin
 export type TranslationRow={id:number;source:string;target:string;status:'draft'|'review'|'approved'|'error';evidence:Evidence[];issues:string[];method:'tm'|'ai'|'none'};
 export type LocalAI = (messages:{role:'system'|'user';content:string}[],signal?:AbortSignal)=>Promise<{translation:string;issues:string[]}>;
 export function segmentDocument(text:string,language:Language):{parts:string[];segments:TranslationRow[]}{
+ if(text.includes('\u0000'))throw new Error('Il testo contiene caratteri di controllo non supportati.');
  if(!text.trim()||text.length>100000)throw new Error('Inserire un testo da 1 a 100.000 caratteri.');
  // Keep line separators and inter-sentence whitespace for plain-text round-trip.
  const parts:string[]=[];const segments:TranslationRow[]=[];
@@ -70,6 +71,7 @@ export async function translateRow(row:TranslationRow,memories:Memory[],a:Langua
  }catch(e){if(signal?.aborted)throw e;return {...row,status:'error',method:'none',evidence,issues:[e instanceof Error?e.message:'Errore AI locale']};}
 }
 export const localAI:LocalAI=async(messages,signal)=>{
+ if(location.origin!=='http://127.0.0.1:4177')throw new Error('AI disponibile esclusivamente nel workspace locale.');
  const r=await fetch('/__noetom_local/translate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages}),signal});
  const payload=await r.json().catch(()=>({}));
  if(!r.ok)throw new Error(payload.error||'Motore locale non disponibile.');
