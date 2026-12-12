@@ -23,7 +23,7 @@ const guides=[
  {name:'Racconta a NoeTom',page:'assistant',mode:'racconta',steps:['Scrivi con parole tue una nota o un elenco di cose da fare.','Indica eventuali informazioni di contesto.','Genera una proposta e controllala: le attività non vengono salvate automaticamente.']}
 ] as const satisfies readonly {name:string;page:Page;mode?:AssistantMode;steps:readonly string[]}[];
 function BrandMark(){return <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#123e35"/><path d="M15 46V18h7l20 20V18h7v28h-7L22 26v20z" fill="#e5c0a1"/></svg>;}
-function App(){
+export function App(){
  const [page,setPage]=useState<Page>('home'),[more,setMore]=useState(false),[guide,setGuide]=useState(0),[step,setStep]=useState(0);
  const [welcome,setWelcome]=useState(()=>{try{return localStorage.getItem('noetom-guide-dismissed-v1')!=='1';}catch{return true;}});
  function dismissWelcome(){setWelcome(false);try{localStorage.setItem('noetom-guide-dismissed-v1','1');}catch{/* optional preference only */}}
@@ -66,4 +66,5 @@ function App(){
  {more&&<div className="nt-more">{nav.slice(4).map(({id,label,Icon})=><button key={id} onClick={()=>go(id)}><Icon size={20}/>{label}</button>)}</div>}
  </div>;
 }
-createRoot(document.getElementById('root')!).render(<App/>);
+const root=document.getElementById('root');
+if(root)createRoot(root).render(<App/>);

@@ -7,14 +7,15 @@
     "dev": "tsx server.ts",
     "dev:noetom": "vite --config vite.noetom-local.config.ts",
     "start": "tsx server.ts",
-    "build": "vite build && tsx scripts/build-portfolio-social-pages.ts",
+    "build": "node scripts/check-noetom-preview.cjs && vite build && tsx scripts/build-portfolio-social-pages.ts",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:release": "node scripts/release-static-check.cjs && node scripts/site-adapter-runtime-checks.cjs && node scripts/release-html-coverage.cjs && node scripts/release-js-budget.cjs",
-    "preflight:offline": "node scripts/preflight-site.cjs"
+    "preflight:offline": "node scripts/preflight-site.cjs",
+    "build:noetom": "vite build --config vite.noetom-local.config.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",
