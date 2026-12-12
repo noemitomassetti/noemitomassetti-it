@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { TranslationMemoryPanel } from './TranslationMemoryPanel';
 import { useData } from '@/context/DataContext';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -42,7 +43,7 @@ export function NoeTomWorkspace() {
   } = useData();
 
   const { toast } = useToast();
-  const [activeTab, setActiveTab] = useState<'intake' | 'retainer' | 'deliveries' | 'qa' | 'diagnostics'>('retainer');
+  const [activeTab, setActiveTab] = useState<'intake' | 'retainer' | 'deliveries' | 'qa' | 'diagnostics' | 'language'>('retainer');
 
   // Time logging form state
   const [taskDesc, setTaskDesc] = useState('');
@@ -380,6 +381,8 @@ export function NoeTomWorkspace() {
         </button>
       </div>
 
+      <div className="flex items-center gap-2"><button type="button" aria-pressed={activeTab === 'language'} onClick={() => setActiveTab('language')} className="rounded-xl border border-border px-4 py-2 text-sm font-semibold">Memorie e lessico</button></div>
+      {activeTab === 'language' && <TranslationMemoryPanel />}
       {/* ── TAB 1: PACCHETTO 10 ORE & TIME TRACKING ── */}
       {activeTab === 'retainer' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
