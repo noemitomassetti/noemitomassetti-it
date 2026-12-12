@@ -527,52 +527,55 @@ export default function IndexPage() {
 
   return (
     <Layout lang={lang}>
-      {/* ── SECTION 1: APPROVED RESPONSIVE HERO ── */}
-      <section id="home" className="relative isolate overflow-hidden bg-[#05251e] text-[#f7f5ef]">
-        <svg aria-hidden="true" focusable="false" className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[50px] w-full md:h-[85px]" viewBox="0 0 1440 85" preserveAspectRatio="none">
-          <path d="M0 74 C370 23 490 99 850 69 S1270 22 1440 5 V85 H0Z" fill="#10382e" fillOpacity=".55" />
-          <path d="M850 69 Q1180 40 1440 5" fill="none" stroke="#e5c0a1" strokeOpacity=".27" />
-        </svg>
-        <div className="relative mx-auto grid max-w-[1240px] grid-cols-1 items-center gap-2 px-[22px] pb-10 pt-4 sm:px-7 md:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] md:gap-6 md:pb-12 md:pt-9 lg:gap-10 lg:px-11 lg:py-14 xl:gap-16">
-          <div className="relative mx-auto w-full max-w-[196px] sm:max-w-[250px] md:max-w-[270px] lg:max-w-[340px] xl:max-w-[410px]">
-            <img src="/noemi-ritratto-approvato.webp" alt="Noemi Tomassetti" width="1122" height="1402" loading="eager" decoding="async" fetchPriority="high"
-              className="block h-auto w-full object-contain"
-              style={{maskImage: "url('/noemi-ritratto-maschera.png')", WebkitMaskImage: "url('/noemi-ritratto-maschera.png')", maskSize: "100% 100%", WebkitMaskSize: "100% 100%", maskRepeat: "no-repeat", WebkitMaskRepeat: "no-repeat"}}
-            />
+      {/* Editorial premium hero: original approved photography and existing localized content. */}
+      <section id="home" className="isolate bg-[#f3f0e9] text-[#17352e]">
+        <div className="mx-auto max-w-[1440px] px-5 pt-6 sm:px-10 lg:px-16 lg:pt-9">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#17352e]/20 pb-4 text-[11px] font-medium uppercase tracking-[0.14em]">
+            <span>{{it:"Professionista indipendente",en:"Independent professional",fr:"Professionnelle indépendante",es:"Profesional independiente"}[lang]}</span>
+            <span className="text-[#49635b]">IT / EN / FR / ES</span>
           </div>
-          <div className="relative z-10 min-w-0 max-w-[660px]">
-            <p className="mb-3 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.15em] text-[#e5c0a1] sm:text-xs">
-              <span aria-hidden="true" className="h-px w-6 shrink-0 bg-[#e5c0a1]" />
-              {{it:"Supporto professionale da remoto",en:"Professional remote support",fr:"Accompagnement professionnel à distance",es:"Apoyo profesional a distancia"}[lang]}
-            </p>
-            <h1 className="mb-4 text-[clamp(2rem,4vw,3.5rem)] font-medium leading-[1.1] tracking-tight text-[#f7f5ef]">{dict.hero.headline || dict.hero.titleLine1}</h1>
-            <div className="mb-5 space-y-3 text-[15px] leading-relaxed text-[#c0cec7] md:text-base lg:text-lg">
-              <p>{dict.hero.desc1}</p>
-              <p>{dict.hero.desc2}</p>
+          <div className="grid items-center gap-8 py-9 md:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] md:gap-10 lg:gap-16 lg:py-14">
+            <figure className="relative mx-auto w-full max-w-[320px] md:max-w-none">
+              <div className="relative aspect-[4/5] overflow-hidden bg-[#082720]">
+                <img src="/noemi-ritratto-approvato.webp" alt="Noemi Tomassetti" width="1122" height="1402" loading="eager" decoding="async" fetchPriority="high" className="absolute inset-0 h-full w-full object-contain" style={{maskImage:"url('/noemi-ritratto-maschera.png')",WebkitMaskImage:"url('/noemi-ritratto-maschera.png')",maskSize:"100% 100%",WebkitMaskSize:"100% 100%",maskRepeat:"no-repeat",WebkitMaskRepeat:"no-repeat"}} />
+              </div>
+              <figcaption className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#17352e]/20 py-3 text-xs">
+                <span className="font-semibold">Noemi Tomassetti</span><span className="text-[#49635b]">Virtual Assistant</span>
+              </figcaption>
+            </figure>
+            <div className="min-w-0">
+              <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#49635b]">{{it:"Supporto professionale da remoto",en:"Professional remote support",fr:"Accompagnement professionnel à distance",es:"Apoyo profesional a distancia"}[lang]}</p>
+              <h1 className="mb-6 max-w-[850px] text-[clamp(2.2rem,4.35vw,4.7rem)] font-normal leading-[1.07] tracking-[-0.045em]" style={{fontFamily:"Georgia, 'Times New Roman', serif"}}>{dict.hero.headline || dict.hero.titleLine1}</h1>
+              <div className="max-w-[650px] space-y-3 text-[15px] leading-[1.7] text-[#36534a] lg:text-[17px]">
+                <p>{dict.hero.desc1}</p><p>{dict.hero.desc2}</p>
+              </div>
+              <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+                <BookingButton lang={lang} size="lg" aria-label={dict.hero.ctaButton || dict.nav.bookCall} className="h-auto min-h-[50px] whitespace-normal rounded-none bg-[#123a30] px-5 py-3 text-sm font-medium text-[#fffdf8] shadow-none hover:bg-[#245044] hover:text-white">{dict.hero.ctaButton || dict.nav.bookCall}<ArrowRight className="ml-3 h-4 w-4 shrink-0" aria-hidden="true" /></BookingButton>
+                <Link to={servicesPath} className="inline-flex min-h-[48px] items-center gap-2 border-b border-[#17352e] text-sm font-medium text-[#17352e] hover:text-[#49635b]">{dict.hero.ctaServices}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+              </div>
+              <p className="mt-5 max-w-[650px] text-xs leading-relaxed text-[#49635b]">{PUBLIC_SERVICE_COPY[lang].short}</p>
             </div>
-            <ul className="mb-6 grid grid-cols-1 gap-x-4 gap-y-2 text-sm leading-snug text-[#ecf0eb] sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
+          </div>
+          <div className="grid grid-cols-1 divide-y divide-[#17352e]/20 border-t border-[#17352e]/20 pb-7 sm:grid-cols-3 sm:divide-x sm:divide-y-0 lg:pb-10">
+            <div className="py-4 sm:pr-5"><p className="text-3xl font-normal tracking-tight" style={{fontFamily:"Georgia, serif"}}>20+</p><p className="mt-1 text-xs text-[#49635b]">{{it:"anni di esperienza lavorativa",en:"years of professional experience",fr:"ans d’expérience professionnelle",es:"años de experiencia profesional"}[lang]}</p></div>
+            <div className="py-4 sm:px-5"><p className="text-3xl font-normal tracking-tight" style={{fontFamily:"Georgia, serif"}}>{{it:"4 lingue",en:"4 languages",fr:"4 langues",es:"4 idiomas"}[lang]}</p><p className="mt-1 text-xs text-[#49635b]">{{it:"Italiano, inglese, francese, spagnolo",en:"Italian, English, French, Spanish",fr:"Italien, anglais, français, espagnol",es:"Italiano, inglés, francés, español"}[lang]}</p></div>
+            <div className="py-4 sm:pl-5"><p className="text-3xl font-normal tracking-tight" style={{fontFamily:"Georgia, serif"}}>{{it:"Su misura",en:"Tailored",fr:"Sur mesure",es:"A medida"}[lang]}</p><p className="mt-1 text-xs text-[#49635b]">{{it:"Collaborazioni occasionali o continuative",en:"One-off or ongoing support",fr:"Missions ponctuelles ou régulières",es:"Colaboraciones puntuales o continuadas"}[lang]}</p></div>
+          </div>
+        </div>
+      </section>
+      <section aria-label={{it:"Aree di intervento",en:"Areas of support",fr:"Domaines d’intervention",es:"Áreas de apoyo"}[lang]} className="bg-[#102e27] text-[#f3f0e9]">
+        <div className="mx-auto max-w-[1440px] px-5 py-8 sm:px-10 lg:px-16 lg:py-12">
+          <div className="grid grid-cols-1 gap-x-8 md:grid-cols-[1fr_2fr]">
+            <h2 className="mb-5 text-2xl font-normal tracking-tight md:mb-0 lg:text-3xl" style={{fontFamily:"Georgia, serif"}}>{{it:"Aree di intervento",en:"Areas of support",fr:"Domaines d’intervention",es:"Áreas de apoyo"}[lang]}</h2>
+            <ul className="grid gap-x-8 sm:grid-cols-2">
               {{
                 it:["Segreteria, email e agenda","Back office operativo e commerciale","Clienti e contatti forniti","Traduzioni e localizzazione","Testi e contenuti digitali","Ricerche e organizzazione documentale"],
                 en:["Secretarial support, email and calendars","Operational and commercial back office","Customers and client-supplied contacts","Translation and localisation","Writing and digital content","Research and document organisation"],
                 fr:["Secrétariat, courriels et agenda","Back-office opérationnel et commercial","Clients et contacts fournis","Traduction et localisation","Rédaction et contenus numériques","Recherche et organisation documentaire"],
                 es:["Secretaría, correo y agenda","Back office operativo y comercial","Clientes y contactos facilitados","Traducción y localización","Textos y contenidos digitales","Investigación y organización documental"]
-              }[lang].map(item => <li key={item} className="flex items-start gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#e5c0a1]" aria-hidden="true" /><span>{item}</span></li>)}
+              }[lang].map((item,i)=><li key={item} className="flex items-start gap-3 border-t border-white/20 py-3 text-sm leading-relaxed"><span aria-hidden="true" className="pt-0.5 text-[10px] tabular-nums text-[#e5c0a1]">{String(i+1).padStart(2,"0")}</span><span>{item}</span></li>)}
             </ul>
-            <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <BookingButton size="lg" aria-label={dict.hero.ctaButton || dict.nav.bookCall} className="h-auto min-h-[48px] w-full whitespace-normal rounded-lg bg-[#e5c0a1] px-5 py-3 text-sm font-semibold text-[#08251d] hover:bg-[#efd0b4] sm:w-auto">
-                {dict.hero.ctaButton || dict.nav.bookCall}<ArrowRight className="ml-2 h-4 w-4 shrink-0" aria-hidden="true" />
-              </BookingButton>
-              <Button asChild size="lg" variant="outline" className="h-auto min-h-[48px] w-full whitespace-normal rounded-lg border-[#e5c0a1]/60 bg-transparent px-5 py-3 text-sm font-semibold text-[#e5c0a1] hover:bg-[#e5c0a1]/10 hover:text-[#e5c0a1] sm:w-auto"><a href="#servizi">{dict.hero.ctaServices}</a></Button>
-            </div>
-            <p className="text-xs leading-relaxed text-[#c0cec7]">{PUBLIC_SERVICE_COPY[lang].short}</p>
           </div>
-        </div>
-      </section>
-      <section className="border-y border-white/10 bg-[#0b3027] text-[#c0cec7]">
-        <div className="mx-auto grid max-w-[1152px] grid-cols-1 divide-y divide-white/10 px-[22px] py-2 md:grid-cols-3 md:divide-x md:divide-y-0 md:px-4 md:py-5">
-          <div className="flex items-center gap-4 py-3 md:px-5"><span className="shrink-0 text-2xl font-medium text-[#e5c0a1]">20+</span><span className="text-sm">{{it:"anni di esperienza lavorativa",en:"years of professional experience",fr:"ans d’expérience professionnelle",es:"años de experiencia profesional"}[lang]}</span></div>
-          <div className="flex items-center gap-4 py-3 md:px-5"><span className="shrink-0 text-xl font-medium text-[#e5c0a1]">{{it:"4 lingue",en:"4 languages",fr:"4 langues",es:"4 idiomas"}[lang]}</span><span className="text-sm">{{it:"Italiano, inglese, francese, spagnolo",en:"Italian, English, French, Spanish",fr:"Italien, anglais, français, espagnol",es:"Italiano, inglés, francés, español"}[lang]}</span></div>
-          <div className="flex items-center gap-4 py-3 md:px-5"><span className="shrink-0 text-xl font-medium text-[#e5c0a1]">{{it:"Su misura",en:"Tailored",fr:"Sur mesure",es:"A medida"}[lang]}</span><span className="text-sm">{{it:"Collaborazioni occasionali o continuative",en:"One-off or ongoing support",fr:"Missions ponctuelles ou régulières",es:"Colaboraciones puntuales o continuadas"}[lang]}</span></div>
         </div>
       </section>
 
