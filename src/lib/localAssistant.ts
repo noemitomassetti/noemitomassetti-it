@@ -1,6 +1,7 @@
 import { localAI, LANGUAGE_NAMES, type LocalAI } from './autonomousTranslation';
 import type { Language } from './translationMemory';
 export const ASSISTANT_MODES={
+ write:'Draft a professional document from the supplied brief and reference material; mark missing facts and never invent details.',
  reply:'Draft a professional reply to the supplied email; do not send it.',
  summarize:'Summarize the supplied text faithfully; identify missing or uncertain information.',
  revise:'Revise the supplied professional text for grammar, clarity and style; preserve facts and meaning.',
