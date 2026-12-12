@@ -99,7 +99,7 @@ export default function IndexPage() {
           ? "Bénéficier d'une organisation fluide pour vos activités quotidiennes."
           : lang === "es"
           ? "Disfrutar de una gestión más estructurada en el día a día."
-          : "Achieve calm, structured handling of your daily operational tasks.",
+          : "Keep day-to-day tasks organised and easier to follow.",
     },
     {
       title:
@@ -109,7 +109,7 @@ export default function IndexPage() {
           ? "Gagner du temps précieux"
           : lang === "es"
           ? "Recuperar tiempo"
-          : "Reclaim valuable hours",
+          : "Make more time for your work",
       description:
         lang === "it"
           ? "Ridurre il tempo dedicato alle attività operative e organizzative."
@@ -135,7 +135,7 @@ export default function IndexPage() {
           ? "Sans devoir interrompre continuellement votre travail principal."
           : lang === "es"
           ? "Sin tener que interrumpir constantemente tu trabajo de fondo."
-          : "Deliver undivided attention without constant context-switching.",
+          : "Spend less time switching between client work and routine tasks.",
     },
     {
       title:
@@ -145,7 +145,7 @@ export default function IndexPage() {
           ? "Avoir un repère de confiance"
           : lang === "es"
           ? "Contar con un punto de referencia"
-          : "Have a reliable trusted partner",
+          : "Have a reliable point of contact",
       description:
         lang === "it"
           ? "Una persona con cui coordinarti e a cui affidare attività definite."
@@ -232,7 +232,7 @@ export default function IndexPage() {
           ? "Rigueur, discrétion et écoute attentive pour s'adapter parfaitement à vos habitudes."
           : lang === "es"
           ? "Organización, rigor y atención a los detalles y necesidades de cada persona."
-          : "Precision, discretion, clear communication, and genuine care for your distinct workflows.",
+          : "Careful work, discretion and clear communication, adapted to the way you work.",
     },
   ];
 
@@ -270,10 +270,10 @@ export default function IndexPage() {
         lang === "it"
           ? "Posso aiutarti nell'organizzazione di corsi ed eventi, nelle iscrizioni, nelle comunicazioni e nel rapporto con i partecipanti."
           : lang === "fr"
-          ? "Je vous accompagne dans la coordination des inscriptions, la préparation des supports et les relations participants."
+          ? "Je vous accompagne dans la coordination des inscriptions, la préparation des supports et les échanges avec les participants."
           : lang === "es"
           ? "Te acompaño en la coordinación de cursos, inscripciones, avisos y atención a los participantes."
-          : "Assisting with course logistical coordination, registrations, student communications, and event logistics.",
+          : "I can help coordinate courses and events, manage registrations and prepare communications for participants.",
     },
     {
       icon: Clock,
@@ -281,10 +281,10 @@ export default function IndexPage() {
         lang === "it"
           ? "Piccole aziende e studi professionali"
           : lang === "fr"
-          ? "PME et cabinets d'expertise"
+          ? "Petites entreprises et cabinets professionnels"
           : lang === "es"
           ? "Pequeñas empresas y despachos"
-          : "Small Businesses & Boutiques",
+          : "Small businesses and professional practices",
       description:
         lang === "it"
           ? "Un supporto operativo per le attività di segreteria, organizzazione e back office che richiedono tempo e continuità."
@@ -308,7 +308,7 @@ export default function IndexPage() {
         lang === "it"
           ? "Traduco dall’italiano verso l’inglese, il francese e lo spagnolo e da queste lingue verso l’italiano. Supporto inoltre le comunicazioni professionali con interlocutori internazionali."
           : lang === "fr"
-          ? "Je traduis dans les deux sens entre l’italien et l’anglais, le français et l’espagnol. J’accompagne également les échanges écrits convenus avec vos clients et interlocuteurs professionnels déjà acquis."
+          ? "Je traduis dans les deux sens entre l’italien et l’anglais, le français et l’espagnol. J’accompagne également les échanges écrits convenus avec vos clients et interlocuteurs professionnels que vous avez identifiés."
           : lang === "es"
           ? "Traduzco en ambas direcciones entre el italiano y el inglés, francés y español. También apoyo las comunicaciones escritas acordadas con tus clientes y contactos profesionales existentes."
           : "I translate in both directions between Italian and English, French and Spanish. I also support agreed written communication with customers and professional contacts.",
@@ -344,7 +344,7 @@ export default function IndexPage() {
           ? "Cibler les tâches"
           : lang === "es"
           ? "Identificamos qué delegar"
-          : "Identify Scope",
+          : "Agree on the tasks",
       description:
         lang === "it"
           ? "Partiamo dalle attività per cui potrei offrirti un supporto concreto."
@@ -362,8 +362,8 @@ export default function IndexPage() {
           : lang === "fr"
           ? "Modalités sur mesure"
           : lang === "es"
-          ? "Fijamos la colaboración"
-          : "Set Collaboration",
+          ? "Acordamos cómo colaborar"
+          : "Agree how we work",
       description:
         lang === "it"
           ? "Stabiliamo attività, modalità e tempi di lavoro in base alle tue esigenze."
@@ -371,7 +371,7 @@ export default function IndexPage() {
           ? "Nous convenons des modalités, du rythme et des canaux d'échange selon vos préférences."
           : lang === "es"
           ? "Establecemos tiempos, metodología y canales de trabajo adaptados a tus hábitos."
-          : "We agree on transparent deliverables, workflow rhythms, and communication preferences.",
+          : "We agree what I will deliver, when and how we will communicate.",
     },
     {
       number: "04",
@@ -379,7 +379,7 @@ export default function IndexPage() {
         lang === "it"
           ? "Iniziamo"
           : lang === "fr"
-          ? "Démarrage serein"
+          ? "Début de la collaboration"
           : lang === "es"
           ? "Comenzamos"
           : "Get Started",
@@ -570,10 +570,10 @@ export default function IndexPage() {
             <h2 className="mb-5 text-2xl font-normal tracking-tight md:mb-0 lg:text-3xl" style={{fontFamily:"Georgia, serif"}}>{{it:"Aree di intervento",en:"Areas of support",fr:"Domaines d’intervention",es:"Áreas de apoyo"}[lang]}</h2>
             <ul className="grid gap-x-8 sm:grid-cols-2">
               {{
-                it:["Segreteria, email e agenda","Back office operativo e commerciale","Clienti e contatti forniti","Traduzioni e localizzazione","Testi e contenuti digitali","Ricerche e organizzazione documentale"],
-                en:["Secretarial support, email and calendars","Operational and commercial back office","Customers and client-supplied contacts","Translation and localisation","Writing and digital content","Research and document organisation"],
-                fr:["Secrétariat, courriels et agenda","Back-office opérationnel et commercial","Clients et contacts fournis","Traduction et localisation","Rédaction et contenus numériques","Recherche et organisation documentaire"],
-                es:["Secretaría, correo y agenda","Back office operativo y comercial","Clientes y contactos facilitados","Traducción y localización","Textos y contenidos digitales","Investigación y organización documental"]
+                it:["Segreteria, email e agenda","Back office operativo e commerciale","Comunicazioni con clienti e contatti indicati","Traduzioni e localizzazione","Testi e contenuti digitali","Ricerche e organizzazione documentale"],
+                en:["Secretarial support, email and calendars","Operational and commercial back office","Customer and client-supplied contact follow-up","Translation and localisation","Writing and digital content","Research and document organisation"],
+                fr:["Secrétariat, courriels et agenda","Back-office opérationnel et commercial","Suivi des clients et contacts indiqués","Traduction et localisation","Rédaction et contenus numériques","Recherche et organisation documentaire"],
+                es:["Secretaría, correo y agenda","Back office operativo y comercial","Seguimiento de clientes y contactos indicados","Traducción y localización","Textos y contenidos digitales","Investigación y organización documental"]
               }[lang].map((item,i)=><li key={item} className="flex items-start gap-3 border-t border-white/20 py-3 text-sm leading-relaxed"><span aria-hidden="true" className="pt-0.5 text-[10px] tabular-nums text-[#e5c0a1]">{String(i+1).padStart(2,"0")}</span><span>{item}</span></li>)}
             </ul>
           </div>
