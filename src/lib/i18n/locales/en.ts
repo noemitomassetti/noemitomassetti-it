@@ -55,7 +55,7 @@ export const enLocale: TranslationDictionary = {
   },
   trust: {
     tagline: 'OPERATIONAL CLARITY',
-    headline: 'You don't have to manage every task yourself.',
+    headline: 'You don’t have to manage every task yourself.',
     paragraph:
       'Running an independent business means balancing your core work with email, scheduling, customer correspondence, documentation and international communication. I provide discreet, well-organised support for clearly agreed tasks, so you can focus on your clients and priorities.',
     pillars: [
