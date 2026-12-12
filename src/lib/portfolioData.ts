@@ -44,8 +44,8 @@ export interface PortfolioCase {
 
 export const DEMO_DISCLAIMER: Record<Language, string> = {
   it: "Esempio dimostrativo originale, con dati fittizi: non è un incarico svolto per un cliente reale. Eventuali documenti dei clienti vengono pubblicati soltanto con autorizzazione.",
-  en: "Original fictional work sample, not a commissioned client project. Client documents are published only with permission.",
-  fr: "Exemple professionnel original à partir de données fictives, et non mission client réelle. Aucun document client n’est publié sans autorisation.",
+  en: "Original illustrative work sample using fictional data. It is not a commissioned client project. Client documents are published only with permission.",
+  fr: "Exemple de travail original réalisé à partir de données fictives. Il ne s’agit pas d’une mission confiée par un client. Aucun document client n’est publié sans autorisation.",
   es: "Muestra profesional original con datos ficticios, no un encargo real. Los documentos de clientes solo se publican con autorización.",
 };
 
@@ -712,12 +712,12 @@ export const PORTFOLIO_CASES: PortfolioCase[] = [
       it: [
         "Esclusi loghi protetti da copyright; utilizzati descrittori neutri per la tutela della riservatezza dei marchi terzi.",
         "Analizzati i modelli di tariffazione: pacchetti orari fissi vs formule a retainers mensili.",
-        "Evidenziata l'assenza di vero supporto multilingue integrato nella maggior parte dei competitor come vantaggio competitivo.",
+        "Individuato un possibile elemento di differenziazione nel supporto in più lingue, nell’ambito del confronto dimostrativo.",
       ],
       en: [
         "Excluded proprietary third-party logos, utilizing neutral descriptive identifiers to uphold fair research practices.",
         "Compared pricing models: hourly ad-hoc billing versus monthly recurring retainer retainers.",
-        "Highlighted the lack of authentic multilingual execution as a major market whitespace for the client.",
+        "Identified a potential gap in multilingual services within the illustrative comparison.",
       ],
       fr: [
         "Exclusion des logos protégés et recours à des descriptions neutres et factuelles.",
@@ -760,7 +760,7 @@ export const PORTFOLIO_CASES: PortfolioCase[] = [
       it: "Un consulente professionista sovraccarico dalla gestione quotidiana perde opportunità commerciali e fatica a tenere traccia delle scadenze.",
       en: "An overloaded independent consultant is losing potential engagements due to disorganized inbox triage and irregular follow-ups.",
       fr: "Un professionnel débordé par la gestion quotidienne perd des opportunités par manque de suivi et d'organisation.",
-      es: "Un profesional autónomo saturado por tareas administrativas pierde oportunidades y control sobre los plazos de entrega.",
+      es: "Un profesional autónomo con demasiadas tareas de organización y seguimiento puede tener dificultades para cumplir los plazos.",
     },
     startingMaterial: {
       it: "Scenario sintetico con 50 comunicazioni in entrata, richieste appuntamenti disordinate e 3 clienti in attesa di preventivo (Clienti Demo A, B, C).",
