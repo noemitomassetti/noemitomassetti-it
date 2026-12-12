@@ -36,7 +36,7 @@ export const itLocale: TranslationDictionary = {
     badge: 'ASSISTENTE VIRTUALE',
     titleLine1: 'Supporto operativo e organizzativo',
     titleHighlight: 'per la tua attività',
-    subtitle: "Segreteria organizzativa, back office operativo e commerciale, assistenza scritta ai clienti, traduzioni e contenuti digitali.",
+    subtitle: "Segreteria organizzativa, back office operativo e commerciale, assistenza e comunicazioni con clienti e potenziali clienti indicati, traduzioni e contenuti digitali.",
     headline: "Assistenza virtuale, traduzioni e supporto operativo da remoto",
     desc1: "Affianco professionisti, studi professionali, piccole imprese ed enti di formazione nella gestione di email, agenda, scadenze, ordini, documenti e comunicazioni.",
     desc2: "Delega le attività concordate per recuperare tempo, ridurre gli arretrati e gestire i picchi di lavoro senza ampliare l’organico. Collaborazioni occasionali o continuative, con costi e attività definiti nel preventivo.",
@@ -88,9 +88,10 @@ export const itLocale: TranslationDictionary = {
         title: 'Segreteria Organizzativa & Back Office Operativo',
         subtitle: 'Ordine, continuità e reattività per la tua gestione quotidiana.',
         description:
-          "Il supporto può comprendere l’organizzazione di email, agenda e scadenze, l’inserimento dati, la gestione di ordini e listini già approvati, la preparazione di preventivi secondo le tue indicazioni e le comunicazioni con i clienti. Le attività specifiche vengono concordate prima dell’avvio. Sono esclusi amministrazione aziendale, contabilità, fatturazione e acquisizione commerciale.",
+          "Il supporto può comprendere l’organizzazione di email, agenda e scadenze, l’inserimento dati, la gestione di ordini e listini già approvati, la preparazione di preventivi secondo le tue indicazioni e le comunicazioni con i clienti. Gestisco anche comunicazioni e follow-up con potenziali clienti indicati dal committente, secondo le sue istruzioni, senza ricercare o procacciare nuovi clienti. Le attività specifiche vengono concordate prima dell’avvio. Sono esclusi amministrazione aziendale, contabilità, fatturazione e acquisizione commerciale.",
         iconName: 'Mail',
         items: [
+          "Contatto e follow-up con potenziali clienti forniti dal committente",
           'Gestione e organizzazione delle email',
           'Gestione agenda e coordinamento appuntamenti',
           'Assistenza e comunicazioni con i clienti',

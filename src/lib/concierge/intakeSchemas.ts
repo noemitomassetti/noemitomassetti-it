@@ -39,10 +39,10 @@ export const INTAKE_SCHEMAS: Record<ServiceKey, ServiceIntakeSchema> = {
           {
             id: 'customer_care',
             label: {
-              it: 'Assistenza ai clienti già acquisiti e comunicazioni',
-              en: 'Existing-customer support & communications',
-              fr: 'Support aux clients existants et communication',
-              es: 'Atención a clientes existentes y comunicaciones',
+              it: 'Assistenza clienti e contatti forniti dal committente',
+              en: 'Customer support and client-supplied contacts',
+              fr: 'Relation client et contacts fournis par le donneur d’ordre',
+              es: 'Atención a clientes y contactos facilitados por el contratante',
             },
           },
           {

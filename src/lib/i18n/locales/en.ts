@@ -36,7 +36,7 @@ export const enLocale: TranslationDictionary = {
     badge: 'VIRTUAL ASSISTANT',
     titleLine1: 'Virtual assistance, professional communication and translation',
     titleHighlight: 'for your day-to-day business',
-    subtitle: "Organisational secretarial support, operational and commercial back office, written support for customers, translation and digital content.",
+    subtitle: "Organisational secretarial support, operational and commercial back office, support and communications with customers and client-supplied prospects, translation and digital content.",
     headline: "Virtual assistance, translation and remote operational support",
     desc1: "I support professionals, small businesses, professional practices and training providers with email, calendars, deadlines, orders, documents and communications.",
     desc2: "Delegate agreed tasks to free up time, reduce backlogs and manage busy periods without expanding your team. One-off or ongoing support, with tasks and costs set out in a written quote.",
@@ -89,9 +89,10 @@ export const enLocale: TranslationDictionary = {
         title: 'Virtual Secretarial Support & Operational Back Office',
         subtitle: 'Reliable organisation, order handling and written customer support.',
         description:
-          "Depending on the brief, I can support inbox and calendar organisation, data entry, order updates, approved price lists, quotations based on your instructions and written customer communications. Specific tasks are agreed before work begins. No telemarketing, customer acquisition, bookkeeping, invoicing or business administration.",
+          "Depending on the brief, I can support inbox and calendar organisation, data entry, order updates, approved price lists, quotations based on your instructions and written customer communications. I also handle communications and follow-ups with prospective customers identified by the client, following their instructions, without sourcing or acquiring new customers. Specific tasks are agreed before work begins. No telemarketing, customer acquisition, bookkeeping, invoicing or business administration.",
         iconName: 'Mail',
         items: [
+          "Contact and follow-up with prospects supplied by the client",
           'Email triage & structured inbox management',
           'Calendar and appointment coordination',
           'Customer care & professional communication',

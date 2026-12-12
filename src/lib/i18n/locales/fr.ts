@@ -36,7 +36,7 @@ export const frLocale: TranslationDictionary = {
     badge: 'ASSISTANTE VIRTUELLE',
     titleLine1: 'Assistance virtuelle, back-office et traduction',
     titleHighlight: 'pour accompagner votre activité',
-    subtitle: "Secrétariat organisationnel, back-office opérationnel et commercial, assistance écrite aux clients, traduction et contenus numériques.",
+    subtitle: "Secrétariat organisationnel, back-office opérationnel et commercial, assistance et échanges avec les clients et les contacts potentiels fournis, traduction et contenus numériques.",
     headline: "Assistance virtuelle, traduction et soutien opérationnel à distance",
     desc1: "J’accompagne les indépendants, cabinets professionnels, petites entreprises et organismes de formation dans la gestion des courriels, agendas, échéances, commandes, documents et échanges.",
     desc2: "Déléguez les tâches convenues pour gagner du temps, réduire les retards et absorber les pics d’activité sans agrandir votre équipe. Missions ponctuelles ou régulières, avec prestations et tarifs définis dans un devis.",
@@ -88,9 +88,10 @@ export const frLocale: TranslationDictionary = {
         title: 'Secrétariat à distance et back-office opérationnel',
         subtitle: 'Une organisation fiable et un suivi écrit des clients.',
         description:
-          "Selon la mission, je peux prendre en charge l’organisation des courriels et de l’agenda, la saisie de données, le suivi des commandes, la mise à jour de tarifs déjà validés, la préparation de devis selon vos consignes et les échanges écrits avec les clients. Les tâches sont définies avant le début du travail. Pas de télémarketing, de prospection, de comptabilité, de facturation ni de gestion administrative.",
+          "Selon la mission, je peux prendre en charge l’organisation des courriels et de l’agenda, la saisie de données, le suivi des commandes, la mise à jour de tarifs déjà validés, la préparation de devis selon vos consignes et les échanges écrits avec les clients. Je gère également les échanges et le suivi des clients potentiels identifiés par le donneur d’ordre, selon ses consignes, sans rechercher ni acquérir de nouveaux clients. Les tâches sont définies avant le début du travail. Pas de télémarketing, de prospection, de comptabilité, de facturation ni de gestion administrative.",
         iconName: 'Mail',
         items: [
+          "Contact et suivi des clients potentiels indiqués par le donneur d’ordre",
           'Tri et organisation des courriels professionnels',
           'Gestion d’agenda et coordination des rendez-vous',
           'Service aux clients et communication professionnelle',

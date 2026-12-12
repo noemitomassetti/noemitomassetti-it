@@ -36,7 +36,7 @@ export const esLocale: TranslationDictionary = {
     badge: 'ASISTENTE VIRTUAL',
     titleLine1: 'Asistencia virtual, back office y traducción',
     titleHighlight: 'para organizar mejor tu actividad',
-    subtitle: "Secretaría organizativa, back office operativo y comercial, atención escrita a clientes, traducción y contenidos digitales.",
+    subtitle: "Secretaría organizativa, back office operativo y comercial, atención y comunicaciones con clientes y potenciales clientes facilitados, traducción y contenidos digitales.",
     headline: "Asistencia virtual, traducción y apoyo operativo a distancia",
     desc1: "Apoyo a profesionales, despachos, pequeñas empresas y entidades de formación en la gestión del correo, agenda, plazos, pedidos, documentos y comunicaciones.",
     desc2: "Delega las tareas acordadas para disponer de más tiempo, reducir el trabajo pendiente y afrontar picos de actividad sin ampliar la plantilla. Colaboraciones puntuales o continuadas, con tareas y costes definidos en un presupuesto.",
@@ -88,9 +88,10 @@ export const esLocale: TranslationDictionary = {
         title: 'Secretaría organizativa y back office operativo',
         subtitle: 'Organización profesional, pedidos y atención escrita a clientes.',
         description:
-          "Según el encargo, puedo organizar el correo y la agenda, introducir datos, hacer seguimiento de pedidos, actualizar listas de precios ya aprobadas, preparar presupuestos según tus instrucciones y gestionar comunicaciones escritas con clientes. Las tareas se concretan antes de empezar. No ofrezco telemarketing, prospección, contabilidad, facturación ni gestión administrativa.",
+          "Según el encargo, puedo organizar el correo y la agenda, introducir datos, hacer seguimiento de pedidos, actualizar listas de precios ya aprobadas, preparar presupuestos según tus instrucciones y gestionar comunicaciones escritas con clientes. También gestiono comunicaciones y seguimientos con potenciales clientes indicados por el contratante, según sus instrucciones, sin buscar ni captar nuevos clientes. Las tareas se concretan antes de empezar. No ofrezco telemarketing, prospección, contabilidad, facturación ni gestión administrativa.",
         iconName: 'Mail',
         items: [
+          "Contacto y seguimiento de potenciales clientes facilitados por el contratante",
           'Clasificación y organización del correo profesional',
           'Gestión de agenda y coordinación de citas',
           'Atención a clientes y comunicación profesional',
