@@ -4,7 +4,7 @@ export const itPosts = [
   {
     id: 11,
     slug: "sito-web-o-landing-page",
-    title: "Sito web o landing page? Come capire di cosa ha davvero bisogno la tua attività",
+    title: "Sito web o landing page? Come scegliere per la tua attività",
     excerpt: "Sito web o landing page? Scopri quale soluzione può essere più adatta alla tua attività, ai tuoi obiettivi e alla tua presenza online.",
     date: "31 agosto 2026",
     dateISO: "2026-08-31",
@@ -112,7 +112,7 @@ export const itPosts = [
   { 
     id: 1, 
     slug: "come-organizzare-la-tua-agenda-in-5-step",
-    title: "Come organizzare la tua agenda in 5 step", 
+    title: "Come organizzare l’agenda in cinque passaggi", 
     excerpt: "Gestire un'agenda piena di appuntamenti senza sentirsi in affanno è possibile. Scopri come trasformare il caos in un sistema ordinato e sostenibile per la tua attività.", 
     date: "04 maggio 2026", 
     dateISO: "2026-05-04",
@@ -165,7 +165,7 @@ export const itPosts = [
   { 
     id: 2, 
     slug: "perche-delegare-e-la-scelta-piu-efficace-per-far-crescere-la-tua-attivita",
-    title: "Perché delegare è la scelta più efficace per far crescere la tua attività", 
+    title: "Delegare le attività operative: quando conviene e come iniziare", 
     excerpt: "Smetti di rincorrere le urgenze e inizia a guidare la tua attività. Scopri come la delega strategica può liberare il tuo tempo e le tue energie per ciò che conta davvero.", 
     date: "20 aprile 2026", 
     dateISO: "2026-04-20",
@@ -268,7 +268,7 @@ export const itPosts = [
   { 
     id: 4, 
     slug: "gestione-email-come-organizzare-la-posta-in-arrivo-e-riprendere-il-controllo-del-tuo-tempo",
-    title: "Gestione Email: come organizzare la posta in arrivo e riprendere il controllo del tuo tempo", 
+    title: "Gestione delle email: come organizzare la posta in arrivo", 
     excerpt: "Scopri come trasformare la tua casella di posta da fonte di distrazione a strumento organizzato ed efficiente con 5 strategie pratiche e immediate.", 
     date: "18 maggio 2026", 
     dateISO: "2026-05-18",
@@ -422,7 +422,7 @@ export const itPosts = [
   { 
     id: 6, 
     slug: "organizzare-un-corso-online-la-checklist-operativa-per-non-dimenticare-nulla",
-    title: "Organizzare un corso online: la checklist operativa per non dimenticare nulla", 
+    title: "Organizzare un corso online: la checklist operativa", 
     excerpt: "Lanciare un corso o un percorso online richiede metodo e precisione. Ecco la guida operativa per gestire iscrizioni, materiali e comunicazioni senza stress.", 
     date: "15 giugno 2026", 
     dateISO: "2026-06-15",
@@ -847,7 +847,7 @@ export const itPosts = [
   {
     id: 12,
     slug: "desk-research-ricerche-online-metodo",
-    title: "Desk Research e Ricerche Online: Come Raccogliere, Verificare e Sintetizzare Dati per Decisioni Strategiche",
+    title: "Ricerche online: come raccogliere, verificare e sintetizzare le informazioni",
     excerpt: "Nel mare magnum del web, trovare dati affidabili richiede metodo. Scopri come impostare ricerche mirate, validare le fonti e strutturare report di sintesi operativi per la tua attività.",
     date: "Settembre 2026",
     dateISO: "2026-09-01",
@@ -889,7 +889,7 @@ export const itPosts = [
   {
     id: 13,
     slug: "procedure-operative-standard-sop-delega",
-    title: "Procedure Operative Standard (SOP): Come Documentare i Processi del Back Office per Delegare con Successo",
+    title: "Procedure operative standard (SOP): come documentare il lavoro da delegare",
     excerpt: "Documentare come si fanno le cose non è burocrazia: è la chiave per delegare senza ansia, eliminare errori ripetitivi e garantire continuità alla tua attività anche quando sei assente.",
     date: "Settembre 2026",
     dateISO: "2026-09-02",
@@ -933,7 +933,7 @@ export const itPosts = [
   {
     id: 14,
     slug: "collaborazione-remoto-sicurezza-digitale",
-    title: "Collaborazione da Remoto e Sicurezza Digitale: Gestire Accessi, Password e Riservatezza Senza Rischi",
+    title: "Collaborazione da remoto: accessi, password e riservatezza",
     excerpt: "Come condividere credenziali, gestire cartelle cloud e tutelare i dati riservati dei tuoi clienti quando collabori a distanza con un'assistente virtuale o fornitori esterni.",
     date: "Settembre 2026",
     dateISO: "2026-09-03",
