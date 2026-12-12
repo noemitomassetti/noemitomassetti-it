@@ -1,4 +1,4 @@
-/** Catalogo di fonti, NON corpora scaricati. Nessun download automatico o consenso implicito. */
+/** Catalogo fonti, non dati scaricati. Nessun download automatico o consenso implicito. */
 export const LANGUAGE_RESOURCE_CATALOG = [
   {
     "name": "DGT-TM",
@@ -345,5 +345,312 @@ export const LANGUAGE_RESOURCE_CATALOG = [
     "url": "https://www.nlm.nih.gov/research/umls/index.html",
     "rights": "reference",
     "note": "Richiede verifica licenze e edizioni nazionali; nessuna distribuzione automatica."
+  },
+  {
+    "name": "SciPar",
+    "kind": "corpus",
+    "domain": "Abstract scientifici",
+    "languages": [
+      "en",
+      "it",
+      "fr",
+      "es"
+    ],
+    "format": "TMX",
+    "url": "https://live.european-language-grid.eu/catalogue/corpus/20067",
+    "rights": "reference",
+    "note": "CC BY-NC-SA 4.0: non importare per uso commerciale senza licenza aggiuntiva. Coppie con EN."
+  },
+  {
+    "name": "EuroPat",
+    "kind": "corpus",
+    "domain": "Brevetti e tecnologia",
+    "languages": [
+      "en",
+      "fr",
+      "es"
+    ],
+    "format": "TMX",
+    "url": "https://europat.net/",
+    "rights": "review",
+    "note": "CC0 per il confezionamento dei dati; verificare diritti dei testi originali e coppie nella release. Non presupporre traduzione umana."
+  },
+  {
+    "name": "SciELO",
+    "kind": "corpus",
+    "domain": "Biomedicina, scienze",
+    "languages": [
+      "en",
+      "es",
+      "fr"
+    ],
+    "format": "Bitext",
+    "url": "https://aclanthology.org/L16-1470/",
+    "rights": "review",
+    "note": "Verificare licenza del corpus e dei singoli articoli, coppie disponibili."
+  },
+  {
+    "name": "PatTR",
+    "kind": "corpus",
+    "domain": "Brevetti",
+    "languages": [
+      "en",
+      "fr"
+    ],
+    "format": "Bitext",
+    "url": "https://webserver.cl.uni-heidelberg.de/statnlpgroup/pattr/",
+    "rights": "review",
+    "note": "Verificare release e licenza."
+  },
+  {
+    "name": "UN Parallel Corpus",
+    "kind": "corpus",
+    "domain": "Diritto internazionale e diplomazia",
+    "languages": [
+      "en",
+      "fr",
+      "es"
+    ],
+    "format": "Bitext",
+    "url": "https://www.un.org/dgacm/en/content/uncorpus/Download",
+    "rights": "review",
+    "note": "Verificare condizioni di riuso e coppie."
+  },
+  {
+    "name": "EPTIC",
+    "kind": "corpus",
+    "domain": "Interpretazione e traduzione istituzionale",
+    "languages": [
+      "en",
+      "it",
+      "fr"
+    ],
+    "format": "Corpus",
+    "url": "https://corpora.dipintra.it/eptic/",
+    "rights": "review",
+    "note": "Verificare licenze e distinguere interpretazioni da traduzioni."
+  },
+  {
+    "name": "MLCC",
+    "kind": "corpus",
+    "domain": "Istituzioni e legislazione",
+    "languages": [
+      "en",
+      "it",
+      "fr",
+      "es"
+    ],
+    "format": "Corpus",
+    "url": "https://www.clarin.eu/resource-families/mlcc-multilingual-and-parallel-corpora",
+    "rights": "review",
+    "note": "Verificare accesso, costi e condizioni."
+  },
+  {
+    "name": "ESCO",
+    "kind": "term",
+    "domain": "Professioni e competenze",
+    "languages": [
+      "en",
+      "it",
+      "fr",
+      "es"
+    ],
+    "format": "CSV / RDF",
+    "url": "https://esco.ec.europa.eu/en/use-esco/download",
+    "rights": "conditional",
+    "note": "Riutilizzo gratuito per ogni finalità secondo decisione 2011/833/UE; allineare per concept URI."
+  },
+  {
+    "name": "Orphanet nomenclature",
+    "kind": "term",
+    "domain": "Malattie rare",
+    "languages": [
+      "en",
+      "it",
+      "fr",
+      "es"
+    ],
+    "format": "XML / JSON",
+    "url": "https://www.orphadata.com/_pack-nomenclature/",
+    "rights": "conditional",
+    "note": "CC BY 4.0; allineare ORPHAcode; attribuzione e avvertenze AI secondo FAQ Orphadata."
+  },
+  {
+    "name": "EuroSciVoc",
+    "kind": "term",
+    "domain": "Scienza e ricerca",
+    "languages": [
+      "en",
+      "it",
+      "fr",
+      "es"
+    ],
+    "format": "RDF / SKOS",
+    "url": "https://op.europa.eu/en/web/eu-vocabularies/data-catalogue",
+    "rights": "review",
+    "note": "Verificare licenza release; allineare etichette per URI."
+  },
+  {
+    "name": "TERMIUM Plus",
+    "kind": "term",
+    "domain": "Terminologia professionale multisettoriale",
+    "languages": [
+      "en",
+      "fr",
+      "es"
+    ],
+    "format": "CSV / ZIP",
+    "url": "https://open.canada.ca/data/en/dataset/94fc74d6-9b9a-4c2e-9c6c-45a5092453aa",
+    "rights": "conditional",
+    "note": "Open Government Canada; verificare record e lingue disponibili; EN/FR prevalenti, ES parziale; IT assente."
+  },
+  {
+    "name": "VJM",
+    "kind": "reference",
+    "domain": "Diritto comparato",
+    "languages": [
+      "en",
+      "it",
+      "fr",
+      "es"
+    ],
+    "format": "Portale",
+    "url": "https://e-justice.europa.eu/topics/legislation-and-case-law/glossaries-and-translations_en",
+    "rights": "reference",
+    "note": "Consultare equivalenze per ordinamento; verificare licenza prima di acquisizione massiva."
+  },
+  {
+    "name": "UN Thesaurus",
+    "kind": "term",
+    "domain": "Diplomazia, economia, diritti umani",
+    "languages": [
+      "en",
+      "fr",
+      "es"
+    ],
+    "format": "Linked data",
+    "url": "https://research.un.org/en/thesaurus/about",
+    "rights": "review",
+    "note": "Verificare disponibilità e licenza dell'export."
+  },
+  {
+    "name": "Orphadata Phenotypes",
+    "kind": "term",
+    "domain": "Fenotipi clinici",
+    "languages": [
+      "en",
+      "it",
+      "fr",
+      "es"
+    ],
+    "format": "XML",
+    "url": "https://www.orphadata.com/_phenotypes/",
+    "rights": "conditional",
+    "note": "CC BY 4.0; conservare identificatori e attribuzione."
+  },
+  {
+    "name": "EU Vocabularies",
+    "kind": "collection",
+    "domain": "Vocabolari controllati e nomenclature",
+    "languages": [
+      "en",
+      "it",
+      "fr",
+      "es"
+    ],
+    "format": "RDF / SKOS",
+    "url": "https://op.europa.eu/en/web/eu-vocabularies/data-catalogue",
+    "rights": "review",
+    "note": "Verificare licenza e ambito di ciascun vocabolario."
+  },
+  {
+    "name": "KDEdoc",
+    "kind": "corpus",
+    "domain": "Manuali software",
+    "languages": [],
+    "format": "Bitext / TMX",
+    "url": "https://opus.nlpl.eu/corpora",
+    "rights": "review",
+    "note": "Candidato OPUS: disponibilità, coppie e licenze da verificare prima di importare."
+  },
+  {
+    "name": "MDN Web Docs",
+    "kind": "corpus",
+    "domain": "Sviluppo web",
+    "languages": [],
+    "format": "Bitext / TMX",
+    "url": "https://opus.nlpl.eu/corpora",
+    "rights": "review",
+    "note": "Candidato OPUS: disponibilità, coppie e licenze da verificare prima di importare."
+  },
+  {
+    "name": "Mozilla-l10n",
+    "kind": "corpus",
+    "domain": "Localizzazione browser",
+    "languages": [],
+    "format": "Bitext / TMX",
+    "url": "https://opus.nlpl.eu/corpora",
+    "rights": "review",
+    "note": "Candidato OPUS: disponibilità, coppie e licenze da verificare prima di importare."
+  },
+  {
+    "name": "OpenOffice",
+    "kind": "corpus",
+    "domain": "Software ufficio",
+    "languages": [],
+    "format": "Bitext / TMX",
+    "url": "https://opus.nlpl.eu/corpora",
+    "rights": "review",
+    "note": "Candidato OPUS: disponibilità, coppie e licenze da verificare prima di importare."
+  },
+  {
+    "name": "translatewiki",
+    "kind": "corpus",
+    "domain": "Localizzazione",
+    "languages": [],
+    "format": "Bitext / TMX",
+    "url": "https://opus.nlpl.eu/corpora",
+    "rights": "review",
+    "note": "Candidato OPUS: disponibilità, coppie e licenze da verificare prima di importare."
+  },
+  {
+    "name": "tldr-pages",
+    "kind": "corpus",
+    "domain": "Comandi informatici",
+    "languages": [],
+    "format": "Bitext / TMX",
+    "url": "https://opus.nlpl.eu/corpora",
+    "rights": "review",
+    "note": "Candidato OPUS: disponibilità, coppie e licenze da verificare prima di importare."
+  },
+  {
+    "name": "TildeMODEL",
+    "kind": "corpus",
+    "domain": "Multisettoriale",
+    "languages": [],
+    "format": "Bitext / TMX",
+    "url": "https://opus.nlpl.eu/corpora",
+    "rights": "review",
+    "note": "Candidato OPUS: disponibilità, coppie e licenze da verificare prima di importare."
+  },
+  {
+    "name": "ELITR-ECA",
+    "kind": "corpus",
+    "domain": "Revisione contabile pubblica",
+    "languages": [],
+    "format": "Bitext / TMX",
+    "url": "https://opus.nlpl.eu/corpora",
+    "rights": "review",
+    "note": "Candidato OPUS: disponibilità, coppie e licenze da verificare prima di importare."
+  },
+  {
+    "name": "TICO-19",
+    "kind": "corpus",
+    "domain": "Sanità",
+    "languages": [],
+    "format": "Bitext / TMX",
+    "url": "https://opus.nlpl.eu/corpora",
+    "rights": "review",
+    "note": "Candidato OPUS: disponibilità, coppie e licenze da verificare prima di importare."
   }
 ] as const;
