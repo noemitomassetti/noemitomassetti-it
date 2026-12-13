@@ -261,7 +261,7 @@ export const itPosts = [
       </ul>
 
       <h3>In conclusione</h3>
-      <p>Questi strumenti sono stati progettati per essere semplici e alla portata di tutti. Una volta impostati, diventano dei veri alleati silenziosi che lavorano per te, permettendoti di essere più preciso/a, veloce e organizzato/a. Se cerchi ulteriori risorse, dai un'occhiata alla mia <a href="/risorse" class="text-primary hover:underline">pagina Risorse</a>.</p>
+      <p>Questi strumenti sono stati progettati per essere semplici e alla portata di tutti. Una volta impostati, diventano dei veri alleati silenziosi che lavorano per te, permettendoti di essere più preciso/a, veloce e organizzato/a. Se cerchi ulteriori risorse, dai un'occhiata alla mia <a href="/it/risorse" class="text-primary hover:underline">pagina Risorse</a>.</p>
       <p>Se non sai da dove iniziare per configurarli o se preferisci delegare completamente la loro gestione per concentrarti solo sulla tua professionalità, sono a disposizione per aiutarti con i miei <a href="/it/servizi" class="text-primary hover:underline">servizi di supporto operativo e digitale</a>. <a href="/it/contatti#contact-section" class="text-primary font-bold hover:underline">Raccontami le tue esigenze e richiedi un preventivo scritto</a>: semplificheremo insieme il tuo flusso di lavoro.</p>
     `
   },

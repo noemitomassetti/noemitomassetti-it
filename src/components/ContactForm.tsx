@@ -516,7 +516,7 @@ export function ContactForm({ lang: explicitLang, selectedService, initialMessag
                 >
                   {t.gdpr}{" "}
                   <Link to={privacyPath} className="text-primary hover:underline font-medium">
-                    (Privacy Policy)
+                    ({({it:"Informativa sulla privacy",en:"Privacy policy",fr:"Politique de confidentialité",es:"Política de privacidad"})[lang]})
                   </Link>
                 </label>
               </div>

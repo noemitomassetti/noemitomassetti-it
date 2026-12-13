@@ -18,7 +18,7 @@ const COOKIE_CONTENT = {
     subtitle: "Informativa estesa ai sensi del Provvedimento del Garante Privacy n. 229/2014 e del GDPR — Ultimo aggiornamento: 3 novembre 2026",
     sections: {
       ownerTitle: "1. Titolare del Trattamento",
-      ownerRole: "Virtual Assistant / Translator — Libera professionista",
+      ownerRole: "Assistente virtuale e traduttrice specializzata — Libera professionista",
       vatLabel: "P. IVA 03050740426",
       headquarters: "Castelfidardo (AN), Marche, Italia",
       whatAreTitle: "2. Cosa sono i Cookie?",
@@ -44,7 +44,7 @@ const COOKIE_CONTENT = {
     subtitle: "Under European GDPR regulations and Italian Data Protection Authority Guidelines — Last updated: 3 November 2026",
     sections: {
       ownerTitle: "1. Data Controller",
-      ownerRole: "Virtual Assistant & Specialist Translator — Sole Proprietor",
+      ownerRole: "Virtual assistant and specialist translator — Self-employed professional",
       vatLabel: "Italian VAT No. 03050740426",
       headquarters: "Castelfidardo (AN), Marche, Italy",
       whatAreTitle: "2. What are Cookies?",
@@ -70,7 +70,7 @@ const COOKIE_CONTENT = {
     subtitle: "Conformément au RGPD et aux directives des autorités de protection des données — Dernière mise à jour : 3 novembre 2026",
     sections: {
       ownerTitle: "1. Responsable du Traitement",
-      ownerRole: "Assistante Virtuelle & Traductrice Spécialisée — Professionnelle Indépendante",
+      ownerRole: "Assistante virtuelle et traductrice spécialisée — Professionnelle indépendante",
       vatLabel: "N° de TVA italienne 03050740426",
       headquarters: "Castelfidardo (AN), Marches, Italie",
       whatAreTitle: "2. Qu'est-ce qu'un Cookie ?",
@@ -96,7 +96,7 @@ const COOKIE_CONTENT = {
     subtitle: "Conforme al RGPD y a las directrices de protección de datos — Última actualización: 3 de noviembre de 2026",
     sections: {
       ownerTitle: "1. Responsable del Tratamiento",
-      ownerRole: "Asistente Virtual & Traductora Especializada — Profesional Autónoma",
+      ownerRole: "Asistente virtual y traductora especializada — Profesional autónoma",
       vatLabel: "NIF-IVA italiano 03050740426",
       headquarters: "Castelfidardo (AN), Marcas, Italia",
       whatAreTitle: "2. ¿Qué son las Cookies?",
@@ -150,13 +150,13 @@ export default function CookiePolicy() {
             </h2>
             <div className="bg-card border border-border rounded-xl p-6 space-y-1.5 text-sm shadow-sm">
               <p>
-                <strong className="text-primary">Titolare / Controller:</strong> Noemi Tomassetti
+                <strong className="text-primary">{({it:"Titolare del trattamento",en:"Data controller",fr:"Responsable du traitement",es:"Responsable del tratamiento"})[lang]}:</strong> Noemi Tomassetti
               </p>
               <p>
-                <strong className="text-primary">Attività / Role:</strong> {t.sections.ownerRole}
+                <strong className="text-primary">{({it:"Attività",en:"Professional activity",fr:"Activité",es:"Actividad"})[lang]}:</strong> {t.sections.ownerRole}
               </p>
               <p>
-                <strong className="text-primary">Identità Fiscale:</strong> {t.sections.vatLabel}
+                <strong className="text-primary">{({it:"Dati fiscali",en:"Tax identification",fr:"Identification fiscale",es:"Identificación fiscal"})[lang]}:</strong> {t.sections.vatLabel}
               </p>
               <p>
                 <strong className="text-primary">Email:</strong>{" "}
@@ -165,7 +165,7 @@ export default function CookiePolicy() {
                 </a>
               </p>
               <p>
-                <strong className="text-primary">Sede / Location:</strong> {t.sections.headquarters}
+                <strong className="text-primary">{({it:"Sede",en:"Location",fr:"Lieu d’établissement",es:"Lugar de establecimiento"})[lang]}:</strong> {t.sections.headquarters}
               </p>
             </div>
           </section>
@@ -295,7 +295,7 @@ export default function CookiePolicy() {
             <p className="text-sm text-foreground/80">
               {t.sections.privacyLinkPrefix}{" "}
               <a href={privacyPath} className="text-primary font-bold hover:underline">
-                Privacy Policy
+                {({it:"informativa sulla privacy",en:"privacy policy",fr:"politique de confidentialité",es:"política de privacidad"})[lang]}
               </a>
               .
             </p>

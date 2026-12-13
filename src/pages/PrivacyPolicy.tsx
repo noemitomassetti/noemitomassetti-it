@@ -16,7 +16,7 @@ const LEGAL_CONTENT = {
     subtitle: "Ai sensi dell'art. 13 del Regolamento UE 2016/679 (GDPR) — Ultimo aggiornamento: 1 novembre 2026",
     sections: {
       ownerTitle: "1. Titolare del Trattamento",
-      ownerRole: "Virtual Assistant / Translator — Libera professionista",
+      ownerRole: "Assistente virtuale e traduttrice specializzata — Libera professionista",
       vatLabel: "P. IVA 03050740426",
       headquarters: "Castelfidardo (AN), Marche, Italia",
       dataTypesTitle: "2. Tipologie di Dati Raccolti",
@@ -46,9 +46,9 @@ const LEGAL_CONTENT = {
         },
       ],
       retentionTitle: "4. Conservazione dei Dati",
-      retentionText: "I dati ricevuti tramite richieste di informazioni sono conservati per il tempo strettamente necessario a fornire riscontro (massimo 24 mesi). In caso di instaurazione di un rapporto contrattuale continuativo o a pacchetto, i dati contabili e le comunicazioni operative correlate sono conservati per 10 anni in conformità agli obblighi fiscali e civilistici italiani. Per le copie dei dati dei moduli presso Web3Forms, il fornitore dichiara un limite massimo di tre anni, salvo cancellazione anticipata o un periodo più breve previsto dal piano. La durata effettiva presso il fornitore può quindi differire da quella delle copie gestite direttamente dalla titolare.",
+      retentionText: "I dati ricevuti tramite richieste di informazioni sono conservati per il tempo strettamente necessario a fornire riscontro (massimo 24 mesi). In caso di rapporto contrattuale, la documentazione soggetta agli obblighi fiscali e civilistici italiani è conservata per i termini di legge, ordinariamente 10 anni. Le altre comunicazioni operative sono conservate secondo la finalità del trattamento e gli eventuali obblighi applicabili. Per le copie dei dati dei moduli presso Web3Forms, il fornitore dichiara un limite massimo di tre anni, salvo cancellazione anticipata o un periodo più breve previsto dal piano. La durata effettiva presso il fornitore può quindi differire da quella delle copie gestite direttamente dalla titolare.",
       disclosureTitle: "5. Riservatezza e Comunicazione dei Dati",
-      disclosureText: "I dati personali non vengono ceduti, venduti o diffusi a terzi per scopi di marketing. Per gestire le richieste possono intervenire fornitori di hosting, Web3Forms per l’inoltro delle richieste tramite modulo (quando configurato) oppure FormSubmit soltanto se abilitato esplicitamente, fornitori email e, ove necessario, il commercialista, secondo ruoli e accordi applicabili. Quando il modulo utilizza Web3Forms, il fornitore Web3Creative, opera anche dall’India e può trattare dati fuori dallo SEE; dichiara l’impiego di Clausole Contrattuali Standard secondo il suo Data Processing Agreement. L’accettazione della richiesta da parte del servizio di inoltro non certifica la consegna finale alla casella email.",
+      disclosureText: "I dati personali non vengono ceduti, venduti o diffusi a terzi per scopi di marketing. Per gestire le richieste possono intervenire fornitori di hosting, Web3Forms per l’inoltro delle richieste tramite modulo (quando configurato) oppure FormSubmit soltanto se abilitato esplicitamente, fornitori email e, ove necessario, il commercialista, secondo ruoli e accordi applicabili. Quando il modulo utilizza Web3Forms, il fornitore Web3Creative opera anche dall’India e può trattare dati fuori dallo SEE; dichiara l’impiego di Clausole Contrattuali Standard secondo il suo Data Processing Agreement. L’accettazione della richiesta da parte del servizio di inoltro non certifica la consegna finale alla casella email.",
       rightsTitle: "6. Diritti dell'Interessato",
       rightsIntro: "In ogni momento, l'interessato può esercitare i diritti garantiti dagli artt. 15-22 del GDPR:",
       rightsList: [
@@ -72,7 +72,7 @@ const LEGAL_CONTENT = {
     subtitle: "Pursuant to Art. 13 of EU Regulation 2016/679 (GDPR) — Last updated: 1 November 2026",
     sections: {
       ownerTitle: "1. Data Controller",
-      ownerRole: "Virtual Assistant & Specialist Translator — Sole Proprietor",
+      ownerRole: "Virtual assistant and specialist translator — Self-employed professional",
       vatLabel: "Italian VAT No. 03050740426",
       headquarters: "Castelfidardo (AN), Marche, Italy",
       dataTypesTitle: "2. Categories of Data Collected",
@@ -102,7 +102,7 @@ const LEGAL_CONTENT = {
         },
       ],
       retentionTitle: "4. Data Retention",
-      retentionText: "Contact inquiry data is retained strictly for the duration necessary to answer and follow up (maximum 24 months). Where a contractual service agreement is established, accounting records and operational correspondence are retained for 10 years in compliance with statutory Italian tax and civil law obligations. For copies of form submissions held by Web3Forms, the provider states a maximum retention period of three years, unless deleted earlier or a shorter plan-specific period applies. Provider retention may therefore differ from retention of copies managed directly by the controller.",
+      retentionText: "Contact inquiry data is retained strictly for the duration necessary to answer and follow up (maximum 24 months). Where a contractual relationship is established, records subject to Italian tax and civil-law retention obligations are kept for the statutory periods, ordinarily 10 years. Other operational correspondence is retained according to the purpose of processing and any applicable obligations. For copies of form submissions held by Web3Forms, the provider states a maximum retention period of three years, unless deleted earlier or a shorter plan-specific period applies. Provider retention may therefore differ from retention of copies managed directly by the controller.",
       disclosureTitle: "5. Confidentiality & Data Sharing",
       disclosureText: "Personal data is never sold, leased, or distributed to third parties for advertising or commercial purposes. Data may be processed by website hosting, Web3Forms for forwarding form enquiries (when configured), or FormSubmit only when explicitly enabled, email providers and my accountant where applicable, subject to the relevant roles and agreements. Where the form uses Web3Forms, its operator, Web3Creative, also operates from India and may process data outside the EEA; it states that Standard Contractual Clauses apply under its Data Processing Agreement. Acceptance by the forwarding service does not certify final delivery to the email inbox.",
       rightsTitle: "6. Rights of the Data Subject",
@@ -125,10 +125,10 @@ const LEGAL_CONTENT = {
     title: "Politique de Confidentialité",
     seoTitle: "Politique de Confidentialité | Noemi Tomassetti Assistante Virtuelle",
     seoDesc: "Politique de confidentialité conformément à l'art. 13 du Règlement UE 2016/679 (RGPD). Découvrez la protection de vos données.",
-    subtitle: "Conformément à l'art. 13 du Règlement UE 2016/679 (RGPD) — Dernière mise à jour : 1 novembre 2026",
+    subtitle: "Conformément à l'art. 13 du Règlement UE 2016/679 (RGPD) — Dernière mise à jour : 1er novembre 2026",
     sections: {
       ownerTitle: "1. Responsable du Traitement",
-      ownerRole: "Assistante Virtuelle & Traductrice Spécialisée — Professionnelle Indépendante",
+      ownerRole: "Assistante virtuelle et traductrice spécialisée — Professionnelle indépendante",
       vatLabel: "N° de TVA italienne 03050740426",
       headquarters: "Castelfidardo (AN), Marches, Italie",
       dataTypesTitle: "2. Données Personnelles Collectées",
@@ -158,9 +158,9 @@ const LEGAL_CONTENT = {
         },
       ],
       retentionTitle: "4. Durée de Conservation des Données",
-      retentionText: "Les données de contact sont conservées pendant la durée strictement nécessaire au suivi (maximum 24 mois). En cas de collaboration contractuelle, les pièces comptables et justificatives sont conservées pendant 10 ans conformément au droit fiscal et commercial italien. Pour les copies des formulaires conservées par Web3Forms, le prestataire indique une durée maximale de trois ans, sauf suppression anticipée ou durée plus courte selon le forfait. Cette durée peut donc différer de celle des copies gérées directement par la responsable du traitement.",
+      retentionText: "Les données de contact sont conservées pendant la durée strictement nécessaire au suivi (maximum 24 mois). En cas de collaboration contractuelle, les documents soumis aux obligations fiscales et civiles italiennes sont conservés pendant les délais légaux, généralement dix ans. Les autres échanges opérationnels sont conservés selon la finalité du traitement et les obligations applicables. Pour les copies des formulaires conservées par Web3Forms, le prestataire indique une durée maximale de trois ans, sauf suppression anticipée ou durée plus courte selon le forfait. Cette durée peut donc différer de celle des copies gérées directement par la responsable du traitement.",
       disclosureTitle: "5. Confidentialité et Transmission des Données",
-      disclosureText: "Vos données ne sont ni vendues, ni louées, ni cédées à des tiers à des fins commerciales. Elles peuvent être traitées par l’hébergeur, Web3Forms pour le transfert des demandes par formulaire (lorsqu’il est configuré), ou FormSubmit uniquement s’il est activé explicitement, les prestataires de messagerie et le comptable, selon leurs rôles et accords. Lorsque le formulaire utilise Web3Forms, son opérateur Web3Creative, exerce également ses activités depuis l’Inde et peut traiter des données en dehors de l’EEE ; il indique appliquer les clauses contractuelles types dans son accord de traitement des données. L’acceptation par le service de transfert ne certifie pas la remise finale dans la boîte e-mail.",
+      disclosureText: "Vos données ne sont ni vendues, ni louées, ni cédées à des tiers à des fins commerciales. Elles peuvent être traitées par l’hébergeur, Web3Forms pour le transfert des demandes par formulaire (lorsqu’il est configuré), ou FormSubmit uniquement s’il est activé explicitement, les prestataires de messagerie et le comptable, selon leurs rôles et accords. Lorsque le formulaire utilise Web3Forms, son opérateur Web3Creative exerce également ses activités depuis l’Inde et peut traiter des données en dehors de l’EEE ; il indique appliquer les clauses contractuelles types dans son accord de traitement des données. L’acceptation par le service de transfert ne certifie pas la remise finale dans la boîte e-mail.",
       rightsTitle: "6. Vos Droits (RGPD)",
       rightsIntro: "Conformément aux articles 15 à 22 du RGPD, vous disposez des droits suivants :",
       rightsList: [
@@ -184,7 +184,7 @@ const LEGAL_CONTENT = {
     subtitle: "Conforme al art. 13 del Reglamento UE 2016/679 (RGPD) — Última actualización: 1 de noviembre de 2026",
     sections: {
       ownerTitle: "1. Responsable del Tratamiento",
-      ownerRole: "Asistente Virtual & Traductora Especializada — Profesional Autónoma",
+      ownerRole: "Asistente virtual y traductora especializada — Profesional autónoma",
       vatLabel: "NIF-IVA italiano 03050740426",
       headquarters: "Castelfidardo (AN), Marcas, Italia",
       dataTypesTitle: "2. Datos Personales Recogidos",
@@ -214,9 +214,9 @@ const LEGAL_CONTENT = {
         },
       ],
       retentionTitle: "4. Conservación de los Datos",
-      retentionText: "Los datos de contacto se conservan durante el tiempo estrictamente necesario para su tramitación (máximo 24 meses). En caso de contratación de servicios, la documentación contable y fiscal se conserva durante 10 años en cumplimiento de la normativa italiana aplicable. Para las copias de formularios conservadas por Web3Forms, el proveedor indica un máximo de tres años, salvo eliminación anticipada o un plazo inferior según el plan. Este plazo puede diferir del de las copias gestionadas directamente por la responsable.",
+      retentionText: "Los datos de contacto se conservan durante el tiempo estrictamente necesario para su tramitación (máximo 24 meses). En caso de relación contractual, los documentos sujetos a las obligaciones fiscales y civiles italianas se conservan durante los plazos legales, normalmente diez años. Las demás comunicaciones operativas se conservan según la finalidad del tratamiento y las obligaciones aplicables. Para las copias de formularios conservadas por Web3Forms, el proveedor indica un máximo de tres años, salvo eliminación anticipada o un plazo inferior según el plan. Este plazo puede diferir del de las copias gestionadas directamente por la responsable.",
       disclosureTitle: "5. Confidencialidad y Comunicación de Datos",
-      disclosureText: "Los datos personales no se ceden, venden ni comparten con terceros para fines comerciales. Podrán intervenir el proveedor de alojamiento web, Web3Forms para reenviar las solicitudes del formulario (cuando está configurado), o FormSubmit únicamente si se habilita de forma expresa, los proveedores de correo y la asesoría fiscal, según sus funciones y contratos. Cuando el formulario utiliza Web3Forms, su operador Web3Creative, también opera desde la India y puede tratar datos fuera del EEE; declara aplicar cláusulas contractuales tipo según su acuerdo de tratamiento de datos. La aceptación por el servicio de reenvío no certifica la entrega final en el buzón de correo.",
+      disclosureText: "Los datos personales no se ceden, venden ni comparten con terceros para fines comerciales. Podrán intervenir el proveedor de alojamiento web, Web3Forms para reenviar las solicitudes del formulario (cuando está configurado), o FormSubmit únicamente si se habilita de forma expresa, los proveedores de correo y la asesoría fiscal, según sus funciones y contratos. Cuando el formulario utiliza Web3Forms, su operador Web3Creative también opera desde la India y puede tratar datos fuera del EEE; declara aplicar cláusulas contractuales tipo según su acuerdo de tratamiento de datos. La aceptación por el servicio de reenvío no certifica la entrega final en el buzón de correo.",
       rightsTitle: "6. Derechos del Interesado",
       rightsIntro: "Conforme a los artículos 15 a 22 del RGPD, puedes ejercer en todo momento los siguientes derechos:",
       rightsList: [
@@ -268,13 +268,13 @@ export default function PrivacyPolicy() {
             </h2>
             <div className="bg-card border border-border rounded-xl p-6 space-y-1.5 text-sm shadow-sm">
               <p>
-                <strong className="text-primary">Titolare / Controller:</strong> Noemi Tomassetti
+                <strong className="text-primary">{({it:"Titolare del trattamento",en:"Data controller",fr:"Responsable du traitement",es:"Responsable del tratamiento"})[lang]}:</strong> Noemi Tomassetti
               </p>
               <p>
-                <strong className="text-primary">Attività / Role:</strong> {t.sections.ownerRole}
+                <strong className="text-primary">{({it:"Attività",en:"Professional activity",fr:"Activité",es:"Actividad"})[lang]}:</strong> {t.sections.ownerRole}
               </p>
               <p>
-                <strong className="text-primary">Identità Fiscale:</strong> {t.sections.vatLabel}
+                <strong className="text-primary">{({it:"Dati fiscali",en:"Tax identification",fr:"Identification fiscale",es:"Identificación fiscal"})[lang]}:</strong> {t.sections.vatLabel}
               </p>
               <p>
                 <strong className="text-primary">Email:</strong>{" "}
@@ -283,7 +283,7 @@ export default function PrivacyPolicy() {
                 </a>
               </p>
               <p>
-                <strong className="text-primary">Sede / Location:</strong> {t.sections.headquarters}
+                <strong className="text-primary">{({it:"Sede",en:"Location",fr:"Lieu d’établissement",es:"Lugar de establecimiento"})[lang]}:</strong> {t.sections.headquarters}
               </p>
             </div>
           </section>

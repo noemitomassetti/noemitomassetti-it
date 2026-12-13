@@ -45,10 +45,10 @@ export default function PortfolioDeepCase() {
       "description":subtitle+" — "+t.authored,
       "inLanguage":lang,
       "url":canonical,
-      "genre":"Independent fictional work demonstration",
+      "genre":({it:"Esempio professionale fittizio",en:"Independent fictional work demonstration",fr:"Exemple professionnel fictif",es:"Ejemplo profesional ficticio"})[lang],
       "isAccessibleForFree":true,
       "publisher":{"@type":"Person","name":"Noemi Tomassetti"},
-      "about":entry.kind==="translation" ? "Translation and localisation" : entry.item.service.en
+      "about":entry.kind==="translation" ? ({it:"Traduzione e localizzazione",en:"Translation and localisation",fr:"Traduction et localisation",es:"Traducción y localización"})[lang] : entry.item.service[lang]
     }:undefined
   });
   if (!entry) return <Layout lang={lang}><div className="container mx-auto max-w-4xl px-5 py-20"><h1 className="text-3xl font-bold">{t.missing}</h1><Link to={getLocalizedPath("portfolio",lang)} className="text-primary underline">{t.back}</Link></div></Layout>;

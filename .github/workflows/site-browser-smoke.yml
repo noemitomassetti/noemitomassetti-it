@@ -2,6 +2,7 @@ name: Browser smoke for site release review
 on:
   push:
     branches:
+      - 'main'
       - 'chatgpt/site-release-audit-2026-10-29'
   pull_request:
     branches:
