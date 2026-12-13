@@ -554,7 +554,7 @@ export default function IndexPage() {
                 )}
               </div>
               <figcaption className="flex flex-wrap items-baseline justify-center gap-x-3 gap-y-1 py-2 text-[11px] md:justify-between md:text-xs">
-                <span className="font-semibold">Noemi Tomassetti</span><span className="text-[#b9cbc2]">Virtual Assistant</span>
+                <span className="font-semibold">Noemi Tomassetti</span><span className="text-[#b9cbc2]">{{it:"Assistente virtuale",en:"Virtual assistant",fr:"Assistante virtuelle",es:"Asistente virtual"}[lang]}</span>
               </figcaption>
             </figure>
             <div className="order-1 min-w-0 md:order-2">

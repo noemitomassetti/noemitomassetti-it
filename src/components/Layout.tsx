@@ -123,15 +123,15 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
   };
 
   const handleLangChange = (targetLang: Language) => {
-    if (targetLang === currentLang) return;
+    if (targetLang === currentLang) { setMobileOpen(false); return; }
     const newUrl = switchLanguageUrl(location.pathname, targetLang);
-    navigate(newUrl);
+    navigate(newUrl + location.hash);
     setMobileOpen(false);
   };
 
   const navLinks = [
-    { href: "#home", label: "Home" },
-    { href: "#chi-sono", label: currentLang === "it" ? "Chi Sono" : currentLang === "fr" ? "À Propos" : currentLang === "es" ? "Sobre Mí" : "About" },
+    { href: "#home", label: dict.nav.home },
+    { href: "#chi-sono", label: currentLang === "it" ? "Chi sono" : currentLang === "fr" ? "À propos" : currentLang === "es" ? "Sobre mí" : "About" },
     { href: "#servizi", label: currentLang === "it" ? "Servizi" : currentLang === "fr" ? "Services" : currentLang === "es" ? "Servicios" : "Services" },
     {
       href: italianLocalisationPath,
@@ -139,14 +139,14 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
         currentLang === "it"
           ? "Localizzazione IT"
           : currentLang === "fr"
-          ? "Localisation Italien"
+          ? "Localisation en italien"
           : currentLang === "es"
-          ? "Localización Italiano"
+          ? "Localización al italiano"
           : "Italian Localisation",
       isPage: true,
-      badge: currentLang === "it" ? undefined : "Flagship",
+      badge: undefined,
     },
-    { href: portfolioPath, label: currentLang === "it" ? "Esempi di Lavoro" : currentLang === "fr" ? "Exemples de Projets" : currentLang === "es" ? "Ejemplos de Trabajo" : "Work Examples", isPage: true },
+    { href: portfolioPath, label: currentLang === "it" ? "Esempi di lavoro" : currentLang === "fr" ? "Exemples de projets" : currentLang === "es" ? "Ejemplos de trabajo" : "Work Examples", isPage: true },
     { href: resourcesPath, label: currentLang === "it" ? "Risorse" : currentLang === "fr" ? "Ressources" : currentLang === "es" ? "Recursos" : "Resources", isPage: true },
     ...(PUBLICATIONS_VISIBLE ? [{ href: getLocalizedPath("publications", currentLang),
       label: currentLang === "it" ? "Libri e pubblicazioni" : currentLang === "fr" ? "Livres et publications" : currentLang === "es" ? "Libros y publicaciones" : "Books & publications",
@@ -208,7 +208,7 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
           </nav>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden 2xl:flex items-center gap-4 text-sm">
+          <nav aria-label={dict.nav.home + " · " + dict.nav.services} className="hidden 2xl:flex items-center gap-4 text-sm">
             {navLinks.map((item) => {
               if (item.isPage) {
                 return (
@@ -253,7 +253,7 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
                   href="https://www.instagram.com/noemitomassetti_va"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Instagram Profile"
+                  aria-label="Instagram"
                 >
                   <Instagram className="h-4 w-4" />
                 </a>
@@ -268,7 +268,7 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
                   href="https://www.facebook.com/profile.php?id=61588891083364"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Facebook Page"
+                  aria-label="Facebook"
                 >
                   <Facebook className="h-4 w-4" />
                 </a>
@@ -283,7 +283,7 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
                   href="https://www.linkedin.com/in/noemi-tomassetti/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="LinkedIn Profile"
+                  aria-label="LinkedIn"
                 >
                   <Linkedin className="h-4 w-4" />
                 </a>
@@ -304,7 +304,9 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
                         ? "text-primary font-bold"
                         : "text-muted-foreground hover:text-foreground"
                     )}
-                    aria-label={`Switch language to ${langCode.toUpperCase()}`}
+                    aria-label={{en:"English",it:"Italiano",fr:"Français",es:"Español"}[langCode]}
+                    lang={langCode}
+                    aria-pressed={currentLang === langCode}
                   >
                     {langCode}
                   </button>
@@ -337,7 +339,7 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
 
         {/* Mobile Dropdown Menu */}
         {mobileOpen && (
-          <div id="noetom-navigation-drawer" className="2xl:hidden border-t border-border/50 bg-background/98 backdrop-blur-md px-6 py-6 space-y-5 animate-in slide-in-from-top-3 duration-200">
+          <div id="noetom-navigation-drawer" className="2xl:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-border/50 bg-background/98 backdrop-blur-md px-6 py-6 space-y-5 animate-in slide-in-from-top-3 duration-200">
             {/* Mobile Language Switcher */}
             <div className="flex items-center justify-between pb-3 border-b border-border/40">
               <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
@@ -349,8 +351,11 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
                     key={langCode}
                     type="button"
                     onClick={() => handleLangChange(langCode)}
+                    aria-label={{en:"English",it:"Italiano",fr:"Français",es:"Español"}[langCode]}
+                    lang={langCode}
+                    aria-pressed={currentLang === langCode}
                     className={cn(
-                      "px-2.5 py-1 text-xs font-bold rounded-full uppercase transition-colors",
+                      "min-h-10 min-w-10 px-2.5 py-1 text-xs font-bold rounded-full uppercase transition-colors",
                       currentLang === langCode
                         ? "bg-primary text-primary-foreground"
                         : "text-muted-foreground hover:text-foreground"
@@ -363,7 +368,7 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
             </div>
 
             {/* Mobile Nav Links */}
-            <nav className="flex flex-col space-y-1">
+            <nav aria-label={dict.nav.home + " · " + dict.nav.services} className="flex flex-col space-y-1">
               {navLinks.map((item) => {
                 if (item.isPage) {
                   return (
@@ -527,7 +532,7 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
                   href="https://www.instagram.com/noemitomassetti_va"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Profilo Instagram"
+                  aria-label="Instagram"
                 >
                   <Instagram className="h-4 w-4" />
                 </a>
@@ -542,7 +547,7 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
                   href="https://www.facebook.com/profile.php?id=61588891083364"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Pagina Facebook"
+                  aria-label="Facebook"
                 >
                   <Facebook className="h-4 w-4" />
                 </a>
@@ -557,7 +562,7 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
                   href="https://www.linkedin.com/in/noemi-tomassetti/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Profilo LinkedIn"
+                  aria-label="LinkedIn"
                 >
                   <Linkedin className="h-4 w-4" />
                 </a>
@@ -573,7 +578,7 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
             </Link>
             <span className="opacity-30">|</span>
             <Link to={portfolioPath} className="hover:text-primary transition-colors">
-              {currentLang === "it" ? "Esempi di Lavoro" : currentLang === "fr" ? "Exemples de Projets" : currentLang === "es" ? "Ejemplos de Trabajo" : "Work Examples"}
+              {currentLang === "it" ? "Esempi di lavoro" : currentLang === "fr" ? "Exemples de projets" : currentLang === "es" ? "Ejemplos de trabajo" : "Work Examples"}
             </Link>
             <span className="opacity-30">|</span>
             {PUBLICATIONS_VISIBLE && (

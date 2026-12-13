@@ -20,8 +20,8 @@ const COPY: Record<Language, {back: string; ctaTitle: string; ctaDesc: string; c
   },
   en: {
     back: "Back to the blog",
-    ctaTitle: "Need natural Italian-language communication?",
-    ctaDesc: "Tell me about your translation, localisation or existing-customer communication needs for Italy.",
+    ctaTitle: "Need support with your day-to-day work?",
+    ctaDesc: "Tell me about your operational support, translation, localisation or written customer communication needs.",
     ctaBtn: "Request a quote",
     authorBio: "I am a native Italian speaker, translator and virtual assistant working in Italian, English, French and Spanish. I have more than twenty years of experience across different professional roles, a degree in Language Mediation and a specialist postgraduate qualification in translation.",
     related: "Related reading",
@@ -29,8 +29,8 @@ const COPY: Record<Language, {back: string; ctaTitle: string; ctaDesc: string; c
   },
   fr: {
     back: "Retour au blog",
-    ctaTitle: "Besoin de communiquer naturellement avec vos clients italiens ?",
-    ctaDesc: "Présentez vos besoins en traduction vers l’italien, localisation ou échanges avec vos clients existants.",
+    ctaTitle: "Besoin d’un soutien dans votre travail quotidien ?",
+    ctaDesc: "Décrivez vos besoins en soutien opérationnel, traduction, localisation ou échanges écrits avec vos clients.",
     ctaBtn: "Demander un devis",
     authorBio: "De langue maternelle italienne, je suis traductrice et assistante virtuelle. Je travaille en italien, en anglais, en français et en espagnol. Mon parcours professionnel s’étend sur plus de vingt ans et ma formation universitaire porte sur la médiation linguistique et la traduction spécialisée.",
     related: "À lire également",
@@ -38,8 +38,8 @@ const COPY: Record<Language, {back: string; ctaTitle: string; ctaDesc: string; c
   },
   es: {
     back: "Volver al blog",
-    ctaTitle: "¿Necesitas comunicarte de forma natural con clientes italianos?",
-    ctaDesc: "Cuéntame qué contenidos necesitas traducir al italiano o qué comunicaciones con clientes actuales deseas organizar.",
+    ctaTitle: "¿Necesitas apoyo en tu trabajo diario?",
+    ctaDesc: "Cuéntame qué apoyo operativo, traducciones, localización o comunicaciones escritas con clientes necesitas.",
     ctaBtn: "Solicitar un presupuesto",
     authorBio: "Soy traductora y asistente virtual, de lengua materna italiana. Trabajo en italiano, inglés, francés y español. Cuento con más de veinte años de experiencia en distintos ámbitos profesionales y formación universitaria en mediación lingüística y traducción especializada.",
     related: "Otros artículos",
@@ -130,7 +130,7 @@ export default function BlogPost() {
           </div>
           <Button asChild size="lg"><Link to={getLocalizedPath("contact",lang)+"#contact-section"}>{copy.ctaBtn}</Link></Button>
         </div>
-        <section className="mt-12 p-6 md:p-8 bg-card border border-border/50 rounded-2xl" aria-label="Author">
+        <section className="mt-12 p-6 md:p-8 bg-card border border-border/50 rounded-2xl" aria-label={{it:"Autrice",en:"Author",fr:"Autrice",es:"Autora"}[lang]}>
           <h2 className="text-xl font-bold text-primary mb-2">Noemi Tomassetti</h2>
           <p className="text-sm text-foreground/80">{copy.authorBio}</p>
         </section>

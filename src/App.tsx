@@ -42,7 +42,7 @@ const App = () => (
             <Route path="/" element={<Index />} />
             <Route path="/services" element={<Services />} />
             <Route path="/italian-localisation" element={<ItalianLocalisation />} />
-          <Route path="/italian-localization" element={<ItalianLocalisation />} />
+          <Route path="/italian-localization" element={<Navigate to="/italian-localisation" replace />} />
           <Route path="/work-examples" element={<Portfolio />} />
           <Route path="/work-examples/sample/:num" element={<PortfolioDocument />} />
           <Route path="/work-examples/dossier/:slug" element={<PortfolioDeepCase />} />
@@ -115,10 +115,10 @@ const App = () => (
           <Route path="/fr/blog/:slug" element={<BlogPost />} />
           <Route path="/es/blog" element={<Blog />} />
           <Route path="/es/blog/:slug" element={<BlogPost />} />
-          <Route path="/risorse" element={<Resources />} />
+          <Route path="/risorse" element={<Navigate to="/it/risorse" replace />} />
 
           {/* ── LEGACY & SHORTCUT REDIRECTS ── */}
-          <Route path="/ricerca-professionisti" element={<Questionnaire />} />
+          <Route path="/ricerca-professionisti" element={<Navigate to="/it/ricerca-professionisti" replace />} />
           <Route path="/esempi-di-lavoro" element={<Navigate to="/it/esempi-di-lavoro" replace />} />
           <Route path="/portfolio" element={<Navigate to="/it/esempi-di-lavoro" replace />} />
           <Route path="/chi-sono" element={<Navigate to="/it/chi-sono" replace />} />

@@ -17,7 +17,7 @@ export const frLocale: TranslationDictionary = {
     contactTitle: 'Contact & Devis | Noemi Tomassetti',
     contactDesc: 'Décrivez vos besoins par écrit et demandez un devis personnalisé, sans appel préalable obligatoire.',
     privacyTitle: 'Politique de Confidentialité | Noemi Tomassetti',
-    privacyDesc: 'Traitement des données personnelles conformément au Règlement Général sur la Protection des Données (RGPD 2016/679).',
+    privacyDesc: 'Traitement des données personnelles conformément au règlement général sur la protection des données (règlement UE 2016/679, RGPD).',
     cookieTitle: 'Politique de Cookies | Noemi Tomassetti',
     cookieDesc: 'Informations sur les cookies, les mesures d’audience et la gestion du consentement.',
   },
@@ -36,9 +36,9 @@ export const frLocale: TranslationDictionary = {
     badge: 'ASSISTANTE VIRTUELLE',
     titleLine1: 'Assistance virtuelle, back-office et traduction',
     titleHighlight: 'pour accompagner votre activité',
-    subtitle: "Secrétariat organisationnel, back-office opérationnel et commercial, assistance et échanges avec les clients et les contacts potentiels fournis, traduction et contenus numériques.",
+    subtitle: "Secrétariat à distance, back-office opérationnel et commercial, échanges écrits avec les clients et prospects désignés par le donneur d’ordre, traduction et contenus numériques.",
     headline: "Assistance virtuelle, traduction et soutien opérationnel",
-    desc1: "J’accompagne les indépendants, les cabinets professionnels, les petites entreprises et les organismes de formation dans la gestion quotidienne des courriels, des rendez-vous, des échéances, des commandes et des documents.",
+    desc1: "J’accompagne les indépendants, les cabinets professionnels, les petites entreprises et les organismes de formation dans la gestion quotidienne des courriels, des rendez-vous, des échéances, des commandes, des documents et des échanges professionnels.",
     desc2: "Je peux intervenir pour une mission ponctuelle ou un accompagnement régulier, notamment lors des périodes de forte activité. Nous définissons ensemble les priorités, les modalités de travail et les tarifs dans un devis écrit.",
     ctaButton: 'DEMANDER UN DEVIS',
     callReassurance: 'Demande sans engagement',
@@ -48,7 +48,7 @@ export const frLocale: TranslationDictionary = {
     ctaNoeTom: 'Découvrir NoeTom (en développement)',
     quickStats: {
       experience: 'Solide expérience professionnelle et opérationnelle',
-      languages: '4 langues de travail (FR · EN · IT · ES)',
+      languages: '4 langues de travail (IT · EN · FR · ES)',
       focus: 'Accompagnement sur mesure et flexible',
     },
     callNote: 'Demande par écrit · Sans engagement',
@@ -234,7 +234,7 @@ export const frLocale: TranslationDictionary = {
       ctaJoin: 'Rester informé des développements',
     },
     whatItIsNot: {
-      title: 'Ce qu’est NoeTom — Et ce qu’elle n’est PAS',
+      title: 'Ce qu’est NoeTom et ce qu’il n’est pas',
       subtitle:
         'NoeTom est née d’une réalité de terrain, en refusant délibérément la lourdeur des logiciels d’entreprise classiques.',
       items: [

@@ -48,7 +48,7 @@ export const esLocale: TranslationDictionary = {
     ctaNoeTom: 'Conocer NoeTom (en desarrollo)',
     quickStats: {
       experience: 'Amplia trayectoria profesional y organizativa',
-      languages: 'Italiano nativo · EN y FR avanzados · ES intermedio-alto',
+      languages: '4 idiomas de trabajo (IT · EN · FR · ES)',
       focus: 'Apoyo puntual o continuado',
     },
     callNote: 'Solicitud por escrito · Sin compromiso',

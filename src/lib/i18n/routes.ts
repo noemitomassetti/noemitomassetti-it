@@ -120,6 +120,7 @@ export const ROUTES: Record<PageKey, RouteConfig> = {
  */
 export function getLanguageFromPath(pathname: string): Language {
   const normalized = pathname.toLowerCase();
+  if (/^\/(risorse|ricerca-professionisti|esempi-di-lavoro|portfolio|chi-sono|servizi|supporto|collaborazione|come-collaborare|contatti)\/?$/.test(normalized)) return 'it';
   // The original /blog routes are Italian; keep global components in the same locale.
   if (normalized === '/blog' || normalized.startsWith('/blog/')) return 'it';
   if (normalized === '/it' || normalized.startsWith('/it/')) return 'it';
@@ -144,6 +145,7 @@ export function getPageKeyFromPath(pathname: string): PageKey {
   }
 
   // Check prefix or partial match
+  if (clean === '/italian-localization') return 'italianLocalisation';
   if (clean.includes('esempi-di-lavoro') || clean.includes('work-examples') || clean.includes('exemples-de-projets') || clean.includes('ejemplos-de-trabajo') || clean.includes('portfolio')) return 'portfolio';
   if (clean.includes('ricerca-professionisti') || clean.includes('professional-research') || clean.includes('recherche-professionnels') || clean.includes('investigacion-profesionales')) return 'questionnaire';
   if (clean.includes('servizi') || clean.includes('services') || clean.includes('servicios')) return 'services';
@@ -185,6 +187,7 @@ export function getHreflangAlternates(pageKey: PageKey): Array<{ hrefLang: strin
  * Switch from current path to the corresponding target language path.
  */
 export function switchLanguageUrl(currentPathname: string, targetLang: Language): string {
+  currentPathname = currentPathname.replace(/\/+$/, '') || '/';
   const deepMatch = currentPathname.match(/\/dossier\/([a-z0-9-]+)\/?$/);
   if (deepMatch) return getLocalizedPath("portfolio", targetLang) + "/dossier/" + deepMatch[1];
   const sampleNum = getPortfolioDocumentNum(currentPathname);
@@ -197,7 +200,8 @@ export function switchLanguageUrl(currentPathname: string, targetLang: Language)
   if (match) {
     const sourceLang: Language = currentPathname.startsWith('/blog/') || currentPathname.startsWith('/it/blog/') ? 'it'
       : getLanguageFromPath(currentPathname);
-    const originalSlug = decodeURIComponent(match[2] || match[1]);
+    let originalSlug = match[2] || match[1];
+    try { originalSlug = decodeURIComponent(originalSlug); } catch { return getBlogIndexPath(targetLang); }
     const original = getBlogPostBySlug(originalSlug, sourceLang);
     const destination = original && getBlogPosts(targetLang).find(post => post.id === original.id);
     return destination ? getBlogPostPath(destination.slug, targetLang) : getBlogIndexPath(targetLang);

@@ -61,6 +61,7 @@ export const useSEO = ({
     const pathname = window.location.pathname;
     const resolvedLang = currentLang || ((pathname === "/blog" || pathname.startsWith("/blog/"))
       ? "it" : getLanguageFromPath(pathname));
+    document.documentElement.lang = resolvedLang;
     const resolvedOgLocale = ogLocale ?? ({it:"it_IT",en:"en_GB",fr:"fr_FR",es:"es_ES"} as const)[resolvedLang];
     updateMetaTag("og:locale", resolvedOgLocale, true);
     const absoluteOgImage = new URL(ogImage, "https://www.noemitomassetti.it").href;
@@ -98,12 +99,12 @@ export const useSEO = ({
       ? getHreflangAlternates(pageKey)
       : resolvedCanonical
       ? [
-          { hrefLang: "it", href: resolvedCanonical },
+          { hrefLang: resolvedLang, href: resolvedCanonical },
           { hrefLang: "x-default", href: resolvedCanonical },
         ]
       : [];
 
-    const effectiveAlternates = alternates && alternates.length > 0 ? alternates : defaultAlternates;
+    const effectiveAlternates = noindex ? [] : (alternates ?? defaultAlternates);
 
     // Remove existing hreflang tags to prevent duplicates
     document.querySelectorAll('link[rel="alternate"][hreflang]').forEach((el) => el.remove());
