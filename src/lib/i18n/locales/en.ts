@@ -36,7 +36,7 @@ export const enLocale: TranslationDictionary = {
     badge: 'VIRTUAL ASSISTANT',
     titleLine1: 'Virtual assistance, professional communication and translation',
     titleHighlight: 'for your day-to-day business',
-    subtitle: "Secretarial support, operational and commercial back-office assistance, written communication with customers and prospects identified by the client, translation and digital content.",
+    subtitle: "Secretarial support, operational and commercial back-office assistance, customer care, written communication with contacts identified by the client, translation and digital content.",
     headline: "Virtual assistance, translation and operational support",
     desc1: "I work with independent professionals, small businesses, professional practices and training providers to manage email, appointments, deadlines, orders, documents and correspondence.",
     desc2: "Whether you need help with a specific task or ongoing support during busy periods, we agree priorities, working arrangements and costs in writing before work begins.",
@@ -92,7 +92,7 @@ export const enLocale: TranslationDictionary = {
           "Depending on the brief, I can support inbox and calendar organisation, data entry, order updates, approved price lists, quotations based on your instructions and written customer communications. I also handle communications and follow-ups with prospective customers identified by the client, following their instructions, without sourcing or acquiring new customers. Specific tasks are agreed before work begins. No telemarketing, customer acquisition, bookkeeping, invoicing or business administration.",
         iconName: 'Mail',
         items: [
-          "Contact and follow-up with prospects supplied by the client",
+          "Written communication and follow-up with contacts identified by the client",
           'Email triage & structured inbox management',
           'Calendar and appointment coordination',
           'Customer care & professional communication',

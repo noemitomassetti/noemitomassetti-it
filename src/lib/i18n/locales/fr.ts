@@ -36,7 +36,7 @@ export const frLocale: TranslationDictionary = {
     badge: 'ASSISTANTE VIRTUELLE',
     titleLine1: 'Assistance virtuelle, back-office et traduction',
     titleHighlight: 'pour accompagner votre activité',
-    subtitle: "Secrétariat à distance, back-office opérationnel et commercial, échanges écrits avec les clients et prospects désignés par le donneur d’ordre, traduction et contenus numériques.",
+    subtitle: "Secrétariat à distance, back-office opérationnel et commercial, relation client, échanges écrits avec les contacts désignés par le donneur d’ordre, traduction et contenus numériques.",
     headline: "Assistance virtuelle, traduction et soutien opérationnel",
     desc1: "J’accompagne les indépendants, les cabinets professionnels, les petites entreprises et les organismes de formation dans la gestion quotidienne des courriels, des rendez-vous, des échéances, des commandes, des documents et des échanges professionnels.",
     desc2: "Je peux intervenir pour une mission ponctuelle ou un accompagnement régulier, notamment lors des périodes de forte activité. Nous définissons ensemble les priorités, les modalités de travail et les tarifs dans un devis écrit.",
