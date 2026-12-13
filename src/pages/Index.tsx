@@ -531,31 +531,39 @@ export default function IndexPage() {
     <Layout lang={lang}>
       {/* Editorial premium hero: original approved photography and existing localized content. */}
       <section id="home" className="relative isolate overflow-hidden bg-[#082720] text-[#f5f2ea]">
-        <div className="mx-auto max-w-[1440px] px-5 pt-6 sm:px-10 lg:px-16 lg:pt-9">
+        {/* Key out the editorial portrait’s cyan backdrop without altering the source photograph. */}
+        <svg aria-hidden="true" focusable="false" width="0" height="0" className="pointer-events-none absolute overflow-hidden">
+          <defs>
+            <filter id="noemi-editorial-chroma-key" x="0%" y="0%" width="100%" height="100%" colorInterpolationFilters="sRGB">
+              <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  12.75 -6.375 -6.375 0 1.5" />
+            </filter>
+          </defs>
+        </svg>
+        <div className="mx-auto max-w-[1440px] px-5 pt-5 sm:px-8 sm:pt-7 lg:px-14 lg:pt-9 xl:px-16">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#f5f2ea]/15 pb-4 text-[11px] font-medium uppercase tracking-[0.14em]">
             <span>{{it:"Professionista indipendente",en:"Independent professional",fr:"Professionnelle indépendante",es:"Profesional independiente"}[lang]}</span>
             <span className="text-[#b9cbc2]">IT / EN / FR / ES</span>
           </div>
-          <div className="grid items-center gap-8 py-9 md:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] md:gap-10 lg:gap-16 lg:py-14">
-            <figure className={editorialPortraitUnavailable ? "relative mx-auto w-full max-w-[320px] md:max-w-none" : "relative mx-auto w-full max-w-[290px] md:max-w-[340px] lg:max-w-[380px]"}>
-              <div className={editorialPortraitUnavailable ? "relative aspect-[4/5] overflow-hidden bg-[#082720]" : "relative aspect-[2/3] overflow-hidden bg-[#082720]"}>
+          <div className="grid items-center gap-7 py-7 sm:gap-9 sm:py-9 md:grid-cols-[minmax(0,0.69fr)_minmax(0,1.31fr)] md:gap-8 lg:gap-12 lg:py-11 xl:gap-16">
+            <figure className="relative order-2 mx-auto w-full max-w-[230px] sm:max-w-[270px] md:order-1 md:max-w-[300px] lg:max-w-[330px] xl:max-w-[350px]">
+              <div className={editorialPortraitUnavailable ? "relative aspect-[4/5] overflow-hidden" : "relative aspect-[2/3] overflow-hidden"}>
                 {editorialPortraitUnavailable ? (
                 <img src="/noemi-ritratto-approvato.webp" alt="Noemi Tomassetti" width="1122" height="1402" loading="eager" decoding="async" fetchPriority="high" className="absolute inset-0 h-full w-full object-contain" style={{maskImage:"url('/noemi-ritratto-maschera.png')",WebkitMaskImage:"url('/noemi-ritratto-maschera.png')",maskSize:"100% 100%",WebkitMaskSize:"100% 100%",maskRepeat:"no-repeat",WebkitMaskRepeat:"no-repeat"}} />
                 ) : (
-                  <img src="/noemi-ritratto-editoriale.webp" alt="Noemi Tomassetti" width="1024" height="1536" loading="eager" decoding="async" fetchPriority="high" onError={() => setEditorialPortraitUnavailable(true)} className="absolute inset-0 h-full w-full object-contain" style={{maskImage:"linear-gradient(to right, transparent, black 7%, black 93%, transparent), linear-gradient(to bottom, transparent, black 4%, black 94%, transparent)",maskComposite:"intersect"}} />
+                  <img src="/noemi-ritratto-editoriale.webp" alt="Noemi Tomassetti" width="1024" height="1536" loading="eager" decoding="async" fetchPriority="high" onError={() => setEditorialPortraitUnavailable(true)} className="absolute inset-0 h-full w-full object-contain" style={{filter:"url(#noemi-editorial-chroma-key)",maskImage:"linear-gradient(to bottom, black 88%, transparent 100%)",WebkitMaskImage:"linear-gradient(to bottom, black 88%, transparent 100%)"}} />
                 )}
               </div>
-              <figcaption className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#f5f2ea]/15 py-3 text-xs">
+              <figcaption className="flex flex-wrap items-baseline justify-center gap-x-3 gap-y-1 py-2 text-[11px] md:justify-between md:text-xs">
                 <span className="font-semibold">Noemi Tomassetti</span><span className="text-[#b9cbc2]">Virtual Assistant</span>
               </figcaption>
             </figure>
-            <div className="min-w-0">
-              <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#d8b89c]">{{it:"Supporto professionale da remoto",en:"Professional remote support",fr:"Accompagnement professionnel à distance",es:"Apoyo profesional a distancia"}[lang]}</p>
-              <h1 className="mb-6 max-w-[850px] text-[clamp(2.2rem,4.35vw,4.7rem)] font-normal leading-[1.07] tracking-[-0.045em]" style={{fontFamily:"Georgia, 'Times New Roman', serif"}}>{dict.hero.headline || dict.hero.titleLine1}</h1>
-              <div className="max-w-[650px] space-y-3 text-[15px] leading-[1.7] text-[#d3dfd8] lg:text-[17px]">
+            <div className="order-1 min-w-0 md:order-2">
+              <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#d8b89c] sm:mb-4">{{it:"Supporto professionale da remoto",en:"Professional remote support",fr:"Accompagnement professionnel à distance",es:"Apoyo profesional a distancia"}[lang]}</p>
+              <h1 className="mb-4 max-w-[850px] break-words text-[clamp(1.95rem,5.2vw,3rem)] font-normal leading-[1.1] tracking-[-0.035em] md:mb-5 md:text-[clamp(2rem,4.1vw,4.45rem)] lg:leading-[1.07] lg:tracking-[-0.045em]" style={{fontFamily:"Georgia, 'Times New Roman', serif"}}>{dict.hero.headline || dict.hero.titleLine1}</h1>
+              <div className="max-w-[650px] space-y-3 text-[15px] leading-[1.65] text-[#d3dfd8] lg:text-[17px]">
                 <p>{dict.hero.desc1}</p><p>{dict.hero.desc2}</p>
               </div>
-              <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 sm:mt-6 lg:gap-x-6">
                 <BookingButton lang={lang} size="lg" aria-label={dict.hero.ctaButton || dict.nav.bookCall} className="h-auto min-h-[50px] whitespace-normal rounded-none bg-[#d8b89c] px-5 py-3 text-sm font-medium text-[#082720] shadow-none hover:bg-[#ead2bd] hover:text-[#082720]">{dict.hero.ctaButton || dict.nav.bookCall}<ArrowRight className="ml-3 h-4 w-4 shrink-0" aria-hidden="true" /></BookingButton>
                 <Link to={servicesPath} className="inline-flex min-h-[48px] items-center gap-2 border-b border-[#d8b89c] text-sm font-medium text-[#f5f2ea] hover:text-[#d8b89c]">{dict.hero.ctaServices}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
               </div>
