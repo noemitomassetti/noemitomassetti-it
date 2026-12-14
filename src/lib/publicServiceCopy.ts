@@ -4,7 +4,7 @@ export const PUBLIC_SERVICE_COPY: Record<Language, { heading: string; intro: str
   "it": {
     "heading": "Le attività che puoi affidarmi",
     "intro": "Seleziona il servizio in base alle tue esigenze operative. Ogni incarico viene definito per iscritto.",
-    "scope": "Non offro amministrazione aziendale, supporto amministrativo, contabilità, fatturazione, attività fiscali, acquisizione clienti, lead generation, prospecting, telemarketing, appuntamenti commerciali o reclutamento di intervistati. Non svolgo sviluppo software né incarichi con compensi a risultato. La ricerca è informativa e a supporto di incarichi concordati. Gestisco anche comunicazioni e follow-up con potenziali clienti indicati dal committente, secondo le sue istruzioni, senza ricercare o procacciare nuovi clienti.",
+    "scope": "Offro segreteria organizzativa, back office, comunicazioni, traduzioni e ricerche informative. Non svolgo amministrazione aziendale, contabilità, fatturazione, ricerca o acquisizione di clienti, telemarketing, reclutamento o sviluppo software. Posso seguire contatti già indicati dal cliente.",
     "short": "Esclusi amministrazione, contabilità, fatturazione, fiscalità e procacciamento di clienti.",
     "items": [
       [
@@ -36,7 +36,7 @@ export const PUBLIC_SERVICE_COPY: Record<Language, { heading: string; intro: str
   "en": {
     "heading": "What I can help you with",
     "intro": "Choose the service that fits your operational needs. Every assignment is agreed in writing.",
-    "scope": "I do not offer business administration, administrative support, accounting, bookkeeping, invoicing, tax services, customer acquisition, lead generation, prospecting, telemarketing, sales appointment setting or interview recruitment. I do not provide software development or accept performance-based assignments. Research is informational and supports agreed assignments. I also handle communications and follow-ups with prospective customers identified by the client, following their instructions, without sourcing or acquiring new customers.",
+    "scope": "I provide organisational secretarial support, operational back office, communications, translation and informational research. I do not offer business administration, accounting, invoicing, prospecting or customer acquisition, telemarketing, recruitment or software development. I can support contacts identified by the client.",
     "short": "No business administration, accounting, invoicing, tax services or sourcing new customers.",
     "items": [
       [
@@ -68,7 +68,7 @@ export const PUBLIC_SERVICE_COPY: Record<Language, { heading: string; intro: str
   "fr": {
     "heading": "Les tâches que vous pouvez me confier",
     "intro": "Choisissez la prestation adaptée à vos besoins opérationnels. Chaque mission est définie par écrit.",
-    "scope": "Je ne propose ni gestion administrative d’entreprise, ni assistance administrative, ni comptabilité, ni facturation, ni prestations fiscales, ni acquisition de clients, ni génération de leads, ni prospection, ni télémarketing, ni prise de rendez-vous commerciaux, ni recrutement de participants à des entretiens. Je ne réalise pas de développement logiciel et n’accepte pas de missions rémunérées au résultat. Les recherches documentaires soutiennent uniquement les missions convenues. Je gère également les échanges et le suivi des clients potentiels identifiés par le client, selon ses consignes, sans rechercher ni acquérir de nouveaux clients.",
+    "scope": "Je propose du secrétariat organisationnel, du back-office opérationnel, de la communication, de la traduction et de la recherche documentaire. Je n’assure ni gestion administrative, ni comptabilité, ni facturation, ni prospection ou acquisition de clients, ni télémarketing, recrutement ou développement logiciel. Je peux suivre des contacts indiqués par le client.",
     "short": "Hors gestion administrative, comptabilité, facturation, fiscalité et recherche de nouveaux clients.",
     "items": [
       [
@@ -100,7 +100,7 @@ export const PUBLIC_SERVICE_COPY: Record<Language, { heading: string; intro: str
   "es": {
     "heading": "En qué puedo ayudarte",
     "intro": "Elige el servicio según tus necesidades operativas. Cada encargo se define por escrito.",
-    "scope": "No ofrezco administración empresarial, apoyo administrativo, contabilidad, facturación, servicios fiscales, captación de clientes, generación de leads, prospección, telemarketing, concertación de citas comerciales ni reclutamiento de participantes en entrevistas. No realizo desarrollo de software ni acepto encargos remunerados por resultados. La investigación informativa apoya únicamente los encargos acordados. También gestiono comunicaciones y seguimientos con potenciales clientes indicados por el cliente, según sus instrucciones, sin buscar ni captar nuevos clientes.",
+    "scope": "Ofrezco secretaría organizativa, back office operativo, comunicaciones, traducción e investigación informativa. No realizo administración empresarial, contabilidad, facturación, prospección o captación de clientes, telemarketing, selección de participantes ni desarrollo de software. Puedo dar seguimiento a contactos indicados por el cliente.",
     "short": "No incluye administración, contabilidad, facturación, fiscalidad ni búsqueda de nuevos clientes.",
     "items": [
       [
