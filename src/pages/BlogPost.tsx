@@ -2,7 +2,7 @@ import { Layout } from "@/components/Layout";
 import { useParams, useLocation, Link, Navigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
-import { getBlogPostBySlug, getBlogPosts, getBlogPostPath, getBlogIndexPath, getBlogPostAlternates } from "@/lib/blogData";
+import { getBlogPostBySlug, getBlogPosts, isBlogPostPublic, getBlogPostPath, getBlogIndexPath, getBlogPostAlternates } from "@/lib/blogData";
 import { alignLegacyBlogCopy } from "@/lib/blogEditorialOverrides";
 import { useSEO } from "@/hooks/useSEO";
 import { getLanguageFromPath, getLocalizedPath } from "@/lib/i18n/routes";
@@ -60,7 +60,7 @@ export default function BlogPost() {
   const { pathname } = useLocation();
   const lang: Language = pathname.startsWith("/blog/") ? "it" : getLanguageFromPath(pathname);
   const post = slug ? getBlogPostBySlug(slug,lang) : undefined;
-  const visible = post && post.published !== false ? alignLegacyBlogCopy(post) : undefined;
+  const visible = post && isBlogPostPublic(post) ? alignLegacyBlogCopy(post) : undefined;
   const copy = COPY[lang];
   const canonical = visible
     ? "https://www.noemitomassetti.it" + getBlogPostPath(visible.slug,lang)
@@ -71,7 +71,7 @@ export default function BlogPost() {
     description: visible?.excerpt || "",
     canonical,
     alternates: visible ? getBlogPostAlternates(visible.id) : [],
-    ogImage: visible?.image,
+    ogImage: visible?.image || undefined,
     ogType: "article",
     ogLocale: {it:"it_IT",en:"en_GB",fr:"fr_FR",es:"es_ES"}[lang],
     noindex: !visible,
@@ -80,7 +80,7 @@ export default function BlogPost() {
       "@type":"BlogPosting",
       headline:visible.title,
       description:visible.excerpt,
-      image:new URL(visible.image,"https://www.noemitomassetti.it").href,
+      ...(visible.image ? {image:new URL(visible.image,"https://www.noemitomassetti.it").href} : {}),
       datePublished:visible.dateISO,
       inLanguage:lang,
       mainEntityOfPage:canonical,
@@ -92,7 +92,7 @@ export default function BlogPost() {
   if (!visible) return <Navigate to={getBlogIndexPath(lang)} replace />;
 
   const related = getBlogPosts(lang)
-    .filter(item => item.id !== visible.id && item.published !== false)
+    .filter(item => item.id !== visible.id && isBlogPostPublic(item))
     .map(item => alignLegacyBlogCopy(item))
     .sort((a,b) => b.dateISO.localeCompare(a.dateISO))
     .slice(0,2);
@@ -113,9 +113,6 @@ export default function BlogPost() {
           <h1 className="text-3xl md:text-4xl font-bold text-primary leading-tight mb-6">{visible.title}</h1>
           <p className="text-lg md:text-xl text-foreground/70 leading-relaxed mb-7">{visible.excerpt}</p>
           {copy.sample && <p className="text-xs text-muted-foreground mb-6">{copy.sample}</p>}
-          <div className="w-full rounded-2xl overflow-hidden shadow-lg border border-border/50 bg-muted/10">
-            <img src={visible.image} alt={visible.alt || visible.title} width="800" height="500" loading="eager" className="w-full max-h-[500px] h-auto object-contain" />
-          </div>
         </header>
         <div className="prose prose-invert prose-lg max-w-none text-foreground/90 prose-headings:text-primary prose-strong:text-primary prose-a:text-primary prose-p:leading-relaxed prose-ul:list-disc prose-ul:pl-6 prose-ol:list-decimal prose-ol:pl-6" dangerouslySetInnerHTML={{__html:visible.content}} />
         {visible.id===3 && <aside aria-label={FREE_PLAN_NOTICE[lang].title} className="mt-8 rounded-xl border border-border/70 bg-card px-5 py-5 text-sm leading-relaxed text-foreground/85">
@@ -139,8 +136,7 @@ export default function BlogPost() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {related.map(item => (
               <Link key={item.id} to={getBlogPostPath(item.slug,lang)} className="group bg-card border border-border/50 rounded-xl overflow-hidden hover:border-primary/50 transition-all">
-                <img src={item.image} alt={item.alt || item.title} loading="lazy" className="w-full h-32 object-cover" />
-                <div className="p-4">
+                <div className="p-5">
                   <span className="text-xs font-medium text-primary block mb-2">{item.category}</span>
                   <h3 className="text-base font-bold text-foreground group-hover:text-primary">{item.title}</h3>
                 </div>
