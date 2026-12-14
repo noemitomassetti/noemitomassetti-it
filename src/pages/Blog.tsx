@@ -72,9 +72,15 @@ export default function Blog() {
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {posts.map(post => (
-            <Card key={post.id} className="flex flex-col h-full bg-card border-border/50 border-t-2 border-t-primary/30 hover:border-primary/50 transition-colors overflow-hidden">
+            <Card key={post.id} className="flex flex-col h-full bg-card border-border/50 hover:border-primary/50 transition-colors overflow-hidden">
+              <img src={post.image} alt={post.alt || post.title} loading="lazy" width="640" height="360" className="w-full aspect-[16/9] object-cover" />
               <CardHeader className="pt-4">
-                <p className="text-xs font-medium text-primary mb-3">{post.category}</p>
+                <div className="flex items-center justify-between gap-3 mb-3">
+                  <span className="text-xs font-medium text-primary">{post.category}</span>
+                  <time className="text-xs text-muted-foreground whitespace-nowrap" dateTime={post.dateISO}>
+                    {new Date(post.dateISO + "T12:00:00").toLocaleDateString({it:"it-IT",en:"en-GB",fr:"fr-FR",es:"es-ES"}[lang],{day:"numeric",month:"short",year:"numeric"})}
+                  </time>
+                </div>
                 <h2 className="text-lg font-semibold tracking-tight text-foreground leading-snug">{post.title}</h2>
               </CardHeader>
               <CardContent className="flex-grow flex flex-col justify-between">
