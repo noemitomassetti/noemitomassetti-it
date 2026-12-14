@@ -849,10 +849,10 @@ export const itPosts = [
     slug: "desk-research-ricerche-online-metodo",
     title: "Ricerche online: come raccogliere, verificare e sintetizzare le informazioni",
     excerpt: "Nel mare magnum del web, trovare dati affidabili richiede metodo. Scopri come impostare ricerche mirate, validare le fonti e strutturare report di sintesi operativi per la tua attività.",
-    date: "Settembre 2026",
-    dateISO: "2026-09-01",
+    date: "14 settembre 2026",
+    dateISO: "2026-09-14",
     category: "Ricerche e Dati",
-    image: "https://vibe.filesafe.space/1776423224485175331/assets/2b1b861e-80f0-4b85-9f25-b2156af0871d.png",
+    image: "",
     alt: "Desk research e ricerche online: metodo e strumenti",
     content: `
       <p>Oggi non abbiamo un problema di scarsità di informazioni: abbiamo un problema di <strong>sovraccarico e rumore informativo</strong>. Quando devi valutare un nuovo fornitore, analizzare i prezzi della concorrenza, raccogliere dati per un articolo o verificare una normativa per un cliente, una rapida ricerca su Google produce spesso migliaia di risultati contraddittori, sponsorizzati o privi di fondamento verificato.</p>
@@ -891,10 +891,10 @@ export const itPosts = [
     slug: "procedure-operative-standard-sop-delega",
     title: "Procedure operative standard (SOP): come documentare il lavoro da delegare",
     excerpt: "Documentare come si fanno le cose non è burocrazia: è la chiave per delegare senza ansia, eliminare errori ripetitivi e garantire continuità alla tua attività anche quando sei assente.",
-    date: "Settembre 2026",
-    dateISO: "2026-09-02",
+    date: "28 settembre 2026",
+    dateISO: "2026-09-28",
     category: "Organizzazione e Processi",
-    image: "https://vibe.filesafe.space/1776423224485175331/assets/2b1b861e-80f0-4b85-9f25-b2156af0871d.png",
+    image: "",
     alt: "Procedure operative standard e documentazione di processo",
     content: `
       <p>Hai mai provato a delegare un'attività a un collaboratore o a un'assistente, per poi scoprire che il risultato era diverso da come lo immaginavi? Oppure ti capita di perdere tempo a rispiegare ogni volta le stesse istruzioni per fatturare un cliente o gestire un appuntamento?</p>
@@ -935,10 +935,10 @@ export const itPosts = [
     slug: "collaborazione-remoto-sicurezza-digitale",
     title: "Collaborazione da remoto: accessi, password e riservatezza",
     excerpt: "Come condividere credenziali, gestire cartelle cloud e tutelare i dati riservati dei tuoi clienti quando collabori a distanza con un'assistente virtuale o fornitori esterni.",
-    date: "Settembre 2026",
-    dateISO: "2026-09-03",
+    date: "12 ottobre 2026",
+    dateISO: "2026-10-12",
     category: "Supporto Digitale e Sicurezza",
-    image: "https://vibe.filesafe.space/1776423224485175331/assets/2b1b861e-80f0-4b85-9f25-b2156af0871d.png",
+    image: "",
     alt: "Collaborazione remota sicura e protezione dati aziendali",
     content: `
       <p>Lavorare con un'assistente virtuale da remoto offre una flessibilità straordinaria: puoi contare su supporto qualificato senza vincoli di spazio, orari rigidi o costi fissi d'ufficio. Tuttavia, una delle preoccupazioni più frequenti per chi non ha mai delegato prima è:</p>
@@ -1009,6 +1009,20 @@ export function getBlogIndexPath(lang: Language): string {
 
 export function getBlogPostPath(slug: string, lang: Language): string {
   return `${getBlogIndexPath(lang)}/${slug}`;
+}
+
+/** Calendar dates are editorial dates. Future posts and unfinished drafts remain private.
+ * Evaluate against the Europe/Rome calendar day, not the visitor's time zone.
+ */
+export function italianEditorialToday(now: Date = new Date()): string {
+  const values = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Europe/Rome", day: "2-digit", month: "2-digit", year: "numeric"
+  }).formatToParts(now);
+  const piece = (type: "year" | "month" | "day") => values.find(part => part.type === type)?.value ?? "";
+  return `${piece("year")}-${piece("month")}-${piece("day")}`;
+}
+export function isBlogPostPublic(post: { published?: boolean; dateISO: string }, now: Date = new Date()): boolean {
+  return post.published !== false && /^\d{4}-\d{2}-\d{2}$/.test(post.dateISO) && post.dateISO <= italianEditorialToday(now);
 }
 
 export const getAllBlogPosts = () => itPosts;
