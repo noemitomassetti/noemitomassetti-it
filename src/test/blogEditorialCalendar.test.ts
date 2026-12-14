@@ -7,6 +7,9 @@ const planned: [number, string][] = [
   [12, "2026-09-14"],
   [13, "2026-09-28"],
   [14, "2026-10-12"],
+  [15, "2026-10-26"],
+  [16, "2026-11-09"],
+  [17, "2026-11-23"],
 ];
 
 describe("NoeTom editorial calendar and visibility", () => {
@@ -28,7 +31,7 @@ describe("NoeTom editorial calendar and visibility", () => {
     for (const lang of langs) {
       const all = getBlogPosts(lang);
       const visible = all.filter(post => isBlogPostPublic(post, now));
-      expect(visible).toHaveLength(13);
+      expect(visible).toHaveLength(16);
       expect(visible.some(post => post.id === 6)).toBe(false);
       expect(isBlogPostPublic({ published: true, dateISO: "2099-01-01" }, now)).toBe(false);
       expect(isBlogPostPublic({ published: false, dateISO: "2026-04-06" }, now)).toBe(false);
@@ -40,10 +43,12 @@ describe("NoeTom editorial calendar and visibility", () => {
     expect(isBlogPostPublic({published: true, dateISO: "2026-09-14"}, new Date("2026-09-13T22:30:00Z"))).toBe(true);
   });
 
-  it("does not reuse the stock image across the three September/October articles", () => {
+  it("uses a separate locally stored image for every article", () => {
     const posts = getBlogPosts("it");
-    for (const id of [12, 13, 14]) {
-      expect(posts.find(p => p.id === id)?.image).toBe("");
+    const images = posts.map(post => post.image);
+    expect(new Set(images).size).toBe(posts.length);
+    for (const post of posts) {
+      expect(post.image).toBe(`/blog/covers/articolo-${String(post.id).padStart(2, "0")}.webp`);
     }
   });
 });
