@@ -119,7 +119,7 @@ export default function ResourcesPage() {
   const tips = getTips(lang);
 
   const articles = getBlogPosts(lang)
-    .filter(isBlogPostPublic)
+    .filter(post => isBlogPostPublic(post))
     .sort((a, b) => b.dateISO.localeCompare(a.dateISO));
   const allLabel = { it: "Tutti", en: "All", fr: "Tous", es: "Todos" }[lang];
   const categories = [allLabel, ...Array.from(new Set(articles.map(article => article.category)))];
