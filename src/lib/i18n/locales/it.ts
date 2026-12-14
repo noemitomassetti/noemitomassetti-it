@@ -11,7 +11,7 @@ export const itLocale: TranslationDictionary = {
     noetomTitle: 'NoeTom | Progetto operativo interno',
     noetomDesc: 'NoeTom è il mio sistema operativo interno in sviluppo, pensato per organizzare incarichi, scadenze e attività.',
     aboutTitle: 'Chi sono | Noemi Tomassetti',
-    aboutDesc: 'Oltre 20 anni di esperienza professionale in ambito organizzativo, linguistico, customer care e supporto back office. Laurea in Mediazione Linguistica con 110/110 e lode.',
+    aboutDesc: 'Oltre 20 anni di esperienza professionale in ambito organizzativo, linguistico, customer care e back office. Laurea in Mediazione Linguistica e Master in Traduzione Specialistica.',
     resourcesTitle: 'Risorse e Articoli | Noemi Tomassetti',
     resourcesDesc: 'Approfondimenti e guide pratiche su delega, organizzazione del lavoro, comunicazione multilingue e strumenti digitali per professionisti.',
     contactTitle: 'Contatti e Preventivi | Noemi Tomassetti',
@@ -186,7 +186,7 @@ export const itLocale: TranslationDictionary = {
         desc: 'Dalle email alle risposte ai clienti, preparo comunicazioni coerenti con le informazioni e le istruzioni approvate.',
       },
     ],
-    badgeNote: 'Formazione specialistica: Laurea in Mediazione Linguistica (110 e lode) + Master in Traduzione Specialistica',
+    badgeNote: 'Laurea in Mediazione Linguistica e Master in Traduzione Specialistica',
   },
   productized: {
     tag: 'PERCORSI DI COLLABORAZIONE', title: 'Soluzioni su misura per attività concrete',
@@ -360,12 +360,12 @@ export const itLocale: TranslationDictionary = {
     lead: 'Assistente Virtuale, traduttrice e supporto operativo per professionisti e aziende.',
     bioParagraphs: [
       'Metto a disposizione oltre vent’anni di esperienza professionale maturata tra customer care, back office, organizzazione e supporto operativo, insieme a una solida formazione linguistica.',
-      'Ho conseguito la laurea triennale in Mediazione Linguistica presso l’Università degli Studi di Macerata, con votazione 110/110 e lode, e il master universitario di primo livello in Traduzione Specialistica presso la Scuola Superiore per Mediatori Linguistici di Ancona (1.500 ore, 60 CFU), con superamento della prova finale. Durante il master ho approfondito ambiti letterari, giuridici, economici, tecnologici e scientifici.',
+      'Laurea in Mediazione Linguistica e Master in Traduzione Specialistica, con approfondimenti in ambito letterario, giuridico, economico, tecnologico e scientifico.',
       'L’italiano è la mia lingua madre e fornisco supporto operativo e linguistico professionale in quattro lingue: italiano, inglese, francese e spagnolo, con attenzione alla qualità, alle scadenze concordate e alla riservatezza.',
     ],
     credentials: [
       { title: 'Esperienza professionale ultraventennale', detail: 'Customer care, back office, organizzazione e supporto operativo' },
-      { title: 'Formazione accademica specialistica', detail: 'Laurea in Mediazione Linguistica (110/110 e lode) e master universitario in Traduzione Specialistica' },
+      { title: 'Formazione linguistica specialistica', detail: 'Laurea in Mediazione Linguistica e Master in Traduzione Specialistica' },
       { title: 'Quattro lingue di lavoro', detail: 'Italiano madrelingua, inglese e francese avanzati, spagnolo intermedio-alto' },
       { title: 'Organizzazione digitale', detail: 'Archivi condivisi, strumenti di collaborazione e procedure operative' },
     ],
@@ -378,7 +378,7 @@ export const itLocale: TranslationDictionary = {
     storyParagraphs: [
       'La mia storia professionale si è sviluppata attorno a tre pilastri: la passione per le lingue, la precisione organizzativa e il piacere di essere un punto di riferimento affidabile per i professionisti con cui collaboro.',
       'Ho maturato oltre vent’anni di esperienza professionale in diversi contesti lavorativi, sviluppando competenze in customer care, organizzazione, back office e comunicazione multilingue. Ho imparato che l’efficienza concreta non nasce da formule rigide, ma dalla capacità di ascoltare, semplificare i flussi e togliere gli attriti operativi quotidiani.',
-      'La mia formazione comprende la laurea triennale in Mediazione Linguistica presso l’Università degli Studi di Macerata (110/110 e lode) e il master universitario di primo livello in Traduzione Specialistica presso la Scuola Superiore per Mediatori Linguistici di Ancona (1.500 ore, 60 CFU, prova finale superata). Ho approfondito ambiti letterari, giuridici, economici, tecnologici e scientifici. Valuto i testi giuridici caso per caso e non offro traduzioni giurate o asseverate.',
+      'La mia formazione comprende una Laurea in Mediazione Linguistica e un Master in Traduzione Specialistica, con approfondimenti in ambito letterario, giuridico, economico, tecnologico e scientifico. Valuto i testi giuridici caso per caso e non offro traduzioni giurate o asseverate.',
       'Lavoro con un approccio pratico: attività concordate, comunicazioni chiare, organizzazione dei materiali e aggiornamenti regolari.',
     ],
     timeline: [
@@ -390,12 +390,12 @@ export const itLocale: TranslationDictionary = {
       {
         period: 'Formazione universitaria',
         role: 'Laurea triennale in Mediazione Linguistica',
-        detail: 'Università degli Studi di Macerata · 110/110 e lode.',
+        detail: 'Formazione linguistica e interculturale.',
       },
       {
         period: 'Specializzazione post-laurea',
-        role: 'Master Universitario di I livello in Traduzione Specialistica – lingua inglese',
-        detail: 'Scuola Superiore per Mediatori Linguistici di Ancona · 1.500 ore · 60 CFU · prova finale superata. Ambiti: letterario, giuridico, economico, tecnologico e scientifico.',
+        role: 'Master in Traduzione Specialistica',
+        detail: 'Approfondimenti in ambito letterario, giuridico, economico, tecnologico e scientifico.',
       },
       {
         period: '2026 – Oggi',

@@ -187,7 +187,7 @@ export const enLocale: TranslationDictionary = {
         desc: 'From multilingual correspondence and content editing to written support for customers, I help keep communication clear, consistent and appropriate to its audience.',
       },
     ],
-    badgeNote: 'Language Mediation degree (110/110 e lode) and Italian university Master’s qualification in Specialised Translation',
+    badgeNote: 'Degree in Language Mediation and Master in Specialised Translation',
   },
   productized: {
     tag: 'WAYS TO WORK TOGETHER', title: 'Focused services, tangible deliverables',
@@ -357,12 +357,12 @@ export const enLocale: TranslationDictionary = {
     lead: 'Virtual Assistant, translator, and operational support partner for professionals and small businesses.',
     bioParagraphs: [
       'I bring more than twenty years of experience across customer care, back-office work and organisational support, together with a strong academic background in languages.',
-      'I hold a three-year degree in Language Mediation from the Università degli Studi di Macerata, awarded 110/110 e lode (highest honours in the Italian grading system). I subsequently completed an Italian first-level university master’s programme in Specialised Translation at the Scuola Superiore per Mediatori Linguistici di Ancona (1,500 hours, 60 CFU/ECTS credits), passing the final assessment. The programme covered literary, legal, economic, technological and scientific texts.',
+      'I hold a degree in Language Mediation and a Master in Specialised Translation, with training across literary, legal, economic, technological and scientific texts.',
       'Italian is my native language, and I provide professional multilingual support in four languages: Italian, English, French, and Spanish, ensuring precision, punctuality, and confidentiality.',
     ],
     credentials: [
       { title: '20+ Years Professional Experience', detail: 'Customer care, back office, operations, and operational support' },
-      { title: 'Academic Qualifications', detail: 'Degree in Language Mediation (110/110 e lode, highest Italian honours) and Italian first-level university Master’s in Specialised Translation' },
+      { title: 'Specialist Language Training', detail: 'Degree in Language Mediation and Master in Specialised Translation' },
       { title: 'Four Working Languages', detail: 'Native Italian, advanced English and French, upper-intermediate Spanish' },
       { title: 'Digital Organisation', detail: 'Cloud files, collaborative tools and clear operational procedures' },
     ],
@@ -375,7 +375,7 @@ export const enLocale: TranslationDictionary = {
     storyParagraphs: [
       'My professional path has always developed around three constants: organisational clarity, linguistic precision, and genuine dedication to the people I work alongside.',
       'Over more than twenty years in different professional roles, I have developed experience in customer service, operational coordination, back-office work and communication across languages. My approach is to understand how each client works and make agreed tasks easier to manage.',
-      'My qualifications include a three-year degree in Language Mediation from the Università degli Studi di Macerata (110/110 e lode, the highest Italian honours) and an Italian first-level university master’s programme in Specialised Translation at the Scuola Superiore per Mediatori Linguistici di Ancona (1,500 hours, 60 CFU/ECTS credits, final assessment passed). The programme covered literary, legal, economic, technological and scientific material. Legal texts are assessed case by case; I do not provide sworn or officially certified translations.',
+      'My background includes a degree in Language Mediation and a Master in Specialised Translation, covering literary, legal, economic, technological and scientific texts. Legal texts are assessed case by case; I do not provide sworn or officially certified translations.',
       'My approach is practical and transparent: clearly agreed tasks, well-organised files, consistent communication and regular progress updates.',
     ],
     timeline: [
@@ -387,12 +387,12 @@ export const enLocale: TranslationDictionary = {
       {
         period: 'University studies',
         role: 'Bachelor’s Degree in Linguistic Mediation',
-        detail: 'Università degli Studi di Macerata · 110/110 e lode (highest Italian honours).',
+        detail: 'Linguistic and intercultural studies.',
       },
       {
         period: 'Postgraduate specialisation',
-        role: 'First-level University Master’s in Specialised Translation – English language',
-        detail: 'Scuola Superiore per Mediatori Linguistici di Ancona · 1,500 hours · 60 CFU/ECTS credits · final assessment passed. Literary, legal, economic, technological and scientific fields.',
+        role: 'Master in Specialised Translation',
+        detail: 'Specialist studies covering literary, legal, economic, technological and scientific texts.',
       },
       {
         period: '2026 – Present',

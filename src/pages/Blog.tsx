@@ -1,6 +1,6 @@
 import { Layout } from "@/components/Layout";
 import { Link, useLocation } from "react-router-dom";
-import { getBlogPosts, getBlogIndexPath, getBlogIndexAlternates, getBlogPostPath } from "@/lib/blogData";
+import { getBlogPosts, isBlogPostPublic, getBlogIndexPath, getBlogIndexAlternates, getBlogPostPath } from "@/lib/blogData";
 import { alignLegacyBlogCopy } from "@/lib/blogEditorialOverrides";
 import { getLanguageFromPath } from "@/lib/i18n/routes";
 import type { Language } from "@/lib/i18n/types";
@@ -41,7 +41,7 @@ export default function Blog() {
   const copy = COPY[lang];
   const canonical = "https://www.noemitomassetti.it" + getBlogIndexPath(lang);
   const posts = getBlogPosts(lang)
-    .filter(post => post.published !== false)
+    .filter(post => isBlogPostPublic(post))
     .map(post => alignLegacyBlogCopy(post))
     .sort((a,b) => b.dateISO.localeCompare(a.dateISO));
 
@@ -71,19 +71,17 @@ export default function Blog() {
           <p className="text-lg md:text-xl text-foreground/80">{copy.introduction}</p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {posts.map((post,index) => (
+          {posts.map(post => (
             <Card key={post.id} className="flex flex-col h-full bg-card border-border/50 hover:border-primary/50 transition-colors overflow-hidden">
-              <div className="h-48 w-full bg-muted overflow-hidden">
-                <img src={post.image} alt={post.alt || post.title} loading={index < 2 ? "eager" : "lazy"} width="600" height="300" className="w-full h-full object-contain bg-background" />
-              </div>
+              <img src={post.image} alt={post.alt || post.title} loading="lazy" width="640" height="360" className="w-full aspect-[16/9] object-cover" />
               <CardHeader className="pt-4">
-                <div className="flex items-center justify-between mb-2 gap-2">
-                  <span className="text-sm font-medium text-primary">{post.category}</span>
-                  <time className="text-xs text-muted-foreground" dateTime={post.dateISO}>
-                    {new Date(post.dateISO + "T12:00:00").toLocaleDateString({it:"it-IT",en:"en-GB",fr:"fr-FR",es:"es-ES"}[lang],{year:"numeric",month:"long",day:"numeric"})}
+                <div className="flex items-center justify-between gap-3 mb-3">
+                  <span className="text-xs font-medium text-primary">{post.category}</span>
+                  <time className="text-xs text-muted-foreground whitespace-nowrap" dateTime={post.dateISO}>
+                    {new Date(post.dateISO + "T12:00:00").toLocaleDateString({it:"it-IT",en:"en-GB",fr:"fr-FR",es:"es-ES"}[lang],{day:"numeric",month:"short",year:"numeric"})}
                   </time>
                 </div>
-                <h2 className="text-lg font-semibold tracking-tight text-primary leading-tight">{post.title}</h2>
+                <h2 className="text-lg font-semibold tracking-tight text-foreground leading-snug">{post.title}</h2>
               </CardHeader>
               <CardContent className="flex-grow flex flex-col justify-between">
                 <CardDescription className="text-sm text-card-foreground/80 mb-5">{post.excerpt}</CardDescription>

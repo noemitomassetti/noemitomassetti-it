@@ -11,7 +11,7 @@ export const frLocale: TranslationDictionary = {
     noetomTitle: 'NoeTom | Projet opérationnel interne',
     noetomDesc: 'NoeTom est le projet opérationnel interne de Noemi Tomassetti, actuellement en développement et en phase de test privé.',
     aboutTitle: 'À propos | Noemi Tomassetti',
-    aboutDesc: 'Plus de vingt ans d’expérience dans l’organisation du travail, les langues et la relation client. Diplômée en médiation linguistique avec la note italienne 110/110 e lode.',
+    aboutDesc: 'Plus de vingt ans d’expérience dans l’organisation du travail, les langues et la relation client. Formation en médiation linguistique et traduction spécialisée.',
     resourcesTitle: 'Ressources & Guides | Noemi Tomassetti',
     resourcesDesc: 'Conseils pratiques sur la délégation, la gestion du temps, la communication multilingue et l’IA au service des indépendants.',
     contactTitle: 'Contact & Devis | Noemi Tomassetti',
@@ -186,7 +186,7 @@ export const frLocale: TranslationDictionary = {
         desc: 'Des contenus professionnels aux échanges avec vos clients, je veille à la clarté du message, à la cohérence du vocabulaire et à l’adaptation au destinataire.',
       },
     ],
-    badgeNote: 'Formation linguistique : diplôme en médiation linguistique (110/110 e lode) et master universitaire en traduction spécialisée',
+    badgeNote: 'Diplôme en médiation linguistique et master en traduction spécialisée',
   },
   productized: {
     tag: 'FORMULES DE COLLABORATION', title: 'Des missions ciblées, des livrables concrets',
@@ -356,12 +356,12 @@ export const frLocale: TranslationDictionary = {
     lead: 'Assistante Virtuelle, traductrice et soutien opérationnel pour professionnels et entreprises.',
     bioParagraphs: [
       'Je mets à votre disposition plus de vingt ans d’expérience professionnelle acquise dans le service client, le back-office, l’organisation et le soutien opérationnel, alliée à une solide formation linguistique.',
-      'Je suis titulaire d’un diplôme universitaire italien de premier cycle (Laurea triennale) en médiation linguistique de l’Università degli Studi di Macerata, obtenu avec la note de 110/110 e lode (distinction italienne maximale). J’ai ensuite suivi un master universitaire italien de premier niveau en traduction spécialisée à la Scuola Superiore per Mediatori Linguistici di Ancona (1 500 heures, 60 CFU/crédits ECTS) et validé l’épreuve finale. La formation couvrait des textes littéraires, juridiques, économiques, technologiques et scientifiques.',
+      'Je suis titulaire d’un diplôme en médiation linguistique et d’un master en traduction spécialisée, avec une formation aux textes littéraires, juridiques, économiques, technologiques et scientifiques.',
       'L’italien est ma langue maternelle et j’assure un accompagnement professionnel en quatre langues : italien, anglais, français et espagnol, avec rigueur, ponctualité et discrétion.',
     ],
     credentials: [
       { title: 'Plus de 20 ans d’expérience', detail: 'Service client, back-office, organisation et gestion opérationnelle' },
-      { title: 'Formation universitaire spécialisée', detail: 'Diplôme universitaire italien en médiation linguistique (110/110 e lode) et master en traduction spécialisée' },
+      { title: 'Formation linguistique spécialisée', detail: 'Diplôme en médiation linguistique et master en traduction spécialisée' },
       { title: 'Quatre langues de travail', detail: 'Italien langue maternelle, anglais et français avancés, espagnol intermédiaire supérieur' },
       { title: 'Organisation numérique', detail: 'Classement cloud, outils collaboratifs et procédures de travail' },
     ],
@@ -374,7 +374,7 @@ export const frLocale: TranslationDictionary = {
     storyParagraphs: [
       'Mon parcours s’articule autour de trois piliers constants : la passion des langues vivantes, l’exigence organisationnelle et le plaisir d’apporter une aide concrète aux professionnels avec qui je collabore.',
       'Mon parcours professionnel s’étend sur plus de deux décennies et comprend différentes expériences. J’y ai développé des compétences en relation client, organisation, back-office et communication multilingue. J’ai appris que la véritable efficacité ne provient pas de processus rigides, mais de la capacité d’écoute, de la simplification des démarches et de l’élimination des frictions quotidiennes.',
-      'Mon parcours universitaire comprend un diplôme italien de premier cycle en médiation linguistique de l’Università degli Studi di Macerata (110/110 e lode, distinction italienne maximale) et un master universitaire italien de premier niveau en traduction spécialisée à la Scuola Superiore per Mediatori Linguistici di Ancona (1 500 heures, 60 CFU/crédits ECTS, épreuve finale validée). La formation portait sur des textes littéraires, juridiques, économiques, technologiques et scientifiques. J’examine les textes juridiques au cas par cas et ne propose pas de traductions assermentées.',
+      'Ma formation comprend un diplôme en médiation linguistique et un master en traduction spécialisée, avec une spécialisation dans les textes littéraires, juridiques, économiques, technologiques et scientifiques. J’examine les textes juridiques au cas par cas et ne propose pas de traductions assermentées.',
       'Mon approche est concrète : des tâches définies ensemble, des documents bien organisés et un suivi régulier des travaux confiés.',
     ],
     timeline: [
@@ -386,12 +386,12 @@ export const frLocale: TranslationDictionary = {
       {
         period: 'Études universitaires',
         role: 'Licence en Médiation Linguistique',
-        detail: 'Università degli Studi di Macerata · 110/110 e lode (distinction italienne maximale).',
+        detail: 'Études linguistiques et interculturelles.',
       },
       {
         period: 'Spécialisation universitaire',
-        role: 'Master Universitaire de Ier niveau en Traduction Spécialisée – langue anglaise',
-        detail: 'Scuola Superiore per Mediatori Linguistici di Ancona · 1 500 heures · 60 CFU/crédits ECTS · épreuve finale validée. Domaines littéraire, juridique, économique, technologique et scientifique.',
+        role: 'Master en traduction spécialisée',
+        detail: 'Études de textes littéraires, juridiques, économiques, technologiques et scientifiques.',
       },
       {
         period: '2026 – aujourd’hui',

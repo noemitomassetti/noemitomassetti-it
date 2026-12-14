@@ -16,7 +16,7 @@ import {
   getHreflangAlternates,
   getLocalizedPath,
 } from "@/lib/i18n";
-import { getBlogPosts, getBlogPostPath, getBlogIndexPath } from "@/lib/blogData";
+import { getBlogPosts, isBlogPostPublic, getBlogPostPath, getBlogIndexPath } from "@/lib/blogData";
 import {
   Mail,
   BookOpen,
@@ -191,12 +191,12 @@ export default function IndexPage() {
           : "Specialist language training",
       description:
         lang === "it"
-          ? "Laurea in Mediazione Linguistica – 110 e lode\nMaster in Traduzione Specialistica"
+          ? "Laurea in Mediazione Linguistica\nMaster in Traduzione Specialistica"
           : lang === "fr"
-          ? "Diplôme en Médiation Linguistique – 110/110 e lode\nMaster en Traduction Spécialisée"
+          ? "Diplôme en médiation linguistique\nMaster en traduction spécialisée"
           : lang === "es"
-          ? "Grado en Mediación Lingüística – 110/110 e lode (distinción italiana)\nMáster en Traducción Especializada"
-          : "Degree in Language Mediation – 110/110 e lode (Italian honours)\nPostgraduate training in Specialised Translation",
+          ? "Grado en Mediación Lingüística\nMáster en Traducción Especializada"
+          : "Degree in Language Mediation\nMaster in Specialised Translation",
     },
     {
       icon: Globe,
@@ -396,7 +396,7 @@ export default function IndexPage() {
     },
   ];
 
-  const blogPosts = getBlogPosts(lang).filter(post => post.published !== false).sort((a,b) => b.dateISO.localeCompare(a.dateISO)).slice(0, 3);
+  const blogPosts = getBlogPosts(lang).filter(post => isBlogPostPublic(post)).sort((a,b) => b.dateISO.localeCompare(a.dateISO)).slice(0, 3);
 
   const faqs = [
     {
@@ -652,29 +652,13 @@ export default function IndexPage() {
           </p>
           <p>
             {lang === "it" ? (
-              <>
-                Ho conseguito la{" "}
-                <strong>laurea triennale in Mediazione Linguistica presso l'Università degli Studi di Macerata</strong>, con votazione <strong>110/110 e lode</strong>, seguita dal{" "}
-                <strong>master universitario di primo livello in Traduzione Specialistica presso la Scuola Superiore per Mediatori Linguistici di Ancona</strong> (<strong>1.500 ore, 60 CFU</strong>), con superamento della prova finale.
-              </>
+              <>Ho una <strong>laurea in Mediazione Linguistica</strong> e un <strong>Master in Traduzione Specialistica</strong>.</>
             ) : lang === "fr" ? (
-              <>
-                Je suis titulaire d’un{" "}
-                <strong>diplôme universitaire italien de premier cycle en médiation linguistique de l’Università degli Studi di Macerata</strong>, obtenu avec la note de <strong>110/110 e lode (distinction italienne maximale)</strong>, suivi d’un{" "}
-                <strong>master universitaire italien de premier niveau en traduction spécialisée à la Scuola Superiore per Mediatori Linguistici di Ancona</strong> (<strong>1 500 heures, 60 CFU/crédits ECTS</strong>), avec réussite de l’épreuve finale.
-              </>
+              <>Je suis titulaire d’un <strong>diplôme en médiation linguistique</strong> et d’un <strong>master en traduction spécialisée</strong>.</>
             ) : lang === "es" ? (
-              <>
-                Obtuve una{" "}
-                <strong>titulación universitaria italiana de primer ciclo en Mediación Lingüística en la Università degli Studi di Macerata</strong>, con una calificación de <strong>110/110 e lode (máxima distinción italiana)</strong>, seguida de un{" "}
-                <strong>máster universitario italiano de primer nivel en Traducción Especializada en la Scuola Superiore per Mediatori Linguistici di Ancona</strong> (<strong>1.500 horas, 60 CFU/créditos ECTS</strong>), con la prueba final superada.
-              </>
+              <>Tengo un <strong>grado en Mediación Lingüística</strong> y un <strong>máster en Traducción Especializada</strong>.</>
             ) : (
-              <>
-                I hold a{" "}
-                <strong>three-year degree in Language Mediation from the Università degli Studi di Macerata</strong>, awarded <strong>110/110 e lode (highest honours under the Italian grading system)</strong>, followed by an{" "}
-                <strong>Italian first-level university master’s programme in Specialised Translation at the Scuola Superiore per Mediatori Linguistici di Ancona</strong> (<strong>1,500 hours, 60 CFU/ECTS credits</strong>), with the final assessment successfully passed.
-              </>
+              <>I hold a <strong>degree in Language Mediation</strong> and a <strong>Master in Specialised Translation</strong>.</>
             )}
           </p>
           <p>
@@ -1108,12 +1092,12 @@ export default function IndexPage() {
           </h2>
           <p className="text-base md:text-lg text-foreground/80 leading-relaxed">
             {lang === "it"
-              ? "La fiducia non nasce da slogan o recensioni anonime, ma da fatti verificabili: formazione accademica d'eccellenza, oltre vent'anni di esperienza professionale e deliverable dimostrativi aperti."
+              ? "La fiducia si costruisce con esperienza, competenze ed esempi concreti del mio lavoro."
               : lang === "fr"
-              ? "La confiance repose sur des informations vérifiables : un parcours universitaire spécialisé, plus de vingt ans d’expérience professionnelle et des études de cas clairement présentées comme des exemples fictifs."
+              ? "La confiance repose sur l’expérience, les compétences et des exemples concrets de mon travail."
               : lang === "es"
-              ? "La confianza se basa en hechos comprobables: formación universitaria con honores, más de 20 años de experiencia y proyectos demostrativos abiertos."
-              : "Trust is built on verifiable facts: academic honors, 20+ years of operational experience, transparent pricing, and comprehensive demonstration case studies."}
+              ? "La confianza se construye con experiencia, competencias y ejemplos concretos de mi trabajo."
+              : "Trust is built on experience, specialist skills and tangible examples of my work."}
           </p>
         </div>
 
@@ -1125,11 +1109,11 @@ export default function IndexPage() {
                 <GraduationCap className="w-5 h-5" />
               </div>
               <h3 className="font-bold text-foreground text-base">
-                {lang === "it" ? "Formazione Specialistica" : lang === "fr" ? "Une formation universitaire spécialisée" : lang === "es" ? "Formación universitaria especializada" : "Specialist Academic Rigor"}
+                {lang === "it" ? "Formazione Specialistica" : lang === "fr" ? "Une formation linguistique spécialisée" : lang === "es" ? "Formación lingüística especializada" : "Specialist Language Training"}
               </h3>
               <p className="text-xs text-foreground/80 leading-relaxed">
                 {lang === "it"
-                  ? "Laurea in Mediazione Linguistica (110 e lode) e Master Universitario di I livello in Traduzione Specialistica (1.500 ore, 60 CFU), con approfondimenti in ambito letterario, giuridico, economico, tecnologico e scientifico." : lang === "fr" ? "Diplôme en médiation linguistique (110/110 e lode, mention italienne) et master universitaire en traduction spécialisée (1 500 heures, 60 ECTS), couvrant cinq domaines de spécialisation." : lang === "es" ? "Título universitario italiano en Mediación Lingüística (110/110 e lode) y máster universitario italiano de primer nivel en Traducción Especializada (1.500 horas, 60 créditos ECTS)." : "Degree in Language Mediation (110/110 e lode, Italian honours) and a postgraduate master’s in Specialist Translation covering five fields."}
+                  ? "Laurea in Mediazione Linguistica e Master in Traduzione Specialistica." : lang === "fr" ? "Diplôme en médiation linguistique et master en traduction spécialisée." : lang === "es" ? "Grado en Mediación Lingüística y máster en Traducción Especializada." : "Degree in Language Mediation and Master in Specialised Translation."}
               </p>
             </div>
             <div className="text-[11px] text-primary font-semibold">
@@ -1262,7 +1246,7 @@ export default function IndexPage() {
         <div className="container px-4 md:px-6 py-10 md:py-16">
           <div className="max-w-3xl mx-auto text-center mb-10">
             <h2 className="text-2xl md:text-3xl font-bold text-primary mb-4">
-              {lang === "it" ? "Blog e risorse" : lang === "fr" ? "Blog et ressources" : lang === "es" ? "Blog y recursos" : "Blog and resources"}
+              {lang === "it" ? "Dal blog: articoli e approfondimenti" : lang === "fr" ? "Le blog : articles et conseils" : lang === "es" ? "Del blog: artículos y consejos" : "From the blog: articles and insights"}
             </h2>
             <p className="text-base md:text-lg text-foreground/80">
               {lang === "it"
@@ -1272,31 +1256,21 @@ export default function IndexPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {blogPosts.map((post, idx) => (
+            {blogPosts.map(post => (
               <div
                 key={post.id}
-                className="flex flex-col h-full bg-background border border-border/50 rounded-2xl hover:border-primary/50 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-primary/5 overflow-hidden group"
+                className="flex flex-col h-full bg-background border border-border/50 rounded-xl hover:border-primary/50 transition-colors overflow-hidden group"
               >
-                <div className="h-44 w-full bg-muted overflow-hidden">
-                  <img
-                    src={post.image}
-                    alt={post.alt || `Copertina: ${post.title}`}
-                    loading={idx === 0 ? "eager" : "lazy"}
-                    decoding="async"
-                    width="400"
-                    height="200"
-                    className="w-full h-full object-cover opacity-90 transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
+                <img src={post.image} alt={post.alt || post.title} loading="lazy" decoding="async" width="640" height="360" className="w-full aspect-[16/9] object-cover" />
                 <div className="p-6 flex-grow flex flex-col justify-between space-y-4">
                   <div>
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="text-xs font-medium text-primary">
-                        {post.category}
-                      </span>
-                      <span className="text-xs text-muted-foreground">{post.date}</span>
+                    <div className="flex items-center justify-between gap-3 mb-3">
+                      <span className="text-xs font-medium text-primary">{post.category}</span>
+                      <time className="text-xs text-muted-foreground whitespace-nowrap" dateTime={post.dateISO}>
+                        {new Date(post.dateISO + "T12:00:00").toLocaleDateString({it:"it-IT",en:"en-GB",fr:"fr-FR",es:"es-ES"}[lang],{day:"numeric",month:"short",year:"numeric"})}
+                      </time>
                     </div>
-                    <h3 className="text-base font-bold text-card-foreground leading-snug">
+                    <h3 className="text-lg font-semibold text-card-foreground leading-snug">
                       {post.title}
                     </h3>
                     <p className="text-sm text-card-foreground/80 mt-2 line-clamp-3 leading-relaxed">

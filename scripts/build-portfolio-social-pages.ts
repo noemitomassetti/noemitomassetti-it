@@ -12,7 +12,7 @@ import { enLocale } from "../src/lib/i18n/locales/en";
 import { frLocale } from "../src/lib/i18n/locales/fr";
 import { esLocale } from "../src/lib/i18n/locales/es";
 import { ITALIAN_LOCALISATION_META } from "../src/lib/i18n/italianLocalisationMeta";
-import { getBlogPosts, getBlogIndexPath, getBlogPostPath } from "../src/lib/blogData";
+import { getBlogPosts, isBlogPostPublic, getBlogIndexPath, getBlogPostPath } from "../src/lib/blogData";
 import { alignLegacyBlogCopy } from "../src/lib/blogEditorialOverrides";
 import { PORTFOLIO_DOCUMENTS } from "../src/lib/portfolioData";
 import { getPortfolioDocumentPath } from "../src/lib/portfolioDocumentPaths";
@@ -159,14 +159,14 @@ for (const lang of LANGS) {
   render(getBlogIndexPath(lang),lang,DICTS[lang].meta.resourcesTitle+" | Blog",BLOG_DESC[lang],getBlogIndexPath,BLOG_DESC[lang]);
   count++;
 }
-const publishedIds = getBlogPosts("it").filter(p=>p.published!==false).map(p=>p.id);
+const publishedIds = getBlogPosts("it").filter(post => isBlogPostPublic(post)).map(p=>p.id);
 for (const id of publishedIds) {
   for (const lang of LANGS) {
-    const article=getBlogPosts(lang).find(p=>p.id===id && p.published!==false);
+    const article=getBlogPosts(lang).find(p=>p.id===id && isBlogPostPublic(p));
     if (!article) throw new Error("Missing published blog post "+id+"/"+lang);
     const post=alignLegacyBlogCopy(article);
     const alt=(l:Language)=>{
-      const counterpart=getBlogPosts(l).find(p=>p.id===id && p.published!==false);
+      const counterpart=getBlogPosts(l).find(p=>p.id===id && isBlogPostPublic(p));
       if(!counterpart) throw new Error("Missing blog alternate "+id+"/"+l);
       return getBlogPostPath(counterpart.slug,l);
     };

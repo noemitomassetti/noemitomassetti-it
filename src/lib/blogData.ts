@@ -9,7 +9,7 @@ export const itPosts = [
     date: "31 agosto 2026",
     dateISO: "2026-08-31",
     category: "Comunicazione e Presenza Online",
-    image: "/sito-web-o-landing-page.png",
+    image: "/blog/covers/articolo-11.webp",
     alt: "Sito web o landing page: quale scegliere per la tua attività",
     content: `
       <p>Quando si decide di costruire o rinnovare la propria presenza online, una delle prime domande che ci si pone è:</p>
@@ -117,7 +117,7 @@ export const itPosts = [
     date: "04 maggio 2026", 
     dateISO: "2026-05-04",
     category: "Organizzazione",
-    image: "https://vibe.filesafe.space/1776423224485175331/assets/bf602a55-a7bf-41f1-8072-9f805b8c700e.png",
+    image: "/blog/covers/articolo-01.webp",
     content: `
       <p>Avere un’agenda piena di appuntamenti è il traguardo di ogni <strong>libero professionista</strong>, freelance e piccola attività. Ma attenzione: quando il calendario si riempie in modo disordinato, il successo si trasforma rapidamente in una corsa a ostacoli fatta di ritardi, stress e la sensazione costante di non avere mai tempo per te.</p>
       <p>Spesso il problema non è <em>quanto</em> lavori, ma <em>come</em> distribuisci il carico di lavoro. Lavorare in proprio significa dover gestire non solo i clienti, ma anche la contabilità, il marketing, le email e la formazione. Lavorare 10 ore al giorno avendo la sensazione di non aver concluso nulla di importante è il sintomo principale di una cattiva <strong>gestione del tempo</strong>. Se non hai un sistema solido per <strong>organizzare l'agenda di lavoro</strong>, quest'ultima finirà per governare le tue giornate, invece di essere tu a guidarla.</p>
@@ -170,7 +170,7 @@ export const itPosts = [
     date: "20 aprile 2026", 
     dateISO: "2026-04-20",
     category: "Mindset",
-    image: "https://vibe.filesafe.space/1776423224485175331/attachments/c4728fd4-3865-4ccf-b397-f518342ea03d.jpg",
+    image: "/blog/covers/articolo-02.webp",
     content: `
       <p>Quando avvii un'attività in proprio, sei abituato a gestire ogni singolo aspetto: dal servizio ai clienti, fino alla contabilità, passando per le email e la pianificazione. È il famoso "mito del tuttofare". Ma man mano che la tua attività cresce, questo approccio diventa il più grande ostacolo al tuo successo.</p>
       <p>Molti liberi professionisti si ritrovano intrappolati in un paradosso: lavorano ore extra per gestire l'amministrazione e le urgenze, togliendo tempo prezioso al cuore della loro professione e alla propria vita privata.</p>
@@ -215,7 +215,7 @@ export const itPosts = [
     date: "06 aprile 2026", 
     dateISO: "2026-04-06",
     category: "Strumenti",
-    image: "https://vibe.filesafe.space/1776423224485175331/assets/3be05128-bcb2-4fe7-af63-2542e7c23fa6.png",
+    image: "/blog/covers/articolo-03.webp",
     content: `
       <p>Molti professionisti e professioniste temono che la tecnologia complichi il lavoro invece di semplificarlo. In realtà, esistono strumenti gratuiti, intuitivi e facili da imparare che possono davvero trasformare la tua organizzazione quotidiana, automatizzando i compiti ripetitivi e liberando spazio per la tua attività principale.</p>
       <p>Ecco 5 tipologie di strumenti fondamentali che ti permetteranno di gestire clienti, appuntamenti e attività in modo molto più veloce, accurato e professionale, senza bisogno di essere un esperto di informatica. Sono alleati preziosi per chi vuole lavorare con più ordine e meno fatica.</p>
@@ -273,7 +273,7 @@ export const itPosts = [
     date: "18 maggio 2026", 
     dateISO: "2026-05-18",
     category: "Organizzazione",
-    image: "https://vibe.filesafe.space/1776423224485175331/assets/2b1b861e-80f0-4b85-9f25-b2156af0871d.png",
+    image: "/blog/covers/articolo-04.webp",
     content: `
       <p>La tua casella email è diventata una lista infinita di messaggi, richieste e notifiche?</p>
       <p>Se lavori come libero professionista o gestisci una piccola attività, probabilmente la posta elettronica è uno degli strumenti che utilizzi di più ogni giorno. Clienti, appuntamenti, preventivi, fatture, follow-up, newsletter, richieste urgenti: tutto passa da lì.</p>
@@ -369,7 +369,7 @@ export const itPosts = [
     date: "01 giugno 2026",
     dateISO: "2026-06-01",
     category: "Comunicazione",
-    image: "https://vibe.filesafe.space/1776423224485175331/attachments/7ee24bc6-1afe-4ff5-a43b-14329b971c1a.png",
+    image: "/blog/covers/articolo-05.webp",
     content: `
       <p>Hai mai ricevuto una richiesta di informazioni, un messaggio da un potenziale cliente o una proposta di collaborazione in inglese, francese o spagnolo e ti sei trovato davanti allo schermo senza sapere bene come rispondere?</p>
       <p>Magari comprendi il senso generale del messaggio, ma quando arriva il momento di scrivere una risposta chiara, cortese e professionale, possono emergere dubbi: quale tono usare? Come formulare un preventivo? Come evitare errori o traduzioni troppo letterali?</p>
@@ -428,7 +428,7 @@ export const itPosts = [
     dateISO: "2026-06-15",
     category: "Organizzazione",
     published: false,
-    image: "https://vibe.filesafe.space/1776423224485175331/assets/6440b80f-6600-4c17-a7d9-61d197b4b5e8.png",
+    image: "/blog/covers/articolo-06.webp",
     content: `
       <p>Trasformare le proprie competenze in un corso online è un traguardo entusiasmante per ogni professionista. Tuttavia, dietro il valore dei contenuti si nasconde una mole di <strong>lavoro operativo e di back-office</strong> che può facilmente diventare schiacciante: gestione delle iscrizioni, pagamenti, invio dei materiali, configurazione dei link e assistenza continua agli studenti.</p>
       <p>Per far sì che l'esperienza dei tuoi allievi sia impeccabile e professionale fin dal primo momento, l'organizzazione deve essere invisibile ma perfetta. Ecco gli elementi chiave della tua <strong>checklist operativa per lanciare un corso online senza stress</strong>.</p>
@@ -471,7 +471,7 @@ export const itPosts = [
     date: "15 giugno 2026", 
     dateISO: "2026-06-15",
     category: "Organizzazione",
-    image: "https://vibe.filesafe.space/1776423224485175331/attachments/22640959-5107-4f20-abbf-40a8e28f5461.png",
+    image: "/blog/covers/articolo-07.webp",
     content: `
       <p>L’estate si avvicina e, per molti liberi professionisti e piccole attività, l’idea delle ferie porta con sé una domanda: <em>posso davvero staccare?</em></p>
 
@@ -556,7 +556,7 @@ export const itPosts = [
     date: "29 giugno 2026", 
     dateISO: "2026-06-29",
     category: "Gestione Clienti",
-    image: "https://vibe.filesafe.space/1776423224485175331/attachments/26c8fb0a-5d8e-434f-aaff-b3fd1b55b0f2.png",
+    image: "/blog/covers/articolo-08.webp",
     content: `
       <p>Ogni cliente si fa un'idea di te molto prima di acquistare un tuo servizio.</p>
       <p>Basta una semplice email, un messaggio su WhatsApp o una richiesta inviata dal tuo sito per iniziare a costruire fiducia… oppure per perderla.</p>
@@ -688,7 +688,7 @@ export const itPosts = [
     date: "13 luglio 2026", 
     dateISO: "2026-07-13",
     category: "Gestione Clienti",
-    image: "https://vibe.filesafe.space/1776423224485175331/attachments/5c197a3b-1f96-4f34-b884-fac660a61876.png",
+    image: "/blog/covers/articolo-09.webp",
     content: `
       <p><em>Le disdette improvvise possono creare vuoti in agenda, farti perdere tempo e incidere sul fatturato della tua attività. Con qualche accorgimento e un'organizzazione efficace puoi ridurre gli imprevisti, lavorare con più serenità e offrire un servizio ancora più professionale ai tuoi clienti.</em></p>
 
@@ -801,7 +801,7 @@ export const itPosts = [
     date: "27 luglio 2026",
     dateISO: "2026-07-27",
     category: "Organizzazione",
-    image: "https://vibe.filesafe.space/1776423224485175331/attachments/cb341771-a742-4280-b33a-4af1d8a89deb.png",
+    image: "/blog/covers/articolo-10.webp",
     content: `
       <h3>Ti riconosci in questa situazione?</h3>
       <p>Arrivi a fine giornata stanco, hai lavorato senza fermarti, ma molte delle attività veramente importanti sono ancora da fare. Hai passato ore a saltare da una consulenza all'altra, rispondere a email urgenti, incastrare un appuntamento spostato all'ultimo minuto e cercare di recuperare il tempo perso.</p>
@@ -849,10 +849,10 @@ export const itPosts = [
     slug: "desk-research-ricerche-online-metodo",
     title: "Ricerche online: come raccogliere, verificare e sintetizzare le informazioni",
     excerpt: "Nel mare magnum del web, trovare dati affidabili richiede metodo. Scopri come impostare ricerche mirate, validare le fonti e strutturare report di sintesi operativi per la tua attività.",
-    date: "Settembre 2026",
-    dateISO: "2026-09-01",
+    date: "14 settembre 2026",
+    dateISO: "2026-09-14",
     category: "Ricerche e Dati",
-    image: "https://vibe.filesafe.space/1776423224485175331/assets/2b1b861e-80f0-4b85-9f25-b2156af0871d.png",
+    image: "/blog/covers/articolo-12.webp",
     alt: "Desk research e ricerche online: metodo e strumenti",
     content: `
       <p>Oggi non abbiamo un problema di scarsità di informazioni: abbiamo un problema di <strong>sovraccarico e rumore informativo</strong>. Quando devi valutare un nuovo fornitore, analizzare i prezzi della concorrenza, raccogliere dati per un articolo o verificare una normativa per un cliente, una rapida ricerca su Google produce spesso migliaia di risultati contraddittori, sponsorizzati o privi di fondamento verificato.</p>
@@ -891,10 +891,10 @@ export const itPosts = [
     slug: "procedure-operative-standard-sop-delega",
     title: "Procedure operative standard (SOP): come documentare il lavoro da delegare",
     excerpt: "Documentare come si fanno le cose non è burocrazia: è la chiave per delegare senza ansia, eliminare errori ripetitivi e garantire continuità alla tua attività anche quando sei assente.",
-    date: "Settembre 2026",
-    dateISO: "2026-09-02",
+    date: "28 settembre 2026",
+    dateISO: "2026-09-28",
     category: "Organizzazione e Processi",
-    image: "https://vibe.filesafe.space/1776423224485175331/assets/2b1b861e-80f0-4b85-9f25-b2156af0871d.png",
+    image: "/blog/covers/articolo-13.webp",
     alt: "Procedure operative standard e documentazione di processo",
     content: `
       <p>Hai mai provato a delegare un'attività a un collaboratore o a un'assistente, per poi scoprire che il risultato era diverso da come lo immaginavi? Oppure ti capita di perdere tempo a rispiegare ogni volta le stesse istruzioni per fatturare un cliente o gestire un appuntamento?</p>
@@ -935,10 +935,10 @@ export const itPosts = [
     slug: "collaborazione-remoto-sicurezza-digitale",
     title: "Collaborazione da remoto: accessi, password e riservatezza",
     excerpt: "Come condividere credenziali, gestire cartelle cloud e tutelare i dati riservati dei tuoi clienti quando collabori a distanza con un'assistente virtuale o fornitori esterni.",
-    date: "Settembre 2026",
-    dateISO: "2026-09-03",
+    date: "12 ottobre 2026",
+    dateISO: "2026-10-12",
     category: "Supporto Digitale e Sicurezza",
-    image: "https://vibe.filesafe.space/1776423224485175331/assets/2b1b861e-80f0-4b85-9f25-b2156af0871d.png",
+    image: "/blog/covers/articolo-14.webp",
     alt: "Collaborazione remota sicura e protezione dati aziendali",
     content: `
       <p>Lavorare con un'assistente virtuale da remoto offre una flessibilità straordinaria: puoi contare su supporto qualificato senza vincoli di spazio, orari rigidi o costi fissi d'ufficio. Tuttavia, una delle preoccupazioni più frequenti per chi non ha mai delegato prima è:</p>
@@ -974,7 +974,100 @@ export const itPosts = [
       
       <p>Se vuoi strutturare la tua organizzazione operativa in modo sicuro, professionale e trasparente, <a href="/it/contatti#contact-section" class="text-primary font-bold hover:underline">scrivimi per una valutazione e un preventivo</a>: analizzeremo le tue esigenze di sicurezza e imposteremo insieme un metodo di lavoro a prova di rischio.</p>
     `
+  },
+  {
+    id: 15,
+    slug: "richieste-clienti-italiani-risposte-scritte",
+    title: "Richieste dei clienti italiani: dal messaggio alla risposta approvata",
+    excerpt: "Un metodo concreto per seguire le richieste dei clienti già acquisiti, preparare risposte in italiano e sapere quando serve un'autorizzazione.",
+    date: "26 ottobre 2026",
+    dateISO: "2026-10-26",
+    category: "Assistenza clienti e Comunicazione",
+    image: "/blog/covers/articolo-15.webp",
+    alt: "Persona che prepara una risposta scritta accanto al computer",
+    content: `
+      <p>Quando un cliente scrive per avere aggiornamenti su una consegna, chiarire una condizione già concordata o spostare un appuntamento, la qualità del servizio dipende anche da come viene gestito il messaggio. Una risposta rapida ma imprecisa può creare più lavoro di una risposta preparata con metodo.</p>
+      <p>Per un professionista che lavora con clienti in Italia, il problema non è soltanto tradurre correttamente. Occorre riconoscere il tipo di richiesta, recuperare l'informazione approvata e usare un italiano naturale, con il registro adatto al destinatario.</p>
+      <h2>1. Classificare la richiesta prima di rispondere</h2>
+      <p>Un primo controllo permette di distinguere le comunicazioni ordinarie dai casi che richiedono una decisione. Le richieste più comuni possono riguardare appuntamenti, documentazione, stato di un ordine, informazioni su servizi già acquistati o chiarimenti su messaggi precedenti.</p>
+      <p>Un registro operativo essenziale può includere: riferimento della richiesta, data di arrivo, cliente, argomento, informazione da verificare, persona responsabile, stato della risposta e data del prossimo controllo. Non è necessario un software complesso: conta che le informazioni siano reperibili e aggiornate.</p>
+      <h2>2. Separare fatti verificati, bozze e decisioni</h2>
+      <p>Prima di scrivere, occorre sapere da dove proviene ogni dato. Una data di consegna non ancora confermata, per esempio, non va presentata come definitiva. Lo stesso vale per prezzi, modifiche contrattuali, condizioni commerciali ed eccezioni alla procedura.</p>
+      <ul>
+        <li><strong>Informazioni confermate:</strong> possono essere utilizzate secondo le istruzioni ricevute.</li>
+        <li><strong>Informazioni da controllare:</strong> vanno segnalate al referente e non devono diventare promesse al cliente.</li>
+        <li><strong>Decisioni riservate al titolare:</strong> richiedono un'approvazione esplicita prima dell'invio.</li>
+      </ul>
+      <h2>3. Scrivere in italiano con chiarezza e misura</h2>
+      <p>Una buona risposta professionale indica il motivo del messaggio, ciò che si sa davvero e il passo successivo. È preferibile una frase diretta a formule eccessivamente solenni o tradotte alla lettera da un'altra lingua. Il tono, naturalmente, dipende dal rapporto con il cliente e dal settore.</p>
+      <p><strong>Esempio dimostrativo:</strong> un cliente italiano chiede quando riceverà la documentazione necessaria per avviare un servizio. La data non è stata ancora approvata dal referente. Una possibile bozza è:</p>
+      <blockquote><p>Buongiorno, grazie per il messaggio. Abbiamo preso in carico la sua richiesta e stiamo verificando la disponibilità della documentazione. Le invieremo un aggiornamento non appena avremo ricevuto conferma dal referente. Cordiali saluti.</p></blockquote>
+      <p>Questo testo è un esempio originale creato per illustrare un metodo di lavoro: non è una comunicazione inviata a un cliente reale. Prima di utilizzarlo occorre verificare che rispecchi le procedure e la voce dell'azienda.</p>
+      <h2>4. Registrare il seguito della comunicazione</h2>
+      <p>Il lavoro non termina quando la bozza è pronta. Bisogna indicare chi deve approvarla, se è stata inviata, quale risposta si attende e quando ricontrollare. Una voce di registro potrebbe essere: «IT-021 · documentazione del servizio · conferma interna in attesa · bozza preparata · invio non autorizzato».</p>
+      <p>Un controllo conclusivo evita i problemi più comuni: destinatario sbagliato, allegato mancante, promessa non approvata, duplicazione di un messaggio o richiesta lasciata senza seguito.</p>
+      <h2>Che cosa può delegare un'azienda</h2>
+      <p>Un'assistente virtuale che lavora in italiano può organizzare la casella di posta concordata, classificare richieste di clienti esistenti, preparare risposte, aggiornare registri e segnalare ciò che necessita di una decisione. Non deve invece inventare condizioni, negoziare senza mandato o occuparsi di acquisizione di nuovi clienti.</p>
+      <h3>Un esempio di risposta approvata, senza promesse involontarie</h3><p>Un cliente italiano scrive: «Ho inviato i documenti lunedì, mi confermate che riceverò tutto entro venerdì?». Se la data non è stata confermata dal responsabile, rispondere «Certamente, entro venerdì» trasformerebbe un'aspettativa in un impegno. Una bozza più corretta può essere: «Buongiorno, grazie per il messaggio. Abbiamo ricevuto la documentazione e stiamo verificando con il referente le tempistiche previste. Le daremo un aggiornamento non appena avremo una conferma». Anche questo testo deve rispettare i fatti disponibili e le regole approvate dall'attività.</p><p>La qualità della risposta si misura anche nel seguito: chi effettua la verifica? Entro quando? Dove viene annotata la richiesta aperta? Una comunicazione cortese ma priva di un responsabile rischia di restare sospesa. Per questo è utile collegare ogni messaggio a una semplice scadenza di controllo, senza inventare date da comunicare al cliente.</p>
+      <p>Se lavori con interlocutori italiani, possiamo definire un incarico circoscritto: tipologie di messaggi, strumenti autorizzati, modelli, controlli, tempi e responsabili. <a href="/it/contatti#contact-section">Richiedi un preventivo</a> per il supporto scritto e operativo di cui hai bisogno.</p>
+    `,
+  },
+  {
+    id: 16,
+    slug: "ordini-listini-preventivi-controlli-operativi",
+    title: "Ordini, listini e preventivi: organizzare i dati senza equivoci",
+    excerpt: "Come preparare documenti operativi coerenti, controllare versioni e informazioni approvate e gestire i passaggi che richiedono una conferma.",
+    date: "9 novembre 2026",
+    dateISO: "2026-11-09",
+    category: "Back office e Organizzazione",
+    image: "/blog/covers/articolo-16.webp",
+    alt: "Persona che controlla documenti e appunti su una scrivania",
+    content: `
+      <p>Un listino aggiornato, una richiesta d'ordine o una bozza di preventivo possono sembrare documenti semplici. Eppure, quando i dati sono distribuiti fra email, file e annotazioni, basta utilizzare una versione superata per creare un'informazione incoerente.</p>
+      <p>Il back office operativo aiuta a mantenere ordinati questi passaggi. Non significa occuparsi di contabilità o fatturazione: si tratta di lavorare su informazioni e documenti relativi ad attività commerciali già avviate, seguendo condizioni e istruzioni approvate dal responsabile.</p>
+      <h2>Partire da un'unica fonte di informazioni approvate</h2>
+      <p>Prima di preparare un documento, è utile identificare il file di riferimento e la persona che può confermarne il contenuto. Prezzi, disponibilità, specifiche del servizio, tempi e condizioni devono provenire da fonti riconoscibili, non da ricordi o conversazioni isolate.</p>
+      <ul>
+        <li><strong>Listino di riferimento:</strong> nome del file, versione, data dell'ultimo aggiornamento e approvazione.</li>
+        <li><strong>Richiesta ricevuta:</strong> identificativo, cliente già acquisito, oggetto e informazioni necessarie.</li>
+        <li><strong>Documento di lavoro:</strong> bozza distinta dalla versione approvata e da quella effettivamente inviata.</li>
+        <li><strong>Controlli:</strong> campi mancanti, incongruenze e domande da sottoporre al referente.</li>
+      </ul>
+      <h2>Un piccolo flusso di lavoro in cinque passaggi</h2>
+      <ol>
+        <li><strong>Ricezione.</strong> Registrare la richiesta e collegarla ai documenti autorizzati.</li>
+        <li><strong>Verifica.</strong> Controllare descrizioni, quantità, codici, riferimenti e versione del listino.</li>
+        <li><strong>Preparazione.</strong> Compilare una bozza con dati già confermati, indicando chiaramente ciò che manca.</li>
+        <li><strong>Approvazione.</strong> Inoltrare al referente le decisioni commerciali, le variazioni e le eccezioni.</li>
+        <li><strong>Tracciamento.</strong> Conservare la versione autorizzata e annotare l'eventuale invio o seguito.</li>
+      </ol>
+      <p>Questo flusso non stabilisce automaticamente quale sistema usare. Per alcune attività è sufficiente un foglio di calcolo ben strutturato; per altre è più adatto il gestionale già in uso. L'importante è evitare di mantenere più archivi indipendenti e non sincronizzati.</p>
+      <h2>Esempio operativo: una richiesta da un cliente italiano</h2>
+      <p>Immaginiamo che un cliente già acquisito chieda una proposta per un servizio aggiuntivo. Nelle email precedenti compare un prezzo, ma nel listino aggiornato è indicata una diversa tariffa. L'assistente non sceglie autonomamente quale applicare: registra l'incongruenza, collega le due fonti e prepara una richiesta di chiarimento.</p>
+      <p><strong>Nota interna dimostrativa:</strong> «RIF-042 · richiesta ricevuta il 9/11 · descrizione verificata · tariffa da confermare fra listino v3 e precedente comunicazione · bozza non inviata · referente avvisato».</p>
+      <p>È un caso interamente fittizio, pensato per mostrare il contenuto di un possibile registro operativo. Non è un progetto svolto per un cliente reale.</p>
+      <h2>Quando la comunicazione è in più lingue</h2>
+      <p>Se la richiesta proviene da un'azienda estera che lavora con l'Italia, oltre al controllo dei dati serve attenzione alla terminologia. Lo stesso servizio deve avere una descrizione coerente nel listino, nella proposta e nel messaggio al cliente. Tradurre letteralmente espressioni commerciali può produrre ambiguità: occorre usare il lessico adatto al settore e al destinatario italiano.</p>
+      <h2>Che cosa rientra nel supporto operativo</h2>
+      <p>Posso aiutare a organizzare dati e documenti, aggiornare registri e listini secondo istruzioni approvate, preparare bozze operative di ordini e preventivi e curare la corrispondenza con clienti già acquisiti. Rimangono esclusi contabilità, fatturazione, consulenza fiscale, negoziazioni non autorizzate e ricerca di potenziali clienti.</p>
+      <h3>Il controllo incrociato prima di inviare un documento</h3><p>Consideriamo una richiesta di preventivo da parte di un cliente già acquisito. Nel messaggio compare un nome commerciale del servizio diverso da quello indicato nell'ultimo listino. Prima di compilare una bozza è opportuno verificare se si tratta di un cambio di denominazione, di una vecchia versione del documento o di una prestazione distinta. Il supporto operativo può mettere a confronto le fonti, evidenziare l'incongruenza e chiedere conferma: non deve scegliere autonomamente un prezzo né presumere condizioni commerciali.</p><p>Un ultimo controllo distingue i dati ricevuti da quelli verificati, conferma il destinatario e controlla la presenza di allegati corretti. Se sono coinvolte più lingue, è importante confrontare non solo il lessico, ma anche codici, unità di misura, descrizioni e tempi: un testo linguisticamente fluido può comunque contenere un errore operativo. Il documento definitivo dovrebbe essere identificabile e conservato secondo le istruzioni del cliente, evitando che una bozza venga scambiata per una proposta approvata.</p>
+      <p>Prima di iniziare definiamo quali informazioni posso consultare, quali modelli utilizzare, quali documenti preparare e quali decisioni devono restare a te. <a href="/it/contatti#contact-section">Richiedi un preventivo</a> per un supporto di back office commisurato alle tue esigenze.</p>
+    `,
+  },
+  {
+    id: 17,
+    slug: "clienti-italiani-email-ordine-metodo-operativo",
+    title: "Clienti italiani: dall’email all’ordine, un metodo per non perdere informazioni",
+    excerpt: "Un flusso operativo concreto per gestire richieste, conferme e aggiornamenti dei clienti italiani, con responsabilità chiare e controlli prima dell’invio.",
+    date: "23 novembre 2026",
+    dateISO: "2026-11-23",
+    category: "Back office e comunicazione con i clienti",
+    image: "/blog/covers/articolo-17.webp",
+    alt: "Organizzazione di email e richieste dei clienti italiani",
+    content: "<p>Una richiesta arriva per email. Il cliente chiede una disponibilità, cita un codice prodotto e allega una versione precedente del listino. Qualcuno risponde velocemente, ma il messaggio non viene collegato alla scheda dell’ordine. Due giorni dopo arriva una seconda email: «Avete ricevuto la modifica?».</p>\n<p>Non è necessariamente un problema di personale o di software. Spesso manca un <strong>percorso condiviso per far avanzare le informazioni</strong> dalla richiesta iniziale alla risposta autorizzata. Per un libero professionista o una piccola attività che lavora con clienti italiani, anche dall’estero, la soluzione può partire da poche regole ben definite.</p>\n<h2>1. Dare a ogni richiesta un riferimento</h2>\n<p>La casella di posta è un canale di comunicazione, non sempre un registro affidabile delle attività. Per ogni richiesta relativa a un cliente già acquisito, conviene annotare un riferimento, il mittente, l’oggetto, la data di ricezione, il documento di partenza e il responsabile della verifica. Non occorre duplicare ogni dato: il registro deve rimandare al sistema autorizzato e conservare soltanto le informazioni necessarie.</p>\n<p>Per esempio, una riga potrebbe riportare: «Richiesta C-024 — variazione quantità — listino da verificare — referente commerciale — risposta in preparazione». È uno schema dimostrativo, non il resoconto di un incarico svolto.</p>\n<h2>2. Distinguere i fatti dalle informazioni da confermare</h2>\n<p>Quando un cliente domanda se un articolo è disponibile, una risposta cortese non basta se il dato non è aggiornato. È utile separare tre stati: <strong>verificato</strong>, <strong>in attesa di conferma</strong> e <strong>non autorizzato</strong>. La stessa distinzione vale per prezzi, tempi, condizioni, versioni di documenti e possibilità di modificare un ordine.</p>\n<p>Un’assistente virtuale può preparare il messaggio, confrontare i riferimenti ricevuti e segnalare le discrepanze. La decisione su condizioni commerciali o variazioni non previste resta invece alla persona autorizzata dal cliente.</p>\n<h2>3. Usare risposte complete, ma senza promesse premature</h2>\n<p>Una risposta efficace conferma ciò che è stato ricevuto, spiega il controllo in corso e chiarisce quale sarà il passaggio successivo. Non dovrebbe trasformare un’ipotesi in una garanzia.</p>\n<p><strong>Esempio di email da sottoporre ad approvazione:</strong></p>\n<blockquote><p>Oggetto: Aggiornamento sulla richiesta relativa all’ordine</p><p>Buongiorno, abbiamo preso nota della modifica richiesta e del riferimento indicato nel suo messaggio. Prima di confermarle la variazione, stiamo verificando lo stato dell’ordine e la versione aggiornata delle condizioni applicabili. Al momento non è stata apportata alcuna modifica. Le comunicheremo l’esito dopo la conferma del referente competente. Cordiali saluti, Segreteria clienti.</p></blockquote>\n<p>Il messaggio è volutamente prudente: non attribuisce al supporto operativo decisioni che non gli competono.</p>\n<h2>4. Collegare email, documenti e stato della pratica</h2>\n<p>Un flusso semplice può seguire questa sequenza: ricezione della richiesta; identificazione della pratica; confronto con le fonti approvate; preparazione della risposta; autorizzazione, se necessaria; invio da parte del soggetto incaricato; aggiornamento dello stato. Il punto importante è che <strong>«bozza pronta» non significa «richiesta conclusa»</strong>.</p>\n<p>Anche il nome dei file aiuta. Una convenzione come «cliente_progetto_documento_v03_2026-11-23» può rendere riconoscibili contenuto e versione, purché sia coerente con le regole di archiviazione dell’attività. Per i documenti riservati occorrono accessi appropriati e una gestione concordata delle autorizzazioni.</p>\n<h2>5. Preparare un riepilogo che permetta il passaggio di consegne</h2>\n<p>Al termine della giornata o della settimana, un riepilogo breve può indicare le richieste chiuse, quelle in attesa, il responsabile del prossimo controllo e le eventuali anomalie. Per esempio: «C-024: risposta predisposta; listino da confermare; nessuna modifica all’ordine; prossima verifica con il referente commerciale». Questo riduce il rischio che un’email resti sospesa perché chi l’ha letta non è disponibile.</p>\n<h2>Quando il cliente lavora in un’altra lingua</h2>\n<p>Per un’azienda francese, spagnola o britannica che segue clienti in Italia, la coerenza deve riguardare anche la lingua. La descrizione di un servizio, il nome di un prodotto e le condizioni riportate in un’email devono corrispondere ai documenti approvati. Tradurre un testo senza controllare codici, quantità e riferimenti può rendere più scorrevole il messaggio, ma non corregge un’informazione sbagliata.</p>\n<p>Una buona procedura prevede quindi sia il controllo operativo sia una <strong>redazione italiana naturale</strong>, adatta al destinatario e al tono dell’attività.</p>\n<h2>Quali attività si possono delegare?</h2>\n<p>Nel mio servizio di assistenza virtuale multilingue posso aiutare a organizzare la corrispondenza con clienti già acquisiti, aggiornare registri e documenti secondo istruzioni, verificare la coerenza dei dati disponibili e preparare risposte scritte, anche tra italiano, inglese, francese e spagnolo. Non svolgo contabilità o fatturazione, telemarketing, ricerca di nuovi contatti o negoziazioni non autorizzate.</p>\n<p>Il punto di partenza non è un software nuovo, ma un accordo chiaro su <strong>chi verifica, chi approva e chi comunica</strong>. Se vuoi definire un flusso di back office più ordinato per i tuoi clienti italiani, <a href=\"/it/contatti#contact-section\">richiedi un preventivo</a> descrivendo le attività che vorresti affidare.</p>",
+    published: true
   }
+
 ];
 
 // Helper to resolve aliases for consistent internal linking
@@ -1009,6 +1102,20 @@ export function getBlogIndexPath(lang: Language): string {
 
 export function getBlogPostPath(slug: string, lang: Language): string {
   return `${getBlogIndexPath(lang)}/${slug}`;
+}
+
+/** Calendar dates are editorial dates. Future posts and unfinished drafts remain private.
+ * Evaluate against the Europe/Rome calendar day, not the visitor's time zone.
+ */
+export function italianEditorialToday(now: Date = new Date()): string {
+  const values = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Europe/Rome", day: "2-digit", month: "2-digit", year: "numeric"
+  }).formatToParts(now);
+  const piece = (type: "year" | "month" | "day") => values.find(part => part.type === type)?.value ?? "";
+  return `${piece("year")}-${piece("month")}-${piece("day")}`;
+}
+export function isBlogPostPublic(post: { published?: boolean; dateISO: string }, now: Date = new Date()): boolean {
+  return post.published !== false && /^\d{4}-\d{2}-\d{2}$/.test(post.dateISO) && post.dateISO <= italianEditorialToday(now);
 }
 
 export const getAllBlogPosts = () => itPosts;

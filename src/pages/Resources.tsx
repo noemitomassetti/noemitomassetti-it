@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { getBlogPosts, getBlogPostPath } from "@/lib/blogData";
+import { getBlogPosts, isBlogPostPublic, getBlogPostPath } from "@/lib/blogData";
 import { useLocation, Link } from "react-router-dom";
 import { Layout } from "@/components/Layout";
 import { useSEO } from "@/hooks/useSEO";
@@ -119,7 +119,7 @@ export default function ResourcesPage() {
   const tips = getTips(lang);
 
   const articles = getBlogPosts(lang)
-    .filter(article => article.published !== false)
+    .filter(post => isBlogPostPublic(post))
     .sort((a, b) => b.dateISO.localeCompare(a.dateISO));
   const allLabel = { it: "Tutti", en: "All", fr: "Tous", es: "Todos" }[lang];
   const categories = [allLabel, ...Array.from(new Set(articles.map(article => article.category)))];
@@ -330,7 +330,9 @@ export default function ResourcesPage() {
                 </div>
 
                 <div className="pt-6 mt-4 border-t border-border/40 flex items-center justify-between">
-                  <span className="text-xs text-muted-foreground">{article.date}</span>
+                  <time className="text-xs text-muted-foreground" dateTime={article.dateISO}>
+                    {new Date(article.dateISO + "T12:00:00").toLocaleDateString({it:"it-IT",en:"en-GB",fr:"fr-FR",es:"es-ES"}[lang],{day:"numeric",month:"short",year:"numeric"})}
+                  </time>
                   <Link
                     to={getBlogPostPath(article.slug, lang)}
                     className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-primary hover:underline"
