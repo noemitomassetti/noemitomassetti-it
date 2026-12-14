@@ -11,7 +11,7 @@ export const esLocale: TranslationDictionary = {
     noetomTitle: 'NoeTom | Proyecto operativo interno',
     noetomDesc: 'NoeTom es el proyecto operativo interno de Noemi Tomassetti, actualmente en desarrollo y en pruebas privadas.',
     aboutTitle: 'Sobre mí | Noemi Tomassetti',
-    aboutDesc: 'Más de 20 años de experiencia profesional en organización, idiomas, atención al cliente y back office. Titulada en Mediación Lingüística con 110/110 e lode (distinción italiana).',
+    aboutDesc: 'Más de 20 años de experiencia profesional en organización, idiomas, atención al cliente y back office. Formación en Mediación Lingüística y Traducción Especializada.',
     resourcesTitle: 'Recursos y Artículos | Noemi Tomassetti',
     resourcesDesc: 'Perspectivas prácticas sobre delegación, comunicación multilingüe, claridad operativa y productividad con IA para profesionales independientes.',
     contactTitle: 'Contacto y Presupuestos | Noemi Tomassetti',
@@ -186,7 +186,7 @@ export const esLocale: TranslationDictionary = {
         desc: 'Desde los contenidos web hasta los mensajes para clientes, cuido la claridad, la coherencia terminológica y la adaptación al destinatario.',
       },
     ],
-    badgeNote: 'Formación universitaria: título italiano en Mediación Lingüística (110/110 e lode) y máster universitario en Traducción Especializada',
+    badgeNote: 'Grado en Mediación Lingüística y máster en Traducción Especializada',
   },
   productized: {
     tag: 'FORMAS DE COLABORAR', title: 'Servicios concretos y entregables claros',
@@ -356,12 +356,12 @@ export const esLocale: TranslationDictionary = {
     lead: 'Asistente Virtual, traductora y soporte operativo para profesionales y empresas.',
     bioParagraphs: [
       'Pongo a tu disposición más de veinte años de experiencia profesional adquirida en atención al cliente, back office, organización y soporte operativo, junto con una sólida formación lingüística.',
-      'Obtuve la titulación universitaria italiana de primer ciclo (Laurea triennale) en Mediación Lingüística en la Università degli Studi di Macerata, con una calificación de 110/110 e lode (máxima distinción italiana). Después cursé un máster universitario italiano de primer nivel en Traducción Especializada en la Scuola Superiore per Mediatori Linguistici di Ancona (1.500 horas, 60 CFU/créditos ECTS) y superé la prueba final. La formación abarcó textos literarios, jurídicos, económicos, tecnológicos y científicos.',
+      'Cuento con un grado en Mediación Lingüística y un máster en Traducción Especializada, con formación en textos literarios, jurídicos, económicos, tecnológicos y científicos.',
       'El italiano es mi lengua materna; presto apoyo a las comunicaciones profesionales en cuatro idiomas: italiano, inglés, francés y español, con atención al rigor lingüístico, los plazos acordados y la confidencialidad.',
     ],
     credentials: [
       { title: 'Más de 20 años de experiencia', detail: 'Atención al cliente, back office, organización y soporte operativo' },
-      { title: 'Formación académica especializada', detail: 'Grado italiano en Mediación Lingüística (110/110 e lode, máxima distinción italiana) y máster universitario italiano de primer nivel en Traducción Especializada' },
+      { title: 'Formación lingüística especializada', detail: 'Grado en Mediación Lingüística y máster en Traducción Especializada' },
       { title: 'Cuatro idiomas de trabajo', detail: 'Italiano nativo, inglés y francés avanzados, español intermedio-alto' },
       { title: 'Organización digital', detail: 'Archivos en la nube, herramientas colaborativas y procedimientos operativos' },
     ],
@@ -374,7 +374,7 @@ export const esLocale: TranslationDictionary = {
     storyParagraphs: [
       'Mi carrera se ha desarrollado en torno a tres constantes: la vocación por los idiomas, el rigor organizativo y la satisfacción de ser un punto de apoyo fiable para los profesionales con quienes trabajo.',
       'Mi trayectoria profesional supera los veinte años y comprende funciones diversas. He desarrollado competencias en atención al cliente, organización, back office y comunicación multilingüe. He comprobado que la auténtica eficacia no nace de esquemas rígidos, sino de saber escuchar, simplificar los procedimientos y eliminar los roces operativos cotidianos.',
-      'Mi formación comprende una titulación universitaria italiana de primer ciclo en Mediación Lingüística de la Università degli Studi di Macerata (110/110 e lode, máxima distinción italiana) y un máster universitario italiano de primer nivel en Traducción Especializada en la Scuola Superiore per Mediatori Linguistici di Ancona (1.500 horas, 60 CFU/créditos ECTS, prueba final superada). La formación incluyó textos literarios, jurídicos, económicos, tecnológicos y científicos. Evalúo los textos jurídicos caso por caso y no realizo traducciones juradas.',
+      'Mi formación incluye un grado en Mediación Lingüística y un máster en Traducción Especializada, con estudios de textos literarios, jurídicos, económicos, tecnológicos y científicos. Evalúo los textos jurídicos caso por caso y no realizo traducciones juradas.',
       'Mi forma de trabajar se basa en tareas acordadas, archivos bien organizados, comunicaciones claras y actualizaciones periódicas.',
     ],
     timeline: [
@@ -386,12 +386,12 @@ export const esLocale: TranslationDictionary = {
       {
         period: 'Estudios universitarios',
         role: 'Grado en Mediación Lingüística',
-        detail: 'Università degli Studi di Macerata · 110/110 e lode (máxima distinción italiana).',
+        detail: 'Estudios lingüísticos e interculturales.',
       },
       {
         period: 'Especialización universitaria',
-        role: 'máster universitario italiano de primer nivel en Traducción Especializada – lengua inglesa',
-        detail: 'Scuola Superiore per Mediatori Linguistici di Ancona · 1.500 horas · 60 CFU/créditos ECTS · prueba final superada. Ámbitos literario, jurídico, económico, tecnológico y científico.',
+        role: 'Máster en Traducción Especializada',
+        detail: 'Especialización en textos literarios, jurídicos, económicos, tecnológicos y científicos.',
       },
       {
         period: '2026 – Actualidad',
