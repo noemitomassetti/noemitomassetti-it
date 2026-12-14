@@ -113,6 +113,7 @@ export default function BlogPost() {
           <h1 className="text-3xl md:text-4xl font-bold text-primary leading-tight mb-6">{visible.title}</h1>
           <p className="text-lg md:text-xl text-foreground/70 leading-relaxed mb-7">{visible.excerpt}</p>
           {copy.sample && <p className="text-xs text-muted-foreground mb-6">{copy.sample}</p>}
+          <img src={visible.image} alt={visible.alt || visible.title} loading="eager" width="1000" height="563" className="w-full aspect-[16/9] object-cover rounded-xl border border-border/50" />
         </header>
         <div className="prose prose-invert prose-lg max-w-none text-foreground/90 prose-headings:text-primary prose-strong:text-primary prose-a:text-primary prose-p:leading-relaxed prose-ul:list-disc prose-ul:pl-6 prose-ol:list-decimal prose-ol:pl-6" dangerouslySetInnerHTML={{__html:visible.content}} />
         {visible.id===3 && <aside aria-label={FREE_PLAN_NOTICE[lang].title} className="mt-8 rounded-xl border border-border/70 bg-card px-5 py-5 text-sm leading-relaxed text-foreground/85">
@@ -136,6 +137,7 @@ export default function BlogPost() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {related.map(item => (
               <Link key={item.id} to={getBlogPostPath(item.slug,lang)} className="group bg-card border border-border/50 rounded-xl overflow-hidden hover:border-primary/50 transition-all">
+                <img src={item.image} alt={item.alt || item.title} loading="lazy" width="640" height="360" className="w-full aspect-[16/9] object-cover" />
                 <div className="p-5">
                   <span className="text-xs font-medium text-primary block mb-2">{item.category}</span>
                   <h3 className="text-base font-bold text-foreground group-hover:text-primary">{item.title}</h3>
