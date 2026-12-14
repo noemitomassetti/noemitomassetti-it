@@ -1113,7 +1113,7 @@ export default function IndexPage() {
               </h3>
               <p className="text-xs text-foreground/80 leading-relaxed">
                 {lang === "it"
-                  ? "Laurea in Mediazione Linguistica e Master in Traduzione Specialistica." : lang === "fr" ? "Diplôme en médiation linguistique et master en traduction spécialisée." : lang === "es" ? "Grado en Mediación Lingüística y máster en Traducción Especializada." : "Degree in Language Mediation and Master in Specialised Translation."
+                  ? "Laurea in Mediazione Linguistica e Master in Traduzione Specialistica." : lang === "fr" ? "Diplôme en médiation linguistique et master en traduction spécialisée." : lang === "es" ? "Grado en Mediación Lingüística y máster en Traducción Especializada." : "Degree in Language Mediation and Master in Specialised Translation."}
               </p>
             </div>
             <div className="text-[11px] text-primary font-semibold">
