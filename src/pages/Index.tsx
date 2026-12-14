@@ -16,7 +16,7 @@ import {
   getHreflangAlternates,
   getLocalizedPath,
 } from "@/lib/i18n";
-import { getBlogPosts, getBlogPostPath, getBlogIndexPath } from "@/lib/blogData";
+import { getBlogPosts, isBlogPostPublic, getBlogPostPath, getBlogIndexPath } from "@/lib/blogData";
 import {
   Mail,
   BookOpen,
@@ -396,7 +396,7 @@ export default function IndexPage() {
     },
   ];
 
-  const blogPosts = getBlogPosts(lang).filter(post => post.published !== false).sort((a,b) => b.dateISO.localeCompare(a.dateISO)).slice(0, 3);
+  const blogPosts = getBlogPosts(lang).filter(isBlogPostPublic).sort((a,b) => b.dateISO.localeCompare(a.dateISO)).slice(0, 3);
 
   const faqs = [
     {
@@ -1246,7 +1246,7 @@ export default function IndexPage() {
         <div className="container px-4 md:px-6 py-10 md:py-16">
           <div className="max-w-3xl mx-auto text-center mb-10">
             <h2 className="text-2xl md:text-3xl font-bold text-primary mb-4">
-              {lang === "it" ? "Blog e risorse" : lang === "fr" ? "Blog et ressources" : lang === "es" ? "Blog y recursos" : "Blog and resources"}
+              {lang === "it" ? "Dal blog: articoli e approfondimenti" : lang === "fr" ? "Le blog : articles et conseils" : lang === "es" ? "Del blog: artículos y consejos" : "From the blog: articles and insights"}
             </h2>
             <p className="text-base md:text-lg text-foreground/80">
               {lang === "it"
