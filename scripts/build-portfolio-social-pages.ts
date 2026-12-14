@@ -86,8 +86,9 @@ function render(path:string, lang:Language, title:string, description:string, al
   html = updateMeta(html,"name","twitter:image",OG_IMAGE);
   html = html.replace(/<link rel="canonical"[^>]+>/i,'<link rel="canonical" href="'+canonical+'">');
   html = html.replace(/\s*<link rel="alternate"[^>]+>/g,"");
+  const isHomePath = LANGS.some(locale => path === ROUTES.home.paths[locale]);
   const altTags = [...LANGS.map(l=>'<link rel="alternate" hreflang="'+l+'" href="'+BASE+alternates(l)+'">'),
-    '<link rel="alternate" hreflang="x-default" href="'+BASE+alternates("en")+'">'];
+    '<link rel="alternate" hreflang="x-default" href="'+BASE+(isHomePath ? "/" : alternates("en"))+'">'];
   const isFictionalExample=path.includes("/dossier/") || Object.values(ROOTS).includes(path) || /\/(?:sample|esempio|exemple|ejemplo)\/\d{2}$/.test(path);
   const schema = {
     "@context":"https://schema.org",
@@ -186,7 +187,7 @@ for(const lang of LANGS) {
     l=>ROUTES.questionnaire.paths[l],details.description);
   count++;
 }
-const expected = PAGE_META.length*LANGS.length-1 + 4 + DEEP_PORTFOLIO_ITEMS.length*4
+const expected = PAGE_META.length*LANGS.length + 4 + DEEP_PORTFOLIO_ITEMS.length*4
   + PORTFOLIO_DOCUMENTS.length*LANGS.length + 4 + publishedIds.length*4 + 4;
 if (count !== expected) throw new Error("Incomplete page generation: "+count+"/"+expected);
 
