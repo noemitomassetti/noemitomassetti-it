@@ -41,7 +41,7 @@ export default function Blog() {
   const copy = COPY[lang];
   const canonical = "https://www.noemitomassetti.it" + getBlogIndexPath(lang);
   const posts = getBlogPosts(lang)
-    .filter(isBlogPostPublic)
+    .filter(post => isBlogPostPublic(post))
     .map(post => alignLegacyBlogCopy(post))
     .sort((a,b) => b.dateISO.localeCompare(a.dateISO));
 
