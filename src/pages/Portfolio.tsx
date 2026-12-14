@@ -269,21 +269,21 @@ export default function Portfolio() {
             <h2 className="text-xl md:text-2xl font-bold text-foreground flex items-center justify-center md:justify-start gap-2">
               <Sparkles className="w-5 h-5 text-primary" />
               {lang === "it"
-                ? "La formazione specialistica mostrata attraverso il lavoro"
+                ? "Esempi di traduzione specialistica"
                 : lang === "fr"
-                ? "La formation universitaire spécialisée illustrée par la pratique"
+                ? "Exemples de traduction spécialisée"
                 : lang === "es"
-                ? "La formación universitaria especializada reflejada en la práctica"
-                : "Specialist University Training Demonstrated in Practice"}
+                ? "Ejemplos de traducción especializada"
+                : "Specialist Translation Examples"}
             </h2>
             <p className="text-sm text-muted-foreground mt-2 max-w-3xl">
               {lang === "it"
-                ? "Master in Traduzione Specialistica (1.500 ore, 60 CFU). Cinque ambiti applicativi illustrati attraverso esempi dimostrativi, non altrettante qualifiche autonome:"
+                ? "Cinque ambiti di traduzione specialistica illustrati da esempi di lavoro:"
                 : lang === "fr"
-                ? "Master en traduction spécialisée (1 500 heures, 60 ECTS). Cinq domaines d'application illustrés par des exemples fictifs, non cinq qualifications distinctes :"
+                ? "Cinq domaines de traduction spécialisée présentés à travers des exemples pratiques :"
                 : lang === "es"
-                ? "Máster en traducción especializada (1.500 horas, 60 ECTS). Cinco ámbitos de aplicación ilustrados con ejemplos ficticios, no cinco titulaciones diferentes:"
-                : "Postgraduate training in Specialist Translation (1,500 hours, 60 ECTS). Five illustrative application fields, not five separate qualifications:"}
+                ? "Cinco ámbitos de traducción especializada ilustrados con ejemplos prácticos:"
+                : "Five areas of specialist translation illustrated through practical examples:"}
             </p>
           </div>
 
