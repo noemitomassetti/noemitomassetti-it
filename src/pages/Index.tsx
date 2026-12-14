@@ -1092,7 +1092,7 @@ export default function IndexPage() {
           </h2>
           <p className="text-base md:text-lg text-foreground/80 leading-relaxed">
             {lang === "it"
-              ? "La fiducia si costruisce con esperienza, competenze e esempi concreti del mio lavoro."
+              ? "La fiducia si costruisce con esperienza, competenze ed esempi concreti del mio lavoro."
               : lang === "fr"
               ? "La confiance repose sur l’expérience, les compétences et des exemples concrets de mon travail."
               : lang === "es"
@@ -1109,7 +1109,7 @@ export default function IndexPage() {
                 <GraduationCap className="w-5 h-5" />
               </div>
               <h3 className="font-bold text-foreground text-base">
-                {lang === "it" ? "Formazione Specialistica" : lang === "fr" ? "Une formation universitaire spécialisée" : lang === "es" ? "Formación universitaria especializada" : "Specialist Academic Rigor"}
+                {lang === "it" ? "Formazione Specialistica" : lang === "fr" ? "Une formation linguistique spécialisée" : lang === "es" ? "Formación lingüística especializada" : "Specialist Language Training"}
               </h3>
               <p className="text-xs text-foreground/80 leading-relaxed">
                 {lang === "it"
@@ -1256,31 +1256,15 @@ export default function IndexPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {blogPosts.map((post, idx) => (
+            {blogPosts.map(post => (
               <div
                 key={post.id}
-                className="flex flex-col h-full bg-background border border-border/50 rounded-2xl hover:border-primary/50 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-primary/5 overflow-hidden group"
+                className="flex flex-col h-full bg-background border border-border/50 rounded-xl border-t-2 border-t-primary/30 hover:border-primary/50 transition-colors overflow-hidden group"
               >
-                <div className="h-44 w-full bg-muted overflow-hidden">
-                  <img
-                    src={post.image}
-                    alt={post.alt || `Copertina: ${post.title}`}
-                    loading={idx === 0 ? "eager" : "lazy"}
-                    decoding="async"
-                    width="400"
-                    height="200"
-                    className="w-full h-full object-cover opacity-90 transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
                 <div className="p-6 flex-grow flex flex-col justify-between space-y-4">
                   <div>
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="text-xs font-medium text-primary">
-                        {post.category}
-                      </span>
-                      <span className="text-xs text-muted-foreground">{post.date}</span>
-                    </div>
-                    <h3 className="text-base font-bold text-card-foreground leading-snug">
+                    <p className="text-xs font-medium text-primary mb-3">{post.category}</p>
+                    <h3 className="text-lg font-semibold text-card-foreground leading-snug">
                       {post.title}
                     </h3>
                     <p className="text-sm text-card-foreground/80 mt-2 line-clamp-3 leading-relaxed">
