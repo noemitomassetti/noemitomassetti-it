@@ -330,7 +330,9 @@ export default function ResourcesPage() {
                 </div>
 
                 <div className="pt-6 mt-4 border-t border-border/40 flex items-center justify-between">
-                  
+                  <time className="text-xs text-muted-foreground" dateTime={article.dateISO}>
+                    {new Date(article.dateISO + "T12:00:00").toLocaleDateString({it:"it-IT",en:"en-GB",fr:"fr-FR",es:"es-ES"}[lang],{day:"numeric",month:"short",year:"numeric"})}
+                  </time>
                   <Link
                     to={getBlogPostPath(article.slug, lang)}
                     className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-primary hover:underline"
