@@ -180,7 +180,7 @@ export function getHreflangAlternates(pageKey: PageKey): Array<{ hrefLang: strin
     { hrefLang: 'it', href: `${BASE_DOMAIN}${config.paths.it}` },
     { hrefLang: 'fr', href: `${BASE_DOMAIN}${config.paths.fr}` },
     { hrefLang: 'es', href: `${BASE_DOMAIN}${config.paths.es}` },
-    { hrefLang: 'x-default', href: `${BASE_DOMAIN}/` },
+    { hrefLang: 'x-default', href: config.key === 'home' ? `${BASE_DOMAIN}/` : `${BASE_DOMAIN}${config.paths.en}` },
   ];
 }
 
