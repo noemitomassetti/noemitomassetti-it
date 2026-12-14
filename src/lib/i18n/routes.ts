@@ -8,7 +8,7 @@ export const ROUTES: Record<PageKey, RouteConfig> = {
   home: {
     key: 'home',
     paths: {
-      en: '/',
+      en: '/en',
       it: '/it',
       fr: '/fr',
       es: '/es',
@@ -124,6 +124,7 @@ export function getLanguageFromPath(pathname: string): Language {
   // The original /blog routes are Italian; keep global components in the same locale.
   if (normalized === '/blog' || normalized.startsWith('/blog/')) return 'it';
   if (normalized === '/it' || normalized.startsWith('/it/')) return 'it';
+  if (normalized === '/en' || normalized.startsWith('/en/')) return 'en';
   if (normalized === '/fr' || normalized.startsWith('/fr/')) return 'fr';
   if (normalized === '/es' || normalized.startsWith('/es/')) return 'es';
   return 'en';
@@ -179,7 +180,7 @@ export function getHreflangAlternates(pageKey: PageKey): Array<{ hrefLang: strin
     { hrefLang: 'it', href: `${BASE_DOMAIN}${config.paths.it}` },
     { hrefLang: 'fr', href: `${BASE_DOMAIN}${config.paths.fr}` },
     { hrefLang: 'es', href: `${BASE_DOMAIN}${config.paths.es}` },
-    { hrefLang: 'x-default', href: `${BASE_DOMAIN}${config.paths.en}` },
+    { hrefLang: 'x-default', href: `${BASE_DOMAIN}/` },
   ];
 }
 
