@@ -172,7 +172,7 @@ export default function ItalianLocalisationPage() {
       tag: "SERVICES LINGUISTIQUES POUR L’ITALIE",
       title: "Traduction et localisation vers l’italien",
       subtitle:
-        "Adressez-vous à vos clients italiens avec authenticité et précision culturelle. Une adaptation linguistique rigoureuse et humaine, réalisée par une professionnelle italienne diplômée avec mention en médiation linguistique et titulaire d'un master en traduction spécialisée.",
+        "Adressez-vous à vos clients italiens avec authenticité et précision culturelle. Une adaptation linguistique rigoureuse et humaine, réalisée par une professionnelle italienne formée en médiation linguistique et en traduction spécialisée.",
       primaryCta: "Demander un devis",
       bookCallCta: "Demander un devis",
       pillarsTitle: "Trois formes d’accompagnement linguistique",
@@ -363,7 +363,7 @@ export default function ItalianLocalisationPage() {
             </span>
             <span className="flex items-center gap-1.5">
               <CheckCircle2 className="w-4 h-4 text-primary" />
-              {lang === 'it' ? 'Laurea in Mediazione Linguistica (110 e lode)' : lang === 'fr' ? 'Diplôme en médiation linguistique avec mention' : lang === 'es' ? 'Título universitario italiano en Mediación Lingüística (110/110 e lode)' : 'Degree in Language Mediation (with honours)'}
+              {lang === 'it' ? 'Laurea in Mediazione Linguistica' : lang === 'fr' ? 'Diplôme en médiation linguistique' : lang === 'es' ? 'Grado en Mediación Lingüística' : 'Degree in Language Mediation'}
             </span>
             <span className="flex items-center gap-1.5">
               <CheckCircle2 className="w-4 h-4 text-primary" />
