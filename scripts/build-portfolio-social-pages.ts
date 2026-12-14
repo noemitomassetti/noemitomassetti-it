@@ -159,7 +159,7 @@ for (const lang of LANGS) {
   render(getBlogIndexPath(lang),lang,DICTS[lang].meta.resourcesTitle+" | Blog",BLOG_DESC[lang],getBlogIndexPath,BLOG_DESC[lang]);
   count++;
 }
-const publishedIds = getBlogPosts("it").filter(isBlogPostPublic).map(p=>p.id);
+const publishedIds = getBlogPosts("it").filter(post => isBlogPostPublic(post)).map(p=>p.id);
 for (const id of publishedIds) {
   for (const lang of LANGS) {
     const article=getBlogPosts(lang).find(p=>p.id===id && isBlogPostPublic(p));
