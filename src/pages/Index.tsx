@@ -396,7 +396,7 @@ export default function IndexPage() {
     },
   ];
 
-  const blogPosts = getBlogPosts(lang).filter(isBlogPostPublic).sort((a,b) => b.dateISO.localeCompare(a.dateISO)).slice(0, 3);
+  const blogPosts = getBlogPosts(lang).filter(post => isBlogPostPublic(post)).sort((a,b) => b.dateISO.localeCompare(a.dateISO)).slice(0, 3);
 
   const faqs = [
     {
