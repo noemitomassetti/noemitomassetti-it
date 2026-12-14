@@ -540,10 +540,6 @@ export default function IndexPage() {
           </defs>
         </svg>
         <div className="mx-auto max-w-[1440px] px-5 pt-5 sm:px-8 sm:pt-7 lg:px-14 lg:pt-9 xl:px-16">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#f5f2ea]/15 pb-4 text-[11px] font-medium uppercase tracking-[0.14em]">
-            <span>{{it:"Professionista indipendente",en:"Independent professional",fr:"Professionnelle indépendante",es:"Profesional independiente"}[lang]}</span>
-            <span className="text-[#b9cbc2]">IT / EN / FR / ES</span>
-          </div>
           <div className="grid items-center gap-7 py-7 sm:gap-9 sm:py-9 md:grid-cols-[minmax(0,0.69fr)_minmax(0,1.31fr)] md:gap-8 lg:gap-12 lg:py-11 xl:gap-16">
             <figure className="relative order-2 mx-auto w-full max-w-[230px] sm:max-w-[270px] md:order-1 md:max-w-[300px] lg:max-w-[330px] xl:max-w-[350px]">
               <div className={editorialPortraitUnavailable ? "relative aspect-[4/5] overflow-hidden" : "relative aspect-[2/3] overflow-hidden"}>
@@ -553,9 +549,6 @@ export default function IndexPage() {
                   <img src="/noemi-ritratto-editoriale.webp" alt="Noemi Tomassetti" width="1024" height="1536" loading="eager" decoding="async" fetchPriority="high" onError={() => setEditorialPortraitUnavailable(true)} className="absolute inset-0 h-full w-full object-contain" style={{filter:"url(#noemi-editorial-chroma-key)",maskImage:"linear-gradient(to bottom, black 88%, transparent 100%)",WebkitMaskImage:"linear-gradient(to bottom, black 88%, transparent 100%)"}} />
                 )}
               </div>
-              <figcaption className="flex flex-wrap items-baseline justify-center gap-x-3 gap-y-1 py-2 text-[11px] md:justify-between md:text-xs">
-                <span className="font-semibold">Noemi Tomassetti</span><span className="text-[#b9cbc2]">{{it:"Assistente virtuale",en:"Virtual assistant",fr:"Assistante virtuelle",es:"Asistente virtual"}[lang]}</span>
-              </figcaption>
             </figure>
             <div className="order-1 min-w-0 md:order-2">
               <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#d8b89c] sm:mb-4">{{it:"Supporto professionale da remoto",en:"Professional remote support",fr:"Accompagnement professionnel à distance",es:"Apoyo profesional a distancia"}[lang]}</p>

@@ -38,8 +38,10 @@ const App = () => (
       <BrowserRouter>
         <Suspense fallback={<div role="status" className="min-h-[30vh] flex items-center justify-center text-foreground/70 text-sm">Caricamento pagina · Loading page…</div>}>
           <Routes>
-            {/* ── ENGLISH / INTERNATIONAL (DEFAULT) ── */}
-            <Route path="/" element={<Index />} />
+            {/* ── INTERNATIONAL ENTRY / EXPLICIT ENGLISH ── */}
+            <Route path="/" element={<Navigate to="/en" replace />} />
+            <Route path="/en" element={<Index />} />
+            <Route path="/en/" element={<Index />} />
             <Route path="/services" element={<Services />} />
             <Route path="/italian-localisation" element={<ItalianLocalisation />} />
           <Route path="/italian-localization" element={<Navigate to="/italian-localisation" replace />} />

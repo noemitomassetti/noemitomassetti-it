@@ -1,6 +1,83 @@
 {
   "redirects": [
     {
+      "source": "/",
+      "destination": "/it",
+      "permanent": false,
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "^(IT|SM|VA)$"
+        }
+      ]
+    },
+    {
+      "source": "/",
+      "destination": "/fr",
+      "permanent": false,
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "^(FR|MC|SN|CI|BJ|TG|GA|CG|CD|GN|NE|BF|ML|TD|CF|DJ)$"
+        }
+      ]
+    },
+    {
+      "source": "/",
+      "destination": "/es",
+      "permanent": false,
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "^(ES|MX|AR|CL|CO|PE|UY|PY|BO|EC|VE|GT|CR|PA|DO|HN|NI|SV|CU|GQ|PR)$"
+        }
+      ]
+    },
+    {
+      "source": "/",
+      "destination": "/it",
+      "permanent": false,
+      "has": [
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "^it(?:-[A-Za-z]+)?(?:[,;]|$)"
+        }
+      ]
+    },
+    {
+      "source": "/",
+      "destination": "/fr",
+      "permanent": false,
+      "has": [
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "^fr(?:-[A-Za-z]+)?(?:[,;]|$)"
+        }
+      ]
+    },
+    {
+      "source": "/",
+      "destination": "/es",
+      "permanent": false,
+      "has": [
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "^es(?:-[A-Za-z]+)?(?:[,;]|$)"
+        }
+      ]
+    },
+    {
+      "source": "/",
+      "destination": "/en",
+      "permanent": false
+    },
+    {
       "source": "/work-examples/dossier/it-en-consultancy-services",
       "destination": "/work-examples",
       "permanent": true
@@ -153,6 +230,10 @@
     {
       "source": "/es/ejemplos-de-trabajo/ejemplo/:num",
       "destination": "/es/ejemplos-de-trabajo/ejemplo/:num/index.html"
+    },
+    {
+      "source": "/en",
+      "destination": "/en/index.html"
     },
     {
       "source": "/it",
