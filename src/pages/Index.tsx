@@ -178,23 +178,23 @@ export default function IndexPage() {
           : "A professional background spanning organisational, customer-facing and language-related roles.",
     },
     {
-      icon: GraduationCap,
+      icon: Briefcase,
       title:
         lang === "it"
-          ? "Una formazione specialistica"
+          ? "Gestione operativa quotidiana"
           : lang === "fr"
-          ? "Une formation spécialisée"
+          ? "Soutien opérationnel au quotidien"
           : lang === "es"
-          ? "Una formación especializada"
-          : "Specialist language training",
+          ? "Apoyo operativo diario"
+          : "Day-to-day operational support",
       description:
         lang === "it"
-          ? "Laurea in Mediazione Linguistica\nMaster in Traduzione Specialistica"
+          ? "Organizzazione di email, agende, documenti, ordini e richieste dei clienti nelle attività concordate."
           : lang === "fr"
-          ? "Diplôme en médiation linguistique\nMaster en traduction spécialisée"
+          ? "Organisation des courriels, agendas, documents, commandes et demandes des clients dans le cadre convenu."
           : lang === "es"
-          ? "Grado en Mediación Lingüística\nMáster en Traducción Especializada"
-          : "Degree in Language Mediation\nMaster in Specialised Translation",
+          ? "Organización de correos, agendas, documentos, pedidos y solicitudes de clientes en las tareas acordadas."
+          : "Organising email, calendars, documents, orders and customer requests within the agreed scope.",
     },
     {
       icon: Globe,
@@ -590,6 +590,102 @@ export default function IndexPage() {
         </div>
       </section>
 
+      {/* ── SECTION 5: COME POSSO AIUTARTI (#servizi) ── */}
+      <section
+        id="servizi"
+        className="container px-4 md:px-6 py-12 md:py-20 scroll-mt-16 animate-in fade-in slide-in-from-bottom-8 duration-1000 fill-mode-both"
+      >
+        <div className="max-w-4xl mb-12">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-primary mb-4">
+            {lang === "it" ? "Come posso aiutarti" : lang === "fr" ? "Comment puis-je vous aider ?" : lang === "es" ? "¿Cómo puedo ayudarte?" : "How I Can Support You"}
+          </h2>
+          <p className="text-base md:text-lg text-foreground/90 leading-relaxed">
+            {lang === "it"
+              ? "Ti presento alcune attività che posso svolgere. Puoi richiedere un intervento specifico o una collaborazione continuativa: contenuti, modalità e tempi vengono definiti insieme nel preventivo."
+              : lang === "fr" ? "Voici des exemples de tâches que je peux prendre en charge. Une mission ponctuelle ou une collaboration suivie est définie avec vous dans un devis précisant les prestations, les modalités et les délais." : lang === "es" ? "Estos son ejemplos de tareas que puedo realizar. Tanto en encargos puntuales como en colaboraciones continuadas, el presupuesto define las actividades, las condiciones y los plazos acordados." : "These are examples of tasks I can take on. Whether you need a one-off assignment or ongoing support, the written quote will specify the agreed activities, working arrangements and deadlines."}
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {dict.servicesSection.categories.map((svc) => {
+            const Icon = getServiceIcon(svc.id);
+            const decision = SERVICE_DECISION_PATHS[svc.id];
+            return (
+              <div
+                key={svc.id}
+                className="flex flex-col bg-card p-6 md:p-8 rounded-2xl border border-border hover:border-primary/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-primary/5"
+              >
+                <div className="bg-primary/10 w-14 h-14 rounded-xl flex items-center justify-center mb-6">
+                  <Icon className="w-7 h-7 text-primary stroke-[1.5]" />
+                </div>
+                <h3 className="text-xl font-bold text-primary mb-2">{svc.title}</h3>
+                {svc.subtitle && (
+                  <p className="text-xs font-semibold text-primary/85 mb-3">
+                    {svc.subtitle}
+                  </p>
+                )}
+                {decision && (
+                  <p className="text-sm font-medium text-foreground/90 bg-secondary/25 rounded-lg px-3 py-2 mb-3">
+                    {decision.need[lang]}
+                  </p>
+                )}
+                <p className="text-sm text-foreground/80 leading-relaxed mb-4">
+                  {svc.description}
+                </p>
+                <div className="space-y-2 text-foreground/80 text-sm leading-relaxed mb-6 flex-grow">
+                  <p className="font-semibold text-foreground/90 text-xs uppercase tracking-wider">
+                    {lang === "it"
+                      ? "Esempi di attività possibili:"
+                      : lang === "fr"
+                      ? "Exemples de tâches possibles :"
+                      : lang === "es"
+                      ? "Ejemplos de tareas posibles:"
+                      : "Examples of tasks I can take on:"}
+                  </p>
+                  <ul className="space-y-1.5 pl-2">
+                    {svc.items.map((b, idx) => (
+                      <li key={idx} className="flex items-start gap-2 text-xs sm:text-sm">
+                        <span className="text-primary text-xs mt-1">•</span>
+                        <span>{b}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="pt-4 border-t border-border/40 mt-auto space-y-3">
+                  {decision && (
+                    <Link className="inline-flex items-center gap-1.5 text-sm text-primary font-medium hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" to={getDeepPortfolioPath(decision.dossierId, lang)}>
+                      {lang === "it" ? "Vedi un esempio dimostrativo" : lang === "fr" ? "Voir un exemple fictif" : lang === "es" ? "Ver un ejemplo demostrativo" : "View a fictional work example"}
+                      <ArrowRight aria-hidden="true" className="w-3.5 h-3.5" />
+                    </Link>
+                  )}
+                  <Button
+                    asChild
+                    variant="outline"
+                    className="w-full text-xs font-bold uppercase tracking-wider border-primary/40 text-primary hover:bg-primary/10"
+                  >
+                    <Link to={`${servicesPath}#${svc.id}`}>
+                      {lang === "it"
+                        ? "SCOPRI IL SERVIZIO"
+                        : lang === "fr"
+                        ? "DÉCOUVRIR LE SERVICE"
+                        : lang === "es"
+                        ? "CONOCER EL SERVICIO"
+                        : "LEARN MORE"}
+                    </Link>
+                  </Button>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Pricing Teaser & Table directly on homepage (Point 36) */}
+        <div className="mt-16">
+          <PricingSection lang={lang} />
+        </div>
+      </section>
+
       {/* ── SECTION 3: PIACERE, SONO NOEMI (#chi-sono) ── */}
       <section
         id="chi-sono"
@@ -612,35 +708,30 @@ export default function IndexPage() {
             {lang === "it" ? (
               <>
                 Metto a disposizione{" "}
-                <strong>oltre 20 anni di esperienza professionale</strong> maturata in customer care, back office, organizzazione e supporto operativo, unita a una solida formazione linguistica.
+                <strong>oltre 20 anni di esperienza professionale</strong> maturata in customer care, back office, organizzazione e comunicazioni professionali.
               </>
             ) : lang === "fr" ? (
               <>
                 Je mets à votre disposition{" "}
-                <strong>plus de 20 ans d’expérience professionnelle</strong> acquise dans le service client, le back-office, l’organisation et le soutien opérationnel, alliée à une solide formation linguistique.
+                <strong>plus de 20 ans d’expérience professionnelle</strong> acquise dans le service client, le back-office, l’organisation et la communication professionnelle.
               </>
             ) : lang === "es" ? (
               <>
                 Pongo a tu disposición{" "}
-                <strong>más de 20 años de experiencia profesional</strong> adquirida en atención al cliente, back office, organización y soporte operativo, junto con una sólida formación lingüística.
+                <strong>más de 20 años de experiencia profesional</strong> adquirida en atención al cliente, back office, organización y comunicación profesional.
               </>
             ) : (
               <>
                 I offer{" "}
-                <strong>over 20 years of professional experience</strong> gained across customer care, back-office operations, organisational support, and operational support, paired with strong linguistic credentials.
+                <strong>over 20 years of professional experience</strong> gained across customer care, back-office operations, organisational support and professional communication.
               </>
             )}
           </p>
-          <p>
-            {lang === "it" ? (
-              <>Ho una <strong>laurea in Mediazione Linguistica</strong> e un <strong>Master in Traduzione Specialistica</strong>.</>
-            ) : lang === "fr" ? (
-              <>Je suis titulaire d’un <strong>diplôme en médiation linguistique</strong> et d’un <strong>master en traduction spécialisée</strong>.</>
-            ) : lang === "es" ? (
-              <>Tengo un <strong>grado en Mediación Lingüística</strong> y un <strong>máster en Traducción Especializada</strong>.</>
-            ) : (
-              <>I hold a <strong>degree in Language Mediation</strong> and a <strong>Master in Specialised Translation</strong>.</>
-            )}
+          <p className="text-sm">
+            <Link to={getLocalizedPath("about", lang)} className="inline-flex items-center gap-2 font-medium text-primary underline underline-offset-4">
+              {{it:"Scopri il mio percorso professionale",en:"Explore my professional background",fr:"Découvrir mon parcours professionnel",es:"Conoce mi trayectoria profesional"}[lang]}
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
           </p>
           <p>
             {lang === "it" ? (
@@ -775,102 +866,6 @@ export default function IndexPage() {
               })}
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* ── SECTION 5: COME POSSO AIUTARTI (#servizi) ── */}
-      <section
-        id="servizi"
-        className="container px-4 md:px-6 py-12 md:py-20 scroll-mt-16 animate-in fade-in slide-in-from-bottom-8 duration-1000 fill-mode-both"
-      >
-        <div className="max-w-4xl mb-12">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-primary mb-4">
-            {lang === "it" ? "Come posso aiutarti" : lang === "fr" ? "Comment puis-je vous aider ?" : lang === "es" ? "¿Cómo puedo ayudarte?" : "How I Can Support You"}
-          </h2>
-          <p className="text-base md:text-lg text-foreground/90 leading-relaxed">
-            {lang === "it"
-              ? "Ti presento alcune attività che posso svolgere. Puoi richiedere un intervento specifico o una collaborazione continuativa: contenuti, modalità e tempi vengono definiti insieme nel preventivo."
-              : lang === "fr" ? "Voici des exemples de tâches que je peux prendre en charge. Une mission ponctuelle ou une collaboration suivie est définie avec vous dans un devis précisant les prestations, les modalités et les délais." : lang === "es" ? "Estos son ejemplos de tareas que puedo realizar. Tanto en encargos puntuales como en colaboraciones continuadas, el presupuesto define las actividades, las condiciones y los plazos acordados." : "These are examples of tasks I can take on. Whether you need a one-off assignment or ongoing support, the written quote will specify the agreed activities, working arrangements and deadlines."}
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {dict.servicesSection.categories.map((svc) => {
-            const Icon = getServiceIcon(svc.id);
-            const decision = SERVICE_DECISION_PATHS[svc.id];
-            return (
-              <div
-                key={svc.id}
-                className="flex flex-col bg-card p-6 md:p-8 rounded-2xl border border-border hover:border-primary/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-primary/5"
-              >
-                <div className="bg-primary/10 w-14 h-14 rounded-xl flex items-center justify-center mb-6">
-                  <Icon className="w-7 h-7 text-primary stroke-[1.5]" />
-                </div>
-                <h3 className="text-xl font-bold text-primary mb-2">{svc.title}</h3>
-                {svc.subtitle && (
-                  <p className="text-xs font-semibold text-primary/85 mb-3">
-                    {svc.subtitle}
-                  </p>
-                )}
-                {decision && (
-                  <p className="text-sm font-medium text-foreground/90 bg-secondary/25 rounded-lg px-3 py-2 mb-3">
-                    {decision.need[lang]}
-                  </p>
-                )}
-                <p className="text-sm text-foreground/80 leading-relaxed mb-4">
-                  {svc.description}
-                </p>
-                <div className="space-y-2 text-foreground/80 text-sm leading-relaxed mb-6 flex-grow">
-                  <p className="font-semibold text-foreground/90 text-xs uppercase tracking-wider">
-                    {lang === "it"
-                      ? "Esempi di attività possibili:"
-                      : lang === "fr"
-                      ? "Exemples de tâches possibles :"
-                      : lang === "es"
-                      ? "Ejemplos de tareas posibles:"
-                      : "Examples of tasks I can take on:"}
-                  </p>
-                  <ul className="space-y-1.5 pl-2">
-                    {svc.items.map((b, idx) => (
-                      <li key={idx} className="flex items-start gap-2 text-xs sm:text-sm">
-                        <span className="text-primary text-xs mt-1">•</span>
-                        <span>{b}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="pt-4 border-t border-border/40 mt-auto space-y-3">
-                  {decision && (
-                    <Link className="inline-flex items-center gap-1.5 text-sm text-primary font-medium hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" to={getDeepPortfolioPath(decision.dossierId, lang)}>
-                      {lang === "it" ? "Vedi un esempio dimostrativo" : lang === "fr" ? "Voir un exemple fictif" : lang === "es" ? "Ver un ejemplo demostrativo" : "View a fictional work example"}
-                      <ArrowRight aria-hidden="true" className="w-3.5 h-3.5" />
-                    </Link>
-                  )}
-                  <Button
-                    asChild
-                    variant="outline"
-                    className="w-full text-xs font-bold uppercase tracking-wider border-primary/40 text-primary hover:bg-primary/10"
-                  >
-                    <Link to={`${servicesPath}#${svc.id}`}>
-                      {lang === "it"
-                        ? "SCOPRI IL SERVIZIO"
-                        : lang === "fr"
-                        ? "DÉCOUVRIR LE SERVICE"
-                        : lang === "es"
-                        ? "CONOCER EL SERVICIO"
-                        : "LEARN MORE"}
-                    </Link>
-                  </Button>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Pricing Teaser & Table directly on homepage (Point 36) */}
-        <div className="mt-16">
-          <PricingSection lang={lang} />
         </div>
       </section>
 
@@ -1087,14 +1082,13 @@ export default function IndexPage() {
           <div className="p-6 rounded-2xl bg-card border border-border/70 hover:border-primary/40 transition-all flex flex-col justify-between space-y-4 shadow-sm">
             <div className="space-y-2">
               <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center font-bold">
-                <GraduationCap className="w-5 h-5" />
+                <Globe className="w-5 h-5" />
               </div>
               <h3 className="font-bold text-foreground text-base">
-                {lang === "it" ? "Formazione Specialistica" : lang === "fr" ? "Une formation linguistique spécialisée" : lang === "es" ? "Formación lingüística especializada" : "Specialist Language Training"}
+                {{it:"Comunicazione multilingue",en:"Multilingual communication",fr:"Communication multilingue",es:"Comunicación multilingüe"}[lang]}
               </h3>
               <p className="text-xs text-foreground/80 leading-relaxed">
-                {lang === "it"
-                  ? "Laurea in Mediazione Linguistica e Master in Traduzione Specialistica." : lang === "fr" ? "Diplôme en médiation linguistique et master en traduction spécialisée." : lang === "es" ? "Grado en Mediación Lingüística y máster en Traducción Especializada." : "Degree in Language Mediation and Master in Specialised Translation."}
+                {{it:"Traduzione, revisione, localizzazione e gestione concordata delle comunicazioni professionali con clienti in quattro lingue.",en:"Translation, editing, localisation and agreed professional customer communications in four languages.",fr:"Traduction, révision, localisation et suivi convenu des échanges professionnels avec les clients dans quatre langues.",es:"Traducción, revisión, localización y seguimiento acordado de comunicaciones profesionales con clientes en cuatro idiomas."}[lang]}
               </p>
             </div>
             <div className="text-[11px] text-primary font-semibold">
