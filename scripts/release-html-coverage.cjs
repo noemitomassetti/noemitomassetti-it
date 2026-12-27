@@ -2,6 +2,13 @@ const fs=require("node:fs"),p=require("node:path");
 const site="https://www.noemitomassetti.it";
 const urls=[...fs.readFileSync("public/sitemap.xml","utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[1]);
 if(urls.length!==288||new Set(urls).size!==288)throw Error("Bad sitemap count or duplicates: "+urls.length);
+if(urls.includes(site+"/") || !urls.includes(site+"/en"))throw Error("Sitemap must list the canonical English homepage, not the redirect");
+const sitemap=fs.readFileSync("public/sitemap.xml","utf8");
+for(const lang of ["it","en","fr","es"]){
+ const entry=[...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].find(m=>m[1].includes("<loc>"+site+"/"+lang+"</loc>"));
+ if(!entry)throw Error("Missing homepage: "+lang);
+ for(const alt of ["it","en","fr","es"])if(!entry[1].includes('hreflang="'+alt+'" href="'+site+'/'+alt+'"'))throw Error("Incorrect homepage hreflang: "+lang+"/"+alt);
+}
 let dossiers=0,blogs=0,documents=0;
 for(const url of urls){
  if(!url.startsWith(site))throw Error("Wrong domain: "+url);
