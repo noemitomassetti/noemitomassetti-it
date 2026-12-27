@@ -596,15 +596,18 @@ export default function IndexPage() {
         className="container px-4 md:px-6 py-12 md:py-20 max-w-4xl mx-auto scroll-mt-16 animate-in fade-in slide-in-from-bottom-8 duration-1000 fill-mode-both"
       >
         <div className="space-y-5 text-base md:text-lg text-foreground/85 leading-relaxed">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-primary mb-6">
-            {lang === "it"
-              ? "Piacere, sono Noemi."
-              : lang === "fr"
-              ? "Enchantée, je suis Noemi."
-              : lang === "es"
-              ? "Encantada, soy Noemi."
-              : "Hello, I am Noemi."}
-          </h2>
+          <div className="flex items-center justify-between gap-5 border-b border-border/50 pb-5 sm:gap-8">
+            <h2 className="min-w-0 text-2xl font-bold text-primary sm:text-3xl md:text-4xl">
+              {lang === "it"
+                ? "Piacere, sono Noemi."
+                : lang === "fr"
+                ? "Enchantée, je suis Noemi."
+                : lang === "es"
+                ? "Encantada, soy Noemi."
+                : "Hello, I am Noemi."}
+            </h2>
+            <img src="/noemi-tomassetti.png" alt="Noemi Tomassetti" width="96" height="96" loading="lazy" decoding="async" className="h-[72px] w-[72px] shrink-0 rounded-lg border border-border object-cover object-center sm:h-24 sm:w-24" />
+          </div>
           <p>
             {lang === "it" ? (
               <>
