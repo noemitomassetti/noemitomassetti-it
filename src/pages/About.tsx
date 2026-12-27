@@ -77,12 +77,12 @@ export default function AboutPage() {
               <div className="bg-card border border-border/60 rounded-3xl p-6 sm:p-8 shadow-sm">
                 <img
                   src="/noemi-tomassetti.png"
-                  alt="Noemi Tomassetti - Assistente Virtuale"
-                  width="96"
-                  height="96"
-                  loading="eager"
+                  alt="Noemi Tomassetti"
+                  width="64"
+                  height="64"
+                  loading="lazy"
                   decoding="async"
-                  className="w-24 h-24 rounded-2xl object-cover border-2 border-primary/30 shadow-md mb-6"
+                  className="h-16 w-16 rounded-lg object-cover border border-primary/20 mb-4"
                 />
                 <h2 className="text-2xl font-bold text-foreground">Noemi Tomassetti</h2>
                 <p className="text-xs font-semibold uppercase tracking-wider text-primary mt-1">

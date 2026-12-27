@@ -1,5 +1,4 @@
 import { useLocation, Link } from "react-router-dom";
-import { useState } from "react";
 import { Layout } from "@/components/Layout";
 import { PUBLIC_SERVICE_COPY } from "@/lib/publicServiceCopy";
 import { useSEO } from "@/hooks/useSEO";
@@ -48,7 +47,6 @@ import {
 
 export default function IndexPage() {
   const location = useLocation();
-  const [editorialPortraitUnavailable, setEditorialPortraitUnavailable] = useState(false);
   const lang: Language = getLanguageFromPath(location.pathname);
   const dict = getDictionary(lang);
   const canonicalUrl = `https://www.noemitomassetti.it${getLocalizedPath("home", lang)}`;
@@ -529,61 +527,48 @@ export default function IndexPage() {
 
   return (
     <Layout lang={lang}>
-      {/* Editorial premium hero: original approved photography and existing localized content. */}
-      <section id="home" className="relative isolate overflow-hidden bg-[#082720] text-[#f5f2ea]">
-        {/* Key out the editorial portrait’s cyan backdrop without altering the source photograph. */}
-        <svg aria-hidden="true" focusable="false" width="0" height="0" className="pointer-events-none absolute overflow-hidden">
-          <defs>
-            <filter id="noemi-editorial-chroma-key" x="0%" y="0%" width="100%" height="100%" colorInterpolationFilters="sRGB">
-              <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  12.75 -6.375 -6.375 0 1.5" />
-            </filter>
-          </defs>
-        </svg>
-        <div className="mx-auto max-w-[1440px] px-5 pt-5 sm:px-8 sm:pt-7 lg:px-14 lg:pt-9 xl:px-16">
-          <div className="grid items-center gap-7 py-7 sm:gap-9 sm:py-9 md:grid-cols-[minmax(0,0.69fr)_minmax(0,1.31fr)] md:gap-8 lg:gap-12 lg:py-11 xl:gap-16">
-            <figure className="relative order-2 mx-auto w-full max-w-[230px] sm:max-w-[270px] md:order-1 md:max-w-[300px] lg:max-w-[330px] xl:max-w-[350px]">
-              <div className={editorialPortraitUnavailable ? "relative aspect-[4/5] overflow-hidden" : "relative aspect-[2/3] overflow-hidden"}>
-                {editorialPortraitUnavailable ? (
-                <img src="/noemi-ritratto-approvato.webp" alt="Noemi Tomassetti" width="1122" height="1402" loading="eager" decoding="async" fetchPriority="high" className="absolute inset-0 h-full w-full object-contain" style={{maskImage:"url('/noemi-ritratto-maschera.png')",WebkitMaskImage:"url('/noemi-ritratto-maschera.png')",maskSize:"100% 100%",WebkitMaskSize:"100% 100%",maskRepeat:"no-repeat",WebkitMaskRepeat:"no-repeat"}} />
-                ) : (
-                  <img src="/noemi-ritratto-editoriale.webp" alt="Noemi Tomassetti" width="1024" height="1536" loading="eager" decoding="async" fetchPriority="high" onError={() => setEditorialPortraitUnavailable(true)} className="absolute inset-0 h-full w-full object-contain" style={{filter:"url(#noemi-editorial-chroma-key)",maskImage:"linear-gradient(to bottom, black 88%, transparent 100%)",WebkitMaskImage:"linear-gradient(to bottom, black 88%, transparent 100%)"}} />
-                )}
+      {/* Service-led editorial hero. Portrait remains available on the About page. */}
+      <section id="home" className="relative overflow-hidden bg-[#082720] text-[#f5f2ea]">
+        <div className="mx-auto max-w-[1440px] px-5 pt-7 sm:px-8 sm:pt-10 lg:px-14 lg:pt-14 xl:px-16">
+          <div className="grid items-start gap-9 pb-9 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:gap-8 lg:gap-14 lg:pb-14 xl:gap-20">
+            <div className="min-w-0 md:pt-5">
+              <p className="mb-4 text-xs font-medium uppercase tracking-[0.12em] text-[#d8b89c]">{{it:"Supporto professionale da remoto",en:"Professional remote support",fr:"Accompagnement professionnel à distance",es:"Apoyo profesional a distancia"}[lang]}</p>
+              <h1 className="mb-5 max-w-[790px] break-words text-[clamp(2rem,5.2vw,3rem)] font-normal leading-[1.08] tracking-[-0.035em] md:text-[clamp(2rem,4vw,4.2rem)] lg:leading-[1.06]" style={{fontFamily:"Georgia, 'Times New Roman', serif"}}>{dict.hero.headline || dict.hero.titleLine1}</h1>
+              <div className="max-w-[650px] space-y-3 text-[15px] leading-[1.7] text-[#d3dfd8] lg:text-[17px]">
+                <p>{dict.hero.desc1}</p>
+                <p>{dict.hero.desc2}</p>
               </div>
-            </figure>
-            <div className="order-1 min-w-0 md:order-2">
-              <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#d8b89c] sm:mb-4">{{it:"Supporto professionale da remoto",en:"Professional remote support",fr:"Accompagnement professionnel à distance",es:"Apoyo profesional a distancia"}[lang]}</p>
-              <h1 className="mb-4 max-w-[850px] break-words text-[clamp(1.95rem,5.2vw,3rem)] font-normal leading-[1.1] tracking-[-0.035em] md:mb-5 md:text-[clamp(2rem,4.1vw,4.45rem)] lg:leading-[1.07] lg:tracking-[-0.045em]" style={{fontFamily:"Georgia, 'Times New Roman', serif"}}>{dict.hero.headline || dict.hero.titleLine1}</h1>
-              <div className="max-w-[650px] space-y-3 text-[15px] leading-[1.65] text-[#d3dfd8] lg:text-[17px]">
-                <p>{dict.hero.desc1}</p><p>{dict.hero.desc2}</p>
-              </div>
-              <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 sm:mt-6 lg:gap-x-6">
+              <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 sm:mt-8">
                 <BookingButton lang={lang} size="lg" aria-label={dict.hero.ctaButton || dict.nav.bookCall} className="h-auto min-h-[50px] whitespace-normal rounded-none bg-[#d8b89c] px-5 py-3 text-sm font-medium text-[#082720] shadow-none hover:bg-[#ead2bd] hover:text-[#082720]">{dict.hero.ctaButton || dict.nav.bookCall}<ArrowRight className="ml-3 h-4 w-4 shrink-0" aria-hidden="true" /></BookingButton>
                 <Link to={servicesPath} className="inline-flex min-h-[48px] items-center gap-2 border-b border-[#d8b89c] text-sm font-medium text-[#f5f2ea] hover:text-[#d8b89c]">{dict.hero.ctaServices}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
               </div>
-              <p className="mt-5 max-w-[650px] text-xs leading-relaxed text-[#b9cbc2]">{PUBLIC_SERVICE_COPY[lang].short}</p>
+            </div>
+
+            <div aria-labelledby="home-competencies-title" className="min-w-0 border border-[#ded2bd]/70 bg-[#f5f2ea] px-5 py-6 text-[#153b34] sm:px-7 sm:py-7 lg:px-8 lg:py-9">
+              <h2 id="home-competencies-title" className="mb-5 text-2xl font-normal leading-snug tracking-tight lg:text-[2rem]" style={{fontFamily:"Georgia, 'Times New Roman', serif"}}>{{it:"Come posso aiutarti",en:"How I can support you",fr:"Comment je peux vous accompagner",es:"Cómo puedo ayudarte"}[lang]}</h2>
+              <ul className="grid grid-cols-1 gap-x-5 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
+                {{
+                  it:["Segreteria, email e agenda","Back office operativo e commerciale","Comunicazioni con clienti e contatti indicati","Traduzioni e localizzazione","Testi e contenuti digitali","Ricerche e organizzazione documentale"],
+                  en:["Secretarial support, email and calendars","Operational and commercial back office","Customer and client-supplied contact follow-up","Translation and localisation","Writing and digital content","Research and document organisation"],
+                  fr:["Secrétariat, courriels et agenda","Back-office opérationnel et commercial","Suivi des clients et contacts indiqués","Traduction et localisation","Rédaction et contenus numériques","Recherche et organisation documentaire"],
+                  es:["Secretaría, correo y agenda","Back office operativo y comercial","Seguimiento de clientes y contactos indicados","Traducción y localización","Textos y contenidos digitales","Investigación y organización documental"]
+                }[lang].map((item, i) => {
+                  const ServiceIcon = [Mail, Briefcase, CheckCircle2, Globe, PenTool, Search][i];
+                  return <li key={item} className="flex items-start gap-3 border-t border-[#153b34]/20 py-3.5 text-sm font-medium leading-relaxed"><ServiceIcon className="mt-0.5 h-[18px] w-[18px] shrink-0 text-[#456a5b]" aria-hidden="true" /><span>{item}</span></li>;
+                })}
+              </ul>
+              <div className="mt-3 border-t border-[#153b34]/25 pt-4">
+                <p className="text-sm leading-relaxed text-[#3d5a50]">{{it:"Esplora esempi dimostrativi, documenti e traduzioni commentate.",en:"Explore illustrative work samples, documents and annotated translations.",fr:"Découvrez des exemples de travaux, des documents et des traductions commentées.",es:"Descubre ejemplos de trabajo, documentos y traducciones comentadas."}[lang]}</p>
+                <Link to={getLocalizedPath("portfolio", lang)} className="mt-2 inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-[#153b34] underline decoration-[#8b9b8b] underline-offset-4 hover:decoration-[#153b34] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#153b34]">{{it:"Esplora gli esempi di lavoro",en:"View work examples",fr:"Découvrir les exemples de travaux",es:"Ver ejemplos de trabajo"}[lang]}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" /></Link>
+              </div>
             </div>
           </div>
-          <div className="grid grid-cols-1 divide-y divide-[#17352e]/20 border-t border-[#f5f2ea]/15 pb-10 sm:grid-cols-3 sm:divide-x sm:divide-y-0 lg:pb-14">
+          <div className="grid grid-cols-1 divide-y divide-[#f5f2ea]/15 border-t border-[#f5f2ea]/15 pb-5 sm:grid-cols-3 sm:divide-x sm:divide-y-0 lg:pb-7">
             <div className="py-4 sm:pr-5"><p className="text-3xl font-normal tracking-tight" style={{fontFamily:"Georgia, serif"}}>20+</p><p className="mt-1 text-xs text-[#b9cbc2]">{{it:"anni di esperienza lavorativa",en:"years of professional experience",fr:"ans d’expérience professionnelle",es:"años de experiencia profesional"}[lang]}</p></div>
             <div className="py-4 sm:px-5"><p className="text-3xl font-normal tracking-tight" style={{fontFamily:"Georgia, serif"}}>{{it:"4 lingue",en:"4 languages",fr:"4 langues",es:"4 idiomas"}[lang]}</p><p className="mt-1 text-xs text-[#b9cbc2]">{{it:"Italiano, inglese, francese, spagnolo",en:"Italian, English, French, Spanish",fr:"Italien, anglais, français, espagnol",es:"Italiano, inglés, francés, español"}[lang]}</p></div>
             <div className="py-4 sm:pl-5"><p className="text-3xl font-normal tracking-tight" style={{fontFamily:"Georgia, serif"}}>{{it:"Su misura",en:"Tailored",fr:"Sur mesure",es:"A medida"}[lang]}</p><p className="mt-1 text-xs text-[#b9cbc2]">{{it:"Collaborazioni occasionali o continuative",en:"One-off or ongoing support",fr:"Missions ponctuelles ou régulières",es:"Colaboraciones puntuales o continuadas"}[lang]}</p></div>
           </div>
-        </div>
-        <svg aria-hidden="true" focusable="false" className="pointer-events-none absolute inset-x-0 bottom-0 h-5 w-full lg:h-8" viewBox="0 0 1440 32" preserveAspectRatio="none"><path d="M0 25 C430 8 680 40 1040 19 Q1280 8 1440 3 V32 H0Z" fill="#153b34" /></svg>
-      </section>
-      <section aria-label={{it:"Aree di intervento",en:"Areas of support",fr:"Domaines d’intervention",es:"Áreas de apoyo"}[lang]} className="bg-[#153b34] text-[#f5f2ea]">
-        <div className="mx-auto max-w-[1440px] px-5 py-8 sm:px-10 lg:px-16 lg:py-12">
-          <div className="grid grid-cols-1 gap-x-8 md:grid-cols-[1fr_2fr]">
-            <h2 className="mb-5 text-2xl font-normal tracking-tight md:mb-0 lg:text-3xl" style={{fontFamily:"Georgia, serif"}}>{{it:"Aree di intervento",en:"Areas of support",fr:"Domaines d’intervention",es:"Áreas de apoyo"}[lang]}</h2>
-            <ul className="grid gap-x-8 sm:grid-cols-2">
-              {{
-                it:["Segreteria, email e agenda","Back office operativo e commerciale","Comunicazioni con clienti e contatti indicati","Traduzioni e localizzazione","Testi e contenuti digitali","Ricerche e organizzazione documentale"],
-                en:["Secretarial support, email and calendars","Operational and commercial back office","Customer and client-supplied contact follow-up","Translation and localisation","Writing and digital content","Research and document organisation"],
-                fr:["Secrétariat, courriels et agenda","Back-office opérationnel et commercial","Suivi des clients et contacts indiqués","Traduction et localisation","Rédaction et contenus numériques","Recherche et organisation documentaire"],
-                es:["Secretaría, correo y agenda","Back office operativo y comercial","Seguimiento de clientes y contactos indicados","Traducción y localización","Textos y contenidos digitales","Investigación y organización documental"]
-              }[lang].map((item,i)=><li key={item} className="flex items-start gap-3 border-t border-white/20 py-3 text-sm leading-relaxed"><span aria-hidden="true" className="pt-0.5 text-[10px] tabular-nums text-[#e5c0a1]">{String(i+1).padStart(2,"0")}</span><span>{item}</span></li>)}
-            </ul>
-          </div>
+          <p className="pb-6 text-xs leading-relaxed text-[#b9cbc2]">{PUBLIC_SERVICE_COPY[lang].short}</p>
         </div>
       </section>
 
