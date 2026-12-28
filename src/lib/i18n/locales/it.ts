@@ -5,7 +5,7 @@ export const itLocale: TranslationDictionary = {
   meta: {
     siteName: 'Noemi Tomassetti',
     homeTitle: "Assistente virtuale freelance e traduzioni | Noemi Tomassetti",
-    homeDesc: "Supporto da remoto, segreteria virtuale, back office e servizi linguistici in italiano, inglese, francese e spagnolo.",
+    homeDesc: "Supporto professionale da remoto, segreteria virtuale freelance, back office, traduzioni e servizi linguistici online in italiano, inglese, francese e spagnolo.",
     servicesTitle: "Traduzioni, localizzazione e assistenza virtuale | Noemi Tomassetti",
     servicesDesc: "Traduzioni professionali, localizzazione, revisione testi, comunicazione multilingue, segreteria organizzativa e gestione documentale.",
     noetomTitle: 'NoeTom | Progetto operativo interno',
