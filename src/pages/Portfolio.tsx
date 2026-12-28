@@ -2,7 +2,6 @@ import { useMemo, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, Search, BookOpen, FileText, Languages, Briefcase, MessageSquare, Globe, PenTool, ChevronDown } from "lucide-react";
 import { Layout } from "@/components/Layout";
-import { PortfolioDeepShowcase } from "@/components/PortfolioDeepShowcase";
 import { useSEO } from "@/hooks/useSEO";
 import { getLanguageFromPath, getLocalizedPath } from "@/lib/i18n/routes";
 import { getPortfolioDocumentPath } from "@/lib/portfolioDocumentPaths";
@@ -48,7 +47,7 @@ export default function Portfolio(){
  <div className="flex flex-wrap gap-x-8 gap-y-3 items-center mt-8 text-sm text-foreground/90"><span className="flex gap-2 items-center"><BookOpen size={18}/>{WORKS.length} {labels.full[lang].toLowerCase()}</span><span className="flex gap-2 items-center"><Languages size={18}/>{labels.languages[lang]}</span><span className="flex gap-2 items-center"><FileText size={18}/>HTML · PDF · CSV</span></div>
  </div></section>
  <section id="portfolio-document-library" className="container max-w-6xl mx-auto px-5 md:px-8 py-12 md:py-16 scroll-mt-24">
- <h2 className="nt-editorial-heading text-3xl md:text-4xl mb-5">{labels.browse[lang]}</h2>
+ <span id="portfolio-complete-dossiers" className="scroll-mt-24"/><span id="portfolio-legacy-cases" className="scroll-mt-24"/><h2 className="nt-editorial-heading text-3xl md:text-4xl mb-5">{labels.browse[lang]}</h2>
  <div className="flex flex-wrap gap-2 mb-7" role="group" aria-label={labels.browse[lang]}>
  {(["all",...Object.keys(WORK_AREAS)] as (WorkArea|"all")[]).map(a=><button type="button" key={a} onClick={()=>{setArea(a);setExpanded(false)}} aria-pressed={a===area} className={"rounded-full px-4 py-2.5 text-sm font-medium border transition-colors min-h-11 "+(a===area?"nt-primary-cta":"border-border hover:border-primary")}>{a==="all"?labels.all[lang]:WORK_AREAS[a][lang]}</button>)}
  </div>
@@ -64,7 +63,6 @@ export default function Portfolio(){
  {shown.length<found.length&&<button type="button" onClick={()=>setExpanded(true)} className="nt-outline-cta rounded-lg border px-6 py-3 font-semibold mt-8 flex items-center gap-2 mx-auto">{labels.more[lang]}<ChevronDown size={18}/></button>}
  <p className="mt-8 text-sm max-w-3xl text-foreground/75 leading-relaxed">{labels.notice[lang]}</p>
  </section>
- <details id="portfolio-legacy-cases" className="container max-w-6xl mx-auto px-5 md:px-8 mb-12 group scroll-mt-24" open={location.hash==="#portfolio-complete-dossiers"||location.hash==="#portfolio-legacy-cases"?true:undefined}><summary className="cursor-pointer rounded-xl border border-border bg-card p-5 text-lg font-semibold flex items-center justify-between gap-4">{labels.archive[lang]}<ChevronDown className="group-open:rotate-180 transition-transform shrink-0" size={20}/></summary><PortfolioDeepShowcase lang={lang} dossiersOnly/></details>
  <section className="nt-service-ribbon"><div className="container max-w-6xl mx-auto px-5 md:px-8 py-10 md:py-14 flex flex-wrap justify-between gap-6 items-center"><div><h2 className="nt-editorial-heading text-3xl mb-3">{labels.quote[lang]}</h2><p>{labels.quoteBody[lang]}</p></div><Link className="nt-primary-cta rounded-lg px-6 py-4 font-semibold flex gap-2 items-center" to={getLocalizedPath("contact",lang)}>{labels.cta[lang]}<ArrowRight size={18}/></Link></div></section>
  </Layout>
 }

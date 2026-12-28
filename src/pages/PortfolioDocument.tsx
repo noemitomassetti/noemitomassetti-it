@@ -19,7 +19,7 @@ const t={
  compare:L("Confronta le lingue","Compare languages","Comparer les langues","Comparar idiomas"),
  contents:L("In questo documento","In this document","Dans ce document","En este documento"),
  sources:L("Fonti e riferimenti","Sources and references","Sources et références","Fuentes y referencias"),
- note:L("Elaborato indipendente per il portfolio, non presentato come incarico di un cliente.","Independent portfolio work, not presented as a client commission.","Travail indépendant pour le portfolio, non présenté comme une mission client.","Trabajo independiente para el portfolio, no presentado como encargo de un cliente."),
+ note:L("Elaborato indipendente sviluppato per il portfolio con supporto AI; non presentato come incarico di un cliente.","Independent work prepared for the portfolio with AI assistance; not presented as a client commission.","Travail indépendant préparé pour le portfolio avec l’aide de l’IA ; non présenté comme une mission client.","Trabajo independiente preparado para el portfolio con apoyo de IA; no presentado como encargo de un cliente."),
  exportNote:L("Il download HTML contiene il documento integrale nella lingua selezionata. Per il PDF usa la stampa del browser.","The HTML download includes the complete document in the selected language. Use browser print for PDF.","Le téléchargement HTML contient le document intégral dans la langue sélectionnée. Utilisez l’impression du navigateur pour le PDF.","La descarga HTML contiene el documento íntegro en el idioma seleccionado. Para PDF usa la impresión del navegador."),
 };
 const escape=(s:string)=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
