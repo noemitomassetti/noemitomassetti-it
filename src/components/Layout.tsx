@@ -197,7 +197,7 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
             <BrandLogo />
           </Link>
 
-          <nav aria-label={{it:"Navigazione principale",en:"Primary navigation",fr:"Navigation principale",es:"Navegación principal"}[currentLang]} className="hidden xl:flex items-center gap-5 text-sm whitespace-nowrap">
+          <nav aria-label={{it:"Navigazione principale",en:"Primary navigation",fr:"Navigation principale",es:"Navegación principal"}[currentLang]} className="hidden xl:flex items-center gap-4 2xl:gap-6 text-sm whitespace-nowrap">
             {([
               ["services",dict.nav.services],
               ["portfolio",({it:"Portfolio",en:"Portfolio",fr:"Portfolio",es:"Portfolio"})[currentLang]],
@@ -237,14 +237,14 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
               size="sm"
               lang={currentLang}
               aria-label={dict.nav.bookCall}
-              className="hidden xl:inline-flex ml-1 text-xs px-4 py-2.5 rounded-lg font-semibold transition-colors bg-primary text-primary-foreground hover:bg-primary/85"
+              className="hidden xl:inline-flex ml-1 text-xs px-4 py-2.5 rounded-sm font-semibold transition-colors bg-primary text-primary-foreground hover:bg-primary/85"
             />
 
             {/* Mobile Hamburger Menu */}
             <Button
               variant="default"
               size="icon"
-              className="h-10 w-10 rounded-full bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground shadow-sm"
+              className="h-11 w-11 rounded-sm border border-border bg-transparent text-primary hover:bg-secondary hover:text-primary"
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-expanded={mobileOpen}
               aria-controls="noetom-navigation-drawer"
@@ -257,13 +257,13 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
 
         {/* Mobile Dropdown Menu */}
         {mobileOpen && (
-          <div id="noetom-navigation-drawer" className="max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-border/50 bg-background/98 backdrop-blur-md px-6 py-6 space-y-5 animate-in slide-in-from-top-3 duration-200">
+          <div id="noetom-navigation-drawer" className="max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-border/50 bg-background px-6 py-6 space-y-5">
             {/* Mobile Language Switcher */}
             <div className="flex items-center justify-between pb-3 border-b border-border/40">
               <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                 {dict.nav.language || "Lingua"}
               </span>
-              <div className="flex items-center gap-1 bg-secondary/50 p-1 rounded-full">
+              <div className="flex items-center gap-1 bg-secondary/50 p-1 rounded-sm">
                 {SUPPORTED_LANGUAGES.map((langCode) => (
                   <button
                     key={langCode}
@@ -294,7 +294,7 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
                       key={item.href}
                       to={item.href}
                       onClick={() => setMobileOpen(false)}
-                      className="flex items-center justify-between py-2 text-base font-medium text-foreground hover:text-primary transition-colors"
+                      className="flex items-center justify-between min-h-[44px] py-2 text-base font-medium text-foreground hover:text-primary transition-colors"
                     >
                       <span>{item.label}</span>
                       {item.badge && (
@@ -310,7 +310,7 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
                     key={item.href}
                     href={item.href}
                     onClick={(e) => handleNavClick(item.href, e)}
-                    className="flex items-center justify-between py-2 text-base font-medium text-foreground hover:text-primary transition-colors cursor-pointer"
+                    className="flex items-center justify-between min-h-[44px] py-2 text-base font-medium text-foreground hover:text-primary transition-colors cursor-pointer"
                   >
                     <span>{item.label}</span>
                   </a>
@@ -323,7 +323,7 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
               <BookingButton
                 lang={currentLang}
                 aria-label={dict.nav.bookCall}
-                className="w-full py-5 rounded-md font-bold text-xs uppercase tracking-wider bg-primary text-primary-foreground shadow-md hover:scale-102 transition-all"
+                className="w-full py-5 rounded-sm font-semibold text-xs uppercase tracking-wider bg-primary text-primary-foreground transition-colors"
                 onClick={() => setMobileOpen(false)}
               >
                 {dict.nav.bookCall}
