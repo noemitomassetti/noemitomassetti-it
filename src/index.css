@@ -166,3 +166,22 @@
 .nt-credential-panel{background:#efe8d9;color:#203a32;border:1px solid #d6cdb9}
 .nt-credential-panel h3{color:#173b30}
 @media (max-width:767px){.nt-section-heading{align-items:flex-start}.nt-service-card{padding:1.15rem}.nt-section-title{font-size:clamp(1.8rem,7.5vw,2.4rem)}}
+
+/* Premium editorial refinement, shared by all language editions. */
+@media screen {
+  .nt-site-header { box-shadow:none; border-bottom:1px solid rgba(232,200,169,.16); }
+  .nt-hero { background:radial-gradient(ellipse at 87% 35%,#244b42 0%,transparent 42%),linear-gradient(118deg,#0b2822,#102e28 65%,#0b241e); }
+  .nt-display { line-height:1.08; letter-spacing:-.038em; }
+  .nt-kicker { letter-spacing:.14em; font-weight:600; line-height:1.6; }
+  .nt-section { padding-block:clamp(3rem,5.5vw,5.5rem); }
+  .nt-section-heading { margin-bottom:clamp(1.5rem,3vw,2.5rem); }
+  .nt-section-heading p { max-width:68ch; line-height:1.75; }
+  .nt-section-title { line-height:1.13; }
+  .nt-service-card,.nt-work-card { border-radius:.65rem; border-color:#40594e; box-shadow:none; }
+  .nt-service-card { padding:clamp(1.25rem,2.2vw,1.8rem); }
+  .nt-output { background:rgba(255,255,255,.035); border-radius:.25rem; }
+  .nt-primary-cta,.nt-outline-cta { border-radius:.35rem; }
+  .nt-document-paper { border-radius:.65rem; box-shadow:0 12px 40px rgba(0,0,0,.12); }
+  .nt-work-preview { border-radius:.35rem; }
+  .nt-credential-panel { background:#f3eee4; }
+}
