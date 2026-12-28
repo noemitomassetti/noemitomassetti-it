@@ -96,8 +96,8 @@ export default function PortfolioDocument() {
             <FileText size={17}/>{t.original}<ArrowUpRight size={17}/>
           </a>
         </div>
-        <div className="rounded-xl border border-border/70 overflow-hidden bg-white">
-          <iframe title={t.preview+" · "+doc.title[lang]} src={doc.url} loading="lazy" className="block w-full h-[560px] md:h-[760px] bg-white"/>
+        <div className="rounded-xl border border-border/70 overflow-hidden bg-[#19352e]">
+          <iframe title={t.preview+" · "+doc.title[lang]} src={doc.url} loading="lazy" className="block w-full h-[560px] md:h-[760px] bg-[#19352e]"/>
         </div>
         <p className="text-muted-foreground text-xs mt-4">{doc.num==="07"?study.disclaimer[lang]:t.safety}</p>
       </section>
