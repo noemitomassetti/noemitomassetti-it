@@ -1150,7 +1150,7 @@ export default function IndexPage() {
               </p>
             </div>
             <div className="text-[11px] text-primary font-semibold">
-              {lang === "it" ? "Da € 25/h · Da € 0,09/parola" : lang === "fr" ? "Dès 25 €/heure · Dès 0,09 €/mot" : lang === "es" ? "Desde 25 €/hora · Desde 0,09 €/palabra" : "From €25/hr · From €0.09/word"}
+              {lang === "it" ? "Da € 35/h · Traduzioni su preventivo" : lang === "fr" ? "Dès 35 €/heure · Traduction sur devis" : lang === "es" ? "Desde 35 €/hora · Traducción según presupuesto" : "From €35/hr · Translation on request"}
             </div>
           </div>
 
