@@ -1,7 +1,7 @@
 /**
  * Generate HTML with server-visible Open Graph metadata for the four portfolio
  * hubs and all deep dossiers. React still renders the interactive client app.
- * Complete independent works and legacy redirects are generated in four languages.
+ * All material is original and explicitly marked as fictional.
  */
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -15,8 +15,6 @@ import { ITALIAN_LOCALISATION_META } from "../src/lib/i18n/italianLocalisationMe
 import { getBlogPosts, isBlogPostPublic, getBlogIndexPath, getBlogPostPath } from "../src/lib/blogData";
 import { alignLegacyBlogCopy } from "../src/lib/blogEditorialOverrides";
 import { PORTFOLIO_DOCUMENTS } from "../src/lib/portfolioData";
-import { getLegacyWorkNum } from "../src/lib/portfolioLegacy";
-import { WORKS, WORK_BY_NUM } from "../src/lib/portfolioWorks";
 import { getPortfolioDocumentPath } from "../src/lib/portfolioDocumentPaths";
 
 type Language = "it" | "en" | "fr" | "es";
@@ -46,16 +44,16 @@ const TITLES: Record<Language,string> = {
   es: "Portfolio: traducciones y asistencia operativa | Noemi Tomassetti"
 };
 const DESCRIPTIONS: Record<Language,string> = {
-  it: "Consulta 22 elaborati integrali in quattro lingue: traduzioni, ricerca documentale, strumenti operativi e contenuti professionali.",
-  en: "Explore 22 complete independent works in four languages: translations, public-source research, operational tools and professional content.",
-  fr: "Découvrez 22 travaux indépendants intégraux en quatre langues : traductions, recherches documentées, outils opérationnels et contenus professionnels.",
-  es: "Descubre 22 trabajos independientes íntegros en cuatro idiomas: traducciones, investigaciones, herramientas operativas y contenidos profesionales."
+  it: "Esplora esempi dimostrativi originali di traduzione IT↔EN/FR/ES, segreteria, customer care, back office e scrittura professionale.",
+  en: "Explore independent professional samples of IT↔EN/FR/ES translation, customer communication, back-office organisation and editorial work.",
+  fr: "Découvrez des documents professionnels indépendants de traduction IT↔EN/FR/ES, relation client, secrétariat et rédaction professionnelle.",
+  es: "Descubre trabajos profesionales independientes de traducción IT↔EN/FR/ES, atención al cliente, organización y redacción profesional."
 };
-const INDEPENDENT: Record<Language,string> = {
-  it: "Elaborato indipendente sviluppato per il portfolio con supporto AI, non presentato come incarico di un cliente.",
-  en: "Independent portfolio work prepared with AI assistance, not presented as a client commission.",
-  fr: "Travail indépendant préparé avec l’aide de l’IA, non présenté comme une mission client.",
-  es: "Trabajo independiente preparado con apoyo de IA, no presentado como encargo de un cliente."
+const FICTIONAL: Record<Language,string> = {
+  it: "Esempio dimostrativo originale, con dati fittizi; non è un incarico reale.",
+  en: "Independent work sample, not a documented client commission.",
+  fr: "Document indépendant, non issu d’une mission client documentée.",
+  es: "Trabajo independiente, no procedente de un encargo documentado."
 };
 const esc = (s:string) => s.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");
 const templatePath = "dist/index.html";
@@ -91,16 +89,16 @@ function render(path:string, lang:Language, title:string, description:string, al
   const isHomePath = LANGS.some(locale => path === ROUTES.home.paths[locale]);
   const altTags = [...LANGS.map(l=>'<link rel="alternate" hreflang="'+l+'" href="'+BASE+alternates(l)+'">'),
     '<link rel="alternate" hreflang="x-default" href="'+BASE+(isHomePath ? "/" : alternates("en"))+'">'];
-  const isIndependentWork=path.includes("/dossier/") || Object.values(ROOTS).includes(path) || /\/(?:sample|esempio|exemple|ejemplo)\/\d{2}$/.test(path);
+  const isFictionalExample=path.includes("/dossier/") || Object.values(ROOTS).includes(path) || /\/(?:sample|esempio|exemple|ejemplo)\/\d{2}$/.test(path);
   const schema = {
     "@context":"https://schema.org",
-    "@type":isIndependentWork ? "CreativeWork" : pageType, name:title,description,
+    "@type":isFictionalExample ? "CreativeWork" : pageType, name:title,description,
     inLanguage:lang,url:canonical,
-    ...(isIndependentWork ? {genre:"Independent professional portfolio work"} : {}),
-    ...(isIndependentWork?{publisher:{"@type":"Person",name:"Noemi Tomassetti"}}:{author:{"@type":"Person",name:"Noemi Tomassetti"}})
+    ...(isFictionalExample ? {genre:"Independent professional work sample"} : {}),
+    author:{"@type":"Person",name:"Noemi Tomassetti"}
   };
   html = html.replace("</head>", altTags.join("\n")+"\n<script type=\"application/ld+json\">"+JSON.stringify(schema).replaceAll("<","\\u003c")+"</script>\n</head>");
-  html = html.replace('<div id="root"></div>','<div id="root"><noscript><main><h1>'+esc(title)+'</h1><p>'+esc(summary)+'</p>'+(isIndependentWork?'<p>'+esc(INDEPENDENT[lang])+'</p>':'')+'<a href="'+esc(BASE+ROOTS[lang])+'">Portfolio</a></main></noscript></div>');
+  html = html.replace('<div id="root"></div>','<div id="root"><noscript><main><h1>'+esc(title)+'</h1><p>'+esc(summary)+'</p>'+(isFictionalExample?'<p>'+esc(FICTIONAL[lang])+'</p>':'')+'<a href="'+esc(BASE+ROOTS[lang])+'">Portfolio</a></main></noscript></div>');
   const out = join("dist",path.replace(/^\/+/,""),"index.html");
   mkdirSync(dirname(out),{recursive:true});
   writeFileSync(out,html,"utf8");
@@ -131,32 +129,24 @@ for (const lang of LANGS) {
   render(ROOTS[lang],lang,TITLES[lang],DESCRIPTIONS[lang],l=>ROOTS[l],DESCRIPTIONS[lang]);
   count++;
 }
-function redirectLegacy(file:string,lang:Language,target:string,title:string){
-  const destination=BASE+target;
-  const html='<!doctype html><html lang="'+lang+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, follow"><link rel="canonical" href="'+esc(destination)+'"><meta http-equiv="refresh" content="0;url='+esc(destination)+'"><title>'+esc(title)+'</title></head><body><main><h1>'+esc(title)+'</h1><a href="'+esc(destination)+'">'+esc(title)+'</a></main></body></html>';
-  mkdirSync(dirname(file),{recursive:true});writeFileSync(file,html,"utf8");
-}
 for (const entry of DEEP_PORTFOLIO_ITEMS) {
   for (const lang of LANGS) {
-    const w=WORK_BY_NUM[getLegacyWorkNum(entry.item.id)||"01"];
-    const path=getDeepPortfolioPath(entry.item.id,lang);
-    redirectLegacy(join("dist",path.replace(/^\/+|\/+$/g,""),"index.html"),lang,getPortfolioDocumentPath(w.num,lang),w.title[lang]);
+    const item = entry.item;
+    const title = item.title[lang]+" | Noemi Tomassetti";
+    const context = entry.kind==="translation" ? entry.item.context[lang] : entry.item.scenario[lang];
+    const description = (context.slice(0,165).trim() + " — " + FICTIONAL[lang]).slice(0,240);
+    render(getDeepPortfolioPath(item.id,lang),lang,title,description,l=>getDeepPortfolioPath(item.id,l),context);
     count++;
   }
 }
-// Historical embedded HTML files now lead to the complete document reader.
-for (const doc of PORTFOLIO_DOCUMENTS){
-  const w=WORK_BY_NUM[doc.num];
-  if(w)redirectLegacy(join("dist",doc.url.replace(/^\/+/,"")),"it",getPortfolioDocumentPath(w.num,"it"),w.title.it);
-}
 
 // The 22 full-document readers are first-class portfolio routes, not invisible SPA links.
-for(const doc of WORKS){
+for(const doc of PORTFOLIO_DOCUMENTS){
   for(const lang of LANGS){
     const title=doc.title[lang]+" · DOC "+doc.num+" | Noemi Tomassetti";
-    const description=(doc.summary[lang]).slice(0,235);
+    const description=(doc.subtitle[lang]+". "+FICTIONAL[lang]).slice(0,235);
     render(getPortfolioDocumentPath(doc.num,lang),lang,title,description,
-      l=>getPortfolioDocumentPath(doc.num,l),doc.summary[lang]);
+      l=>getPortfolioDocumentPath(doc.num,l),doc.subtitle[lang]);
     count++;
   }
 }
@@ -198,7 +188,7 @@ for(const lang of LANGS) {
   count++;
 }
 const expected = PAGE_META.length*LANGS.length + 4 + DEEP_PORTFOLIO_ITEMS.length*4
-  + WORKS.length*LANGS.length + 4 + publishedIds.length*4 + 4;
+  + PORTFOLIO_DOCUMENTS.length*LANGS.length + 4 + publishedIds.length*4 + 4;
 if (count !== expected) throw new Error("Incomplete page generation: "+count+"/"+expected);
 
 if (!isProduction) {
@@ -207,4 +197,3 @@ if (!isProduction) {
   writeFileSync(templatePath,shell,"utf8");
 }
 console.log("PASS: "+count+" static multilingual pages (all public sitemap URLs except root), production="+isProduction);
-
