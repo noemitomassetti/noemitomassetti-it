@@ -5,9 +5,9 @@ export const enLocale: TranslationDictionary = {
   meta: {
     siteName: 'Noemi Tomassetti',
     homeTitle: "Multilingual Virtual Assistant & Translator | Noemi Tomassetti",
-    homeDesc: "Noemi Tomassetti provides multilingual virtual assistant services, remote administrative support, back-office assistance and translation in Italian, English, French and Spanish.",
-    servicesTitle: "Remote Administrative Support & Translation | Noemi Tomassetti",
-    servicesDesc: "Freelance remote administrative support, email and document management, written customer support, online research, proofreading, translation and localisation.",
+    homeDesc: "Freelance virtual assistance, remote back-office support and language services in Italian, English, French and Spanish.",
+    servicesTitle: "Translation, Localisation & Virtual Assistance | Noemi Tomassetti",
+    servicesDesc: "Professional translation, localisation, proofreading, multilingual communication, virtual secretarial support and document management.",
     noetomTitle: 'NoeTom | Internal operations project',
     noetomDesc: 'NoeTom is Noemi Tomassetti’s internal operations project, currently in private development and testing.',
     aboutTitle: "Noemi Tomassetti | Multilingual Virtual Assistant & Translator",
