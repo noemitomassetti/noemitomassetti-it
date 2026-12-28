@@ -201,3 +201,15 @@
  .nt-doc-table th,.nt-doc-table td {border-color:#40594e;}
  .nt-doc-table tr:nth-child(even) td {background:#203e35;}
 }
+
+/* Restrained, bespoke editorial treatment across all locales. */
+@media screen {
+ .nt-hero {background:#102d27;}
+ .nt-service-card,.nt-work-card {border-radius:.35rem; background:#19352e; transition:border-color .18s ease;}
+ .nt-work-card:hover,.nt-service-card:hover,.nt-primary-cta:hover {transform:none;}
+ .nt-work-preview {background:#203e35;}
+ .nt-section-accent,.nt-service-ribbon {background:#17342c;}
+ .nt-primary-cta,.nt-outline-cta {border-radius:.25rem;}
+ .nt-site-header {background:#102d27!important;}
+ .nt-document-paper {box-shadow:none;}
+}
