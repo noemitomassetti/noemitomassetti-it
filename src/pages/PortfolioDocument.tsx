@@ -58,6 +58,18 @@ export default function PortfolioDocument() {
           className={"px-4 py-2 text-xs font-bold rounded-full border focus-visible:ring-2 focus-visible:ring-primary "+
             (l===lang ? "bg-primary text-primary-foreground border-primary":"border-border hover:border-primary")}>{l.toUpperCase()}</Link>)}
       </nav>
+      <section className="mt-12" aria-labelledby="portfolio-original">
+        <div className="flex flex-wrap items-start justify-between gap-5 mb-5">
+          <div><h2 id="portfolio-original" className="text-2xl font-bold">{t.preview}</h2><p className="text-xs text-muted-foreground mt-2">{t.notice}</p></div>
+          <a href={doc.url} target="_blank" rel="noopener noreferrer" className="inline-flex gap-2 items-center px-5 py-3 rounded-full bg-primary text-primary-foreground font-semibold text-sm">
+            <FileText size={17}/>{t.original}<ArrowUpRight size={17}/>
+          </a>
+        </div>
+        <div className="rounded-xl border border-border/70 overflow-hidden bg-[#19352e]">
+          <iframe title={t.preview+" · "+doc.title[lang]} src={doc.url} loading="lazy" className="block w-full h-[560px] md:h-[760px] bg-[#19352e]"/>
+        </div>
+        <p className="text-muted-foreground text-xs mt-4">{doc.num==="07"?study.disclaimer[lang]:t.safety}</p>
+      </section>
       <section className="mt-12" aria-labelledby="portfolio-reading-guide">
         <h2 id="portfolio-reading-guide" className="text-2xl font-bold text-foreground mb-5">{t.focus}</h2>
         <div className="border border-border/70 bg-card rounded-xl p-5 md:p-7 text-foreground/90 leading-relaxed">{guide.focus[lang]}</div>
@@ -89,18 +101,7 @@ export default function PortfolioDocument() {
       <section aria-label={t.outcome} className="mt-10 rounded-xl border border-border/70 bg-secondary/30 p-6">
         <h2 className="text-xl font-bold mb-3">{t.outcome}</h2><p className="leading-relaxed">{custom?.deliverable??study.deliverable[lang]}</p>
       </section>
-      <section className="mt-12" aria-labelledby="portfolio-original">
-        <div className="flex flex-wrap items-start justify-between gap-5 mb-5">
-          <div><h2 id="portfolio-original" className="text-2xl font-bold">{t.preview}</h2><p className="text-xs text-muted-foreground mt-2">{t.notice}</p></div>
-          <a href={doc.url} target="_blank" rel="noopener noreferrer" className="inline-flex gap-2 items-center px-5 py-3 rounded-full bg-primary text-primary-foreground font-semibold text-sm">
-            <FileText size={17}/>{t.original}<ArrowUpRight size={17}/>
-          </a>
-        </div>
-        <div className="rounded-xl border border-border/70 overflow-hidden bg-[#19352e]">
-          <iframe title={t.preview+" · "+doc.title[lang]} src={doc.url} loading="lazy" className="block w-full h-[560px] md:h-[760px] bg-[#19352e]"/>
-        </div>
-        <p className="text-muted-foreground text-xs mt-4">{doc.num==="07"?study.disclaimer[lang]:t.safety}</p>
-      </section>
+
     </div>
   </Layout>;
 }
