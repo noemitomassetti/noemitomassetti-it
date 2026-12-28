@@ -124,38 +124,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* ── TIMELINE ── */}
-      <section className="py-16 md:py-24 bg-secondary/15 border-b border-border/40">
-        <div className="container max-w-4xl px-4 sm:px-6">
-          <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-12 text-center">
-            {lang === "it" ? "Il percorso in sintesi" : lang === "fr" ? "Les étapes de mon parcours" : lang === "es" ? "Mi trayectoria profesional" : "Key Milestones"}
-          </h2>
 
-          <div className="space-y-8 relative before:absolute before:inset-0 before:left-4 md:before:left-1/2 before:w-0.5 before:bg-border/60">
-            {a.timeline.map((item, idx) => (
-              <div
-                key={idx}
-                className="relative flex flex-col md:flex-row items-start md:items-center gap-4 md:gap-8 group"
-              >
-                <div className="md:w-1/2 md:text-right pr-6 pl-10 md:pl-0">
-                  <span className="text-xs font-bold uppercase tracking-wider text-primary block">
-                    {item.period}
-                  </span>
-                  <h3 className="text-lg font-bold text-foreground mt-0.5">{item.role}</h3>
-                </div>
-
-                <div className="absolute left-2.5 md:left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-primary border-4 border-background" />
-
-                <div className="md:w-1/2 pl-10 md:pl-6">
-                  <p className="text-xs sm:text-sm text-foreground/75 leading-relaxed bg-card p-4 rounded-xl border border-border/50 shadow-sm">
-                    {item.detail}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* ── CORE PRINCIPLES & VALUES ── */}
       <section className="py-16 md:py-24">
