@@ -74,7 +74,7 @@ export const useSEO = ({
     // Never override staging noindex with the page's default index setting.
     const hostname = window.location.hostname.toLowerCase();
     const isPublicHost = hostname === "www.noemitomassetti.it" || hostname === "noemitomassetti.it";
-    updateMetaTag("robots", noindex || !isPublicHost ? "noindex, nofollow" : "index, follow");
+    updateMetaTag("robots", noindex || !isPublicHost ? "noindex, nofollow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1");
 
     // Update canonical link. Older callers can supply canonical explicitly.
     const resolvedCanonical = canonical || (pageKey && currentLang
