@@ -971,71 +971,36 @@ export default function IndexPage() {
       )}
 
       {/* ── SECTION 10: BLOG & RISORSE (#blog) ── */}
-      <section
-        id="blog"
-        className="bg-muted/50 border-y border-border/30 scroll-mt-16 animate-in fade-in slide-in-from-bottom-8 duration-1000 fill-mode-both"
-      >
-        <div className="container px-4 md:px-6 py-10 md:py-16">
-          <div className="max-w-3xl mx-auto text-center mb-10">
-            <h2 className="text-2xl md:text-3xl font-bold text-primary mb-4">
-              {lang === "it" ? "Dal blog: articoli e approfondimenti" : lang === "fr" ? "Le blog : articles et conseils" : lang === "es" ? "Del blog: artículos y consejos" : "From the blog: articles and insights"}
-            </h2>
-            <p className="text-base md:text-lg text-foreground/80">
-              {lang === "it"
-                ? "Approfondimenti, consigli pratici e strumenti per organizzare il tuo lavoro, comunicare meglio e gestire la tua attività."
-                : lang === "fr" ? "Découvrez des articles en français sur la communication multilingue, la traduction et l’organisation professionnelle." : lang === "es" ? "Descubre artículos en español sobre comunicación multilingüe, traducción y organización del trabajo." : "Explore articles adapted into English on Italian-market communication, translation and practical organisation."}
-            </p>
+      <section id="blog" className="bg-muted/30 border-y border-border/30 scroll-mt-16">
+        <div className="container px-4 md:px-6 py-10 md:py-14">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8">
+            <div className="max-w-3xl space-y-3">
+              <h2 className="text-2xl md:text-3xl font-semibold text-primary">{({it:"Articoli e risorse professionali",en:"Articles and professional resources",fr:"Articles et ressources professionnelles",es:"Artículos y recursos profesionales"})[lang]}</h2>
+              <p className="text-base text-foreground/80 leading-relaxed">{({it:"Metodi, esempi e strumenti per organizzare le attività quotidiane, gestire le comunicazioni e lavorare con contenuti in più lingue.",en:"Practical methods, examples and resources for organising daily tasks, managing communications and working with Italian-language content.",fr:"Méthodes, exemples et outils pour organiser les tâches quotidiennes, gérer les échanges professionnels et travailler avec des contenus en italien.",es:"Métodos, ejemplos y recursos para organizar las tareas diarias, gestionar la comunicación profesional y trabajar con contenidos en italiano."})[lang]}</p>
+            </div>
+            <Link to={getBlogIndexPath(lang)} className="inline-flex items-center gap-2 self-start md:self-end shrink-0 text-sm font-semibold text-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
+              {({it:"Tutti gli articoli",en:"All articles",fr:"Tous les articles",es:"Todos los artículos"})[lang]} <ArrowRight aria-hidden="true" className="w-4 h-4"/>
+            </Link>
           </div>
-
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {blogPosts.map(post => (
-              <div
-                key={post.id}
-                className="flex flex-col h-full bg-background border border-border/50 rounded-xl hover:border-primary/50 transition-colors overflow-hidden group"
-              >
-                <img src={post.image} alt={post.alt || post.title} loading="lazy" decoding="async" width="640" height="360" className="w-full aspect-[16/9] object-cover" />
-                <div className="p-6 flex-grow flex flex-col justify-between space-y-4">
-                  <div>
-                    <div className="flex items-center justify-between gap-3 mb-3">
-                      <span className="text-xs font-medium text-primary">{post.category}</span>
-                      <time className="text-xs text-muted-foreground whitespace-nowrap" dateTime={post.dateISO}>
-                        {new Date(post.dateISO + "T12:00:00").toLocaleDateString({it:"it-IT",en:"en-GB",fr:"fr-FR",es:"es-ES"}[lang],{day:"numeric",month:"short",year:"numeric"})}
-                      </time>
-                    </div>
-                    <h3 className="text-lg font-semibold text-card-foreground leading-snug">
-                      {post.title}
-                    </h3>
-                    <p className="text-sm text-card-foreground/80 mt-2 line-clamp-3 leading-relaxed">
-                      {post.excerpt}
-                    </p>
+              <article key={post.id} className="flex flex-col h-full bg-background rounded-xl overflow-hidden border border-border/50">
+                <Link to={getBlogPostPath(post.slug,lang)} className="block focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" aria-label={post.title}>
+                  <img src={post.image} alt={post.alt || ""} loading="lazy" decoding="async" width="640" height="360" className="w-full aspect-[16/9] max-h-48 object-cover" />
+                </Link>
+                <div className="p-5 flex flex-col flex-1 gap-3">
+                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                    <span className="text-xs font-medium text-primary">{post.category}</span>
+                    <time className="text-xs text-muted-foreground" dateTime={post.dateISO}>{new Date(post.dateISO + "T12:00:00").toLocaleDateString({it:"it-IT",en:"en-GB",fr:"fr-FR",es:"es-ES"}[lang],{day:"numeric",month:"short",year:"numeric"})}</time>
                   </div>
-
-                  <div className="pt-2">
-                    <Button
-                      variant="outline"
-                      className="w-full text-xs font-semibold uppercase tracking-wider border-border/60 hover:border-primary text-foreground hover:text-primary"
-                      asChild
-                    >
-                      <Link to={getBlogPostPath(post.slug,lang)}>
-                        {lang === "it" ? "Leggi l’articolo" : lang === "fr" ? "Lire l’article" : lang === "es" ? "Leer el artículo" : "Read article"}
-                      </Link>
-                    </Button>
-                  </div>
+                  <h3 className="text-lg font-semibold leading-snug text-foreground"><Link className="hover:text-primary hover:underline" to={getBlogPostPath(post.slug,lang)}>{post.title}</Link></h3>
+                  <p className="text-sm text-foreground/80 leading-relaxed">{post.excerpt}</p>
+                  <Link to={getBlogPostPath(post.slug,lang)} aria-label={post.title} className="mt-auto pt-3 inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline">
+                    {({it:"Leggi l’articolo",en:"Read article",fr:"Lire l’article",es:"Leer el artículo"})[lang]} <ArrowRight aria-hidden="true" className="w-4 h-4"/>
+                  </Link>
                 </div>
-              </div>
+              </article>
             ))}
-          </div>
-
-          <div className="mt-10 text-center">
-            <Button
-              asChild
-              variant="outline"
-              className="border-primary/50 text-primary hover:bg-primary/10 rounded-md px-6 py-4 text-xs font-bold uppercase tracking-wider"
-            >
-              <Link to={getBlogIndexPath(lang)}>
-                {lang === "it" ? "Vedi tutti gli articoli" : lang === "fr" ? "Tous les articles" : lang === "es" ? "Todos los artículos" : "All articles"}
-              </Link>
-            </Button>
           </div>
         </div>
       </section>
