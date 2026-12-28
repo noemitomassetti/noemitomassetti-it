@@ -41,6 +41,7 @@ export default function Portfolio() {
   const location = useLocation();
   const lang: Language = getLanguageFromPath(location.pathname);
   const [selectedCategory, setSelectedCategory] = useState<PortfolioCategory>("all");
+  const [sampleQuery, setSampleQuery] = useState("");
   const [expandedCaseId, setExpandedCaseId] = useState<string | null>(lang === "fr" ? "13-french-italian-product-localisation" : lang === "es" ? "14-spanish-italian-existing-customer-email" : "01-interior-design-localization");
   const [activeTab, setActiveTab] = useState<Record<string, "overview" | "comparison" | "decisions">>({});
   const [pendingScroll, setPendingScroll] = useState<string | null>(null);
@@ -118,6 +119,8 @@ export default function Portfolio() {
   const labelForCategory = (category: PortfolioCase["category"]) =>
     categories.find(item => item.id === category)?.label[lang] ?? category;
 
+  const normalizeSample = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const visibleSamples = (selectedCategory === "all" ? [...featured, ...PORTFOLIO_DOCUMENTS.filter(doc => !featured.some(item => item.num === doc.num))] : PORTFOLIO_DOCUMENTS.filter(doc => doc.category === selectedCategory)).filter(doc => normalizeSample([doc.title[lang], doc.subtitle[lang], String(doc.num)].join(" ")).includes(normalizeSample(sampleQuery.trim())));
   const filteredCases = (selectedCategory === "all"
     ? PORTFOLIO_CASES
     : PORTFOLIO_CASES.filter((c) => c.category === selectedCategory)).slice().sort((a,b) => {
@@ -244,8 +247,14 @@ export default function Portfolio() {
           <div role="group" aria-label={{it:"Scegli il tipo di lavoro",en:"Choose a type of work",fr:"Choisir un type de travail",es:"Elige un tipo de trabajo"}[lang]} className="flex flex-wrap gap-2 mb-6">
             {categories.map(cat => <button key={cat.id} type="button" aria-pressed={selectedCategory === cat.id} onClick={() => setSelectedCategory(cat.id)} className={`min-h-[44px] rounded-lg border px-3 py-2 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${selectedCategory === cat.id ? "bg-primary text-primary-foreground border-primary" : "bg-card border-border text-foreground hover:border-primary"}`}>{cat.shortLabel[lang]}</button>)}
           </div>
+          <div className="mb-5 space-y-2">
+            <label htmlFor="portfolio-sample-search" className="block text-sm font-medium">{{it:"Cerca un esempio",en:"Find a work sample",fr:"Rechercher un exemple",es:"Buscar un ejemplo"}[lang]}</label>
+            <input id="portfolio-sample-search" type="search" value={sampleQuery} onChange={event => setSampleQuery(event.target.value)} className="w-full max-w-lg min-h-[44px] rounded-lg border border-border bg-background px-3 py-2 text-foreground" placeholder={{it:"Titolo, argomento o numero",en:"Title, topic or number",fr:"Titre, sujet ou numéro",es:"Título, tema o número"}[lang]} />
+            <p role="status" className="text-sm text-muted-foreground">{visibleSamples.length} / {PORTFOLIO_DOCUMENTS.length} {{it:"documenti",en:"documents",fr:"documents",es:"documentos"}[lang]}</p>
+            {visibleSamples.length === 0 && <p className="text-sm">{{it:"Nessun risultato. Prova un altro termine o categoria.",en:"No matches. Try another term or category.",fr:"Aucun résultat. Essayez un autre terme ou une autre catégorie.",es:"No hay resultados. Prueba otro término u otra categoría."}[lang]}</p>}
+          </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {(selectedCategory === "all" ? [...featured, ...PORTFOLIO_DOCUMENTS.filter(doc => !featured.some(item => item.num === doc.num))] : PORTFOLIO_DOCUMENTS.filter(doc => doc.category === selectedCategory)).map(doc => (
+            {visibleSamples.map(doc => (
               <a key={doc.num} href={getPortfolioDocumentPath(doc.num,lang)} target="_blank" rel="noopener noreferrer"
                  className="group rounded-xl border border-border/60 bg-card p-5 hover:border-primary/60 hover:shadow-md transition-all">
                 <div className="flex justify-between items-center mb-3">
