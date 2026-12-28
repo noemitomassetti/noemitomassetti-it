@@ -73,13 +73,14 @@ export default function AboutPage() {
             <div className="lg:col-span-5 space-y-6">
               <div className="bg-card border border-border/60 rounded-3xl p-6 sm:p-8 shadow-sm">
                 <img
-                  src="/noemi-tomassetti.png"
-                  alt="Noemi Tomassetti - Assistente Virtuale"
+                  src="/noemi-ritratto-editoriale.webp"
+                  onError={(event) => { if (!event.currentTarget.src.endsWith("/noemi-ritratto-approvato.webp")) event.currentTarget.src = "/noemi-ritratto-approvato.webp"; }}
+                  alt="Noemi Tomassetti"
                   width="96"
                   height="96"
                   loading="eager"
                   decoding="async"
-                  className="w-24 h-24 rounded-2xl object-cover border-2 border-primary/30 shadow-md mb-6"
+                  className="w-24 h-24 rounded-2xl object-cover object-[center_33%] border-2 border-primary/30 shadow-md mb-6"
                 />
                 <h2 className="text-2xl font-bold text-foreground">Noemi Tomassetti</h2>
                 <p className="text-xs font-semibold uppercase tracking-wider text-primary mt-1">
