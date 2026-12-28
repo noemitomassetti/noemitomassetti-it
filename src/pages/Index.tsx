@@ -318,82 +318,10 @@ export default function IndexPage() {
   ];
 
   const steps = [
-    {
-      number: "01",
-      title:
-        lang === "it"
-          ? "Invii una richiesta scritta"
-          : lang === "fr"
-          ? "Demande écrite"
-          : lang === "es"
-          ? "Solicitud por escrito"
-          : "Written enquiry",
-      description:
-        lang === "it"
-          ? "Raccontami tramite il modulo quali attività vorresti delegare."
-          : lang === "fr"
-          ? "Décrivez dans le formulaire les tâches que vous souhaitez déléguer."
-          : lang === "es"
-          ? "Cuéntame en el formulario qué tareas quieres delegar."
-          : "Use the enquiry form to describe the tasks you would like to delegate.",
-    },
-    {
-      number: "02",
-      title:
-        lang === "it"
-          ? "Individuiamo cosa delegare"
-          : lang === "fr"
-          ? "Cibler les tâches"
-          : lang === "es"
-          ? "Identificamos qué delegar"
-          : "Agree on the tasks",
-      description:
-        lang === "it"
-          ? "Partiamo dalle attività per cui potrei offrirti un supporto concreto."
-          : lang === "fr"
-          ? "Nous sélectionnons ensemble les missions précises pour lesquelles mon aide sera la plus efficace."
-          : lang === "es"
-          ? "Identificamos las tareas concretas en las que puedo ayudarte y acordamos prioridades y entregables."
-          : "We identify the specific tasks I can take on and agree clear priorities, responsibilities and deliverables.",
-    },
-    {
-      number: "03",
-      title:
-        lang === "it"
-          ? "Definiamo la collaborazione"
-          : lang === "fr"
-          ? "Modalités sur mesure"
-          : lang === "es"
-          ? "Acordamos cómo colaborar"
-          : "Agree how we work",
-      description:
-        lang === "it"
-          ? "Stabiliamo attività, modalità e tempi di lavoro in base alle tue esigenze."
-          : lang === "fr"
-          ? "Nous convenons des modalités, du rythme et des canaux d'échange selon vos préférences."
-          : lang === "es"
-          ? "Establecemos tiempos, metodología y canales de trabajo adaptados a tus hábitos."
-          : "We agree what I will deliver, when and how we will communicate.",
-    },
-    {
-      number: "04",
-      title:
-        lang === "it"
-          ? "Iniziamo"
-          : lang === "fr"
-          ? "Début de la collaboration"
-          : lang === "es"
-          ? "Comenzamos"
-          : "Get Started",
-      description:
-        lang === "it"
-          ? "Tu continui a concentrarti sulle tue priorità. Io mi occupo delle attività che abbiamo deciso di delegare."
-          : lang === "fr"
-          ? "Vous vous recentrez sur votre cœur de métier. Je prends en charge les tâches déléguées avec rigueur."
-          : lang === "es"
-          ? "Puedes centrarte en tus prioridades mientras gestiono las tareas acordadas y consulto contigo las decisiones que requieren tu aprobación."
-          : "You focus on your priorities while I manage the agreed tasks, keeping you informed and seeking approval where needed.",
-    },
+    { number: "01", icon: Mail, title: ({it: "Mi racconti le tue esigenze", en: "Tell me what you need", fr: "Présentez-moi vos besoins", es: "Cuéntame qué necesitas"})[lang], description: ({it: "Descrivimi il servizio di cui hai bisogno, i tuoi obiettivi e le eventuali scadenze.", en: "Describe the service you need, your objectives and any deadlines.", fr: "Précisez le service recherché, vos objectifs et vos éventuelles échéances.", es: "Descríbeme el servicio que necesitas, tus objetivos y los plazos previstos."})[lang] },
+    { number: "02", icon: Search, title: ({it: "Valuto la tua richiesta", en: "I review your request", fr: "J’étudie votre demande", es: "Valoro tu solicitud"})[lang], description: ({it: "Analizzo le tue esigenze e individuo il supporto più adatto al tuo incarico.", en: "I review your needs and identify how I can best support your project.", fr: "J’analyse vos besoins et identifie les prestations adaptées à votre projet.", es: "Analizo tus necesidades y determino cómo puedo ayudarte."})[lang] },
+    { number: "03", icon: Briefcase, title: ({it: "Concordiamo il preventivo", en: "We agree the quote", fr: "Nous validons le devis", es: "Acordamos el presupuesto"})[lang], description: ({it: "Definiamo attività, modalità di collaborazione, tempi di consegna e compenso.", en: "We agree the scope, working arrangements, deadlines and fees.", fr: "Nous convenons des prestations, des modalités de collaboration, des délais et des honoraires.", es: "Acordamos las tareas, las condiciones de colaboración, los plazos y los honorarios."})[lang] },
+    { number: "04", icon: CheckCircle2, title: ({it: "Avviamo il lavoro", en: "Work begins", fr: "La mission commence", es: "Empezamos a trabajar"})[lang], description: ({it: "Mi occupo delle attività concordate, mantenendoti aggiornato sul loro avanzamento.", en: "I carry out the agreed work and keep you informed of progress.", fr: "Je réalise les prestations convenues et vous tiens au courant de leur avancement.", es: "Me ocupo de las tareas acordadas y te mantengo al tanto de su evolución."})[lang] },
   ];
 
   const blogPosts = getBlogPosts(lang).filter(post => isBlogPostPublic(post)).sort((a,b) => b.dateISO.localeCompare(a.dateISO)).slice(0, 3);
@@ -940,122 +868,30 @@ export default function IndexPage() {
         id="collaborazione"
         className="container px-4 md:px-6 py-12 md:py-20 scroll-mt-16 animate-in fade-in slide-in-from-bottom-8 duration-1000 fill-mode-both"
       >
-        <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-primary mb-12 text-left">
-          {lang === "it" ? "Iniziare è semplice." : lang === "fr" ? "Commencer est simple." : lang === "es" ? "Empezar es sencillo." : "Getting Started is Simple."}
-        </h2>
-
-        {/* Desktop Curved Process Ribbon */}
-        <div className="hidden lg:flex w-full max-w-6xl mx-auto relative pt-4 pb-4">
-          {steps.map((step, idx) => {
-            const isTop = idx % 2 === 0;
-            const isLast = idx === steps.length - 1;
-            const isFirst = idx === 0;
-
+        <div className="max-w-3xl mx-auto text-center mb-8 space-y-3">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-primary">
+            {({it: "Come lavoriamo insieme", en: "How we work together", fr: "Comment nous travaillons ensemble", es: "Cómo trabajamos juntos"})[lang]}
+          </h2>
+          <p className="text-foreground/80 text-base md:text-lg">{({it: "Un processo semplice e trasparente, dalla prima richiesta alla consegna del lavoro.", en: "A clear, straightforward process from your first enquiry to delivery.", fr: "Une démarche simple et transparente, du premier contact à la livraison.", es: "Un proceso sencillo y transparente, desde la primera consulta hasta la entrega."})[lang]}</p>
+        </div>
+        <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 list-none">
+          {steps.map((step) => {
+            const Icon = step.icon;
             return (
-              <div
-                key={idx}
-                className={`flex flex-col flex-1 ${idx !== 0 ? "-ml-[2px]" : ""}`}
-              >
-                <div
-                  className={`relative flex-1 p-4 xl:p-6 flex flex-col items-center justify-center ${
-                    isTop ? "border-t-2 border-l-2 border-r-2 border-primary rounded-t-[2rem]" : ""
-                  }`}
-                  style={{ minHeight: "220px" }}
-                >
-                  {isTop && (
-                    <>
-                      <span className="text-xs font-bold text-primary mb-1">{step.number}</span>
-                      <h3 className="text-lg xl:text-xl font-semibold text-primary text-center mb-2">
-                        {step.title}
-                      </h3>
-                      <p className="text-foreground/80 text-sm xl:text-base text-center leading-relaxed">
-                        {step.description}
-                      </p>
-                    </>
-                  )}
-                  {isFirst && isTop && (
-                    <div className="absolute -left-[6px] -bottom-[6px] w-3.5 h-3.5 rounded-full bg-primary" />
-                  )}
-                  {isLast && isTop && (
-                    <div className="absolute -right-[6px] -bottom-[6px] w-3.5 h-3.5 rounded-full bg-primary" />
-                  )}
-                  {isTop && !isLast && (
-                    <div className="absolute -right-[11px] -bottom-[11px] z-10 text-primary bg-background w-6 h-6 flex items-center justify-center">
-                      <svg
-                        width="18"
-                        height="18"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="3"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        <path d="M6 9l6 6 6-6" />
-                      </svg>
-                    </div>
-                  )}
+              <li key={step.number} className="rounded-2xl border border-primary/30 bg-card p-5 xl:p-6 flex flex-col gap-3">
+                <div className="flex items-center justify-between text-primary">
+                  <Icon aria-hidden="true" className="w-6 h-6 stroke-[1.5]" />
+                  <span className="text-sm font-semibold">{step.number}</span>
                 </div>
-
-                <div
-                  className={`relative flex-1 p-4 xl:p-6 flex flex-col items-center justify-center ${
-                    !isTop ? "border-b-2 border-l-2 border-r-2 border-primary rounded-b-[2rem]" : ""
-                  }`}
-                  style={{ minHeight: "220px" }}
-                >
-                  {!isTop && (
-                    <>
-                      <span className="text-xs font-bold text-primary mb-1">{step.number}</span>
-                      <h3 className="text-lg xl:text-xl font-semibold text-primary text-center mb-2">
-                        {step.title}
-                      </h3>
-                      <p className="text-foreground/80 text-sm xl:text-base text-center leading-relaxed">
-                        {step.description}
-                      </p>
-                    </>
-                  )}
-                  {!isTop && !isLast && (
-                    <div className="absolute -right-[11px] -top-[11px] z-10 text-primary bg-background w-6 h-6 flex items-center justify-center">
-                      <svg
-                        width="18"
-                        height="18"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="3"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        <path d="M18 15l-6-6-6 6" />
-                      </svg>
-                    </div>
-                  )}
-                </div>
-              </div>
+                <h3 className="text-lg font-semibold text-primary">{step.title}</h3>
+                <p className="text-foreground/80 text-sm leading-relaxed">{step.description}</p>
+              </li>
             );
           })}
-        </div>
-
-        {/* Mobile Vertical Timeline */}
-        <div className="lg:hidden space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px before:h-full before:w-0.5 before:bg-primary/50 mt-8">
-          {steps.map((step, idx) => (
-            <div key={idx} className="relative flex items-start gap-6">
-              <div className="w-10 h-10 rounded-full bg-background border-2 border-primary flex items-center justify-center flex-shrink-0 z-10">
-                <span className="text-primary font-bold">{step.number}</span>
-              </div>
-              <div className="pt-1 pb-2">
-                <h3 className="text-lg font-semibold text-primary mb-1">{step.title}</h3>
-                <p className="text-foreground/80 text-base leading-relaxed">{step.description}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-12 flex justify-start">
-          <BookingButton
-            size="lg"
-            className="px-8 py-6 rounded-md font-semibold bg-primary text-primary-foreground hover:scale-105 transition-all duration-300 uppercase tracking-wide"
-          >
+        </ol>
+        <div className="mt-8 flex flex-col items-center gap-4 text-center">
+          <p className="text-foreground/80 text-sm">{({it: "Per un singolo incarico o una collaborazione continuativa.", en: "For a one-off assignment or ongoing support.", fr: "Pour une mission ponctuelle ou une collaboration régulière.", es: "Para un encargo puntual o una colaboración continuada."})[lang]}</p>
+          <BookingButton size="lg" className="px-8 py-6 rounded-md font-semibold bg-primary text-primary-foreground uppercase tracking-wide">
             {dict.hero.ctaButton || "RICHIEDI UN PREVENTIVO"}
           </BookingButton>
         </div>
