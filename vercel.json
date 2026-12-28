@@ -196,6 +196,66 @@
       "source": "/es/ejemplos-de-trabajo/dossier/it-es-workshop-reminder",
       "destination": "/es/ejemplos-de-trabajo",
       "permanent": true
+    },
+    {
+      "source": "/risorse",
+      "destination": "/it/risorse",
+      "permanent": true
+    },
+    {
+      "source": "/ricerca-professionisti",
+      "destination": "/it/ricerca-professionisti",
+      "permanent": true
+    },
+    {
+      "source": "/esempi-di-lavoro",
+      "destination": "/it/esempi-di-lavoro",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio",
+      "destination": "/it/esempi-di-lavoro",
+      "permanent": true
+    },
+    {
+      "source": "/chi-sono",
+      "destination": "/it/chi-sono",
+      "permanent": true
+    },
+    {
+      "source": "/servizi",
+      "destination": "/it/servizi",
+      "permanent": true
+    },
+    {
+      "source": "/supporto",
+      "destination": "/it/servizi",
+      "permanent": true
+    },
+    {
+      "source": "/collaborazione",
+      "destination": "/it/servizi",
+      "permanent": true
+    },
+    {
+      "source": "/come-collaborare",
+      "destination": "/it/servizi",
+      "permanent": true
+    },
+    {
+      "source": "/contatti",
+      "destination": "/it/contatti",
+      "permanent": true
+    },
+    {
+      "source": "/italian-localization",
+      "destination": "/italian-localisation",
+      "permanent": true
+    },
+    {
+      "source": "/it/blog",
+      "destination": "/blog",
+      "permanent": true
     }
   ],
   "rewrites": [
