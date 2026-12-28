@@ -191,12 +191,12 @@ export default function IndexPage() {
           : "Specialist language training",
       description:
         lang === "it"
-          ? "Laurea in Mediazione Linguistica\nMaster in Traduzione Specialistica"
+          ? "Laurea in Discipline della Mediazione Linguistica (110 e lode), Università degli Studi di Macerata\nMaster di I livello in Traduzione Specialistica – Inglese, SSML Ancona"
           : lang === "fr"
-          ? "Diplôme en médiation linguistique\nMaster en traduction spécialisée"
+          ? "Diplôme universitaire italien en médiation linguistique (110/110 avec mention d’honneur), Université de Macerata\nMaster en traduction spécialisée"
           : lang === "es"
-          ? "Grado en Mediación Lingüística\nMáster en Traducción Especializada"
-          : "Degree in Language Mediation\nMaster in Specialised Translation",
+          ? "Título universitario italiano en Mediación Lingüística (110/110 con mención de honor), Universidad de Macerata\nMáster en Traducción Especializada"
+          : "Degree in Language Mediation (110/110 with honours), University of Macerata\nFirst-level Italian university master’s qualification in Specialised Translation (English), SSML Ancona",
     },
     {
       icon: Globe,
@@ -540,8 +540,8 @@ export default function IndexPage() {
           </defs>
         </svg>
         <div className="mx-auto max-w-[1440px] px-5 pt-5 sm:px-8 sm:pt-7 lg:px-14 lg:pt-9 xl:px-16">
-          <div className="grid items-center gap-7 py-7 sm:gap-9 sm:py-9 md:grid-cols-[minmax(0,0.69fr)_minmax(0,1.31fr)] md:gap-8 lg:gap-12 lg:py-11 xl:gap-16">
-            <figure className="relative order-2 mx-auto w-full max-w-[210px] sm:max-w-[245px] md:order-1 md:max-w-[270px] lg:max-w-[300px] xl:max-w-[320px]">
+          <div className="grid items-center gap-7 py-7 sm:gap-9 sm:py-9 md:grid-cols-[minmax(0,0.6fr)_minmax(0,1.4fr)] md:gap-8 lg:gap-12 lg:py-11 xl:gap-16">
+            <figure className="relative order-2 mx-auto w-full max-w-[190px] sm:max-w-[210px] md:order-1 md:max-w-[240px] lg:max-w-[280px] xl:max-w-[320px]">
               <div className={editorialPortraitUnavailable ? "relative aspect-[4/5] overflow-hidden" : "relative aspect-[2/3] overflow-hidden"}>
                 {editorialPortraitUnavailable ? (
                 <img src="/noemi-ritratto-approvato.webp" alt="Noemi Tomassetti" width="1122" height="1402" loading="eager" decoding="async" fetchPriority="high" className="absolute inset-0 h-full w-full object-contain" style={{maskImage:"url('/noemi-ritratto-maschera.png')",WebkitMaskImage:"url('/noemi-ritratto-maschera.png')",maskSize:"100% 100%",WebkitMaskSize:"100% 100%",maskRepeat:"no-repeat",WebkitMaskRepeat:"no-repeat"}} />
@@ -552,15 +552,15 @@ export default function IndexPage() {
             </figure>
             <div className="order-1 min-w-0 md:order-2">
               <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#d8b89c] sm:mb-4">{{it:"Supporto professionale da remoto",en:"Professional remote support",fr:"Accompagnement professionnel à distance",es:"Apoyo profesional a distancia"}[lang]}</p>
-              <h1 className="mb-4 max-w-[850px] break-words text-[clamp(1.95rem,5.2vw,3rem)] font-normal leading-[1.1] tracking-[-0.035em] md:mb-5 md:text-[clamp(2rem,4.1vw,4.45rem)] lg:leading-[1.07] lg:tracking-[-0.045em]" style={{fontFamily:"Georgia, 'Times New Roman', serif"}}>{dict.hero.headline || dict.hero.titleLine1}</h1>
+              <h1 className="mb-4 max-w-[850px] break-words text-[clamp(1.95rem,5.2vw,3rem)] font-normal leading-[1.1] tracking-[-0.035em] md:mb-5 md:text-[clamp(2rem,4.1vw,4.45rem)] lg:leading-[1.07] lg:tracking-[-0.045em]" style={{fontFamily:"Georgia, 'Times New Roman', serif"}}>{{it:"Assistenza virtuale e servizi linguistici per professionisti e aziende",en:"Italian-language support and translation for businesses working with Italy",fr:"Assistance professionnelle en italien et traduction pour les entreprises travaillant avec l’Italie",es:"Asistencia profesional en italiano y traducción para empresas que trabajan con Italia"}[lang]}</h1>
               <div className="max-w-[650px] space-y-3 text-[15px] leading-[1.65] text-[#d3dfd8] lg:text-[17px]">
-                <p>{dict.hero.desc1}</p><p>{dict.hero.desc2}</p>
+                <p>{{it:"Mi occupo di segreteria organizzativa, back office, comunicazioni scritte con i clienti, traduzioni e contenuti. Lavoro da remoto, in italiano, inglese, francese e spagnolo, su attività concordate per iscritto.",en:"As a native Italian speaker, I translate English documents and content into Italian and help you manage written communications with Italian clients and suppliers. I also provide remote organisational and back-office support, with the scope agreed in writing.",fr:"De langue maternelle italienne, je traduis vos documents et contenus du français vers l’italien et vous accompagne dans vos échanges écrits avec vos clients et fournisseurs italiens. J’assure également des missions de secrétariat et de soutien opérationnel à distance, définies ensemble par écrit.",es:"Como hablante nativa de italiano, traduzco documentos y contenidos del español al italiano y te ayudo a gestionar la comunicación escrita con clientes y proveedores italianos. También ofrezco apoyo organizativo y operativo a distancia, con las tareas acordadas por escrito."}[lang]}</p>
               </div>
               <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 sm:mt-6 lg:gap-x-6">
                 <BookingButton lang={lang} size="lg" aria-label={dict.hero.ctaButton || dict.nav.bookCall} className="h-auto min-h-[50px] whitespace-normal rounded-none bg-[#d8b89c] px-5 py-3 text-sm font-medium text-[#082720] shadow-none hover:bg-[#ead2bd] hover:text-[#082720]">{dict.hero.ctaButton || dict.nav.bookCall}<ArrowRight className="ml-3 h-4 w-4 shrink-0" aria-hidden="true" /></BookingButton>
                 <Link to={servicesPath} className="inline-flex min-h-[48px] items-center gap-2 border-b border-[#d8b89c] text-sm font-medium text-[#f5f2ea] hover:text-[#d8b89c]">{dict.hero.ctaServices}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
               </div>
-              <p className="mt-5 max-w-[650px] text-xs leading-relaxed text-[#b9cbc2]">{PUBLIC_SERVICE_COPY[lang].short}</p>
+              <Link to={getLocalizedPath("portfolio", lang)} className="mt-4 inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-[#d8b89c] underline underline-offset-4">{{it:"Consulta gli esempi di lavoro",en:"View work samples",fr:"Voir les exemples de travaux",es:"Ver ejemplos de trabajo"}[lang]}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link><p className="mt-3 max-w-[650px] text-xs leading-relaxed text-[#b9cbc2]">{PUBLIC_SERVICE_COPY[lang].short}</p>
             </div>
           </div>
           <div className="grid grid-cols-1 divide-y divide-[#17352e]/20 border-t border-[#f5f2ea]/15 pb-10 sm:grid-cols-3 sm:divide-x sm:divide-y-0 lg:pb-14">
@@ -645,13 +645,13 @@ export default function IndexPage() {
           </p>
           <p>
             {lang === "it" ? (
-              <>Ho una <strong>laurea in Mediazione Linguistica</strong> e un <strong>Master in Traduzione Specialistica</strong>.</>
+              <>Ho una <strong>laurea in Mediazione Linguistica</strong> e un <strong>Master di I livello in Traduzione Specialistica – Inglese, SSML Ancona</strong>.</>
             ) : lang === "fr" ? (
-              <>Je suis titulaire d’un <strong>diplôme en médiation linguistique</strong> et d’un <strong>master en traduction spécialisée</strong>.</>
+              <>Je suis titulaire d’un <strong>diplôme en médiation linguistique</strong> et d’un <strong>master universitaire italien de premier niveau en traduction spécialisée (anglais), SSML Ancona</strong>.</>
             ) : lang === "es" ? (
-              <>Tengo un <strong>grado en Mediación Lingüística</strong> y un <strong>máster en Traducción Especializada</strong>.</>
+              <>Tengo un <strong>grado en Mediación Lingüística</strong> y un <strong>máster universitario italiano de primer nivel en Traducción Especializada (inglés), SSML Ancona</strong>.</>
             ) : (
-              <>I hold a <strong>degree in Language Mediation</strong> and a <strong>Master in Specialised Translation</strong>.</>
+              <>I hold a <strong>degree in Language Mediation</strong> and a <strong>First-level Italian university master’s qualification in Specialised Translation (English), SSML Ancona</strong>.</>
             )}
           </p>
           <p>
@@ -1106,7 +1106,7 @@ export default function IndexPage() {
               </h3>
               <p className="text-xs text-foreground/80 leading-relaxed">
                 {lang === "it"
-                  ? "Laurea in Mediazione Linguistica e Master in Traduzione Specialistica." : lang === "fr" ? "Diplôme en médiation linguistique et master en traduction spécialisée." : lang === "es" ? "Grado en Mediación Lingüística y máster en Traducción Especializada." : "Degree in Language Mediation and Master in Specialised Translation."}
+                  ? "Laurea in Discipline della Mediazione Linguistica (110 e lode), Università degli Studi di Macerata e Master di I livello in Traduzione Specialistica – Inglese, SSML Ancona." : lang === "fr" ? "Diplôme universitaire italien en médiation linguistique (110/110 avec mention d’honneur), Université de Macerata et master universitaire italien de premier niveau en traduction spécialisée (anglais), SSML Ancona." : lang === "es" ? "Título universitario italiano en Mediación Lingüística (110/110 con mención de honor), Universidad de Macerata y máster universitario italiano de primer nivel en Traducción Especializada (inglés), SSML Ancona." : "Degree in Language Mediation (110/110 with honours), University of Macerata and First-level Italian university master’s qualification in Specialised Translation (English), SSML Ancona."}
               </p>
             </div>
             <div className="text-[11px] text-primary font-semibold">

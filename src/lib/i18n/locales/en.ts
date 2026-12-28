@@ -362,7 +362,8 @@ export const enLocale: TranslationDictionary = {
     ],
     credentials: [
       { title: '20+ Years Professional Experience', detail: 'Customer care, back office, operations, and operational support' },
-      { title: 'Specialist Language Training', detail: 'Degree in Language Mediation and Master in Specialised Translation' },
+      { title: 'Degree in Language Mediation Studies – 110/110 with honours', detail: 'Università degli Studi di Macerata' },
+      { title: 'First-level Italian Master in Specialised Translation – English', detail: 'SSML Ancona' },
       { title: 'Four Working Languages', detail: 'Native Italian, advanced English and French, upper-intermediate Spanish' },
       { title: 'Digital Organisation', detail: 'Cloud files, collaborative tools and clear operational procedures' },
     ],

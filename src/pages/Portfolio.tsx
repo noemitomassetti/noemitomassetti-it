@@ -81,7 +81,7 @@ export default function Portfolio() {
   const categories: { id: PortfolioCategory; label: Record<Language, string>; shortLabel: Record<Language, string>; icon: React.ReactNode }[] = [
     { id: "all", label: { it: "Tutti gli esempi", en: "All work samples", fr: "Tous les exemples", es: "Todas las muestras" }, shortLabel: { it: "Tutti", en: "All", fr: "Tous", es: "Todos" }, icon: <SlidersHorizontal className="w-3.5 h-3.5" /> },
     { id: "translation", label: { it: "Traduzione e localizzazione", en: "Translation & Localisation", fr: "Traduction & Localisation", es: "Traducción y localización" }, shortLabel: { it: "Traduzioni", en: "Translation", fr: "Traduction", es: "Traducción" }, icon: <Globe className="w-3.5 h-3.5" /> },
-    { id: "research", label: { it: "Ricerche documentali e confronti", en: "Informational research & comparisons", fr: "Recherche documentaire et comparaisons", es: "Investigación informativa y comparativas" }, shortLabel: { it: "Ricerche", en: "Research", fr: "Recherche", es: "Investigación" }, icon: <Search className="w-3.5 h-3.5" /> },
+    { id: "research", label: { it: "Ricerche documentali e confronti", en: "Desk research & comparisons", fr: "Recherche documentaire et comparaisons", es: "Búsqueda documental y comparativas" }, shortLabel: { it: "Ricerche", en: "Research", fr: "Recherche", es: "Investigación" }, icon: <Search className="w-3.5 h-3.5" /> },
     { id: "backoffice", label: { it: "Segreteria e back office operativo", en: "Customer support & operational back office", fr: "Relation client et back-office opérationnel", es: "Atención al cliente y back office operativo" }, shortLabel: { it: "Back office", en: "Back office", fr: "Back-office", es: "Back office" }, icon: <Briefcase className="w-3.5 h-3.5" /> },
     { id: "writing", label: { it: "Redazione e revisione", en: "Writing & editing", fr: "Rédaction & Révision", es: "Redacción y revisión" }, shortLabel: { it: "Revisione", en: "Writing", fr: "Révision", es: "Redacción" }, icon: <PenTool className="w-3.5 h-3.5" /> },
     { id: "web", label: { it: "Contenuti per siti e landing page", en: "Website & Landing Page Copy", fr: "Contenus web et pages de destination", es: "Contenidos web y landing pages" }, shortLabel: { it: "Contenuti web", en: "Web copy", fr: "Contenus web", es: "Contenidos web" }, icon: <Layers className="w-3.5 h-3.5" /> },
@@ -233,16 +233,19 @@ export default function Portfolio() {
       <section aria-labelledby="tangible-work" className="scroll-mt-24 py-12 border-b border-border/40 bg-card/30">
         <div className="container px-4 md:px-6 max-w-5xl mx-auto">
           <h2 id="tangible-work" className="text-2xl md:text-3xl font-bold text-primary mb-3">
-            {lang === "it" ? "Esempi concreti da consultare" : lang === "fr" ? "Exemples concrets à consulter" : lang === "es" ? "Ejemplos concretos para consultar" : "Explore tangible work samples"}
+            {lang === "it" ? "Esempi concreti da consultare" : lang === "fr" ? "Exemples de travaux à consulter" : lang === "es" ? "Ejemplos de trabajos" : "Browse work samples"}
           </h2>
           <p className="text-foreground/75 mb-8 max-w-3xl">
             {lang === "it" ? "Email, registri operativi, traduzioni a fronte, schede prodotto e procedure. Tutti gli esempi sono dimostrativi e utilizzano dati fittizi."
-              : lang === "fr" ? "Traductions comparées, courriels, tableaux de suivi et procédures. Toutes les données sont fictives ; plusieurs documents sont rédigés en italien."
-              : lang === "es" ? "Traducciones comparadas, correos, registros y procedimientos. Todos los datos son ficticios; varios documentos están escritos en italiano."
-              : "Source/target translations, customer emails, trackers and procedures. All examples use fictional data; some full documents are in Italian."}
+              : lang === "fr" ? "Traductions en regard, courriels, tableaux de suivi et procédures. Les données sont fictives. Certains documents sont en italien afin d’illustrer mon travail dans ma langue maternelle."
+              : lang === "es" ? "Traducciones con el texto original y su versión traducida, correos, registros y procedimientos. Los datos son ficticios. Algunos documentos están en italiano para mostrar mi trabajo en mi lengua materna."
+              : "Browse translations with source and target texts, customer emails, tracking sheets and procedures. All examples use fictional data. Some documents are in Italian to demonstrate my work in my native language."}
           </p>
+          <div role="group" aria-label={{it:"Scegli il tipo di lavoro",en:"Choose a type of work",fr:"Choisir un type de travail",es:"Elige un tipo de trabajo"}[lang]} className="flex flex-wrap gap-2 mb-6">
+            {categories.map(cat => <button key={cat.id} type="button" aria-pressed={selectedCategory === cat.id} onClick={() => setSelectedCategory(cat.id)} className={`min-h-[44px] rounded-lg border px-3 py-2 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${selectedCategory === cat.id ? "bg-primary text-primary-foreground border-primary" : "bg-card border-border text-foreground hover:border-primary"}`}>{cat.shortLabel[lang]}</button>)}
+          </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {featured.map(doc => (
+            {(selectedCategory === "all" ? [...featured, ...PORTFOLIO_DOCUMENTS.filter(doc => !featured.some(item => item.num === doc.num))] : PORTFOLIO_DOCUMENTS.filter(doc => doc.category === selectedCategory)).map(doc => (
               <a key={doc.num} href={getPortfolioDocumentPath(doc.num,lang)} target="_blank" rel="noopener noreferrer"
                  className="group rounded-xl border border-border/60 bg-card p-5 hover:border-primary/60 hover:shadow-md transition-all">
                 <div className="flex justify-between items-center mb-3">
