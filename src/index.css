@@ -213,3 +213,19 @@
  .nt-site-header {background:#102d27!important;}
  .nt-document-paper {box-shadow:none;}
 }
+
+/* Shared navigation and reading polish; no content changes. */
+@media screen {
+ .nt-site-header nav a {line-height:1.45;}
+ .nt-site-header nav a[aria-current=page] {color:#e8c8a9;}
+ #noetom-navigation-drawer nav a[aria-current=page] {border-left:2px solid #e8c8a9;padding-left:.75rem;}
+ #noetom-navigation-drawer nav a::after {display:none;}
+ footer {background:#102d27;}
+ footer a {text-underline-offset:4px;}
+ footer a:hover {text-decoration:underline;}
+ main :where(input:not([type=checkbox]):not([type=radio]),textarea,select) {background-color:#19352e;color:#f1e8dd;border-color:#597269;}
+ main :where(input,textarea)::placeholder {color:#b4c6bc;}
+ main :where(input,textarea,select) {scroll-margin-top:100px;}
+ .nt-service-card,.nt-work-card {overflow-wrap:anywhere;}
+ @media(max-width:767px){.nt-section{padding-block:3rem}.nt-section-inner{padding-inline:1.25rem}.nt-section-heading{gap:.75rem}main :where(input,textarea,select){font-size:16px;}}
+}
