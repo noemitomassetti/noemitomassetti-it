@@ -102,13 +102,13 @@ export const itLocale: TranslationDictionary = {
       },
       {
         id: 'translation-localization',
-        title: 'Traduzioni IT ↔ EN/FR/ES e localizzazione',
+        title: 'Traduzione, localizzazione e comunicazione multilingue',
         subtitle: 'Traduzioni professionali dall’italiano e verso l’italiano; localizzazione dei contenuti.',
         description:
-          "Traduco dall’italiano verso l’inglese, il francese e lo spagnolo e da queste lingue verso l’italiano. In base al progetto, il servizio può comprendere traduzione, localizzazione per il mercato italiano, revisione linguistica o supporto alla corrispondenza multilingue. Lingue, testi e lavorazioni vengono definiti nel preventivo.",
+          "Traduco dall’italiano verso l’inglese, il francese e lo spagnolo e da queste lingue verso l’italiano. In base al progetto, il servizio può comprendere traduzione, adattamento linguistico per il pubblico di destinazione, revisione linguistica o supporto alla corrispondenza multilingue. Lingue, testi e lavorazioni vengono definiti nel preventivo.",
         iconName: 'Globe',
         items: [
-          'Localizzazione di siti e landing page per il pubblico italiano',
+          'Adattamento linguistico di siti e landing page per il pubblico italiano o estero',
           'Corrispondenza professionale multilingue',
           'Traduzione di proposte e presentazioni IT ↔ EN/FR/ES',
           'Materiali formativi e contenuti per corsi',
@@ -164,7 +164,7 @@ export const itLocale: TranslationDictionary = {
           'Supporto operativo e impostazioni di base',
         ],
       },
-      { id: 'web-landing', title: 'Contenuti per siti web e landing page', subtitle: 'Testi e struttura dei contenuti per una presenza online più chiara.', description: 'Per siti già esistenti posso occuparmi, in base al brief, della revisione dei testi, dell’adattamento linguistico e dell’organizzazione di titoli, FAQ e contenuti. Lo sviluppo tecnico, l’hosting e la manutenzione del sito non sono inclusi in questo servizio editoriale.', iconName: 'Layout', items: ['Revisione dei testi di home e pagine servizi', 'Localizzazione italiana di contenuti web', 'Organizzazione di titoli, FAQ e call to action', 'Controllo terminologico e coerenza', 'Consegna di testi pronti per il CMS', 'Supporto alla revisione di contenuti multilingue'] },
+      { id: 'web-landing', title: 'Contenuti per siti web e landing page', subtitle: 'Testi e struttura dei contenuti per una presenza online più chiara.', description: 'Per siti già esistenti posso occuparmi, in base al brief, della revisione dei testi, dell’adattamento linguistico e dell’organizzazione di titoli, FAQ e contenuti. Lo sviluppo tecnico, l’hosting e la manutenzione del sito non sono inclusi in questo servizio editoriale.', iconName: 'Layout', items: ['Revisione dei testi di home e pagine servizi', 'Adattamento multilingue di contenuti web', 'Organizzazione di titoli, FAQ e call to action', 'Controllo terminologico e coerenza', 'Consegna di testi pronti per il CMS', 'Supporto alla revisione di contenuti multilingue'] },
     ],
   },
   multilingualAdvantage: {
@@ -199,7 +199,7 @@ export const itLocale: TranslationDictionary = {
        description: "Supporto alle richieste dei clienti, aggiornamenti su ordini e follow-up di assistenza, con tono e procedure concordati.",
        deliverables: ['Modelli di risposta e FAQ', 'Gestione concordata delle richieste scritte', 'Registro dei follow-up e delle attività'], turnaround: 'Da concordare'},
       {id: 'p3', title: 'Traduzioni IT ↔ EN/FR/ES e supporto multilingue', badge: 'IT · EN · FR · ES',
-       description: 'Le traduzioni professionali sono dall’italiano verso l’inglese, il francese e lo spagnolo e da queste lingue verso l’italiano. Offro inoltre localizzazione per il mercato italiano e supporto operativo per la corrispondenza multilingue con clienti.',
+       description: 'Le traduzioni professionali sono dall’italiano verso l’inglese, il francese e lo spagnolo e da queste lingue verso l’italiano. Offro inoltre adattamento linguistico per il pubblico di destinazione e supporto operativo per la corrispondenza multilingue con clienti.',
        deliverables: ['Analisi di testi, pubblico e terminologia', 'Traduzione IT ↔ EN/FR/ES o localizzazione dei contenuti concordati', 'Supporto scritto multilingue ai clienti, secondo procedure concordate', 'Revisione finale e note sulle scelte linguistiche'], turnaround: 'In base al volume'},
       {id: 'p4', title: 'Revisione di contenuti esistenti', badge: 'Chiarezza e coerenza',
        description: 'Intervento su testi professionali e materiali già disponibili, anche di origine multilingue.',
