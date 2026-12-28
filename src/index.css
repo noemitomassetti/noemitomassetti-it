@@ -185,3 +185,19 @@
   .nt-work-preview { border-radius:.35rem; }
   .nt-credential-panel { background:#f3eee4; }
 }
+
+/* Dark editorial surfaces; preserve printable document contrast. */
+@media screen {
+ .nt-credential-panel {background:#19352e;color:#e5eee7;border-color:#40594e;}
+ .nt-credential-panel h3 {color:#f3e7d8;}
+ .nt-credential-panel p,.nt-credential-panel li {color:#dce7df;}
+ .nt-credential-panel a {color:#e8c8a9;}
+ .nt-work-preview {background:linear-gradient(135deg,#203e35,#142e27);color:#f3e7d8;border:1px solid #40594e;}
+ .nt-document-paper {background:#19352e;color:#e5eee7;border-color:#40594e;}
+ .nt-document-paper h1,.nt-document-paper h2,.nt-document-paper h3 {color:#f3e7d8;}
+ .nt-document-paper a {color:#e8c8a9;}
+ .nt-document-paper a:focus-visible {outline-color:#e8c8a9;}
+ .nt-doc-table th {background:#25473c;color:#f3e7d8;}
+ .nt-doc-table th,.nt-doc-table td {border-color:#40594e;}
+ .nt-doc-table tr:nth-child(even) td {background:#203e35;}
+}
