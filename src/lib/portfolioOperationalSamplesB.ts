@@ -84,7 +84,7 @@ export const OPERATIONAL_SAMPLES_B: OperationalDeepCase[] = [
           "fr": "Tableau et note de vérification",
           "es": "Matriz e informe"
         },
-        "content": "MATRICE DIMOSTRATIVA — NESSUNA AZIENDA REALE\nSoluzione A (inventata) | Ruoli: sì | Export: CSV | Italiano: sì | Prezzo: DA VERIFICARE.\nSoluzione B (inventata) | Ruoli: da verificare | Export: da verificare | Italiano: no | Prezzo: DA VERIFICARE.\nSoluzione C (inventata) | Ruoli: sì | Export: JSON | Italiano: parziale | Prezzo: DA VERIFICARE.\nNOTA AL RESPONSABILE: il profilo fittizio A sembra soddisfare i requisiti minimi, ma non è possibile consigliarlo sul mercato reale senza documenti verificati, prova autorizzata e condizioni economiche effettive.\nVERIFICHE NECESSARIE: eventuali costi aggiuntivi, revoca degli accessi, accessibilità, politiche di conservazione, esportazione completa e disponibilità della lingua italiana.\nCONSEGNA REALE PREVISTA: matrice con URL e date consultazione, sintesi delle differenze, rischi e aspetti irrisolti.",
+        "content": "REGISTRO DELLE EVIDENZE | fonti integralmente inventate per l'esercizio (nessun URL reale)\nData della simulazione 18/11/2026. A, B, C rappresentano profili ipotetici, non recensioni di prodotti.\nA-01 | scheda funzionale v1: «2 livelli assegnabili; esportazione CSV di ID, stato e referente; interfaccia italiana completa; cinque passaggi per aprire un ticket; costo non indicato».\nB-01 | scheda funzionale v1: «Ruoli e possibilità di export non specificati; interfaccia solo in inglese; procedura di apertura non descritta; costo non indicato».\nC-01 | scheda funzionale v1: «3 ruoli assegnabili; esportazione JSON di ID, stato e referente; interfaccia italiana parziale; sette passaggi per aprire un ticket; costo non indicato».\nMATRICE DI RAFFRONTO\nCriterio | A | B | C\nMinimo 2 ruoli | Sì | Non documentato | Sì\nRegistro stato + referente | Sì | Non documentato | Sì\nExport leggibile | CSV tabellare | Non documentato | JSON strutturato, conversione da verificare\nItaliano | Completo | No | Parziale\nSemplicità (passaggi dichiarati) | 5 | Non documentato | 7\nCosto | Non documentato | Non documentato | Non documentato\nA e C superano in via preliminare i requisiti documentati; B resta sospesa. Nessuna prova tecnica, costo o disponibilità sul mercato è stata verificata.",
         "explanation": {
           "it": "Le lacune restano visibili: non si inventano giudizi o prezzi verificati.",
           "en": "Unknowns remain visible; the matrix does not invent live prices.",
@@ -99,7 +99,7 @@ export const OPERATIONAL_SAMPLES_B: OperationalDeepCase[] = [
           "fr": "Matrice de décision et validations",
           "es": "Matriz de decisión y aprobaciones"
         },
-        "content": "ESEMPIO DIMOSTRATIVO — DATI INTERAMENTE INVENTATI\nObiettivo: scegliere un sistema di gestione richieste per clienti già acquisiti; nessuna ricerca contatti commerciali.\nCriteri e pesi approvati nel brief: controllo accessi 30%; esportazione dati 25%; accessibilità 20%; semplicità d'uso 15%; costo dichiarato 10%.\nSoluzione A (fittizia): 4/5, 5/5, 3/5, 4/5, 3/5 → 3,95/5.\nSoluzione B (fittizia): 5/5, 3/5, 4/5, 3/5, 4/5 → 3,95/5.\nParità: non scegliere automaticamente. Richiedere al responsabile una prova documentata su esportazione e accessibilità.\nStato: IN ATTESA DI VALIDAZIONE — nessun acquisto, nessun accesso o contratto attivato.\nCampi da compilare prima della decisione: fonte ufficiale per ogni criterio, data di verifica, limiti del piano, responsabile, approvazione scritta.\nNota: punteggi e soluzioni sono inventati per illustrare la procedura; non sono recensioni di software reali.",
+        "content": "MATRICE DECISIONALE | pesi del brief: accessi 30%, export 25%, italiano 20%, semplicità 15%, costi 10%.\nRubrica dimostrativa: accessi 5 = almeno tre ruoli, 4 = due; export 5 = CSV con campi minimi, 3 = JSON con campi minimi; italiano 5 = completo, 3 = parziale, 0 = assente; semplicità 5 = massimo cinque passaggi, 3 = sei o sette; costo 5 = completo verificato, 0 = non sostenibile secondo budget approvato. ND = dato non documentato, distinto da zero.\nA | 4 × 0,30 + 5 × 0,25 + 5 × 0,20 + 5 × 0,15 = 4,20 punti su 4,50 valutabili (93,3%). Costo ND.\nC | 5 × 0,30 + 3 × 0,25 + 3 × 0,20 + 3 × 0,15 = 3,30 punti su 4,50 valutabili (73,3%). Costo ND.\nB | italiano 0; altri dati ND: non classificabile rispetto ai requisiti minimi.\nConfronto provvisorio sui medesimi pesi noti: A è il profilo da approfondire per primo; C è alternativa. Il costo può influenzare la scelta e non è valutato. Non attribuire un punteggio a condizioni non documentate.\nProssimi controlli: prova di apertura/chiusura ticket, esportazione con campi e caratteri accentati, revoca accessi, traduzione italiana delle schermate principali, documenti contrattuali e costi effettivi. Per ciascuno annotare URL ufficiale, data, versione o piano, risultato e referente. Nessuna scelta di acquisto effettuata.",
         "explanation": {
           "it": "Il confronto distingue dati verificati, valutazioni interne e decisione riservata al cliente, senza trasformarsi in acquisizione di contatti.",
           "en": "The matrix separates verifiable facts, fictional scoring and the client's final approval; it is not a prospecting exercise.",
@@ -120,6 +120,12 @@ export const OPERATIONAL_SAMPLES_B: OperationalDeepCase[] = [
         "en": "No lead generation or prospect sourcing.",
         "fr": "Aucune prospection.",
         "es": "Sin captación comercial."
+      },
+      {
+        "it": "I pesi sommano a 100%; i punteggi parziali sono 4,20 e 3,30 su 4,50; nessun costo inventato.",
+        "en": "Weights total 100%; interim scores are 4.20 and 3.30 out of 4.50; no invented costs.",
+        "fr": "Les poids totalisent 100 % ; scores partiels 4,20 et 3,30 sur 4,50 ; aucun coût inventé.",
+        "es": "Los pesos suman 100 %; resultados parciales 4,20 y 3,30 sobre 4,50; sin costes inventados."
       }
     ],
     "limits": {
@@ -232,12 +238,28 @@ export const OPERATIONAL_SAMPLES_B: OperationalDeepCase[] = [
           "fr": "Fiche éditoriale prête pour le CMS",
           "es": "Ficha editorial lista para el CMS"
         },
-        "content": "ESEMPIO DIMOSTRATIVO — SCHEDA REDAZIONALE PER SITO ESISTENTE\nPagina: Servizio di assistenza scritta ai clienti già acquisiti.\nTitolo SEO proposto: Assistenza clienti via email | Servizi e modalità operative\nMeta description proposta: Scopri come richiedere assistenza scritta per ordini già effettuati, quali informazioni preparare e quando riceverai un aggiornamento.\nH1: Assistenza scritta per i tuoi ordini\nTesto introduttivo: Hai già effettuato un ordine e desideri ricevere informazioni? Scrivici indicando il codice ordine e la tua richiesta. Verificheremo i dati disponibili e ti risponderemo secondo le tempistiche comunicate.\nFAQ: Posso modificare un ordine già confermato? Ogni richiesta viene verificata in base allo stato dell'ordine; nessuna modifica è garantita senza conferma.\nCTA: Invia una richiesta di assistenza\nControlli: un solo H1, nessuna promessa di risposta immediata, terminologia coerente, linguaggio semplice, testi dei pulsanti descrittivi.\nConsegna: contenuti testuali per un CMS già esistente; installazione, codice, SEO tecnico e pubblicazione non inclusi.",
+        "content": "ESEMPIO DIMOSTRATIVO — SCHEDA REDAZIONALE PER SITO ESISTENTE\nPagina: Servizio di assistenza scritta ai clienti già acquisiti.\nTitolo SEO proposto: Assistenza clienti via email | Servizi e modalità operative\nMeta description proposta: Scopri come richiedere assistenza scritta per ordini già effettuati, quali informazioni preparare e come viene verificata una richiesta.\nH1: Assistenza scritta per i tuoi ordini\nTesto introduttivo: Hai già effettuato un ordine e desideri ricevere informazioni? Scrivici indicando il codice ordine e la tua richiesta. Verificheremo i dati disponibili e ti risponderemo dopo la verifica.\nFAQ: Posso modificare un ordine già confermato? Ogni richiesta viene verificata in base allo stato dell'ordine; nessuna modifica è garantita senza conferma.\nCTA: Invia una richiesta di assistenza\nControlli: un solo H1, nessuna promessa di risposta immediata, terminologia coerente, linguaggio semplice, testi dei pulsanti descrittivi.\nConsegna: contenuti testuali per un CMS già esistente; installazione, codice, SEO tecnico e pubblicazione non inclusi.",
         "explanation": {
           "it": "Non soltanto una riscrittura: il cliente vede titolo, metadati, H1, FAQ, CTA e controlli editoriali, con confini tecnici dichiarati.",
           "en": "A practical deliverable: title, metadata, H1, FAQ, CTA and editorial checks, with technical development clearly excluded.",
           "fr": "Un livrable concret : titre, métadonnées, H1, FAQ, appel à l'action et contrôles rédactionnels, hors développement technique.",
           "es": "Un entregable práctico con título, metadatos, H1, FAQ, CTA y controles editoriales; no incluye desarrollo técnico."
+        }
+      },
+      {
+        "title": {
+          "it": "Consegna editoriale per la pagina web",
+          "en": "Website editorial handoff",
+          "fr": "Livraison éditoriale web",
+          "es": "Entrega editorial web"
+        },
+        "language": "it",
+        "content": "MATRICE DI CONSEGNA | pagina Assistenza scritta | v02\nBlocco | Scopo | Criterio di accettazione\nH1 | Identificare servizio e pubblico | Un H1, chiaro già fuori contesto.\nIntro | Esplicitare l'azione | Il lettore comprende che deve avere una richiesta relativa a un ordine esistente.\nH2 ambito | Precisare cosa si può verificare | Tre esempi, nessun primato o garanzia.\nH2 modalità | Descrivere i passaggi | Riferimento → verifica → aggiornamento; non promessa di risoluzione.\nFAQ | Prevenire richieste ambigue | Tre risposte, modifica non automatica, data non garantita.\nCTA | Passare al canale effettivo | «Invia una richiesta di assistenza», destinazione da validare.\nTitle + description | Risultato di ricerca informativo | Unici, pertinenti, senza promesse non documentate.\nControllo finale testuale: uniformità del «tu», lessico ordine/richiesta, leggibilità per piccoli schermi, CTA comprensibile isolatamente.\nDa approvare prima della pubblicazione: canale di contatto, elenco dei servizi effettivi e procedura. Test tecnici di link, moduli, accessibilità e SEO a cura del responsabile del sito. Nessun dato di traffico o conversione è dichiarato, perché non esiste una pubblicazione reale della pagina dimostrativa.",
+        "explanation": {
+          "it": "La consegna separa copy validabile, indicazioni di implementazione e test tecnici non eseguiti.",
+          "en": "The handoff separates copy acceptance, implementation notes and unperformed technical tests.",
+          "fr": "La livraison sépare texte, intégration et tests techniques non réalisés.",
+          "es": "La entrega separa textos, integración y pruebas técnicas no realizadas."
         }
       }
     ],
@@ -284,10 +306,10 @@ export const OPERATIONAL_SAMPLES_B: OperationalDeepCase[] = [
       "es": "Revisión de catálogos y fichas"
     },
     "scenario": {
-      "it": "Un produttore artigiano fittizio presenta tre schede con dimensioni incomplete, materiali ambigui e denominazioni incoerenti dei colori.",
-      "en": "A fictional craft maker has three product sheets with ambiguous materials, dimensions and finishes.",
-      "fr": "Un producteur fictif a des fiches produits aux caractéristiques ambiguës.",
-      "es": "Un fabricante ficticio tiene tres fichas con materiales, dimensiones y variantes de color ambiguas."
+      "it": "Un produttore artigiano fittizio sottopone tre schede (Sfera, Nastro, Linea) a revisione: materiali ambigui, unità mancanti, colori incoerenti e manutenzione non documentata.",
+      "en": "A fictional artisan submits three records (Sfera, Nastro, Linea) for review: ambiguous materials, missing units, colour mismatches and unverified care instructions.",
+      "fr": "Un artisan fictif soumet trois fiches (Sfera, Nastro, Linea) : matériaux ambigus, unités manquantes, couleurs incohérentes et entretien non documenté.",
+      "es": "Un artesano ficticio presenta tres fichas (Sfera, Nastro, Linea): materiales ambiguos, unidades ausentes, colores incoherentes y mantenimiento sin documentar."
     },
     "objective": {
       "it": "Rendere i contenuti coerenti e segnalare le informazioni tecniche da approvare, senza modificare autonomamente prezzi o caratteristiche.",
@@ -335,7 +357,7 @@ export const OPERATIONAL_SAMPLES_B: OperationalDeepCase[] = [
           "fr": "Fiche avant/après",
           "es": "Ficha antes/después"
         },
-        "content": "TESTO INIZIALE FITTIZIO\nLampada Sfera. Legno e forse ceramica. Dimensione 35x18. Pulire normalmente. Disponibile in tanti colori.\n\nTESTO REVISIONATO, NON ANCORA APPROVATO\nLampada da tavolo Sfera\nDescrizione: complemento d'arredo dalle linee essenziali, pensato per ambienti domestici contemporanei.\nMateriali: DA CONFERMARE. La bozza indica «legno e forse ceramica», ma non permette di attribuire materiali alle singole parti.\nDimensioni: 35 × 18 — UNITÀ E ORIENTAMENTO DA CONFERMARE (altezza, larghezza, diametro).\nManutenzione: ISTRUZIONI DEL PRODUTTORE DA RICHIEDERE. Non pubblicare «pulire normalmente».\nVarianti: DA VERIFICARE SUL CATALOGO APPROVATO.\nSTATO: revisione stilistica completata; scheda sospesa fino alla conferma di materiali, misure e istruzioni.",
+        "content": "CATALOGO | TESTI SORGENTE INVENTATI\nCAT-001 Sfera: «Lampada Sfera. Legno e forse ceramica. Dimensione 35x18. Pulire normalmente. Disponibile in tanti colori.»\nCAT-002 Nastro: «Custodia Nastro, tessuto 18x12 cm. Disponibile beige, cod. SAB. Prezzo 21 euro.»\nCAT-003 Linea: «Portadocumenti Linea. Feltro riciclato, 32x24 cm. Verde. Lavabile. Prezzo 18,50 euro.»\n\nREVISIONE v02 — DA SOTTOPORRE A VALIDAZIONE\nCAT-001 | Lampada Sfera\nMateriali, dimensioni e manutenzione: da confermare. La fonte non consente di attribuire materiale, unità e ordine delle misure; evitare di aggiungere informazioni non documentate. Varianti da verificare. Stato: bloccata.\nCAT-002 | Custodia Nastro\nCustodia in tessuto, 18 × 12 cm. Variante SAB: denominazione da allineare al listino (Sabbia). Prezzo: da allineare a €12,00 dopo conferma del responsabile. Stato: in revisione.\nCAT-003 | Portadocumenti Linea\nPortadocumenti in feltro riciclato, 32 × 24 cm, verde. €18,50 (coerente con listino). Istruzioni di cura: da confermare; «lavabile» rimosso, poiché non documentato. Stato: in revisione.\nNOTA: non sono state aggiunte garanzie di durata, benefici o caratteristiche non presenti nei documenti. Le schede non vengono pubblicate prima dell'approvazione.",
         "explanation": {
           "it": "Si migliora la leggibilità senza trasformare dati dubbi in caratteristiche certe.",
           "en": "No unsupported dimensions, materials or care advice are invented.",
@@ -350,7 +372,7 @@ export const OPERATIONAL_SAMPLES_B: OperationalDeepCase[] = [
           "fr": "Registre et guide de style",
           "es": "Incidencias y guía de estilo"
         },
-        "content": "REGISTRO DI QUALITÀ — CASO SIMULATO\nCAT-001 Sfera | materiali ambigui | priorità alta | referente: prodotto.\nCAT-001 Sfera | dimensioni senza unità | priorità alta | referente: prodotto.\nCAT-002 Nastro | colori «beige» e «sabbia» non collegati ai codici | priorità media | referente: commerciale.\nCAT-003 Linea | istruzioni di cura assenti | priorità media | referente: prodotto.\n\nGUIDA EDITORIALE DI CONSEGNA\n1. Titoli: nome prodotto e tipologia, senza superlativi non documentati.\n2. Misure: dichiarare sempre unità e ordine delle dimensioni.\n3. Materiali: utilizzare soltanto denominazioni approvate.\n4. Colori: mantenere il nome associato al codice commerciale.\n5. Cura: non inventare istruzioni del produttore.\n6. Listini: correggere impaginazione e riferimenti, non prezzi.\nNessuna scheda con criticità aperte viene contrassegnata «pronta per pubblicazione».",
+        "content": "REGISTRO DI QUALITÀ — CASO SIMULATO\nCAT-001 Sfera | materiali ambigui | priorità alta | referente: prodotto.\nCAT-001 Sfera | dimensioni senza unità | priorità alta | referente: prodotto.\nCAT-001 Sfera | cura e varianti non documentate | priorità alta | referente: prodotto.\nCAT-002 Nastro | prezzo 21,00 in bozza vs 12,00 nel listino | priorità alta | referente: commerciale.\nCAT-002 Nastro | colori «beige» e «sabbia» non collegati ai codici | priorità media | referente: commerciale.\nCAT-003 Linea | istruzioni di cura assenti | priorità media | referente: prodotto.\n\nGUIDA EDITORIALE DI CONSEGNA\n1. Titoli: nome prodotto e tipologia, senza superlativi non documentati.\n2. Misure: dichiarare sempre unità e ordine delle dimensioni.\n3. Materiali: utilizzare soltanto denominazioni approvate.\n4. Colori: mantenere il nome associato al codice commerciale.\n5. Cura: non inventare istruzioni del produttore.\n6. Listini: correggere impaginazione e riferimenti, non prezzi.\nNessuna scheda con criticità aperte viene contrassegnata «pronta per pubblicazione».",
         "explanation": {
           "it": "Il registro permette al cliente di autorizzare ogni dato prima della consegna definitiva.",
           "en": "Issues are assigned for owner verification before publication.",
@@ -365,7 +387,7 @@ export const OPERATIONAL_SAMPLES_B: OperationalDeepCase[] = [
           "fr": "Extrait de contrôle croisé : fiches et tarifs",
           "es": "Extracto de cotejo: fichas y lista de precios"
         },
-        "content": "ESEMPIO DIMOSTRATIVO — CATALOGO E LISTINO CON DATI INVENTATI\nRiferimento: revisione editoriale v1.2, non aggiornamento contabile.\nART-041 | Portadocumenti Linea | Scheda: feltro riciclato, 32 × 24 cm | Listino approvato: €18,50 | Stato: COERENTE.\nART-042 | Custodia Note | Scheda: tessuto, 18 × 12 cm | Listino approvato: €12,00 | Bozza catalogo: €21,00 | Stato: DISALLINEAMENTO DA CORREGGERE SU APPROVAZIONE.\nART-043 | Vassoio Piano | Scheda: 25 × 15 cm | Bozza: 25 × 51 cm | Stato: DIMENSIONE DA VERIFICARE SULLA FONTE ORIGINALE.\nRegistro correzioni: [A01] prezzo ART-042, fonte listino cliente, in attesa di conferma; [A02] dimensione ART-043, fonte scheda tecnica, non modificare autonomamente.\nNota di consegna: evidenziare modifiche approvate, conservare una copia precedente e trasmettere le richieste irrisolte al referente.\nEsclusioni: nessuna definizione autonoma dei prezzi, nessuna fatturazione, nessuna pubblicazione o modifica senza autorizzazione.",
+        "content": "LISTINO SIMULATO L-11 v03 | FONTE IN SOLA LETTURA\nCAT-001 | Lampada Sfera | 45,00 EUR | varianti non indicate\nCAT-002 | Custodia Nastro | 12,00 EUR | SAB = Sabbia\nCAT-003 | Portadocumenti Linea | 18,50 EUR | VER = Verde\n\nCONTROLLO INCROCIATO\nCAT-001 | materiali e misure non verificabili; listino sufficiente per prezzo, non per caratteristiche tecniche. Stato: bloccata.\nCAT-002 | colore beige in bozza vs Sabbia nel listino; prezzo 21,00 vs 12,00 EUR. Differenza 9,00 EUR. Stato: richiedere approvazione al referente commerciale.\nCAT-003 | prezzo 18,50 e colore verde coerenti; dimensioni e materiale riportati dalla scheda sorgente, istruzione «lavabile» non supportata da indicazioni di cura. Stato: conferma dal referente prodotto.\nREGISTRO DECISIONI: A01 materiali CAT-001; A02 misure CAT-001; A03 cura CAT-001; A04 varianti CAT-001; A05 colore CAT-002; A06 prezzo CAT-002; A07 cura CAT-003.\nConsegna: tre testi originali, revisione v02, listino di riferimento, registro delle sette anomalie. Nessuna variazione prezzo applicata al listino, nessun dato non confermato trasformato in claim; tre schede in attesa di validazione.",
         "explanation": {
           "it": "La tabella mostra il controllo di codici, unità di misura e prezzi già approvati, distinguendo le anomalie dalle modifiche autorizzate.",
           "en": "Demonstrates matching item codes, dimensions and approved price-list information, while leaving business decisions to the client.",
@@ -386,6 +408,12 @@ export const OPERATIONAL_SAMPLES_B: OperationalDeepCase[] = [
         "en": "No independent price changes.",
         "fr": "Aucune modification autonome des prix.",
         "es": "Sin cambios de precio no autorizados."
+      },
+      {
+        "it": "Stessi tre ID nel testo, nel listino e nel registro; differenza prezzo Nastro di €9,00.",
+        "en": "Same three IDs throughout; Nastro price discrepancy €9.00.",
+        "fr": "Mêmes trois références ; écart de prix Nastro de 9,00 €.",
+        "es": "Mismos tres códigos; diferencia de precio de Nastro de 9,00 €."
       }
     ],
     "limits": {
@@ -504,6 +532,22 @@ export const OPERATIONAL_SAMPLES_B: OperationalDeepCase[] = [
           "en": "A reusable handover template covering least-privilege access, approval, change logging and rollback without implying software development.",
           "fr": "Un modèle réutilisable de gestion des droits, validations et suivi des modifications, sans prestation de développement logiciel.",
           "es": "Una plantilla reutilizable sobre permisos mínimos, autorizaciones, registro de cambios y recuperación, sin desarrollo de software."
+        }
+      },
+      {
+        "title": {
+          "it": "Collaudo documentale con criteri di esito",
+          "en": "Documentary acceptance test",
+          "fr": "Plan de recette documentaire",
+          "es": "Prueba documental de aceptación"
+        },
+        "language": "it",
+        "content": "PIANO DI VERIFICA SOP-01 | ambiente di prova, nessun account reale\nTC-01 | Inserire REQ-041 già esistente | Atteso: collegamento al record esistente, non duplicazione | verifica su registro: ID univoco nella matrice; interfaccia non testata.\nTC-02 | REQ-042, appuntamento senza consenso | Atteso: stato in attesa, nessuna modifica agenda | verifica su registro: titolare responsabile, nessuna conferma.\nTC-03 | REQ-043, bozza senza approvazione | Atteso: nessun invio, prossimo passo approvazione | verifica su registro: bozza pronta; invio non simulato.\nTC-04 | Richiesta fuori perimetro autorizzato | Atteso: bloccare accesso e segnalare titolare | da collaudare sul sistema del cliente.\nTC-05 | Revoca accesso collaboratore | Atteso: accesso revocato senza cancellazione file | da collaudare dal titolare.\nTC-06 | File spostato per errore | Atteso: percorso precedente recuperabile dal registro | da collaudare in copia di prova.\nEsito documentale: tre controlli coerenti con il registro; tre verifiche tecniche da eseguire sul sistema reale. Non si dichiara un collaudo di applicazioni, account o permessi.",
+        "explanation": {
+          "it": "La procedura è verificata come documento e distingue i futuri test tecnici.",
+          "en": "Document checks are distinguished from future system tests.",
+          "fr": "Les contrôles documentaires sont distincts des futurs tests techniques.",
+          "es": "Los controles documentales se distinguen de las futuras pruebas técnicas."
         }
       }
     ],

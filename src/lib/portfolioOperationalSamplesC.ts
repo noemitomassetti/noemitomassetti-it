@@ -104,12 +104,28 @@ export const OPERATIONAL_SAMPLES_C: OperationalDeepCase[] = [
           "fr": "Checklist de validation",
           "es": "Lista de verificación"
         },
-        "content": "CONTROLLO PREVENTIVO PREV-027\n□ Cliente già acquisito e riferimento pratica corretti.\n□ Codici articolo verificati su listino L-2026-11 v02.\n□ Quantità: 4 e 3, confermate dalla richiesta.\n□ Prodotti: 130,00 + 135,00 = 265,00 euro.\n□ Trasporto: IN ATTESA DI INDICAZIONI.\n□ Imposte e condizioni fiscali: DA DEFINIRE DAL RESPONSABILE.\n□ Tempi di consegna: NON CONFERMATI.\n□ Validità della proposta: NON DEFINITA.\n□ Approvazione commerciale: NON ANCORA RICEVUTA.\nESITO: bozza utile per il controllo, non un preventivo definitivo e non una fattura. Il campo «inviato» resta vuoto fino all'effettivo invio autorizzato.",
+        "content": "CONTROLLO PREVENTIVO PREV-027\n✓ Cliente già acquisito e riferimento pratica corretti.\n✓ Codici articolo verificati su listino L-2026-11 v02.\n✓ Quantità: 4 e 3, confermate dalla richiesta.\n✓ Prodotti: 130,00 + 135,00 = 265,00 euro.\n□ Trasporto: IN ATTESA DI INDICAZIONI.\n□ Imposte e condizioni fiscali: DA DEFINIRE DAL RESPONSABILE.\n□ Tempi di consegna: NON CONFERMATI.\n□ Validità della proposta: NON DEFINITA.\n□ Approvazione commerciale: NON ANCORA RICEVUTA.\nESITO: bozza utile per il controllo, non un preventivo definitivo e non una fattura. Il campo «inviato» resta vuoto fino all'effettivo invio autorizzato.",
         "explanation": {
           "it": "Il documento impedisce di confondere la preparazione della bozza con il preventivo approvato.",
           "en": "The checklist separates drafting from an authorised offer.",
           "fr": "La checklist distingue préparation et validation.",
           "es": "Separa borrador y presupuesto aprobado."
+        }
+      },
+      {
+        "title": {
+          "it": "Bozza del prospetto da approvare",
+          "en": "Draft quotation worksheet",
+          "fr": "Projet de fiche de devis",
+          "es": "Borrador de ficha de presupuesto"
+        },
+        "language": "it",
+        "content": "PREV-027 v01 | prospetto interno — NON INVIARE AL CLIENTE\nFonte: richiesta fittizia «4 contenitori A, 3 pannelli B»; listino L-2026-11 v02.\nCodice | Descrizione | Q.tà | Unitario EUR | Importo EUR | Esito\nCON-101 | Contenitore A | 4 | 32,50 | 130,00 | Coerente con listino\nPAN-205 | Pannello B | 3 | 45,00 | 135,00 | Coerente con listino\nSubtotale righe: 265,00 EUR\nSconto autorizzato: non indicato; non applicato. Trasporto: non definito. Imposte: non definite. Totale pagabile: non calcolabile. Tempi e validità: da confermare.\nRegistro approvazione: data non disponibile; responsabile titolare; stato in attesa. Nessuna emissione, fatturazione, accettazione o conferma di condizioni.\nPasso successivo: ottenere istruzioni complete, aggiornare v02, ripetere il calcolo e far approvare il documento prima dell'invio. Conservare v01 e autorità della variazione.",
+        "explanation": {
+          "it": "Un prospetto pronto per la verifica interna, con campi mancanti espliciti e calcolo riconciliato.",
+          "en": "An internal review worksheet with explicit missing fields and reconciled calculations.",
+          "fr": "Une fiche de contrôle interne avec champs manquants explicites et calcul rapproché.",
+          "es": "Una ficha de revisión interna con campos pendientes y cálculo conciliado."
         }
       }
     ],
@@ -249,6 +265,22 @@ export const OPERATIONAL_SAMPLES_C: OperationalDeepCase[] = [
           "en": "Shows how an overseas client can understand Italian support progress.",
           "fr": "Une synthèse permet au donneur d’ordre étranger de suivre le service italien.",
           "es": "El responsable extranjero puede seguir el servicio en italiano."
+        }
+      },
+      {
+        "title": {
+          "it": "Risposte italiane per le altre due richieste",
+          "en": "Italian replies for the other two enquiries",
+          "fr": "Réponses italiennes aux deux autres demandes",
+          "es": "Respuestas en italiano a las otras dos solicitudes"
+        },
+        "language": "it",
+        "content": "IT-002 | INT-642 | Email modifica indirizzo — bozza\nOggetto: richiesta di modifica per l'ordine INT-642\nBuongiorno,\nabbiamo ricevuto la sua richiesta di modifica dell'indirizzo di consegna. Per verificare se sia ancora possibile intervenire, dobbiamo controllare lo stato dell'ordine con il referente incaricato. Le comunicheremo quali informazioni saranno necessarie e attraverso quale canale trasmetterle in sicurezza.\nPer il momento non abbiamo modificato l'indirizzo né la spedizione. La ricontatteremo dopo la verifica.\nCordiali saluti, Servizio clienti in italiano.\n\nIT-003 | INT-638 | Email articolo danneggiato — bozza\nOggetto: segnalazione relativa all'ordine INT-638\nBuongiorno,\nci dispiace per quanto segnalato. Abbiamo preso in esame la richiesta e la sottoporremo al responsabile dell'assistenza. Se possibile, può inviare una fotografia del danno evitando di includere informazioni personali non pertinenti; il riferimento INT-638 è sufficiente per collegarla alla pratica.\nLe comunicheremo le indicazioni risultanti dalla verifica. La ringraziamo per la collaborazione.\nCordiali saluti, Servizio clienti in italiano.\nNota interna: entrambe le risposte richiedono approvazione; nessuna modifica, rimborso, data o soluzione è confermata.",
+        "explanation": {
+          "it": "Il registro dei tre casi dispone ora di tre risposte coerenti con le rispettive azioni.",
+          "en": "All three logged cases now have a matching response draft.",
+          "fr": "Les trois dossiers enregistrés disposent chacun d’une réponse.",
+          "es": "Los tres casos registrados cuentan con su respuesta correspondiente."
         }
       }
     ],

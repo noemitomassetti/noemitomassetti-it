@@ -41,8 +41,7 @@ export default function Portfolio() {
   const location = useLocation();
   const lang: Language = getLanguageFromPath(location.pathname);
   const [selectedCategory, setSelectedCategory] = useState<PortfolioCategory>("all");
-  const [sampleQuery, setSampleQuery] = useState("");
-  const [expandedCaseId, setExpandedCaseId] = useState<string | null>(lang === "fr" ? "13-french-italian-product-localisation" : lang === "es" ? "14-spanish-italian-existing-customer-email" : "01-interior-design-localization");
+  const [expandedCaseId, setExpandedCaseId] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<Record<string, "overview" | "comparison" | "decisions">>({});
   const [pendingScroll, setPendingScroll] = useState<string | null>(null);
   useEffect(() => {
@@ -107,20 +106,9 @@ export default function Portfolio() {
     "16-order-data-and-price-list":"13", "17-online-course-operations":"15",
     "18-product-catalogue-copy-review":"19",
   };
-  const highlights: Record<Language,string[]> = {
-    it:["11","13","17","18","19","14"],
-    en:["16","17","18","11","13","19"],
-    fr:["17","16","11","18","13","19"],
-    es:["18","16","11","17","13","19"],
-  };
-  const featured = highlights[lang]
-    .map(num => PORTFOLIO_DOCUMENTS.find(doc => doc.num === num))
-    .filter((doc): doc is (typeof PORTFOLIO_DOCUMENTS)[number] => !!doc);
   const labelForCategory = (category: PortfolioCase["category"]) =>
     categories.find(item => item.id === category)?.label[lang] ?? category;
 
-  const normalizeSample = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-  const visibleSamples = (selectedCategory === "all" ? [...featured, ...PORTFOLIO_DOCUMENTS.filter(doc => !featured.some(item => item.num === doc.num))] : PORTFOLIO_DOCUMENTS.filter(doc => doc.category === selectedCategory)).filter(doc => normalizeSample([doc.title[lang], doc.subtitle[lang], String(doc.num)].join(" ")).includes(normalizeSample(sampleQuery.trim())));
   const filteredCases = (selectedCategory === "all"
     ? PORTFOLIO_CASES
     : PORTFOLIO_CASES.filter((c) => c.category === selectedCategory)).slice().sort((a,b) => {
@@ -146,9 +134,6 @@ export default function Portfolio() {
 
   const contactPath = getLocalizedPath("contact", lang);
   const browseSections = [
-    { id:"tangible-work", number:"01",
-      labels:{it:"Consulta gli elaborati",en:"Browse samples",fr:"Consulter les exemples",es:"Consultar las muestras"},
-      details:{it:"Una selezione da leggere subito",en:"Start with a curated selection",fr:"Une première sélection à découvrir",es:"Una selección para empezar"} },
     { id:"portfolio-complete-dossiers", number:"02",
       labels:{it:"Dossier approfonditi",en:"In-depth dossiers",fr:"Dossiers détaillés",es:"Dosieres detallados"},
       details:{it:"Traduzioni a fronte e processi operativi simulati",en:"Parallel translations and complete workflows",fr:"Traductions en regard et méthodes détaillées",es:"Traducciones en paralelo y procesos completos"} },
@@ -169,9 +154,9 @@ export default function Portfolio() {
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-primary mb-4">{({it:"Portfolio professionale",en:"Professional portfolio",fr:"Portfolio professionnel",es:"Portfolio profesional"})[lang]}</h1>
           <p className="text-base md:text-lg text-foreground/85 leading-relaxed max-w-3xl mb-5">{({it:"Traduzioni a fronte, documenti operativi, ricerche e contenuti editoriali. Consulta gli elaborati per conoscere le mie competenze, le scelte linguistiche e il metodo che applico ai diversi incarichi.",en:"Explore parallel translations, operational documents, research and editorial work to understand my skills, language choices and approach to different assignments.",fr:"Découvrez mes compétences et ma méthode à travers des traductions en regard, des documents opérationnels, des recherches et des contenus éditoriaux.",es:"Consulta traducciones en paralelo, documentos operativos, investigaciones y contenidos editoriales para conocer mis competencias, decisiones lingüísticas y método de trabajo."})[lang]}</p>
           <p className="flex items-start gap-2 text-sm text-muted-foreground max-w-3xl"><Info aria-hidden="true" className="w-4 h-4 shrink-0 mt-0.5 text-primary"/><span>{({it:"Gli elaborati sono esempi indipendenti con dati fittizi, non incarichi commissionati o testimonianze. I servizi disponibili sono descritti nella pagina Servizi.",en:"These independent samples use fictional data and are not commissioned client work or testimonials. Available services are listed on the Services page.",fr:"Ces exemples indépendants utilisent des données fictives et ne constituent ni des missions clients ni des témoignages. Les prestations proposées figurent sur la page Services.",es:"Son ejemplos independientes con datos ficticios, no encargos de clientes ni testimonios. Los servicios disponibles se describen en la página Servicios."})[lang]}</span></p>
-          <nav aria-label={({it:"Esplora il portfolio",en:"Browse the portfolio",fr:"Explorer le portfolio",es:"Explorar el portfolio"})[lang]} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-6">
+          <nav aria-label={({it:"Esplora il portfolio",en:"Browse the portfolio",fr:"Explorer le portfolio",es:"Explorar el portfolio"})[lang]} className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-6">
             {browseSections.map(section=>(
-              <a key={section.id} href={"#"+section.id} className="group flex items-center justify-between gap-3 border-b border-border py-3 text-sm font-medium text-foreground hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+              <a key={section.id} href={"#"+section.id} onClick={()=>{if(section.id==="portfolio-document-library"){const archive=document.getElementById(section.id);if(archive instanceof HTMLDetailsElement) archive.open=true;}}} className="group flex items-center justify-between gap-3 border-b border-border py-3 text-sm font-medium text-foreground hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
                 <span>{section.labels[lang]}</span><ArrowRight aria-hidden="true" className="w-4 h-4 shrink-0 text-primary"/>
               </a>
             ))}
@@ -179,46 +164,7 @@ export default function Portfolio() {
         </div>
       </section>
 
-      <section aria-labelledby="tangible-work" className="scroll-mt-24 py-8 border-b border-border/40 bg-card/30">
-        <div className="container px-4 md:px-6 max-w-5xl mx-auto">
-          <h2 id="tangible-work" className="text-2xl md:text-3xl font-bold text-primary mb-3">
-            {lang === "it" ? "Esplora gli elaborati" : lang === "fr" ? "Exemples de travaux à consulter" : lang === "es" ? "Ejemplos de trabajos" : "Browse work samples"}
-          </h2>
-          <p className="text-foreground/75 mb-8 max-w-3xl">
-            {lang === "it" ? "Seleziona un ambito professionale oppure cerca un documento per titolo o argomento."
-              : lang === "fr" ? "Traductions en regard, courriels, tableaux de suivi et procédures. Les données sont fictives. Certains documents sont en italien afin d’illustrer mon travail dans ma langue maternelle."
-              : lang === "es" ? "Traducciones con el texto original y su versión traducida, correos, registros y procedimientos. Los datos son ficticios. Algunos documentos están en italiano para mostrar mi trabajo en mi lengua materna."
-              : "Browse translations with source and target texts, customer emails, tracking sheets and procedures. All examples use fictional data. Some documents are in Italian to demonstrate my work in my native language."}
-          </p>
-          <div role="group" aria-label={{it:"Scegli il tipo di lavoro",en:"Choose a type of work",fr:"Choisir un type de travail",es:"Elige un tipo de trabajo"}[lang]} className="flex flex-wrap gap-2 mb-6">
-            {categories.map(cat => <button key={cat.id} type="button" aria-pressed={selectedCategory === cat.id} onClick={() => setSelectedCategory(cat.id)} className={`min-h-[44px] rounded-lg border px-3 py-2 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${selectedCategory === cat.id ? "bg-primary text-primary-foreground border-primary" : "bg-card border-border text-foreground hover:border-primary"}`}>{cat.shortLabel[lang]}</button>)}
-          </div>
-          <div className="mb-5 space-y-2">
-            <label htmlFor="portfolio-sample-search" className="block text-sm font-medium">{{it:"Cerca un esempio",en:"Find a work sample",fr:"Rechercher un exemple",es:"Buscar un ejemplo"}[lang]}</label>
-            <input id="portfolio-sample-search" type="search" value={sampleQuery} onChange={event => setSampleQuery(event.target.value)} className="w-full max-w-lg min-h-[44px] rounded-lg border border-border bg-background px-3 py-2 text-foreground" placeholder={{it:"Titolo, argomento o numero",en:"Title, topic or number",fr:"Titre, sujet ou numéro",es:"Título, tema o número"}[lang]} />
-            <p role="status" className="text-sm text-muted-foreground">{visibleSamples.length} / {PORTFOLIO_DOCUMENTS.length} {{it:"documenti",en:"documents",fr:"documents",es:"documentos"}[lang]}</p>
-            {visibleSamples.length === 0 && <p className="text-sm">{{it:"Nessun risultato. Prova un altro termine o categoria.",en:"No matches. Try another term or category.",fr:"Aucun résultat. Essayez un autre terme ou une autre catégorie.",es:"No hay resultados. Prueba otro término u otra categoría."}[lang]}</p>}
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {visibleSamples.map(doc => (
-              <a key={doc.num} href={getPortfolioDocumentPath(doc.num,lang)} target="_blank" rel="noopener noreferrer"
-                 className="group rounded-xl border border-border/60 bg-card p-5 hover:border-primary/60 hover:shadow-md transition-all">
-                <div className="flex justify-between items-center mb-3">
-                  <span className="text-xs font-bold text-primary">DOC {doc.num}</span>
-                  <ExternalLink className="w-4 h-4 text-primary" aria-hidden="true" />
-                </div>
-                <h3 className="font-bold text-foreground group-hover:text-primary">{doc.title[lang]}</h3>
-                <p className="text-sm text-foreground/75 mt-2">{doc.subtitle[lang]}</p>
-                <span className="inline-block text-sm font-semibold text-primary mt-4">
-                  {lang === "it" ? "Apri il documento" : lang === "fr" ? "Voir l’exemple" : lang === "es" ? "Abrir la muestra" : "View work sample"}
-                </span>
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <PortfolioDeepShowcase lang={lang} />
+      <div id="tangible-work" className="scroll-mt-24"><PortfolioDeepShowcase lang={lang} /></div>
 
       {/* ── THE 5 MASTER TRAINING FIELDS SHOWCASE ── */}
       <section className="py-12 border-b border-border/30 bg-background/50">
@@ -304,7 +250,7 @@ export default function Portfolio() {
       </section>
 
       {/* ── FILTER BUTTONS ── */}
-      <section className="sticky top-16 z-30 bg-background/95 backdrop-blur border-b border-border/40 py-3 sm:py-4 shadow-sm">
+      <section className="bg-background border-b border-border/40 py-3 sm:py-4">
         <div id="portfolio-category-filters" role="group" aria-label={({it:"Filtra i progetti per categoria",en:"Filter projects by category",fr:"Filtrer les projets par catégorie",es:"Filtrar proyectos por categoría"} as const)[lang]} className="container px-4 md:px-6 max-w-5xl mx-auto grid grid-cols-3 sm:flex sm:flex-wrap items-center gap-2">
           {categories.map((cat) => (
             <button
@@ -756,7 +702,8 @@ export default function Portfolio() {
       </section>
 
       {/* ── DEMONSTRATION WORK DOCUMENTS SECTION ── */}
-      <section id="portfolio-document-library" className="py-16 md:py-24 border-t border-border/40 bg-card/40 scroll-mt-24">
+      <details id="portfolio-document-library" className="py-8 border-t border-border/40 bg-card/40 scroll-mt-24">
+        <summary className="container max-w-5xl mx-auto px-4 md:px-6 cursor-pointer text-lg font-semibold text-primary focus-visible:outline focus-visible:outline-primary">{({it:"Archivio dei documenti",en:"Document archive",fr:"Bibliothèque de documents",es:"Archivo de documentos"})[lang]} ({PORTFOLIO_DOCUMENTS.length})</summary>
         <div className="container px-4 md:px-6 max-w-5xl mx-auto">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div>
@@ -847,7 +794,7 @@ export default function Portfolio() {
             </span>
           </div>
         </div>
-      </section>
+      </details>
 
       {/* ── CALL TO ACTION FOOTER ── */}
       <section className="border-t border-border/40 bg-secondary/30 py-16">

@@ -1,108 +1,105 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { portfolioPreview } from "@/lib/portfolioPreview";
-import { ArrowUpRight, BookOpen, Globe2, BriefcaseBusiness, Languages, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, BriefcaseBusiness, MessageSquare, Languages, Search, PenTool, Globe, FileText } from "lucide-react";
 import type { Language } from "@/lib/i18n/types";
 import { DEEP_PORTFOLIO_ITEMS, getDeepPortfolioPath } from "@/lib/portfolioDeepCatalog";
-import type { DeepPortfolioItem } from "@/lib/portfolioDeepCatalog";
+import { PORTFOLIO_DOCUMENTS } from "@/lib/portfolioData";
+import { getPortfolioDocumentPath } from "@/lib/portfolioDocumentPaths";
 import { DIRECTION_LABELS, type PublicTranslationDirection } from "@/lib/portfolioDeepTypes";
 
-const FEATURED_IDS=["en-it-digital-onboarding","fr-it-handmade-product","es-it-existing-customer","it-en-order-status-message","it-fr-training-workshop","it-es-desk-accessory-catalogue","inbox-calendar-triage","customer-care-escalations"];
-type Filter = "all" | "translation" | "operations" | "backoffice" | "research" | "writing" | "web" | PublicTranslationDirection;
-const text = {
-  it: {eyebrow:"Approfondimenti e lavori completi",title:"Scopri come lavoro, attraverso gli elaborati",description:"Oltre alle schede sintetiche, consulta dossier originali con brief realistici, documenti completi, traduzioni a fronte, scelte terminologiche, procedure e controlli. Ogni dossier presenta un problema concreto, l’approccio proposto e un elaborato consultabile.",all:"Tutti i dossier",translation:"Traduzioni a fronte",operations:"Assistenza e organizzazione",backoffice:"Segreteria, customer care e back office",research:"Ricerche informative",writing:"Revisione e cataloghi",web:"Contenuti web",read:"Esplora il dossier completo",source:"Traduzione",context:"Caso operativo",notice:"Materiali dimostrativi originali: non sono estratti di lavori commissionati né contengono dati di clienti reali.",caption:"Documenti, testi e metodi consultabili",results:"Dossier visualizzati",search:"Cerca nei dossier",searchHint:"Cerca per servizio, tema o settore",noResults:"Nessun dossier corrisponde alla ricerca. Prova un altro termine o cambia filtro."},
-  en: {eyebrow:"In-depth work examples",title:"See how I approach each service through detailed samples",description:"Read original, detailed dossiers with realistic briefs, complete sample documents, source/target translations, terminology decisions, workflows and QA. Each dossier demonstrates a practical problem, a proposed approach and a concrete deliverable.",all:"All dossiers",translation:"Translation samples",operations:"Operational work",backoffice:"Secretarial & customer support",research:"Desk research",writing:"Editorial revision",web:"Website content",read:"Read the complete dossier",source:"Translation",context:"Operational study",notice:"Original fictional samples, not excerpts from commissioned work or real customer data.",caption:"Sample deliverables and working methods",results:"Dossiers shown",search:"Search dossiers",searchHint:"Search by service, topic or sector",noResults:"No matching dossiers. Try another term or filter."},
-  fr: {eyebrow:"Exemples approfondis",title:"Découvrez le travail concret derrière chaque prestation",description:"Consultez des dossiers détaillés : scénarios plausibles, documents complets, traductions en regard, choix terminologiques, procédures et contrôles. Chaque dossier présente un besoin concret, une méthode et un livrable consultable.",all:"Tous les dossiers",translation:"Exemples de traduction",operations:"Soutien opérationnel",backoffice:"Secrétariat et relation client",research:"Recherche documentaire",writing:"Révision éditoriale",web:"Contenus web",read:"Consulter le dossier complet",source:"Traduction",context:"Étude opérationnelle",notice:"Échantillons fictifs originaux, et non extraits de travaux réels ou de données clients.",caption:"Livrables et méthodes à consulter",results:"Dossiers affichés",search:"Rechercher dans les dossiers",searchHint:"Service, sujet ou secteur",noResults:"Aucun dossier ne correspond à la recherche. Essayez un autre terme ou filtre."},
-  es: {eyebrow:"Muestras de trabajo detalladas",title:"Descubre el trabajo concreto detrás de cada servicio",description:"Consulta dossiers originales y detallados con supuestos verosímiles, documentos completos, traducciones en paralelo, decisiones terminológicas, procedimientos y controles. Cada dossier presenta una situación concreta, el método y un entregable.",all:"Todos los dossiers",translation:"Muestras de traducción",operations:"Apoyo operativo",backoffice:"Secretaría y atención al cliente",research:"Investigación documental",writing:"Revisión editorial",web:"Contenidos web",read:"Ver dossier completo",source:"Traducción",context:"Caso operativo",notice:"Ejemplos originales ficticios, no extractos de trabajos encargados ni datos de clientes reales.",caption:"Entregables y métodos para consultar",results:"Dosieres mostrados",search:"Buscar en los dosieres",searchHint:"Servicio, tema o sector",noResults:"No hay dosieres que coincidan. Prueba otro término o filtro."}
-} satisfies Record<Language,Record<string,string>>;
-const previewLabels:Record<Language,string> = {
-  it: "Anteprima dell’elaborato",
-  en: "Deliverable preview",
-  fr: "Aperçu du livrable",
-  es: "Vista previa del trabajo",
+type Area = "backoffice" | "translation" | "customer" | "research" | "writing" | "web";
+type Kind = "all" | "dossier" | "document";
+type Entry = { id: string; area: Area; kind: Exclude<Kind,"all">; title: string; description: string; detail: string; href: string; keywords: string; direction?: PublicTranslationDirection };
+const CUSTOMER_IDS = new Set(["customer-care-escalations","international-client-italian-aftercare","existing-customer-multilingual-email-pack"]);
+const AREAS:Area[] = ["backoffice","translation","customer","research","writing","web"];
+const icons = {backoffice:BriefcaseBusiness,translation:Languages,customer:MessageSquare,research:Search,writing:PenTool,web:Globe};
+const labels:Record<Area,Record<Language,string>> = {
+  backoffice:{it:"Segreteria e back office",en:"Secretarial & back office",fr:"Secrétariat et back-office",es:"Secretaría y back office"},
+  translation:{it:"Traduzione e localizzazione",en:"Translation & localisation",fr:"Traduction et localisation",es:"Traducción y localización"},
+  customer:{it:"Assistenza clienti scritta",en:"Written customer support",fr:"Relation client écrite",es:"Atención al cliente escrita"},
+  research:{it:"Ricerca documentale",en:"Desk research",fr:"Recherche documentaire",es:"Investigación documental"},
+  writing:{it:"Scrittura e revisione",en:"Writing & editing",fr:"Rédaction et révision",es:"Redacción y revisión"},
+  web:{it:"Contenuti per il web",en:"Website content",fr:"Contenus web",es:"Contenidos web"},
 };
-const DIRECTIONS: PublicTranslationDirection[] = ["EN-IT","FR-IT","ES-IT","IT-EN","IT-FR","IT-ES"];
-const normalise = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[→↔–—/_-]+/g," ").replace(/\s+/g," ").toLocaleLowerCase().trim();
+const descriptions:Record<Area,Record<Language,string>> = {
+  backoffice:{it:"Agenda, ordini, listini, procedure e archivi",en:"Schedules, orders, price lists and procedures",fr:"Agendas, commandes, tarifs et procédures",es:"Agenda, pedidos, tarifas y procedimientos"},
+  translation:{it:"Testi a fronte IT ↔ EN, FR, ES",en:"Parallel texts IT ↔ EN, FR, ES",fr:"Textes en regard IT ↔ EN, FR, ES",es:"Textos en paralelo IT ↔ EN, FR, ES"},
+  customer:{it:"Email, ticket e gestione delle richieste",en:"Emails, tickets and enquiry handling",fr:"Courriels, tickets et suivi des demandes",es:"Correos, incidencias y gestión de solicitudes"},
+  research:{it:"Fonti, confronti e decisioni documentate",en:"Sources, comparisons and traceable decisions",fr:"Sources, comparaisons et décisions traçables",es:"Fuentes, comparaciones y decisiones documentadas"},
+  writing:{it:"Testi prima/dopo, cataloghi e correzioni",en:"Before/after text, catalogues and proofreading",fr:"Avant/après, catalogues et corrections",es:"Antes/después, catálogos y corrección"},
+  web:{it:"Pagine, FAQ, microcopy e testi SEO",en:"Pages, FAQs, microcopy and SEO copy",fr:"Pages, FAQ, microtextes et rédaction SEO",es:"Páginas, FAQ, microcopy y textos SEO"},
+};
+const copy={
+ it:{title:"Scegli il servizio ed esplora i lavori",all:"Tutti",search:"Cerca un elaborato",hint:"Es. listino, francese, email, FAQ",dossier:"Dossier",document:"Documento",both:"Tutti i formati",dossiers:"Dossier approfonditi",documents:"Documenti",read:"Consulta l’elaborato",featured:"Una selezione per iniziare",results:"Elaborati visualizzati",more:"Mostra tutti gli elaborati",less:"Torna alla selezione",empty:"Nessun elaborato corrisponde. Prova un altro termine o azzera i filtri.",reset:"Azzera filtri",directions:"Direzione di traduzione",notice:"I dossier includono scenario, metodo, elaborati e controlli. I documenti presentano ulteriori esempi; alcuni sono in italiano."},
+ en:{title:"Explore work by service",all:"All",search:"Find a work sample",hint:"E.g. price list, French, email, FAQ",dossier:"Dossier",document:"Document",both:"All formats",dossiers:"In-depth dossiers",documents:"Documents",read:"View work sample",featured:"Selected work to get started",results:"Samples shown",more:"Show all work samples",less:"Back to selection",empty:"No matching samples. Try another term or reset filters.",reset:"Reset filters",directions:"Translation direction",notice:"Dossiers include scenario, method, deliverables and checks. Documents provide further examples; some are in Italian."},
+ fr:{title:"Découvrez les travaux par prestation",all:"Tous",search:"Rechercher un exemple",hint:"Ex. tarif, italien, courriel, FAQ",dossier:"Dossier",document:"Document",both:"Tous les formats",dossiers:"Dossiers détaillés",documents:"Documents",read:"Consulter l’exemple",featured:"Une première sélection",results:"Exemples affichés",more:"Voir tous les exemples",less:"Revenir à la sélection",empty:"Aucun résultat. Essayez un autre terme ou réinitialisez les filtres.",reset:"Réinitialiser les filtres",directions:"Sens de traduction",notice:"Les dossiers incluent scénario, méthode, livrables et contrôles. Les documents complètent ces exemples ; certains sont en italien."},
+ es:{title:"Explora los trabajos por servicio",all:"Todos",search:"Buscar un trabajo",hint:"Ej. tarifa, francés, correo, FAQ",dossier:"Dosier",document:"Documento",both:"Todos los formatos",dossiers:"Dosieres detallados",documents:"Documentos",read:"Consultar el trabajo",featured:"Una selección para empezar",results:"Trabajos mostrados",more:"Mostrar todos los trabajos",less:"Volver a la selección",empty:"No hay resultados. Prueba otro término o restablece los filtros.",reset:"Restablecer filtros",directions:"Dirección de traducción",notice:"Los dosieres incluyen escenario, método, entregables y controles. Los documentos ofrecen más ejemplos; algunos están en italiano."}
+} satisfies Record<Language,Record<string,string>>;
+const FEATURED = ["inbox-calendar-triage","en-it-digital-onboarding","customer-care-escalations","research-existing-italian-customers","catalogue-price-list-proofreading","website-help-page-microcopy"];
+const DIRECTIONS:PublicTranslationDirection[]=["EN-IT","FR-IT","ES-IT","IT-EN","IT-FR","IT-ES"];
+const norm=(value:string)=>value.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[→↔–—/_-]+/g," ").replace(/\s+/g," ").toLocaleLowerCase().trim();
+const languageKeywords:Record<string,string>={EN:"inglese english anglais inglés",IT:"italiano italian italien",FR:"francese french français francés",ES:"spagnolo spanish espagnol español"};
+const control="min-h-11 rounded-lg border px-3 py-2 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors";
+const active=(value:boolean)=>value?"bg-primary text-primary-foreground border-primary":"bg-card text-foreground border-border hover:border-primary";
 
 export function PortfolioDeepShowcase({lang}:{lang:Language}) {
-  const [filter,setFilter]=useState<Filter>("all");
-  const [showAll,setShowAll]=useState(false);
-  const [query,setQuery]=useState("");
-  const chooseFilter=(next:Filter)=>{setFilter(next);setShowAll(false);};
-  const t=text[lang];
-  const visible=useMemo(()=>{
-    const needle=normalise(query);
-    return DEEP_PORTFOLIO_ITEMS.filter(entry=>{
-      const filterMatches=filter==="all"
-        || (filter==="translation" || filter==="operations" ? entry.kind===filter
-          : ["backoffice","research","writing","web"].includes(filter)
-            ? entry.kind==="operations" && entry.item.category===filter
-            : entry.kind==="translation" && entry.item.direction===filter);
-      if(!filterMatches) return false;
-      if(!needle) return true;
-      const searchable=entry.kind==="translation"
-        ? [entry.item.id,entry.item.title[lang],entry.item.context[lang],entry.item.domain[lang],entry.item.direction,
-            entry.item.method[lang],entry.item.review[lang],entry.item.output[lang],
-            ...entry.item.source,...entry.item.target,
-            ...entry.item.terminology.flatMap(term=>[term.source,term.target,term.explanation[lang]])]
-        : [entry.item.id,entry.item.title[lang],entry.item.scenario[lang],entry.item.service[lang],
-            entry.item.objective[lang],entry.item.category,entry.item.handoff[lang],
-            ...entry.item.workflow.map(step=>step[lang]),
-            ...entry.item.qualityChecks.map(check=>check[lang]),
-            ...entry.item.artifacts.flatMap(artifact=>[artifact.title[lang],artifact.explanation[lang],artifact.content])];
-      return normalise(searchable.join(" ")).includes(needle);
-    });
-  },[filter,query,lang]);
-  const displayed=filter==="all"&&!showAll&&!query.trim() ? FEATURED_IDS.map(id=>DEEP_PORTFOLIO_ITEMS.find(entry=>entry.item.id===id)).filter((entry):entry is DeepPortfolioItem=>Boolean(entry)) : visible;
-  const toggleText={it:["Esplora tutti i dossier","Torna alla selezione"],en:["Explore all dossiers","Back to selected work"],fr:["Voir tous les dossiers","Revenir à la sélection"],es:["Explorar todos los dossiers","Volver a la selección"]};
-  return <section id="portfolio-complete-dossiers" aria-labelledby="dossier-heading" className="scroll-mt-24 py-16 md:py-20 border-b border-border/60 bg-background">
-    <div className="container max-w-5xl mx-auto px-5">
-      <p className="text-xs uppercase tracking-widest text-primary font-bold mb-3 flex items-center gap-2"><BookOpen size={18}/>{t.eyebrow}</p>
-      <h2 id="dossier-heading" className="text-2xl md:text-4xl font-bold max-w-4xl leading-tight mb-5">{t.title}</h2>
-      <p className="text-lg leading-relaxed text-foreground/80 max-w-4xl mb-6">{t.description}</p>
-      <p className="flex gap-2 items-start text-sm text-foreground/70 mb-7"><ShieldCheck size={19} className="text-primary shrink-0 mt-0.5"/>{t.notice}</p>
-      <div className="mb-6 max-w-xl">
-        <label htmlFor="portfolio-dossier-search" className="block font-semibold text-sm mb-2">{t.search}</label>
-        <input id="portfolio-dossier-search" type="search" value={query} onChange={event=>setQuery(event.target.value)} placeholder={t.searchHint}
-          aria-controls="dossier-results" className="w-full min-h-11 px-4 rounded-lg border border-border bg-background text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" />
-      </div>
-      <nav aria-label={t.caption} className="flex flex-wrap gap-2 mb-3">
-        {(["all","translation","operations"] as Filter[]).map(key=><button type="button" key={key} onClick={()=>chooseFilter(key)} aria-pressed={filter===key} aria-controls="dossier-results"
-          className={"inline-flex min-h-11 items-center px-4 py-2 rounded-full text-sm font-semibold border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 " + (filter===key?"bg-primary border-primary text-primary-foreground":"bg-card border-border hover:border-primary")}>{key==="all"?t.all:key==="translation"?t.translation:t.operations}</button>)}
-      </nav>
-      <div role="group" className="flex flex-wrap gap-2 mb-3" aria-label={t.operations}>
-        {(["backoffice","research","writing","web"] as Filter[]).map(key=><button type="button" key={key} onClick={()=>chooseFilter(key)} aria-pressed={filter===key} aria-controls="dossier-results"
-          className={"inline-flex min-h-11 items-center px-3 py-2 rounded-full text-sm font-medium border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 " + (filter===key?"bg-primary text-primary-foreground border-primary":"bg-card border-border hover:border-primary")}>{t[key as "backoffice"|"research"|"writing"|"web"]}</button>)}
-      </div>
-      <div role="group" className="flex flex-wrap gap-2 mb-8" aria-label={lang==="it"?"Direzioni di traduzione":lang==="fr"?"Sens de traduction":lang==="es"?"Direcciones de traducción":"Translation directions"}>
-        {DIRECTIONS.map(direction=><button type="button" key={direction} onClick={()=>chooseFilter(direction)} aria-pressed={filter===direction} aria-controls="dossier-results"
-          className={"inline-flex min-h-11 items-center px-3 py-2 rounded-full font-medium text-sm border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 " + (filter===direction?"bg-primary text-primary-foreground border-primary":"bg-card border-border text-foreground/80 hover:border-primary")}>{DIRECTION_LABELS[direction]}</button>)}
-      </div>
-      <p role="status" aria-live="polite" aria-atomic="true" className="mb-5 text-sm text-foreground/80">{t.results}: {displayed.length} / {visible.length}</p>
-      {visible.length===0&&<p className="rounded-lg border border-border bg-card p-5 mb-5 text-foreground/80">{t.noResults}</p>}
-      <div id="dossier-results" className="grid md:grid-cols-2 gap-5">
-        {displayed.map(entry=>{
-          const it=entry.item;
-          return <article key={it.id} className="bg-card border border-border/70 hover:border-primary/50 transition-colors rounded-xl p-6 flex flex-col">
-            <p className="text-xs uppercase font-bold text-primary tracking-wide mb-3 flex items-center gap-2">{entry.kind==="translation"?<Languages size={16}/>:<BriefcaseBusiness size={16}/>}
-              {entry.kind==="translation" ? DIRECTION_LABELS[entry.item.direction]+" · "+entry.item.domain[lang] : entry.item.service[lang]}</p>
-            <h3 className="text-xl font-bold leading-snug mb-3">{it.title[lang]}</h3>
-            <p className="text-sm text-foreground/80 leading-relaxed mb-5 flex-1">{entry.kind==="translation"?entry.item.context[lang]:entry.item.scenario[lang]}</p>
-            <div className="border-t border-border/60 pt-4 pb-4">
-              <p className="text-xs font-bold uppercase tracking-wide text-primary mb-2">{previewLabels[lang]}</p>
-              <p
-                lang={entry.kind==="translation"?entry.item.direction.split("-")[1].toLowerCase():(entry.item.artifacts[0]?.language??"it")}
-                className="text-sm text-foreground/85 leading-relaxed whitespace-pre-line"
-              >{portfolioPreview(entry.kind==="translation"?entry.item.target[0]:(entry.item.artifacts[0]?.content??""))}</p>
-            </div>
-            <Link to={getDeepPortfolioPath(it.id,lang)} aria-label={`${t.read}: ${it.title[lang]}`} className="inline-flex min-h-11 gap-2 items-center font-semibold text-primary hover:underline text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded">
-              {t.read}<ArrowUpRight size={17} aria-hidden="true"/>
-            </Link>
-          </article>
-        })}
-      </div>
-      {filter==="all"&&!query.trim()&&<div className="flex justify-center mt-7"><button type="button" aria-expanded={showAll} aria-controls="dossier-results" onClick={()=>setShowAll(value=>!value)} className="rounded-lg border border-primary px-6 py-3 text-primary font-semibold hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">{showAll ? toggleText[lang][1] : toggleText[lang][0]+" ("+visible.length+")"}</button></div>}
-      <p className="mt-5 text-xs text-muted-foreground flex gap-2 items-center"><Globe2 size={16}/>{t.caption}</p>
-    </div>
-  </section>;
+ const [area,setArea]=useState<Area|"all">("all");
+ const [kind,setKind]=useState<Kind>("all");
+ const [direction,setDirection]=useState<PublicTranslationDirection|"all">("all");
+ const [query,setQuery]=useState("");
+ const [showAll,setShowAll]=useState(false);
+ const t=copy[lang];
+ const entries=useMemo<Entry[]>(()=>[
+  ...DEEP_PORTFOLIO_ITEMS.map(entry=>{
+    if(entry.kind==="translation"){
+      const x=entry.item;
+      return {id:x.id,area:"translation" as const,kind:"dossier" as const,title:x.title[lang],description:x.context[lang],detail:DIRECTION_LABELS[x.direction]+" · "+x.domain[lang],href:getDeepPortfolioPath(x.id,lang),direction:x.direction,keywords:[x.id,x.direction,...x.direction.split("-").map(code=>languageKeywords[code]),x.title[lang],x.domain[lang],x.context[lang],x.output[lang],...x.target,...x.source,...x.terminology.map(term=>term.source+" "+term.target)].join(" ")};
+    }
+    const x=entry.item;
+    return {id:x.id,area:CUSTOMER_IDS.has(x.id)?"customer" as const:x.category,kind:"dossier" as const,title:x.title[lang],description:x.scenario[lang],detail:x.service[lang],href:getDeepPortfolioPath(x.id,lang),keywords:[x.id,x.title[lang],x.service[lang],x.scenario[lang],x.handoff[lang],...x.artifacts.flatMap(a=>[a.title[lang],a.content])].join(" ")};
+  }),
+  ...PORTFOLIO_DOCUMENTS.map(doc=>({id:"doc-"+doc.num,area:doc.num==="11"?"customer" as const:doc.num==="06"?"web" as const:doc.category,kind:"document" as const,title:doc.title[lang],description:doc.subtitle[lang],detail:t.document,href:getPortfolioDocumentPath(doc.num,lang),keywords:[doc.num,doc.title[lang],doc.subtitle[lang]].join(" ")}))
+ ],[lang,t.document]);
+ const visible=useMemo(()=>entries.filter(entry=>
+  (area==="all"||area===entry.area) && (kind==="all"||kind===entry.kind) &&
+  (direction==="all"||direction===entry.direction) &&
+  norm(query).split(" ").every(word=>norm([entry.keywords,labels[entry.area][lang],descriptions[entry.area][lang]].join(" ")).includes(word))
+ ),[area,kind,direction,query,entries,lang]);
+ const selected=area==="all"&&kind==="all"&&direction==="all"&&!query.trim()&&!showAll;
+ const shown=selected?FEATURED.map(id=>id==="en-it-digital-onboarding"?(lang==="fr"?"fr-it-handmade-product":lang==="es"?"es-it-existing-customer":id):id).flatMap(id=>visible.filter(x=>x.id===id)):visible;
+ const reset=()=>{setArea("all");setKind("all");setDirection("all");setQuery("");setShowAll(false);};
+ const choose=(a:Area|"all")=>{setArea(a);setDirection("all");setShowAll(false);};
+ return <section id="portfolio-complete-dossiers" aria-labelledby="dossier-heading" className="scroll-mt-24 py-10 md:py-14 border-b border-border/60 bg-background">
+  <div className="container max-w-6xl mx-auto px-4 md:px-6">
+   <h2 id="dossier-heading" className="text-2xl md:text-3xl font-semibold text-primary mb-3">{t.title}</h2>
+   <p className="text-sm md:text-base text-foreground/80 mb-6 max-w-3xl">{t.notice}</p>
+   <div role="group" aria-label={t.title} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-6">
+     {AREAS.map(a=>{const Icon=icons[a];return <button key={a} type="button" aria-pressed={a===area} aria-controls="dossier-results" onClick={()=>choose(a)} className={"min-h-24 text-left rounded-xl border p-4 flex items-start gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary "+active(a===area)}>
+       <Icon className="w-5 h-5 mt-1 shrink-0" aria-hidden="true"/><span className="flex-1"><span className="block font-semibold leading-snug">{labels[a][lang]}</span><span className="block mt-1 text-sm leading-snug">{descriptions[a][lang]}</span></span><span className="text-sm tabular-nums font-medium">{entries.filter(entry=>entry.area===a).length}</span>
+     </button>;})}
+   </div>
+   <div className="rounded-xl border border-border bg-card/60 p-4 md:p-5 space-y-4 mb-7">
+     <div><label htmlFor="portfolio-sample-search" className="block font-medium text-sm mb-2">{t.search}</label><input id="portfolio-sample-search" type="search" value={query} onChange={event=>setQuery(event.target.value)} placeholder={t.hint} aria-controls="dossier-results" className="w-full min-h-11 px-4 rounded-lg border border-border bg-background text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"/></div>
+     <div className="flex flex-wrap gap-2 items-center" role="group" aria-label={t.both}>
+       <button type="button" onClick={()=>choose("all")} aria-pressed={area==="all"} className={control+" "+active(area==="all")}>{t.all}</button>
+       <span className="h-6 border-l border-border mx-1" aria-hidden="true"/>
+       {(["all","dossier","document"] as Kind[]).map(k=><button type="button" key={k} aria-pressed={kind===k} onClick={()=>{setKind(k);setDirection("all");setShowAll(k==="all");}} className={control+" "+active(kind===k)}>{k==="all"?t.both:k==="dossier"?t.dossiers:t.documents}</button>)}
+       <button type="button" onClick={reset} className="text-sm text-primary font-medium underline underline-offset-4 min-h-11 px-2">{t.reset}</button>
+     </div>
+     {area==="translation"&&kind!=="document"&&<div role="group" aria-label={t.directions} className="flex flex-wrap items-center gap-2"><span className="font-medium text-sm">{t.directions}:</span>{(["all",...DIRECTIONS] as const).map(d=><button key={d} type="button" aria-pressed={direction===d} onClick={()=>setDirection(d)} className={control+" "+active(direction===d)}>{d==="all"?t.all:DIRECTION_LABELS[d]}</button>)}</div>}
+   </div>
+   <div className="flex gap-2 justify-between items-center flex-wrap mb-4"><h3 className="text-lg font-semibold">{selected?t.featured:(area==="all"?t.both:labels[area][lang])}</h3><p role="status" aria-live="polite" className="text-sm text-muted-foreground">{t.results}: {shown.length} / {visible.length}</p></div>
+   {!shown.length&&<p className="p-5 rounded-xl border bg-card">{t.empty}</p>}
+   <div id="dossier-results" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+     {shown.map(entry=><article key={entry.id} className="flex flex-col p-5 rounded-xl border border-border bg-card hover:border-primary/60 transition-colors">
+      <div className="flex gap-2 items-center text-sm font-medium text-primary mb-3"><FileText size={17} aria-hidden="true"/>{entry.kind==="dossier"?t.dossier:t.document} · {labels[entry.area][lang]}</div>
+      <h4 className="font-semibold text-lg leading-snug mb-2">{entry.title}</h4>
+      <p className="text-sm text-foreground/80 leading-relaxed mb-4 flex-1">{entry.description}</p>
+      {entry.kind==="dossier"&&<p className="text-xs text-muted-foreground mb-4">{entry.detail}</p>}
+      <Link to={entry.href} aria-label={t.read+": "+entry.title} className="border-t border-border pt-3 flex items-center justify-between gap-2 font-semibold text-primary min-h-11 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">{t.read}<ArrowUpRight size={17} aria-hidden="true"/></Link>
+     </article>)}
+   </div>
+   {area==="all"&&kind==="all"&&direction==="all"&&!query.trim()&&<div className="mt-6"><button type="button" aria-expanded={showAll} aria-controls="dossier-results" onClick={()=>setShowAll(v=>!v)} className={control+" bg-primary text-primary-foreground border-primary"}>{showAll?t.less:t.more+" ("+visible.length+")"}</button></div>}
+  </div>
+ </section>;
 }

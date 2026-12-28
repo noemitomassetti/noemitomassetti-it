@@ -103,7 +103,7 @@ export const TRANSLATION_SAMPLES_REVERSE: TranslationDeepCase[] = [
     "target": [
       "Madame, Monsieur, l'atelier « Communiquer avec clarté » aura lieu en ligne le jeudi 26 novembre, de 9 h 30 à 12 h 30. Vous recevrez le lien de connexion la veille.",
       "Nous travaillerons sur des exemples de courriels professionnels, de demandes de précisions et de réponses à des clients existants. Il vous suffira de disposer d'un ordinateur et de quoi prendre des notes.",
-      "Si vous avez des besoins particuliers en matière d'accessibilité ou si vous ne pouvez plus participer, veuillez répondre à ce message avant le mardi 24 novembre. Nous vous confirmerons par écrit les solutions éventuellement disponibles, sans promettre de modalités qui n'ont pas encore été définies."
+      "Si vous avez des besoins particuliers en matière d'accessibilité ou si vous ne pouvez plus participer, veuillez répondre à ce message au plus tard le mardi 24 novembre. Nous vous confirmerons par écrit les solutions éventuellement disponibles, sans promettre de modalités qui n'ont pas encore été définies."
     ],
     "terminology": [
       {
@@ -175,7 +175,7 @@ export const TRANSLATION_SAMPLES_REVERSE: TranslationDeepCase[] = [
     "target": [
       "Portadocumentos Linea: un accesorio práctico para mantener ordenados los papeles y las notas en el escritorio. Fabricado con fieltro reciclado, está disponible en gris y verde.",
       "Dimensiones: 32 × 24 cm. Limpiar con un paño seco. No lavar a máquina ni exponer a fuentes directas de calor. Las ligeras variaciones de color se deben al material.",
-      "La disponibilidad puede cambiar antes de que se confirme el pedido. Para consultar cualquier cuestión sobre productos ya adquiridos, póngase en contacto con atención al cliente e indique el número de pedido. Este artículo no admite personalización."
+      "La disponibilidad puede cambiar antes de que se confirme el pedido. Para obtener información sobre productos ya adquiridos, póngase en contacto con atención al cliente e indique el número de pedido. Este artículo no admite personalización."
     ],
     "terminology": [
       {

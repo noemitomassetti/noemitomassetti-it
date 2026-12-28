@@ -30,7 +30,7 @@ export const TRANSLATION_SAMPLES_SPECIALIST: TranslationDeepCase[] = [
     "target": [
       "For the vocal recording session, participants must deliver unprocessed WAV tracks. Each file must retain the name agreed in the work plan, and its version number must be recorded in the shared log.",
       "Before final delivery, check for clipping and ensure that no reverb or compression effects have been applied to the files. Flag any passages requiring clarification with a time reference, without altering the original.",
-      "Any requested corrections will be managed as new versions, with previous versions kept accessible. The project lead will approve delivery in writing; recording, mixing and mastering are outside the scope of this document translation."
+      "Any requested corrections will be handled by creating new versions, with previous versions kept accessible. The project lead will approve delivery in writing; recording, mixing and mastering are outside the scope of this document translation."
     ],
     "terminology": [
       {
@@ -112,7 +112,7 @@ export const TRANSLATION_SAMPLES_SPECIALIST: TranslationDeepCase[] = [
     "target": [
       "La presente nota illustra le modalità pratiche di trasmissione dei documenti necessari per esaminare una proposta di collaborazione. Non costituisce un contratto né un'accettazione delle condizioni commerciali ipotizzate.",
       "I documenti devono essere trasmessi tramite il canale sicuro indicato dal destinatario. Ciascuna parte resta responsabile dell'esattezza delle informazioni comunicate e segnala senza indugio eventuali errori materiali riscontrati nei documenti.",
-      "L'approvazione del testo definitivo spetta alle parti interessate e, quando la natura del documento lo richiede, ai rispettivi consulenti qualificati. Una traduzione realizzata a fini informativi non sostituisce una verifica legale indipendente."
+      "L'approvazione del testo definitivo spetta alle parti interessate e, quando la natura del documento lo richiede, ai rispettivi consulenti qualificati. Una traduzione realizzata a titolo informativo non sostituisce una verifica legale indipendente."
     ],
     "terminology": [
       {
@@ -137,7 +137,7 @@ export const TRANSLATION_SAMPLES_SPECIALIST: TranslationDeepCase[] = [
       },
       {
         "source": "à titre informatif",
-        "target": "a fini informativi",
+        "target": "a titolo informativo",
         "explanation": {
           "it": "La traduzione mantiene la limitazione d'uso e non suggerisce un valore di asseverazione.",
           "en": "The limited informational purpose is retained without suggesting certification.",

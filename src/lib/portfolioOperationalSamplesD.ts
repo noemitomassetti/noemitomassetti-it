@@ -112,6 +112,22 @@ export const OPERATIONAL_SAMPLES_D: OperationalDeepCase[] = [
           "fr": "La note sépare les vérifications des décisions.",
           "es": "La entrega separa verificaciones y decisiones pendientes."
         }
+      },
+      {
+        "title": {
+          "it": "Fonti originali simulate e verifica puntuale",
+          "en": "Simulated source documents and cross-check",
+          "fr": "Sources simulées et vérification",
+          "es": "Fuentes simuladas y comprobación"
+        },
+        "language": "it",
+        "content": "FASCICOLO FONTI — TESTI COMPLETI DELL'ESERCIZIO, TUTTI FITTIZI\nF-01 | P-v02 | 12/11/2026 | programma precedente, non validato\n«L'incontro online inizierà alle 17:30. Istruzioni di accesso da comunicare via email.»\nF-02 | P-v03 | 14/11/2026 | programma in bozza, non validato\n«L'incontro online inizierà alle 18:00. Istruzioni di accesso dopo verifica tecnica.»\nF-03 | E-v01 | 15/11/2026 | bozza email, non inviata\n«Il link sarà nella prossima comunicazione ai 42 iscritti. Eventuali materiali saranno comunicati dopo l'approvazione.»\nF-04 | N-04 | 16/11/2026 | istruzione dell'organizzatrice\n«Verificare l'orario prima di inviare la comunicazione agli iscritti. Non pubblicare link o materiali non approvati. Confermare i punti con me.»\n\nTRACCIABILITÀ FAQ\nQ1 orario: F-01 vs F-02, conflitto; F-04 richiede conferma → risposta: in verifica.\nQ2 accesso: F-01/F-02/F-03/F-04, canale email indicato ma link e momento non validati → nessun link nella bozza.\nQ3 materiali: F-03/F-04, disponibilità condizionata all'approvazione → non promettere.\nDecisioni: D-01 orario; D-02 modalità/data invio link; D-03 materiali (conferma eventuale, non promessa).\nStato finale: FAQ v01, revisione interna, invio bloccato; 42 destinatari già iscritti, nessuna anagrafica necessaria all'esempio. Dopo conferma aggiornare ciascuna risposta, registrare fonte e data di approvazione, rimuovere i testi superati e conservare v01.",
+        "explanation": {
+          "it": "I testi fonte permettono di verificare direttamente ogni informazione della FAQ e ogni conflitto.",
+          "en": "Source excerpts let the reader independently trace every FAQ statement and conflict.",
+          "fr": "Les textes sources permettent de retracer chaque réponse et contradiction.",
+          "es": "Los textos fuente permiten verificar cada respuesta y contradicción."
+        }
       }
     ],
     "qualityChecks": [
@@ -235,7 +251,7 @@ export const OPERATIONAL_SAMPLES_D: OperationalDeepCase[] = [
           "fr": "Communication révisée",
           "es": "Aviso revisado"
         },
-        "content": "VERSIONE RIVISTA — BOZZA DA APPROVARE\nOggetto: Come inviare una richiesta al servizio clienti\nGentile cliente,\nabbiamo aggiornato le modalità con cui organizziamo le richieste di assistenza, per gestirle in modo più chiaro e tracciabile. Se hai bisogno di informazioni su un ordine o su un servizio già acquistato, puoi rispondere a questa email indicando il riferimento della pratica e una breve descrizione della richiesta.\nTi chiediamo di inviare soltanto i documenti necessari alla verifica del caso. Se serviranno ulteriori dettagli, ti contatteremo attraverso il canale concordato.\nLa ricezione del messaggio non equivale alla risoluzione immediata della richiesta: tempi e possibili soluzioni verranno comunicati dopo le verifiche previste.\nGrazie per la collaborazione.\nAssistenza clienti — azienda dimostrativa\nNOTA DI LAVORO: il testo non viene inviato finché il responsabile non approva la procedura.",
+        "content": "VERSIONE RIVISTA — BOZZA DA APPROVARE\nOggetto: Come inviare una richiesta al servizio clienti\nGentile cliente,\nabbiamo aggiornato le modalità con cui organizziamo le richieste di assistenza, per gestirle in modo più chiaro e tracciabile. Se ha bisogno di informazioni su un ordine o su un servizio già acquistato, può rispondere a questa email indicando il riferimento della pratica e una breve descrizione della richiesta.\nLe chiediamo di inviare soltanto i documenti necessari alla verifica del caso. Se serviranno ulteriori dettagli, la contatteremo attraverso il canale concordato.\nLa ricezione del messaggio non equivale alla risoluzione immediata della richiesta: tempi e possibili soluzioni verranno comunicati dopo le verifiche previste.\nGrazie per la collaborazione.\nAssistenza clienti — azienda dimostrativa\nNOTA DI LAVORO: il testo non viene inviato finché il responsabile non approva la procedura.",
         "explanation": {
           "it": "Il testo revisionato definisce il passo successivo senza inventare tempi, rimborsi o condizioni commerciali.",
           "en": "The rewrite explains the next step without inventing response times or refund policies.",
@@ -256,6 +272,22 @@ export const OPERATIONAL_SAMPLES_D: OperationalDeepCase[] = [
           "en": "Each key edit is documented with a reason.",
           "fr": "Chaque modification importante est justifiée.",
           "es": "Cada cambio importante queda documentado."
+        }
+      },
+      {
+        "title": {
+          "it": "Scheda redazionale e criteri di accettazione",
+          "en": "Editorial handoff and acceptance criteria",
+          "fr": "Fiche éditoriale et critères de validation",
+          "es": "Ficha editorial y criterios de aceptación"
+        },
+        "language": "it",
+        "content": "COMUNICAZIONE ASSISTENZA | scheda consegna v02\nPubblico: clienti già acquisiti; obiettivo informativo; canale: email aziendale in uso, da confermare. Registro: formale, cortese, persona singolare di cortesia. Voce coerente: «Gentile cliente», «Le chiediamo», «la contatteremo».\nControllo puntuale rispetto al testo sorgente:\n- Oggetto: descrive l'azione richiesta, senza punti esclamativi o urgenze inventate.\n- Primo paragrafo: introduce la procedura e spiega come inviare riferimento e descrizione.\n- Secondo: riduce documenti non pertinenti; chiarisce il canale di eventuali integrazioni.\n- Terzo: distingue ricezione, verifica e soluzione, senza tempi garantiti.\n- Chiusura: tono coerente, nessuna istruzione di duplicare richieste.\nRequisiti superati nella bozza: chiarezza dell'azione, uniformità del registro, assenza di promesse non supportate, assenza di richieste indiscriminate di dati.\nDa validare con il responsabile: indirizzo effettivo, data di adozione della procedura, tempi autorizzati, eventuale canale alternativo e condizioni di assistenza. Accettazione: testo approvato per iscritto e versione archiviata; prima, stato «bozza» e invio bloccato.",
+        "explanation": {
+          "it": "La revisione diventa una consegna tracciabile con criteri editoriali e approvazioni distinte.",
+          "en": "The editorial handoff includes concrete acceptance criteria and approval steps.",
+          "fr": "La livraison éditoriale est assortie de critères et de validations.",
+          "es": "La entrega editorial incluye criterios de aceptación y validaciones."
         }
       }
     ],
@@ -402,6 +434,22 @@ export const OPERATIONAL_SAMPLES_D: OperationalDeepCase[] = [
           "fr": "Les FAQ séparent le contenu de l'intégration.",
           "es": "Las FAQ separan redacción e implementación."
         }
+      },
+      {
+        "title": {
+          "it": "Microcopy di errore, conferma e stati del modulo",
+          "en": "Form error, confirmation and state copy",
+          "fr": "Microtextes d’erreur et états du formulaire",
+          "es": "Microtextos de error y estados del formulario"
+        },
+        "language": "it",
+        "content": "SPECIFICA REDAZIONALE PER IL CMS — interfaccia simulata\nTitolo pagina/SEO: Assistenza ordini e servizi acquistati | [Marchio]\nMeta description: Hai una domanda su un ordine già effettuato? Consulta le FAQ e scopri quali informazioni indicare nella richiesta di assistenza.\nEtichette persistenti: Indirizzo email (obbligatorio); Riferimento ordine (facoltativo); Descrivi la richiesta (obbligatorio).\nIstruzione prima dell'invio: Non inserire password, dati di pagamento o informazioni di altre persone. Indica soltanto i dati necessari alla verifica.\nERRORI ASSOCIATI AI CAMPI\nEmail vuota: Inserisci l'indirizzo email a cui possiamo rispondere.\nEmail non valida: Verifica il formato, ad esempio nome@esempio.invalid.\nDescrizione vuota: Descrivi brevemente la tua richiesta.\nRiferimento non disponibile: lascia il campo vuoto e descrivi la richiesta.\nSTATI\nInvio in corso (solo durante la richiesta effettiva): Invio in corso…\nInvio riuscito (solo dopo conferma effettiva): Richiesta ricevuta. Riceverai un aggiornamento dopo le verifiche.\nInvio non riuscito: Non siamo riusciti a inviare la richiesta. Riprova. Se il problema persiste, utilizza il canale di assistenza indicato dall'azienda.\nNessuna conferma di successo: non mostrare «risolto» né azzerare il testo digitato prima dell'esito.\nNOTE PER INTEGRAZIONE: etichette sempre visibili, errori comprensibili e associati al campo, stato annunciato alle tecnologie assistive; controllo del percorso con tastiera, verifica dei contenuti privacy e del canale di fallback. Le funzioni e i test tecnici spettano al gestore del sito; questa è una specifica di testi, non un modulo funzionante.",
+        "explanation": {
+          "it": "Ogni messaggio è associato a una condizione d'interfaccia; errori e conferme non vengono confusi.",
+          "en": "Each message is tied to a real interface condition; error and success states remain distinct.",
+          "fr": "Chaque message correspond à un état ; erreurs et confirmations sont distinctes.",
+          "es": "Cada mensaje se vincula a un estado; errores y confirmaciones se distinguen."
+        }
       }
     ],
     "qualityChecks": [
@@ -543,12 +591,28 @@ export const OPERATIONAL_SAMPLES_D: OperationalDeepCase[] = [
           "fr": "Espagnol : proposition de rendez-vous",
           "es": "Español: propuesta de horario"
         },
-        "content": "Asunto: Propuesta de cambio de horario — referencia CAL-09\nEstimado/a cliente:\nHemos recibido su solicitud relativa a la reunión prevista en la referencia CAL-09. Antes de realizar cualquier cambio en la agenda, necesitamos comprobar las disponibilidades y confirmar con usted la alternativa que resulte adecuada.\nPor el momento, la cita acordada anteriormente sigue vigente. En cuanto dispongamos de una opción verificada, se la comunicaremos para que pueda aceptarla o proponer otra posibilidad. No consideraremos modificada la reunión hasta que ambas partes hayan confirmado el nuevo horario.\nGracias por su comprensión. Quedamos a su disposición para cualquier aclaración relacionada con esta cita.\nAtentamente,\nSecretaría de coordinación — empresa ficticia\nESTADO INTERNO: borrador pendiente de aprobación; no se ha modificado ninguna reserva.",
+        "content": "Asunto: Propuesta de cambio de horario — referencia CAL-09\nBuenos días:\nHemos recibido su solicitud relativa a la reunión prevista en la referencia CAL-09. Antes de realizar cualquier cambio en la agenda, necesitamos comprobar las disponibilidades y confirmar con usted la alternativa que resulte adecuada.\nPor el momento, la cita acordada anteriormente sigue vigente. En cuanto dispongamos de una opción verificada, se la comunicaremos para que pueda aceptarla o proponer otra posibilidad. No consideraremos modificada la reunión hasta que ambas partes hayan confirmado el nuevo horario.\nGracias por su comprensión. Quedamos a su disposición para cualquier aclaración relacionada con esta cita.\nAtentamente,\nSecretaría de coordinación — empresa ficticia\nESTADO INTERNO: borrador pendiente de aprobación; no se ha modificado ninguna reserva.",
         "explanation": {
           "it": "Il testo spagnolo non scambia la proposta di modifica per un appuntamento confermato.",
           "en": "The Spanish email preserves the original meeting until both parties agree.",
           "fr": "Le rendez-vous initial reste maintenu.",
           "es": "La cita original se mantiene hasta la confirmación."
+        }
+      },
+      {
+        "title": {
+          "it": "Registro multilingue di approvazione e follow-up",
+          "en": "Multilingual approval and follow-up log",
+          "fr": "Registre multilingue de suivi",
+          "es": "Registro multilingüe de seguimiento"
+        },
+        "language": "it",
+        "content": "ID | Lingua | Richiesta | Stato reale della simulazione | Decisione necessaria\nORD-041 | EN | Codice discordante | Bozza non inviata | Verificare allegato e riepilogo, approvare richiesta del solo codice.\nDOC-018 | FR | Approvazione versione | Bozza non inviata | Allegare effettivamente versione revisionata e approvabile; altrimenti bloccare invio.\nCAL-09 | ES | Cambio orario | Bozza non inviata | Controllare agenda; formulare opzione solo dopo verifica.\nControllo linguistico: EN «order reference» distinto da «item reference»; FR «projet de travail» non equivale a «document approuvé»; ES «cita acordada» rimane valida fino alla conferma delle parti.\nControllo invio: destinatario già acquisito, oggetto e pratica corrispondenti, allegato DOC-018 verificato, livello di cortesia uniforme, nessuna informazione superflua. Dopo approvazione, registrare data e canale di invio effettivo; fino ad allora nessun follow-up avviato.",
+        "explanation": {
+          "it": "Il controllo preserva la precisione linguistica e la tracciabilità delle tre pratiche.",
+          "en": "The log preserves linguistic accuracy and traceability across three cases.",
+          "fr": "Le suivi préserve précision linguistique et traçabilité des trois dossiers.",
+          "es": "El registro conserva precisión lingüística y trazabilidad de los tres casos."
         }
       }
     ],
