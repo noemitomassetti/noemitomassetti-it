@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Layout } from "@/components/Layout";
 import { PortfolioDeepShowcase } from "@/components/PortfolioDeepShowcase";
-import { getDeepPortfolioItem, getDeepPortfolioPath, type DeepPortfolioItem } from "@/lib/portfolioDeepCatalog";
 import { useSEO } from "@/hooks/useSEO";
 import { getLanguageFromPath, getLocalizedPath } from "@/lib/i18n/routes";
 import { getPortfolioDocumentPath } from "@/lib/portfolioDocumentPaths";
@@ -30,6 +29,7 @@ import {
   ChevronDown,
   ChevronUp,
   Scale,
+  GraduationCap,
   Sparkles,
   Info,
   Layers,
@@ -106,17 +106,15 @@ export default function Portfolio() {
     "16-order-data-and-price-list":"13", "17-online-course-operations":"15",
     "18-product-catalogue-copy-review":"19",
   };
-  const flagshipTranslation = lang === "fr" ? "fr-it-handmade-product" : lang === "es" ? "es-it-existing-customer" : "en-it-digital-onboarding";
-  const featuredProjectIds = lang === "it"
-    ? ["inbox-calendar-triage", "existing-customer-multilingual-email-pack", flagshipTranslation, "course-information-source-audit", "existing-client-notice-editing", "web-copy-before-after"]
-    : [flagshipTranslation, "existing-customer-multilingual-email-pack", "inbox-calendar-triage", "course-information-source-audit", "existing-client-notice-editing", "web-copy-before-after"];
-  const featuredProjects = featuredProjectIds.map(getDeepPortfolioItem).filter((entry): entry is DeepPortfolioItem => Boolean(entry));
-  const projectCopy = {
-    it:{heading:"Progetti in evidenza",intro:"Entra nei singoli lavori per consultare i materiali di partenza, le scelte operative e gli elaborati consegnabili. Il progetto posta e agenda comprende anche un registro CSV scaricabile.",deliverables:"Elaborati del progetto",open:"Consulta il lavoro completo",translation:["Testo sorgente e traduzione a fronte","Glossario e scelte terminologiche","Controlli e consegna"],download:"Registro CSV scaricabile"},
-    en:{heading:"Featured projects",intro:"Explore each project’s starting material, working decisions and deliverables. The inbox and calendar project also includes a downloadable CSV register.",deliverables:"Project deliverables",open:"View the complete project",translation:["Source and target text side by side","Terminology and translation decisions","Quality checks and handover"],download:"Downloadable CSV register"},
-    fr:{heading:"Projets à la une",intro:"Découvrez les documents de départ, les choix et les livrables de chaque projet. Le dossier messagerie et agenda inclut un registre CSV à télécharger.",deliverables:"Livrables du projet",open:"Consulter le projet complet",translation:["Texte source et traduction en regard","Glossaire et choix terminologiques","Contrôles et livraison"],download:"Registre CSV à télécharger"},
-    es:{heading:"Proyectos destacados",intro:"Consulta los materiales iniciales, las decisiones y los entregables de cada proyecto. El dossier de correo y agenda incluye un registro CSV descargable.",deliverables:"Entregables del proyecto",open:"Consultar el proyecto completo",translation:["Texto original y traducción en paralelo","Glosario y decisiones terminológicas","Control de calidad y entrega"],download:"Registro CSV descargable"}
-  }[lang];
+  const highlights: Record<Language,string[]> = {
+    it:["11","13","17","18","19","14"],
+    en:["16","17","18","11","13","19"],
+    fr:["17","16","11","18","13","19"],
+    es:["18","16","11","17","13","19"],
+  };
+  const featured = highlights[lang]
+    .map(num => PORTFOLIO_DOCUMENTS.find(doc => doc.num === num))
+    .filter((doc): doc is (typeof PORTFOLIO_DOCUMENTS)[number] => !!doc);
   const labelForCategory = (category: PortfolioCase["category"]) =>
     categories.find(item => item.id === category)?.label[lang] ?? category;
 
@@ -146,8 +144,8 @@ export default function Portfolio() {
   const contactPath = getLocalizedPath("contact", lang);
   const browseSections = [
     { id:"tangible-work", number:"01",
-      labels:{it:"Progetti in evidenza",en:"Featured projects",fr:"Projets à la une",es:"Proyectos destacados"},
-      details:{it:"Lavori ed elaborati completi",en:"Projects and full deliverables",fr:"Projets et livrables complets",es:"Proyectos y entregables completos"} },
+      labels:{it:"Documenti in evidenza",en:"Featured samples",fr:"Exemples à la une",es:"Muestras destacadas"},
+      details:{it:"Una selezione da leggere subito",en:"Start with a curated selection",fr:"Une première sélection à découvrir",es:"Una selección para empezar"} },
     { id:"portfolio-complete-dossiers", number:"02",
       labels:{it:"26 dossier approfonditi",en:"26 in-depth dossiers",fr:"26 dossiers détaillés",es:"26 dosieres detallados"},
       details:{it:"Traduzioni a fronte e processi operativi simulati",en:"Parallel translations and complete workflows",fr:"Traductions en regard et méthodes détaillées",es:"Traducciones en paralelo y procesos completos"} },
@@ -165,12 +163,35 @@ export default function Portfolio() {
       {/* ── HEADER BANNER ── */}
       <section className="border-b border-border/40 bg-secondary/20 py-9 sm:py-12 md:py-20">
         <div className="container px-4 md:px-6 max-w-5xl mx-auto">
-          <p className="text-sm font-semibold tracking-widest uppercase text-primary mb-4">Noemi Tomassetti · Portfolio</p>
-          <h1 className="text-[clamp(2rem,4.8vw,3.8rem)] leading-[1.08] font-normal tracking-tight text-foreground mb-4 md:mb-6" style={{fontFamily:"Georgia, 'Times New Roman', serif"}}>
-            {({it:"Portfolio professionale",en:"Professional portfolio",fr:"Portfolio professionnel",es:"Portfolio profesional"})[lang]}
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold uppercase tracking-wider mb-6">
+            <GraduationCap className="w-3.5 h-3.5" />
+            {lang === "it"
+              ? "Portfolio Metodologico · Casi Dimostrativi"
+              : lang === "fr"
+              ? "Portfolio Méthodologique · Cas Démonstratifs"
+              : lang === "es"
+              ? "Muestras de Trabajo · Casos Prácticos"
+              : "Methodological Portfolio · Demonstration Cases"}
+          </div>
+
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-foreground mb-4 md:mb-6">
+            {lang === "it"
+              ? "Esempi di lavoro"
+              : lang === "fr"
+              ? "Exemples de projets"
+              : lang === "es"
+              ? "Ejemplos de trabajo"
+              : "Work Examples"}
           </h1>
+
           <p className="text-base sm:text-lg md:text-xl text-foreground/80 leading-relaxed mb-5 md:mb-8 max-w-3xl">
-            {({it:"Assistenza virtuale, traduzioni e comunicazione: consulta elaborati, documenti, procedure operative e testi, dal brief fino alla consegna.",en:"Virtual assistance, translation and professional communication: explore deliverables, documents, workflows and edited content, from brief to handover.",fr:"Assistance virtuelle, traduction et communication : découvrez les livrables, documents, procédures et contenus, du brief à la remise finale.",es:"Asistencia virtual, traducción y comunicación profesional: consulta entregables, documentos, procedimientos y textos, desde el encargo simulado hasta la entrega."})[lang]}
+            {lang === "it"
+              ? "Esempi completi per conoscere il mio metodo di lavoro: testi e traduzioni a fronte, procedure, documenti e controlli di qualità, con situazioni realistiche."
+              : lang === "fr"
+              ? "Des exemples complets pour découvrir ma méthode : traductions en regard, procédures, documents et contrôles, dans des situations plausibles."
+              : lang === "es"
+              ? "Ejemplos completos que muestran mi método: traducciones en paralelo, procedimientos, documentos y controles con situaciones verosímiles."
+              : "Detailed work examples showing the process behind each service: parallel translations, complete documents, procedures and quality checks built around plausible scenarios."}
           </p>
 
           {/* DEMO TRANSPARENCY NOTICE */}
@@ -200,6 +221,7 @@ export default function Portfolio() {
             {browseSections.map(section=>(
               <a key={section.id} href={"#"+section.id}
                 className="group rounded-xl border border-border/70 bg-background/70 p-4 transition-colors hover:border-primary/70 hover:bg-primary/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                <span className="block text-xs font-bold tracking-widest text-primary mb-2">{section.number}</span>
                 <span className="block font-semibold leading-snug text-foreground group-hover:text-primary">{section.labels[lang]}</span>
                 <span className="block text-xs leading-relaxed text-muted-foreground mt-2">{section.details[lang]}</span>
               </a>
@@ -208,30 +230,32 @@ export default function Portfolio() {
         </div>
       </section>
 
-      <section aria-labelledby="tangible-work" className="scroll-mt-24 py-12 md:py-16 border-b border-border/40 bg-background">
+      <section aria-labelledby="tangible-work" className="scroll-mt-24 py-12 border-b border-border/40 bg-card/30">
         <div className="container px-4 md:px-6 max-w-5xl mx-auto">
-          <h2 id="tangible-work" className="text-2xl md:text-3xl font-bold text-foreground mb-3">{projectCopy.heading}</h2>
-          <p className="text-foreground/75 mb-8 max-w-3xl">{projectCopy.intro}</p>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {featuredProjects.map(entry => {
-              const item = entry.item;
-              const deliverables = entry.kind === "operations" ? entry.item.artifacts.map(artifact=>artifact.title[lang]) : projectCopy.translation;
-              return <article key={item.id} className="group rounded-xl border border-border/70 bg-card p-5 sm:p-6 flex flex-col hover:border-primary/60 transition-colors">
-                <p className="text-xs font-semibold tracking-wide uppercase text-primary mb-3">{entry.kind === "operations" ? entry.item.service[lang] : entry.item.domain[lang]}</p>
-                <h3 className="text-xl leading-snug font-semibold text-foreground mb-3">{item.title[lang]}</h3>
-                <p className="text-sm leading-relaxed text-foreground/75 mb-5">{entry.kind === "operations" ? entry.item.scenario[lang] : entry.item.context[lang]}</p>
-                <div className="border-t border-border/70 pt-4 mb-5 flex-1">
-                  <p className="font-semibold text-sm text-foreground mb-3">{projectCopy.deliverables}</p>
-                  <ul className="space-y-2 text-sm leading-snug text-foreground/80">
-                  {deliverables.map((name,i)=><li key={i} className="flex items-start gap-2"><CheckCircle2 size={15} className="text-primary shrink-0 mt-0.5" aria-hidden="true"/><span>{name}</span></li>)}
-                  </ul>
-                  {item.id==="inbox-calendar-triage" && <p className="text-xs font-semibold text-primary mt-3">{projectCopy.download}</p>}
+          <h2 id="tangible-work" className="text-2xl md:text-3xl font-bold text-primary mb-3">
+            {lang === "it" ? "Esempi concreti da consultare" : lang === "fr" ? "Exemples concrets à consulter" : lang === "es" ? "Ejemplos concretos para consultar" : "Explore tangible work samples"}
+          </h2>
+          <p className="text-foreground/75 mb-8 max-w-3xl">
+            {lang === "it" ? "Email, registri operativi, traduzioni a fronte, schede prodotto e procedure. Tutti gli esempi sono dimostrativi e utilizzano dati fittizi."
+              : lang === "fr" ? "Traductions comparées, courriels, tableaux de suivi et procédures. Toutes les données sont fictives ; plusieurs documents sont rédigés en italien."
+              : lang === "es" ? "Traducciones comparadas, correos, registros y procedimientos. Todos los datos son ficticios; varios documentos están escritos en italiano."
+              : "Source/target translations, customer emails, trackers and procedures. All examples use fictional data; some full documents are in Italian."}
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {featured.map(doc => (
+              <a key={doc.num} href={getPortfolioDocumentPath(doc.num,lang)} target="_blank" rel="noopener noreferrer"
+                 className="group rounded-xl border border-border/60 bg-card p-5 hover:border-primary/60 hover:shadow-md transition-all">
+                <div className="flex justify-between items-center mb-3">
+                  <span className="text-xs font-bold text-primary">DOC {doc.num}</span>
+                  <ExternalLink className="w-4 h-4 text-primary" aria-hidden="true" />
                 </div>
-                <Link to={getDeepPortfolioPath(item.id,lang)} aria-label={`${projectCopy.open}: ${item.title[lang]}`} className="inline-flex items-center justify-between gap-3 text-sm font-semibold text-primary border-t border-border/60 pt-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
-                  {projectCopy.open}<ArrowRight size={17} className="shrink-0" aria-hidden="true"/>
-                </Link>
-              </article>;
-            })}
+                <h3 className="font-bold text-foreground group-hover:text-primary">{doc.title[lang]}</h3>
+                <p className="text-sm text-foreground/75 mt-2">{doc.subtitle[lang]}</p>
+                <span className="inline-block text-sm font-semibold text-primary mt-4">
+                  {lang === "it" ? "Apri il documento" : lang === "fr" ? "Voir l’exemple" : lang === "es" ? "Abrir la muestra" : "View work sample"}
+                </span>
+              </a>
+            ))}
           </div>
         </div>
       </section>

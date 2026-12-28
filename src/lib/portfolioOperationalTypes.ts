@@ -8,9 +8,6 @@ export interface OperationalArtifact {
   language?: "it" | "en" | "fr" | "es";
   /** Demonstration deliverable, always labelled as fictional. */
   content: string;
-  /** Optional structured deliverable and original downloadable file. */
-  table?: { headers: string[]; rows: string[][] };
-  downloadUrl?: string;
   explanation: Localised;
 }
 

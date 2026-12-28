@@ -131,16 +131,7 @@ export default function PortfolioDeepCase() {
             <p className="text-sm text-foreground/75 mb-7 leading-relaxed">{entry.item.artifacts.every(art=>!art.language || art.language==="it") ? t.italianWorkNote : t.multilingualWorkNote}</p>
             <div className="space-y-7">{entry.item.artifacts.map((art,i)=><article key={i} className="border border-border/70 rounded-xl overflow-hidden bg-card">
               <div className="p-5 sm:p-6 border-b border-border/60 bg-secondary/25"><h3 className="font-bold text-xl flex gap-3 items-center"><FileText size={21} className="text-primary"/>{art.title[lang]}</h3></div>
-              <div className="p-5 sm:p-7">
-                {art.downloadUrl && <a href={art.downloadUrl} download className="mb-5 inline-flex items-center gap-2 rounded-lg border border-primary/40 px-4 py-2.5 font-semibold text-sm text-primary hover:bg-primary/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
-                  <FileText size={17} aria-hidden="true"/>{{it:"Scarica il registro CSV",en:"Download the CSV register",fr:"Télécharger le registre CSV",es:"Descargar el registro CSV"}[lang]}
-                </a>}
-                {art.table ? <div lang={art.language ?? "it"} className="overflow-x-auto border border-border/60 rounded-lg" tabIndex={0} role="region" aria-label={art.title[lang]}>
-                  <table className="w-full min-w-[960px] text-sm text-left">
-                    <thead className="bg-secondary/45"><tr>{art.table.headers.map((header,j)=><th key={j} scope="col" className="p-3 font-semibold border-b border-border/70">{header}</th>)}</tr></thead>
-                    <tbody>{art.table.rows.map((row,j)=><tr key={j} className="border-b border-border/40 last:border-0 even:bg-secondary/15">{row.map((cell,k)=><td key={k} className="align-top p-3 whitespace-normal">{cell}</td>)}</tr>)}</tbody>
-                  </table>
-                </div> : <div lang={art.language ?? "it"} className="whitespace-pre-wrap text-sm leading-relaxed text-foreground/85 bg-background border border-border/60 rounded-lg p-5 overflow-x-auto">{art.content}</div>}
+              <div className="p-5 sm:p-7"><div lang={art.language ?? "it"} className="whitespace-pre-wrap font-mono text-sm leading-relaxed text-foreground/85 bg-background border border-border/60 rounded-lg p-5 overflow-x-auto">{art.content}</div>
                 <p className="mt-5 text-sm leading-relaxed text-foreground/75"><strong>{t.note}: </strong>{art.explanation[lang]}</p>
               </div>
             </article>)}</div>

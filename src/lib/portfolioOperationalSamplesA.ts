@@ -70,317 +70,17 @@ export const OPERATIONAL_SAMPLES_A: OperationalDeepCase[] = [
     "artifacts": [
       {
         "title": {
-          "it": "Registro integrale delle 27 richieste",
-          "en": "Complete 27-message tracking register",
-          "fr": "Registre complet des 27 demandes",
-          "es": "Registro completo de las 27 solicitudes"
+          "it": "Registro operativo delle richieste",
+          "en": "Enquiry tracking log",
+          "fr": "Registre de suivi",
+          "es": "Registro de solicitudes"
         },
-        "content": "REGISTRO INTEGRALE — 27 EMAIL FITTIZIE\nE-001 | Lun 09:05 | Risposta | Alta | Pratica A · conferma ricezione materiale | Bozza pronta | Assistente | Approvazione e invio entro mer\nE-002 | Lun 09:22 | Risposta | Media | Pratica B · dove reperire guida | Bozza pronta | Assistente | Approvare collegamento alla cartella autorizzata\nE-003 | Lun 10:11 | Risposta | Media | Pratica C · stato richiesta | Bozza pronta | Assistente | Verificare aggiornamento prima dell’invio\nE-004 | Lun 10:40 | Risposta | Alta | Pratica D · allegato illeggibile | Bozza pronta | Assistente | Chiedere nuova copia di un solo allegato\nE-005 | Lun 11:10 | Risposta | Media | Pratica E · conferma versione documento | Bozza pronta | Assistente | Verificare nome e versione approvata\nE-006 | Lun 12:05 | Risposta | Media | Pratica F · richiesta riepilogo | Bozza pronta | Assistente | Allegare riepilogo approvato, se disponibile\nE-007 | Mar 09:10 | Risposta | Alta | Pratica G · chiarimento riferimento | Bozza pronta | Assistente | Richiedere solo il codice mancante\nE-008 | Mar 09:34 | Risposta | Media | Pratica H · aggiornamento contatti | Bozza pronta | Assistente | Confermare ricezione, attendere istruzioni\nE-009 | Mar 10:05 | Risposta | Bassa | Pratica I · richiesta procedura | Bozza pronta | Assistente | Indicare versione corrente procedura\nE-010 | Mar 11:15 | Risposta | Media | Pratica L · informazioni mancanti | Bozza pronta | Assistente | Chiedere i due elementi necessari\nE-011 | Mar 13:30 | Risposta | Alta | Pratica M · richiesta duplicata | Bozza pronta | Assistente | Verificare ID prima di unificare\nE-012 | Lun 14:02 | Informazione | Bassa | Pratica N · copia per conoscenza | Archiviata | Assistente | Nessuna risposta richiesta\nE-013 | Lun 15:04 | Informazione | Bassa | Pratica O · avviso accesso | Archiviata | Assistente | Registrare riferimento avviso\nE-014 | Mer 09:07 | Risposta | Media | Pratica Alpha · conferma ricezione file | Bozza pronta | Assistente | Approvare risposta mer\nE-015 | Mer 09:35 | Appuntamento | Alta | Pratica Beta · anticipare incontro | In attesa verifica | Titolare | Validare finestra prima di proporre\nE-016 | Mer 10:04 | Decisione | Media | Pratica Gamma · versione corretta documento | In attesa decisione | Titolare | Validare confronto versione 03\nE-017 | Mar 14:10 | Informazione | Bassa | Pratica P · ricevuta materiale | Archiviata | Assistente | Associare alla pratica\nE-018 | Mar 14:40 | Informazione | Bassa | Pratica Q · copia comunicazione | Archiviata | Assistente | Conservare solo copia necessaria\nE-019 | Mar 15:00 | Informazione | Bassa | Pratica R · avviso disponibilità | Archiviata | Assistente | Registrare senza confermare ordini\nE-020 | Mer 10:40 | Informazione | Bassa | Pratica S · aggiornamento interno | Archiviata | Assistente | Associare alla cartella autorizzata\nE-021 | Mer 11:00 | Informazione | Bassa | Pratica T · ricevuta di lettura | Archiviata | Assistente | Nessun invio aggiuntivo\nE-022 | Mer 11:18 | Informazione | Bassa | Pratica U · copia del promemoria | Archiviata | Assistente | Conservare ID e data\nE-023 | Mer 11:45 | Appuntamento | Media | Pratica V · incontro da pianificare | Opzione provvisoria | Titolare | Validare finestra gio 11:00\nE-024 | Mer 12:20 | Appuntamento | Media | Pratica Z · conferma incontro già fissato | In verifica | Assistente | Confrontare con agenda approvata\nE-025 | Mer 13:05 | Appuntamento | Media | Pratica W · richiesta nuova data | Da valutare | Titolare | Raccogliere disponibilità, nessuna prenotazione\nE-026 | Mer 14:20 | Decisione | Alta | Pratica X · richiesta modifica perimetro | In attesa decisione | Titolare | Valutare modifica prima di rispondere\nE-027 | Mer 15:10 | Decisione | Alta | Pratica Y · richiesta accesso riservato | In attesa decisione | Titolare | Verificare autorizzazione, non condividere file\n\nRegole: «chiuso» soltanto dopo invio e registrazione; tutte le bozze sono da approvare; nessun appuntamento modificato. Dati interamente fittizi.",
+        "content": "REGISTRO EMAIL — SETTIMANA DIMOSTRATIVA\nID E-014 | Cliente esistente, pratica Alpha | Richiesta: conferma ricezione file | Priorità: media | Stato: bozza pronta | Responsabile: assistente | Prossimo passo: approvazione risposta, mercoledì.\nID E-015 | Cliente esistente, pratica Beta | Richiesta: anticipare appuntamento | Priorità: alta | Stato: in attesa verifica agenda | Responsabile: titolare | Prossimo passo: verificare disponibilità prima di proporre alternative.\nID E-016 | Collaboratore già incaricato | Richiesta: versione corretta del documento | Priorità: media | Stato: in lavorazione | Responsabile: assistente | Prossimo passo: confrontare versione 03 con versione approvata.\nRegole: «chiuso» soltanto quando la risposta è inviata e registrata; «in attesa» quando manca una decisione; dati personali limitati agli elementi necessari.",
         "explanation": {
-          "it": "Tutte le 27 richieste sono presenti e riconciliate con il riepilogo. Il CSV può essere aperto, ordinato e filtrato in un foglio di calcolo. Non contiene contatti reali.",
-          "en": "All 27 requests reconcile with the summary. Open and filter the CSV in a spreadsheet; no real contact data is included.",
-          "fr": "Les 27 demandes concordent avec la synthèse. Le CSV peut être trié et filtré dans un tableur sans aucune donnée réelle.",
-          "es": "Las 27 solicitudes coinciden con el resumen. El CSV permite ordenar y filtrar en una hoja de cálculo y no contiene datos reales."
-        },
-        "table": {
-          "headers": [
-            "ID",
-            "Ricezione",
-            "Categoria",
-            "Priorità",
-            "Oggetto sintetico",
-            "Stato",
-            "Responsabile",
-            "Prossima azione"
-          ],
-          "rows": [
-            [
-              "E-001",
-              "Lun 09:05",
-              "Risposta",
-              "Alta",
-              "Pratica A · conferma ricezione materiale",
-              "Bozza pronta",
-              "Assistente",
-              "Approvazione e invio entro mer"
-            ],
-            [
-              "E-002",
-              "Lun 09:22",
-              "Risposta",
-              "Media",
-              "Pratica B · dove reperire guida",
-              "Bozza pronta",
-              "Assistente",
-              "Approvare collegamento alla cartella autorizzata"
-            ],
-            [
-              "E-003",
-              "Lun 10:11",
-              "Risposta",
-              "Media",
-              "Pratica C · stato richiesta",
-              "Bozza pronta",
-              "Assistente",
-              "Verificare aggiornamento prima dell’invio"
-            ],
-            [
-              "E-004",
-              "Lun 10:40",
-              "Risposta",
-              "Alta",
-              "Pratica D · allegato illeggibile",
-              "Bozza pronta",
-              "Assistente",
-              "Chiedere nuova copia di un solo allegato"
-            ],
-            [
-              "E-005",
-              "Lun 11:10",
-              "Risposta",
-              "Media",
-              "Pratica E · conferma versione documento",
-              "Bozza pronta",
-              "Assistente",
-              "Verificare nome e versione approvata"
-            ],
-            [
-              "E-006",
-              "Lun 12:05",
-              "Risposta",
-              "Media",
-              "Pratica F · richiesta riepilogo",
-              "Bozza pronta",
-              "Assistente",
-              "Allegare riepilogo approvato, se disponibile"
-            ],
-            [
-              "E-007",
-              "Mar 09:10",
-              "Risposta",
-              "Alta",
-              "Pratica G · chiarimento riferimento",
-              "Bozza pronta",
-              "Assistente",
-              "Richiedere solo il codice mancante"
-            ],
-            [
-              "E-008",
-              "Mar 09:34",
-              "Risposta",
-              "Media",
-              "Pratica H · aggiornamento contatti",
-              "Bozza pronta",
-              "Assistente",
-              "Confermare ricezione, attendere istruzioni"
-            ],
-            [
-              "E-009",
-              "Mar 10:05",
-              "Risposta",
-              "Bassa",
-              "Pratica I · richiesta procedura",
-              "Bozza pronta",
-              "Assistente",
-              "Indicare versione corrente procedura"
-            ],
-            [
-              "E-010",
-              "Mar 11:15",
-              "Risposta",
-              "Media",
-              "Pratica L · informazioni mancanti",
-              "Bozza pronta",
-              "Assistente",
-              "Chiedere i due elementi necessari"
-            ],
-            [
-              "E-011",
-              "Mar 13:30",
-              "Risposta",
-              "Alta",
-              "Pratica M · richiesta duplicata",
-              "Bozza pronta",
-              "Assistente",
-              "Verificare ID prima di unificare"
-            ],
-            [
-              "E-012",
-              "Lun 14:02",
-              "Informazione",
-              "Bassa",
-              "Pratica N · copia per conoscenza",
-              "Archiviata",
-              "Assistente",
-              "Nessuna risposta richiesta"
-            ],
-            [
-              "E-013",
-              "Lun 15:04",
-              "Informazione",
-              "Bassa",
-              "Pratica O · avviso accesso",
-              "Archiviata",
-              "Assistente",
-              "Registrare riferimento avviso"
-            ],
-            [
-              "E-014",
-              "Mer 09:07",
-              "Risposta",
-              "Media",
-              "Pratica Alpha · conferma ricezione file",
-              "Bozza pronta",
-              "Assistente",
-              "Approvare risposta mer"
-            ],
-            [
-              "E-015",
-              "Mer 09:35",
-              "Appuntamento",
-              "Alta",
-              "Pratica Beta · anticipare incontro",
-              "In attesa verifica",
-              "Titolare",
-              "Validare finestra prima di proporre"
-            ],
-            [
-              "E-016",
-              "Mer 10:04",
-              "Decisione",
-              "Media",
-              "Pratica Gamma · versione corretta documento",
-              "In attesa decisione",
-              "Titolare",
-              "Validare confronto versione 03"
-            ],
-            [
-              "E-017",
-              "Mar 14:10",
-              "Informazione",
-              "Bassa",
-              "Pratica P · ricevuta materiale",
-              "Archiviata",
-              "Assistente",
-              "Associare alla pratica"
-            ],
-            [
-              "E-018",
-              "Mar 14:40",
-              "Informazione",
-              "Bassa",
-              "Pratica Q · copia comunicazione",
-              "Archiviata",
-              "Assistente",
-              "Conservare solo copia necessaria"
-            ],
-            [
-              "E-019",
-              "Mar 15:00",
-              "Informazione",
-              "Bassa",
-              "Pratica R · avviso disponibilità",
-              "Archiviata",
-              "Assistente",
-              "Registrare senza confermare ordini"
-            ],
-            [
-              "E-020",
-              "Mer 10:40",
-              "Informazione",
-              "Bassa",
-              "Pratica S · aggiornamento interno",
-              "Archiviata",
-              "Assistente",
-              "Associare alla cartella autorizzata"
-            ],
-            [
-              "E-021",
-              "Mer 11:00",
-              "Informazione",
-              "Bassa",
-              "Pratica T · ricevuta di lettura",
-              "Archiviata",
-              "Assistente",
-              "Nessun invio aggiuntivo"
-            ],
-            [
-              "E-022",
-              "Mer 11:18",
-              "Informazione",
-              "Bassa",
-              "Pratica U · copia del promemoria",
-              "Archiviata",
-              "Assistente",
-              "Conservare ID e data"
-            ],
-            [
-              "E-023",
-              "Mer 11:45",
-              "Appuntamento",
-              "Media",
-              "Pratica V · incontro da pianificare",
-              "Opzione provvisoria",
-              "Titolare",
-              "Validare finestra gio 11:00"
-            ],
-            [
-              "E-024",
-              "Mer 12:20",
-              "Appuntamento",
-              "Media",
-              "Pratica Z · conferma incontro già fissato",
-              "In verifica",
-              "Assistente",
-              "Confrontare con agenda approvata"
-            ],
-            [
-              "E-025",
-              "Mer 13:05",
-              "Appuntamento",
-              "Media",
-              "Pratica W · richiesta nuova data",
-              "Da valutare",
-              "Titolare",
-              "Raccogliere disponibilità, nessuna prenotazione"
-            ],
-            [
-              "E-026",
-              "Mer 14:20",
-              "Decisione",
-              "Alta",
-              "Pratica X · richiesta modifica perimetro",
-              "In attesa decisione",
-              "Titolare",
-              "Valutare modifica prima di rispondere"
-            ],
-            [
-              "E-027",
-              "Mer 15:10",
-              "Decisione",
-              "Alta",
-              "Pratica Y · richiesta accesso riservato",
-              "In attesa decisione",
-              "Titolare",
-              "Verificare autorizzazione, non condividere file"
-            ]
-          ]
-        },
-        "downloadUrl": "/portfolio-documenti/registro-27-richieste-dimostrativo.csv"
-      },
-      {
-        "title": {
-          "it": "12 bozze di risposta pronte per approvazione",
-          "en": "12 complete reply drafts for approval",
-          "fr": "12 réponses complètes à valider",
-          "es": "12 borradores completos para aprobar"
-        },
-        "content": "CORRISPONDENZA DIMOSTRATIVA — NESSUN INVIO EFFETTUATO\n\nE-001 — Oggetto: Conferma ricezione del materiale\nBuongiorno, abbiamo ricevuto il materiale relativo alla pratica A. Lo abbiamo registrato nel fascicolo dedicato; la ricezione non costituisce approvazione del contenuto. Le comunicheremo eventuali elementi da integrare dopo la verifica concordata.\nCordiali saluti,\nSegreteria organizzativa — Studio dimostrativo\nStato: bozza da approvare.\n\n────────────────────\n\nE-002 — Oggetto: Accesso alla guida operativa\nBuongiorno, grazie per la richiesta. La guida di riferimento sarà condivisa mediante il collegamento alla cartella autorizzata, dopo aver verificato che sia la versione corrente e che l’accesso sia attivo per il suo profilo.\nCordiali saluti,\nSegreteria organizzativa — Studio dimostrativo\nStato: bozza da approvare.\n\n────────────────────\n\nE-003 — Oggetto: Aggiornamento sulla pratica C\nBuongiorno, abbiamo preso in carico la richiesta di aggiornamento. Stiamo confrontando le informazioni disponibili con il referente; le invieremo un riscontro verificato, senza anticipare una data o un esito non ancora confermati.\nCordiali saluti,\nSegreteria organizzativa — Studio dimostrativo\nStato: bozza da approvare.\n\n────────────────────\n\nE-004 — Oggetto: Richiesta di copia dell’allegato\nBuongiorno, grazie per il messaggio. L’allegato denominato «materiale D» non risulta leggibile. Potrebbe inviare nuovamente soltanto questo file, preferibilmente nel formato concordato? Non occorre ritrasmettere il resto della documentazione.\nCordiali saluti,\nSegreteria organizzativa — Studio dimostrativo\nStato: bozza da approvare.\n\n────────────────────\n\nE-005 — Oggetto: Verifica della versione del documento\nBuongiorno, abbiamo ricevuto la domanda sulla versione del documento. Prima di indicare il file da utilizzare, verificheremo quale versione risulta approvata. Nel frattempo la preghiamo di non sostituire i documenti già in uso.\nCordiali saluti,\nSegreteria organizzativa — Studio dimostrativo\nStato: bozza da approvare.\n\n────────────────────\n\nE-006 — Oggetto: Richiesta di riepilogo della pratica F\nBuongiorno, stiamo predisponendo il riepilogo richiesto. Condivideremo le informazioni pertinenti già approvate, distinguendo gli elementi completati da quelli ancora in verifica. Eventuali punti aperti saranno indicati esplicitamente.\nCordiali saluti,\nSegreteria organizzativa — Studio dimostrativo\nStato: bozza da approvare.\n\n────────────────────\n\nE-007 — Oggetto: Chiarimento sul riferimento della pratica G\nBuongiorno, per associare correttamente la richiesta alla pratica G ci occorre il codice di riferimento riportato nella comunicazione iniziale. È sufficiente quel codice; non invii documenti o dati personali non necessari.\nCordiali saluti,\nSegreteria organizzativa — Studio dimostrativo\nStato: bozza da approvare.\n\n────────────────────\n\nE-008 — Oggetto: Aggiornamento dei recapiti\nBuongiorno, grazie per aver segnalato la variazione. Abbiamo registrato la richiesta e verificheremo quali recapiti possono essere aggiornati secondo le istruzioni concordate. Nessuna modifica definitiva è stata apportata in questa fase.\nCordiali saluti,\nSegreteria organizzativa — Studio dimostrativo\nStato: bozza da approvare.\n\n────────────────────\n\nE-009 — Oggetto: Consultazione della procedura\nBuongiorno, possiamo indicarle la procedura pertinente alla sua richiesta. Prima della condivisione verificheremo data di revisione e versione approvata, così da evitare indicazioni non più valide.\nCordiali saluti,\nSegreteria organizzativa — Studio dimostrativo\nStato: bozza da approvare.\n\n────────────────────\n\nE-010 — Oggetto: Integrazione di due informazioni\nBuongiorno, per completare la verifica della pratica L ci servono soltanto il riferimento della richiesta e la data del documento citato. Una volta ricevuti questi due elementi, potremo individuare il fascicolo corretto e procedere con il controllo.\nCordiali saluti,\nSegreteria organizzativa — Studio dimostrativo\nStato: bozza da approvare.\n\n────────────────────\n\nE-011 — Oggetto: Verifica di una richiesta già registrata\nBuongiorno, abbiamo rilevato una possibile corrispondenza tra il suo ultimo messaggio e una richiesta precedente. Verificheremo i riferimenti prima di unificare le registrazioni, per non perdere eventuali informazioni differenti.\nCordiali saluti,\nSegreteria organizzativa — Studio dimostrativo\nStato: bozza da approvare.\n\n────────────────────\n\nE-014 — Oggetto: Ricezione del file Alpha\nBuongiorno, confermiamo la ricezione del file della pratica Alpha. Il documento è stato associato al registro e resta da esaminare secondo le modalità concordate; questa comunicazione non attesta l’approvazione del contenuto.\nCordiali saluti,\nSegreteria organizzativa — Studio dimostrativo\nStato: bozza da approvare.",
-        "explanation": {
-          "it": "Ogni bozza corrisponde a una richiesta classificata come risposta nel registro. Nei casi sensibili, il testo chiede una verifica o un’autorizzazione e non promette risultati non confermati.",
-          "en": "Each draft matches a reply-classified request in the register. Sensitive issues remain subject to verification and approval.",
-          "fr": "Chaque brouillon correspond à une demande classée comme réponse. Les points sensibles nécessitent une vérification et une validation.",
-          "es": "Cada borrador corresponde a una solicitud de respuesta del registro. Los asuntos sensibles requieren comprobación y aprobación."
+          "it": "Un registro leggibile sostituisce i promemoria sparsi: ID, stato e azione successiva rendono verificabile ogni richiesta.",
+          "en": "A usable log shows the status and next action for each request without relying on scattered reminders.",
+          "fr": "Le registre rend visibles l’état et la prochaine action de chaque demande.",
+          "es": "El registro muestra estado y próxima acción sin depender de notas dispersas."
         }
       },
       {
@@ -400,27 +100,12 @@ export const OPERATIONAL_SAMPLES_A: OperationalDeepCase[] = [
       },
       {
         "title": {
-          "it": "Agenda e decisioni — quadro di consegna",
-          "en": "Calendar and decisions — handover board",
-          "fr": "Agenda et décisions — tableau de suivi",
-          "es": "Agenda y decisiones — cuadro de seguimiento"
-        },
-        "content": "AGENDA DIMOSTRATIVA — QUATTRO RICHIESTE\nE-015 • Beta | Opzione interna: giovedì ore 09:30 | Provvisoria: disponibilità da validare; appuntamento precedente invariato.\nE-023 • V | Opzione interna: giovedì ore 11:00 | Provvisoria: attendere conferma della titolare e del cliente.\nE-024 • Z | Incontro già fissato | Verificare il calendario approvato; nessun cambio.\nE-025 • W | Nuovo incontro richiesto | Nessuno slot riservato: raccogliere disponibilità.\n\nDECISIONI RISERVATE ALLA TITOLARE\nE-016 • Gamma | Confronto versione 03 predisposto | Validare quale documento può essere condiviso.\nE-026 • X | Modifica del perimetro richiesta | Approvare o rifiutare prima di rispondere.\nE-027 • Y | Richiesta di accesso riservato | Verificare autorizzazione; nessuna condivisione fino a conferma.\n\nConsegna: tre decisioni ancora aperte, due opzioni interne non confermate. La segreteria non modifica prenotazioni né concede accessi autonomamente.",
-        "explanation": {
-          "it": "I quattro appuntamenti e le tre decisioni sono separati dalle dodici risposte. Le opzioni interne restano chiaramente distinte dalle prenotazioni confermate.",
-          "en": "The four appointment requests and three owner decisions remain separate from the twelve replies. Tentative internal slots are not confirmed bookings.",
-          "fr": "Les quatre rendez-vous et les trois décisions restent distincts des douze réponses. Les créneaux provisoires ne sont pas des réservations confirmées.",
-          "es": "Las cuatro citas y las tres decisiones se distinguen de las doce respuestas. Las propuestas internas no se convierten en reservas confirmadas."
-        }
-      },
-      {
-        "title": {
           "it": "Riepilogo settimanale per la titolare",
           "en": "Weekly handover summary",
           "fr": "Synthèse hebdomadaire",
           "es": "Resumen semanal"
         },
-        "content": "RIEPILOGO SETTIMANALE — STUDIO DIMOSTRATIVO\nPeriodo simulato: lunedì–venerdì, con richieste ricevute nei primi tre giorni.\n\nCONTROLLO OPERATIVO DELLE RICHIESTE\n27 richieste registrate = 12 bozze da approvare + 8 messaggi informativi archiviati + 4 appuntamenti da verificare + 3 decisioni della titolare.\nAvanzamento: classificazione completa 27/27; predisposizione risposte 12/12; invii effettivi 0; modifiche ad appuntamenti 0; autorizzazioni non ancora concesse 3.\n\nPUNTI DI ATTENZIONE\nRichieste di priorità alta: E-001, E-004, E-007, E-011, E-015, E-026, E-027. Dare priorità alla loro approvazione/verifica.\nDati: tutte le voci sono simulate; conservare solo informazioni necessarie al lavoro.\n\nPROSSIME AZIONI\n1. La titolare valida le tre decisioni e le finestre di agenda, senza confermare prima delle verifiche.\n2. L’assistente sottopone le dodici bozze per approvazione e registra soltanto gli invii effettivi.\n3. Aggiornare stato, responsabile e prossima azione nel registro dopo ciascun passaggio.\n4. Chiudere le voci solo a lavorazione conclusa.",
+        "content": "RIEPILOGO OPERATIVO — ESEMPIO\nMessaggi esaminati: 27; richieste che richiedono risposta: 12; messaggi soltanto informativi: 8; richieste di appuntamento: 4; casi da sottoporre alla titolare: 3. I totali descrivono categorie disgiunte e sommano a 27.\nCompletati: classificazione e archiviazione di tutti i messaggi; preparazione delle 12 bozze di risposta; verifica dei documenti relativi a E-016.\nIn attesa: autorizzazione per E-014; verifica disponibilità per E-015; decisioni sulle tre richieste riservate.\nPriorità successiva: approvare le bozze più urgenti, rispondere nei tempi concordati e registrare soltanto gli invii effettivamente avvenuti. Nessun appuntamento è stato modificato nell’esempio.",
         "explanation": {
           "it": "Il riepilogo distingue ciò che è predisposto da ciò che è effettivamente inviato o confermato.",
           "en": "The handover distinguishes prepared work from messages actually sent or meetings confirmed.",
@@ -447,12 +132,6 @@ export const OPERATIONAL_SAMPLES_A: OperationalDeepCase[] = [
         "en": "Every request has a state and next action.",
         "fr": "Chaque demande a un statut et une action suivante.",
         "es": "Cada solicitud tiene estado y siguiente acción."
-      },
-      {
-        "it": "Ogni bozza ha un ID coerente con una delle 12 richieste del registro; le altre 15 voci hanno stato e prossimo passo.",
-        "en": "Every draft matches one of the 12 reply requests; the other 15 entries have a current state and next action.",
-        "fr": "Chaque brouillon correspond à l’une des 12 demandes ; les 15 autres ont un statut et une action.",
-        "es": "Cada borrador coincide con una de las 12 solicitudes; las otras 15 incluyen estado y siguiente acción."
       }
     ],
     "limits": {
@@ -462,10 +141,10 @@ export const OPERATIONAL_SAMPLES_A: OperationalDeepCase[] = [
       "es": "Sin prospección, facturación ni acceso indiscriminado al correo."
     },
     "handoff": {
-      "it": "Registro integrale e scaricabile (27 righe), 12 bozze di risposta, modello per l’appuntamento, agenda delle quattro richieste, elenco delle tre decisioni e riepilogo riconciliato.",
-      "en": "Complete downloadable 27-row register, 12 reply drafts, an appointment email, four appointment requests, three owner decisions and a reconciled handover summary.",
-      "fr": "Registre complet de 27 lignes à télécharger, 12 réponses, modèle de courriel, quatre rendez-vous, trois décisions et synthèse cohérente.",
-      "es": "Registro completo descargable de 27 filas, 12 borradores, modelo de cita, cuatro solicitudes de agenda, tres decisiones y resumen conciliado."
+      "it": "Registro filtrabile, bozze da approvare e riepilogo settimanale verificabile.",
+      "en": "Filterable log, drafts for approval and an auditable weekly summary.",
+      "fr": "Registre filtrable, brouillons à valider et synthèse de suivi.",
+      "es": "Registro filtrable, borradores y resumen verificable."
     }
   },
   {

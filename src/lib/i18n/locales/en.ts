@@ -37,7 +37,7 @@ export const enLocale: TranslationDictionary = {
     titleLine1: 'Virtual assistance, professional communication and translation',
     titleHighlight: 'for your day-to-day business',
     subtitle: "Secretarial support, operational and commercial back-office assistance, customer care, written communication with contacts identified by the client, translation and digital content.",
-    headline: "Multilingual virtual assistance, translation and operational support",
+    headline: "Virtual assistance, translation and operational support",
     desc1: "I work with independent professionals, small businesses, professional practices and training providers to manage email, appointments, deadlines, orders, documents and correspondence.",
     desc2: "Whether you need help with a specific task or ongoing support during busy periods, we agree priorities, working arrangements and costs in writing before work begins.",
     ctaButton: 'REQUEST A QUOTE',
