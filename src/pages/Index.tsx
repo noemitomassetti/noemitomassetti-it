@@ -193,10 +193,10 @@ export default function IndexPage() {
         lang === "it"
           ? "Laurea in Discipline della Mediazione Linguistica (110 e lode), Università degli Studi di Macerata\nMaster di I livello in Traduzione Specialistica – Inglese, SSML Ancona"
           : lang === "fr"
-          ? "Diplôme universitaire italien en médiation linguistique (110/110 avec mention d’honneur), Université de Macerata\nMaster en traduction spécialisée"
+          ? "Diplôme universitaire italien en médiation linguistique (110/110 avec mention d’honneur), Université de Macerata\nMaster italien de premier niveau en traduction spécialisée – anglais, SSML Ancona"
           : lang === "es"
-          ? "Título universitario italiano en Mediación Lingüística (110/110 con mención de honor), Universidad de Macerata\nMáster en Traducción Especializada"
-          : "Degree in Language Mediation (110/110 with honours), University of Macerata\nFirst-level Italian university master’s qualification in Specialised Translation (English), SSML Ancona",
+          ? "Título universitario italiano en Mediación Lingüística (110/110 con mención de honor), Universidad de Macerata\nMáster italiano de primer nivel en Traducción Especializada – inglés, SSML Ancona"
+          : "Degree in Language Mediation (110/110 with honours), University of Macerata\nFirst-level Italian master’s qualification in Specialised Translation (English), SSML Ancona",
     },
     {
       icon: Globe,
@@ -645,13 +645,13 @@ export default function IndexPage() {
           </p>
           <p>
             {lang === "it" ? (
-              <>Ho una <strong>laurea in Mediazione Linguistica</strong> e un <strong>Master di I livello in Traduzione Specialistica – Inglese, SSML Ancona</strong>.</>
+              <>Ho una <strong>laurea in Discipline della Mediazione Linguistica (110 e lode), Università degli Studi di Macerata</strong> e un <strong>Master di I livello in Traduzione Specialistica – Inglese, SSML Ancona</strong>.</>
             ) : lang === "fr" ? (
-              <>Je suis titulaire d’un <strong>diplôme en médiation linguistique</strong> et d’un <strong>master universitaire italien de premier niveau en traduction spécialisée (anglais), SSML Ancona</strong>.</>
+              <>Je suis titulaire d’un <strong>diplôme universitaire italien en médiation linguistique (110/110 avec mention d’honneur), Université de Macerata</strong> et d’un <strong>master italien de premier niveau en traduction spécialisée (anglais), SSML Ancona</strong>.</>
             ) : lang === "es" ? (
-              <>Tengo un <strong>grado en Mediación Lingüística</strong> y un <strong>máster universitario italiano de primer nivel en Traducción Especializada (inglés), SSML Ancona</strong>.</>
+              <>Tengo un <strong>título universitario italiano en Mediación Lingüística (110/110 con honores), Universidad de Macerata</strong> y un <strong>máster italiano de primer nivel en Traducción Especializada (inglés), SSML Ancona</strong>.</>
             ) : (
-              <>I hold a <strong>degree in Language Mediation</strong> and a <strong>First-level Italian university master’s qualification in Specialised Translation (English), SSML Ancona</strong>.</>
+              <>I hold a <strong>degree in Language Mediation (110/110 with honours), University of Macerata</strong> and a <strong>First-level Italian master’s qualification in Specialised Translation (English), SSML Ancona</strong>.</>
             )}
           </p>
           <p>
@@ -1106,7 +1106,7 @@ export default function IndexPage() {
               </h3>
               <p className="text-xs text-foreground/80 leading-relaxed">
                 {lang === "it"
-                  ? "Laurea in Discipline della Mediazione Linguistica (110 e lode), Università degli Studi di Macerata e Master di I livello in Traduzione Specialistica – Inglese, SSML Ancona." : lang === "fr" ? "Diplôme universitaire italien en médiation linguistique (110/110 avec mention d’honneur), Université de Macerata et master universitaire italien de premier niveau en traduction spécialisée (anglais), SSML Ancona." : lang === "es" ? "Título universitario italiano en Mediación Lingüística (110/110 con mención de honor), Universidad de Macerata y máster universitario italiano de primer nivel en Traducción Especializada (inglés), SSML Ancona." : "Degree in Language Mediation (110/110 with honours), University of Macerata and First-level Italian university master’s qualification in Specialised Translation (English), SSML Ancona."}
+                  ? "Laurea in Discipline della Mediazione Linguistica (110 e lode), Università degli Studi di Macerata e Master di I livello in Traduzione Specialistica – Inglese, SSML Ancona." : lang === "fr" ? "Diplôme universitaire italien en médiation linguistique (110/110 avec mention d’honneur), Université de Macerata et master italien de premier niveau en traduction spécialisée (anglais), SSML Ancona." : lang === "es" ? "Título universitario italiano en Mediación Lingüística (110/110 con mención de honor), Universidad de Macerata y máster italiano de primer nivel en Traducción Especializada (inglés), SSML Ancona." : "Degree in Language Mediation (110/110 with honours), University of Macerata and First-level Italian master’s qualification in Specialised Translation (English), SSML Ancona."}
               </p>
             </div>
             <div className="text-[11px] text-primary font-semibold">
