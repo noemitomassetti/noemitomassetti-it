@@ -446,7 +446,7 @@ export default function IndexPage() {
           : "Are you available for international clients?",
       a:
         lang === "it"
-          ? "Sì. Lavoro da remoto con professionisti italiani e attività estere che hanno già clienti o progetti in Italia. Offro traduzioni professionali in entrambe le direzioni tra italiano, inglese, francese e spagnolo, localizzazione per il pubblico italiano e supporto scritto ai clienti in italiano, inglese, francese e spagnolo."
+          ? "Sì. Lavoro da remoto con professionisti italiani e attività estere che hanno già clienti o progetti in Italia. Offro traduzioni professionali in entrambe le direzioni tra italiano, inglese, francese e spagnolo, adattamento dei contenuti per il pubblico italiano o estero e supporto scritto ai clienti in italiano, inglese, francese e spagnolo."
           : lang === "fr"
           ? "Oui. Je travaille à distance avec des professionnels et de petites entreprises, en Italie comme à l'étranger. Je propose du secrétariat organisationnel, du back-office, un soutien écrit aux clients et des traductions dans les deux sens entre l’italien et l’anglais, le français et l’espagnol."
           : lang === "es"
@@ -577,7 +577,7 @@ export default function IndexPage() {
             <h2 className="mb-5 text-2xl font-normal tracking-tight md:mb-0 lg:text-3xl" style={{fontFamily:"Georgia, serif"}}>{{it:"Aree di intervento",en:"Areas of support",fr:"Domaines d’intervention",es:"Áreas de apoyo"}[lang]}</h2>
             <ul className="grid gap-x-8 sm:grid-cols-2">
               {{
-                it:["Segreteria, email e agenda","Back office operativo e commerciale","Comunicazioni con clienti e contatti indicati","Traduzioni e localizzazione","Testi e contenuti digitali","Ricerche e organizzazione documentale"],
+                it:["Segreteria, email e agenda","Back office operativo e commerciale","Comunicazioni con clienti e contatti indicati","Traduzione e comunicazione multilingue","Testi e contenuti digitali","Ricerche e organizzazione documentale"],
                 en:["Secretarial support, email and calendars","Operational and commercial back office","Customer and client-supplied contact follow-up","Translation and localisation","Writing and digital content","Research and document organisation"],
                 fr:["Secrétariat, courriels et agenda","Back-office opérationnel et commercial","Suivi des clients et contacts indiqués","Traduction et localisation","Rédaction et contenus numériques","Recherche et organisation documentaire"],
                 es:["Secretaría, correo y agenda","Back office operativo y comercial","Seguimiento de clientes y contactos indicados","Traducción y localización","Textos y contenidos digitales","Investigación y organización documental"]
