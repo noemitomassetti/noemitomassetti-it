@@ -1,106 +1,60 @@
+import { useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
-import { ArrowLeft, ArrowUpRight, BookOpen, CheckCircle2, FileText } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Download, Printer, Languages, FileText } from "lucide-react";
 import { Layout } from "@/components/Layout";
 import { useSEO } from "@/hooks/useSEO";
 import { BASE_DOMAIN, getLanguageFromPath, getLocalizedPath } from "@/lib/i18n/routes";
 import { getPortfolioDocumentPath } from "@/lib/portfolioDocumentPaths";
-import { DOCUMENT_GUIDES, DOCUMENT_CONTEXT, DOCUMENT_EXACT_EXCERPTS } from "@/lib/portfolioDocumentGuides";
-import { PORTFOLIO_CASES, PORTFOLIO_DOCUMENTS } from "@/lib/portfolioData";
+import { WORK_BY_NUM, WORK_KINDS, WORK_AREAS, L, type Work, type WorkSection } from "@/lib/portfolioWorks";
 import type { Language } from "@/lib/i18n/types";
-
-const LANGS: Language[] = ["it", "en", "fr", "es"];
-const labels = {
-  it: {back:"Torna al portfolio", sample:"Esempio dimostrativo", focus:"Come leggere questo lavoro", brief:"Attività e obiettivo", material:"Materiale iniziale", goal:"Obiettivo", method:"Metodo", choices:"Scelte professionali", outcome:"Elaborato finale", source:"Testo sorgente", target:"Testo in italiano", note:"Nota professionale", original:"Apri il documento integrale", preview:"Elaborato originale", table:"Dati dimostrativi", safety:"Elaborato professionale indipendente. I dati di prova illustrano il metodo e non provengono da un incarico documentato. Non sono pubblicati materiali riservati.", notice:"Il lavoro originale è in italiano; le spiegazioni e le scelte professionali sono presentate nella lingua di navigazione.", missing:"Documento non disponibile"},
-  en: {back:"Back to work examples", sample:"Independent work sample", focus:"How to read this sample", brief:"Work scope", material:"Starting material", goal:"Objective", method:"Approach", choices:"Editorial and operational choices", outcome:"Final deliverable", source:"Source text", target:"Italian target", note:"Professional commentary", original:"Open complete original document", preview:"Original work sample", table:"Illustrative data", safety:"Independent professional work sample. Test data illustrate the method; they are not records of a documented commission. No confidential materials are published.", notice:"The original deliverable is in Italian, as intended for Italian-speaking readers; its context and professional decisions are explained here in English.", missing:"Sample not available"},
-  fr: {back:"Retour aux exemples", sample:"Exemple indépendant", focus:"Comment lire cet exemple", brief:"Périmètre du travail", material:"Documents de départ", goal:"Objectif", method:"Méthode", choices:"Choix éditoriaux et opérationnels", outcome:"Livrable final", source:"Texte source", target:"Version italienne", note:"Commentaire professionnel", original:"Ouvrir le document original complet", preview:"Document original", table:"Données fictives", safety:"Document professionnel indépendant. Les données de test illustrent la méthode et ne proviennent pas d’une mission documentée. Aucun document confidentiel n’est publié.", notice:"Le livrable original est en italien, destiné au public italophone ; son contexte et les choix professionnels sont expliqués ici en français.", missing:"Exemple indisponible"},
-  es: {back:"Volver a los ejemplos", sample:"Muestra independiente", focus:"Cómo interpretar esta muestra", brief:"Alcance del trabajo", material:"Material de partida", goal:"Objetivo", method:"Método", choices:"Decisiones editoriales y operativas", outcome:"Documento final", source:"Texto original", target:"Versión italiana", note:"Comentario profesional", original:"Abrir el documento original completo", preview:"Documento original", table:"Datos ficticios", safety:"Trabajo profesional independiente. Los datos de prueba ilustran el método y no proceden de un encargo documentado. No se publican materiales confidenciales.", notice:"El entregable original está en italiano, destinado al público italiano; su contexto y decisiones profesionales se explican aquí en español.", missing:"Muestra no disponible"},
-} satisfies Record<Language,Record<string,string>>;
-
-export default function PortfolioDocument() {
-  const { pathname } = useLocation();
-  const lang = getLanguageFromPath(pathname);
-  const { num } = useParams<{ num:string }>();
-  const doc = PORTFOLIO_DOCUMENTS.find(d => d.num === num);
-  const guide = num ? DOCUMENT_GUIDES[num] : undefined;
-  const custom = num ? DOCUMENT_CONTEXT[num]?.[lang] : undefined;
-  const study = PORTFOLIO_CASES.find(c => c.id === guide?.caseId);
-  const t = labels[lang];
-  const ok = !!(doc && guide && study && num);
-  const currentPath = ok ? getPortfolioDocumentPath(num!,lang) : getLocalizedPath("portfolio",lang);
-  useSEO({
-    title: (doc?.title[lang] || t.missing) + " | Noemi Tomassetti",
-    description: doc?.subtitle[lang] || t.sample,
-    currentLang:lang,
-    pageKey:"portfolio",
-    canonical:BASE_DOMAIN+currentPath,
-    alternates:ok ? [
-      ...LANGS.map(l=>({hrefLang:l,href:BASE_DOMAIN+getPortfolioDocumentPath(num!,l)})),
-      {hrefLang:"x-default",href:BASE_DOMAIN+getPortfolioDocumentPath(num!,"en")}
-    ] : [],
-    noindex:!ok,
-  });
-  if (!doc || !guide || !study || !num) return <Layout lang={lang}><div className="container max-w-4xl mx-auto py-16 px-5"><h1 className="text-2xl font-bold">{t.missing}</h1><Link className="text-primary underline" to={getLocalizedPath("portfolio",lang)}>{t.back}</Link></div></Layout>;
-
-  return <Layout lang={lang}>
-    <div className="container max-w-5xl mx-auto px-4 md:px-6 py-10 md:py-16">
-      <Link className="inline-flex items-center gap-2 font-semibold text-primary hover:underline text-sm mb-7" to={getLocalizedPath("portfolio",lang)}><ArrowLeft size={16}/>{t.back}</Link>
-      <p className="text-xs uppercase tracking-wider font-bold text-primary flex gap-2 items-center"><BookOpen size={18}/>{t.sample} · DOC {doc.num}</p>
-      <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground leading-tight mt-4 max-w-4xl">{doc.title[lang]}</h1>
-      <p className="mt-5 text-lg leading-relaxed text-foreground/80 max-w-3xl">{doc.subtitle[lang]}</p>
-
-      <div role="note" className="mt-7 rounded-xl p-5 border border-primary/30 bg-primary/5 text-sm leading-relaxed">
-        <strong className="block mb-2">{doc.num==="07"?study.disclaimer[lang]:t.safety}</strong><span>{t.notice}</span>
-      </div>
-      <a href={doc.url} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex gap-2 items-center px-5 py-3 rounded-md bg-primary text-primary-foreground font-semibold text-sm"><FileText size={17}/>{t.original}<ArrowUpRight size={17}/></a>
-      <nav aria-label="Language / Langue / Idioma" className="mt-8 flex flex-wrap items-center gap-2">
-        {LANGS.map(l => <Link key={l} to={getPortfolioDocumentPath(doc.num,l)} lang={l}
-          aria-current={l===lang ? "page":undefined}
-          className={"px-4 py-2 text-xs font-bold rounded-full border focus-visible:ring-2 focus-visible:ring-primary "+
-            (l===lang ? "bg-primary text-primary-foreground border-primary":"border-border hover:border-primary")}>{l.toUpperCase()}</Link>)}
-      </nav>
-      <section className="mt-12" aria-labelledby="portfolio-reading-guide">
-        <h2 id="portfolio-reading-guide" className="text-2xl font-bold text-foreground mb-5">{t.focus}</h2>
-        <div className="border border-border/70 bg-card rounded-xl p-5 md:p-7 text-foreground/90 leading-relaxed">{guide.focus[lang]}</div>
-      </section>
-      <section aria-label={t.brief} className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-8">
-        {[[t.brief,custom?.brief??study.brief[lang]],[t.material,custom?.material??study.startingMaterial[lang]],[t.goal,custom?.objective??study.objective[lang]],[t.method,custom?.approach??study.approach[lang]]].map(([heading,body]) =>
-          <div key={heading} className="rounded-xl p-5 md:p-6 border border-border/70 bg-card"><h2 className="font-bold text-primary text-base mb-3">{heading}</h2><p className="leading-relaxed text-sm text-foreground/85">{body}</p></div>)}
-      </section>
-      <section className="mt-12" aria-labelledby="professional-decisions">
-        <h2 id="professional-decisions" className="text-2xl font-bold text-foreground mb-5">{t.choices}</h2>
-        <ul className="grid gap-3">{(custom?.decisions??study.keyDecisions[lang]).map((dec,i)=>
-          <li key={i} className="flex gap-3 items-start border border-border/70 bg-card rounded-xl p-4 text-sm leading-relaxed">
-            <CheckCircle2 size={18} aria-hidden="true" className="text-primary shrink-0 mt-1"/><span>{dec}</span></li>)}</ul>
-      </section>
-      {DOCUMENT_EXACT_EXCERPTS.has(doc.num) && (study.comparison || study.tableData || study.sampleText) && <section className="mt-12" aria-label={t.source}>
-        {study.comparison && <div className="space-y-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="border border-border/70 bg-card rounded-xl p-5"><h2 className="text-xs uppercase font-bold text-muted-foreground mb-3">{t.source} · {study.comparison.sourceLang}</h2><p className="whitespace-pre-wrap leading-relaxed">{study.comparison.sourceText}</p></div>
-            <div className="border border-primary/40 bg-primary/5 rounded-xl p-5"><h2 className="text-xs uppercase font-bold text-primary mb-3">{t.target} · {study.comparison.targetLang}</h2><p className="whitespace-pre-wrap leading-relaxed">{study.comparison.localizedText}</p></div>
-          </div>
-          <div className="border border-border/60 bg-secondary/30 rounded-xl p-5 text-sm leading-relaxed"><strong className="block mb-2">{t.note}</strong>{study.comparison.notes[lang]}</div>
-        </div>}
-        {study.tableData && <div className="max-w-full overflow-x-auto border border-border/70 rounded-xl"><table className="w-full text-sm min-w-[650px]"><caption className="sr-only">{t.table}</caption><thead><tr>{study.tableData.headers[lang].map((name,i)=><th scope="col" className="text-left p-3 bg-secondary/60" key={i}>{name}</th>)}</tr></thead><tbody>{study.tableData.rows[lang].map((row,i)=><tr key={i} className="border-t border-border/60">{row.map((cell,j)=><td key={j} className="p-3">{cell}</td>)}</tr>)}</tbody></table></div>}
-        {study.sampleText && <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="rounded-xl border border-border/70 bg-card p-5"><h2 className="text-xs uppercase font-bold mb-3">EN · {t.source}</h2><p className="whitespace-pre-wrap text-sm leading-relaxed font-serif">{study.sampleText.enSource}</p></div>
-          <div className="rounded-xl border border-primary/30 bg-primary/5 p-5"><h2 className="text-xs uppercase font-bold mb-3">IT · {t.target}</h2><p className="whitespace-pre-wrap text-sm leading-relaxed font-serif">{study.sampleText.itTarget}</p></div>
-        </div>}
-      </section>}
-      <section aria-label={t.outcome} className="mt-10 rounded-xl border border-border/70 bg-secondary/30 p-6">
-        <h2 className="text-xl font-bold mb-3">{t.outcome}</h2><p className="leading-relaxed">{custom?.deliverable??study.deliverable[lang]}</p>
-      </section>
-      <section className="mt-12" aria-labelledby="portfolio-original">
-        <div className="flex flex-wrap items-start justify-between gap-5 mb-5">
-          <div><h2 id="portfolio-original" className="text-2xl font-bold">{t.preview}</h2><p className="text-xs text-muted-foreground mt-2">{t.notice}</p></div>
-          <a href={doc.url} target="_blank" rel="noopener noreferrer" className="inline-flex gap-2 items-center px-5 py-3 rounded-full bg-primary text-primary-foreground font-semibold text-sm">
-            <FileText size={17}/>{t.original}<ArrowUpRight size={17}/>
-          </a>
-        </div>
-        <div className="rounded-xl border border-border/70 overflow-hidden bg-white">
-          <iframe title={t.preview+" · "+doc.title[lang]} src={doc.url} loading="lazy" className="block w-full h-[560px] md:h-[760px] bg-white"/>
-        </div>
-        <p className="text-muted-foreground text-xs mt-4">{doc.num==="07"?study.disclaimer[lang]:t.safety}</p>
-      </section>
-    </div>
-  </Layout>;
+const LANGS:Language[]=["it","en","fr","es"];
+const names={it:"Italiano",en:"English",fr:"Français",es:"Español"};
+const t={
+ back:L("Torna al portfolio","Back to portfolio","Retour au portfolio","Volver al portfolio"),
+ missing:L("Documento non disponibile","Document unavailable","Document indisponible","Documento no disponible"),
+ download:L("Scarica HTML","Download HTML","Télécharger HTML","Descargar HTML"),
+ print:L("Stampa / PDF","Print / PDF","Imprimer / PDF","Imprimir / PDF"),
+ csv:L("Scarica CSV","Download CSV","Télécharger CSV","Descargar CSV"),
+ language:L("Lingua del documento","Document language","Langue du document","Idioma del documento"),
+ compare:L("Confronta le lingue","Compare languages","Comparer les langues","Comparar idiomas"),
+ contents:L("In questo documento","In this document","Dans ce document","En este documento"),
+ sources:L("Fonti e riferimenti","Sources and references","Sources et références","Fuentes y referencias"),
+ note:L("Elaborato indipendente per il portfolio, non presentato come incarico di un cliente.","Independent portfolio work, not presented as a client commission.","Travail indépendant pour le portfolio, non présenté comme une mission client.","Trabajo independiente para el portfolio, no presentado como encargo de un cliente."),
+ exportNote:L("Il download HTML contiene il documento integrale nella lingua selezionata. Per il PDF usa la stampa del browser.","The HTML download includes the complete document in the selected language. Use browser print for PDF.","Le téléchargement HTML contient le document intégral dans la langue sélectionnée. Utilisez l’impression du navigateur pour le PDF.","La descarga HTML contiene el documento íntegro en el idioma seleccionado. Para PDF usa la impresión del navegador."),
+};
+const escape=(s:string)=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+const save=(name:string,content:string,mime:string)=>{const u=URL.createObjectURL(new Blob([content],{type:mime}));const a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();window.setTimeout(()=>URL.revokeObjectURL(u),1500)};
+const paragraphs=(s:string)=>s.split(/\n\s*\n/).filter(Boolean);
+const cell=(s:string)=>'"'+(/^[=+@-]/.test(s)&&!/^[-+]?[\d.,% ]+$/.test(s)?"'"+s:s).replace(/"/g,'""')+'"';
+function csv(w:Work,s:WorkSection,i:number,lang:Language){if(!s.headers||!s.rows)return;save("Noemi-Tomassetti-"+w.num+"-"+(i+1)+"-"+lang+".csv","\uFEFF"+[s.headers,...s.rows].map(r=>r.map(c=>cell(c[lang])).join(";")).join("\r\n"),"text/csv;charset=utf-8");}
+function html(w:Work,lang:Language){
+ const table=(s:WorkSection)=>s.headers&&s.rows?"<table><thead><tr>"+s.headers.map(x=>"<th>"+escape(x[lang])+"</th>").join("")+"</tr></thead><tbody>"+s.rows.map(r=>"<tr>"+r.map(x=>"<td>"+escape(x[lang])+"</td>").join("")+"</tr>").join("")+"</tbody></table>":"";
+ const content=w.sections.map(s=>"<section><h2>"+escape(s.title[lang])+"</h2>"+(s.body?paragraphs(s.body[lang]).map(p=>"<p>"+escape(p).replace(/\n/g,"<br>")+"</p>").join(""):"")+table(s)+"</section>").join("");
+ const sources=w.sources?.length?"<h2>"+escape(t.sources[lang])+"</h2><ul>"+w.sources.map(s=>'<li><a href="'+escape(s.url)+'">'+escape(s.name)+'</a></li>').join("")+"</ul>":"";
+ save("Noemi-Tomassetti-"+w.num+"-"+lang+".html",'<!doctype html><html lang="'+lang+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+escape(w.title[lang])+'</title><style>body{margin:0 auto;max-width:900px;padding:35px;font:16px/1.65 system-ui;color:#203a32;background:#f9f7f1}h1{font:42px/1.1 Georgia,serif}h2{font-size:23px;border-top:1px solid #d5dad1;padding-top:20px;margin-top:35px}table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:10px;border:1px solid #cdd8ce;text-align:left;vertical-align:top;overflow-wrap:anywhere}th{background:#e2ebe2}a{color:#245e48}small{display:block;color:#54685e}section{margin-bottom:20px}@media print{body{padding:0;background:#fff}tr{break-inside:avoid}@page{margin:16mm}}</style></head><body><small>Noemi Tomassetti · '+escape(WORK_KINDS[w.kind][lang])+'</small><h1>'+escape(w.title[lang])+'</h1><p>'+escape(w.summary[lang])+'</p><small>'+escape(t.note[lang])+'</small>'+content+sources+'<hr><a href="'+BASE_DOMAIN+getPortfolioDocumentPath(w.num,lang)+'">'+BASE_DOMAIN+'</a></body></html>',"text/html;charset=utf-8");
+}
+export default function PortfolioDocument(){
+ const {pathname}=useLocation();const lang=getLanguageFromPath(pathname);const {num}=useParams<{num:string}>();const w=WORK_BY_NUM[num??""];
+ const [comparison,setComparison]=useState(false);const [other,setOther]=useState<Language>(lang==="en"?"it":"en");
+ const parallelLang=other===lang?(lang==="en"?"it":"en"):other;
+ useSEO({title:(w?.title[lang]??t.missing[lang])+" | Noemi Tomassetti",description:w?.summary[lang]??t.missing[lang],currentLang:lang,pageKey:"portfolio",canonical:BASE_DOMAIN+(w?getPortfolioDocumentPath(w.num,lang):getLocalizedPath("portfolio",lang)),alternates:w?[...LANGS.map(l=>({hrefLang:l,href:BASE_DOMAIN+getPortfolioDocumentPath(w.num,l)})),{hrefLang:"x-default",href:BASE_DOMAIN+getPortfolioDocumentPath(w.num,"en")}]:[],noindex:!w});
+ if(!w)return <Layout lang={lang}><div className="container py-16"><h1>{t.missing[lang]}</h1><Link to={getLocalizedPath("portfolio",lang)}>{t.back[lang]}</Link></div></Layout>;
+ return <Layout lang={lang}><div className="container max-w-7xl mx-auto px-4 sm:px-7 py-8 md:py-12">
+ <Link to={getLocalizedPath("portfolio",lang)} className="nt-no-print text-primary hover:underline flex items-center gap-2 font-semibold text-sm mb-6"><ArrowLeft size={17}/>{t.back[lang]}</Link>
+ <div className="nt-no-print mb-6 rounded-xl border border-border p-4 md:p-5 bg-card">
+ <div className="flex flex-wrap gap-y-4 gap-x-6 items-center justify-between"><nav aria-label={t.language[lang]} className="flex gap-2 flex-wrap items-center"><span className="text-sm font-medium mr-1">{t.language[lang]}</span>{LANGS.map(l=><Link key={l} to={getPortfolioDocumentPath(w.num,l)} lang={l} aria-label={names[l]} aria-current={lang===l?"page":undefined} className={"px-3 py-2 rounded-full border text-sm font-medium min-h-10 "+(lang===l?"nt-primary-cta":"border-border hover:border-primary")}>{l.toUpperCase()}</Link>)}</nav>
+ <div className="flex gap-2 flex-wrap"><button type="button" onClick={()=>html(w,lang)} className="nt-primary-cta px-4 py-2.5 rounded-lg text-sm font-semibold flex items-center gap-2"><Download size={17}/>{t.download[lang]}</button><button type="button" onClick={()=>window.print()} className="nt-outline-cta rounded-lg border px-4 py-2.5 text-sm font-semibold flex items-center gap-2"><Printer size={17}/>{t.print[lang]}</button></div></div>
+ {w.parallel&&<div className="flex items-center flex-wrap gap-3 mt-4"><button type="button" aria-pressed={comparison} onClick={()=>setComparison(!comparison)} className="flex gap-2 items-center text-sm font-semibold text-primary"><Languages size={18}/>{t.compare[lang]} <span className="border rounded-full px-2 py-0.5">{comparison?"✓":"+"}</span></button>{comparison&&<select aria-label={t.compare[lang]} value={parallelLang} onChange={e=>setOther(e.target.value as Language)} className="bg-background border border-border rounded-md py-2 px-3 text-sm">{LANGS.filter(l=>l!==lang).map(l=><option key={l} value={l}>{names[l]}</option>)}</select>}</div>}
+ <p className="text-xs text-muted-foreground mt-3">{t.exportNote[lang]}</p></div>
+ <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_230px] items-start">
+ <article className="nt-document-paper p-6 sm:p-10 md:p-12 min-w-0">
+ <header className="border-b border-[#ced8ce] pb-7 mb-8"><p className="text-xs font-semibold tracking-widest uppercase text-[#526c5e] flex items-center gap-2"><FileText size={17}/>Noemi Tomassetti · Portfolio</p><p className="mt-4 text-sm font-medium text-[#31664f]">{WORK_AREAS[w.area][lang]} · {WORK_KINDS[w.kind][lang]}</p><h1 className="nt-editorial-heading text-4xl md:text-5xl mt-4 mb-5">{w.title[lang]}</h1><p className="text-lg text-[#425c50] leading-relaxed">{w.summary[lang]}</p><p className="mt-5 text-xs text-[#526c5e]">{t.note[lang]}</p></header>
+ {w.sections.map((s,i)=><section key={i} id={"part-"+i} className="mb-9 scroll-mt-24"><div className="flex flex-wrap gap-3 justify-between items-center mb-4"><h2 className="text-xl md:text-2xl font-semibold leading-snug">{s.title[lang]}</h2>{s.csv&&<button type="button" className="nt-no-print text-sm font-semibold rounded-lg border border-[#b8cbbd] px-3 py-2 flex gap-2 items-center hover:bg-[#e2ebe3] text-[#245e48]" onClick={()=>csv(w,s,i,lang)}><Download size={16}/>{t.csv[lang]}</button>}</div>
+ {s.body&&<div className={comparison&&w.parallel?"grid md:grid-cols-2 gap-6":"max-w-3xl"}>{(comparison&&w.parallel?[lang,parallelLang]:[lang]).map(l=><div key={l} lang={l} className={"space-y-4 "+(s.code?"rounded-lg bg-[#edf1ea] border border-[#d6dfd6] p-4 sm:p-5":"")}>{comparison&&w.parallel&&<p className="uppercase tracking-wider text-xs font-semibold text-[#526c5e]">{names[l]}</p>}{paragraphs(s.body![l]).map((p,j)=><p key={j} className="text-[.98rem] sm:text-base whitespace-pre-line leading-relaxed">{p}</p>)}</div>)}</div>}
+ {s.headers&&s.rows&&<div className="space-y-5">{(comparison&&w.parallel?[lang,parallelLang]:[lang]).map(l=><div key={l} lang={l} className="overflow-x-auto">{comparison&&w.parallel&&<p className="uppercase tracking-wide text-xs font-semibold mb-2">{names[l]}</p>}<table className="nt-doc-table"><thead><tr>{s.headers!.map((h,j)=><th key={j} scope="col">{h[l]}</th>)}</tr></thead><tbody>{s.rows!.map((row,j)=><tr key={j}>{row.map((v,k)=><td key={k}>{v[l]}</td>)}</tr>)}</tbody></table></div>)}</div>}
+ </section>)}
+ {w.sources?.length?<section id="sources" className="border-t border-[#ced8ce] pt-6 scroll-mt-24"><h2 className="text-xl font-semibold mb-4">{t.sources[lang]}</h2><ul className="space-y-3">{w.sources.map(s=><li key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm break-words">{s.name}<ArrowUpRight size={14} className="shrink-0"/></a></li>)}</ul></section>:null}
+ </article>
+ <aside className="nt-no-print hidden xl:block sticky top-28 rounded-xl border border-border bg-card p-5"><h2 className="font-semibold mb-4">{t.contents[lang]}</h2><nav aria-label={t.contents[lang]} className="space-y-3">{w.sections.map((s,i)=><a key={i} className="block text-sm leading-snug hover:text-primary" href={"#part-"+i}>{s.title[lang]}</a>)}{w.sources?.length?<a className="block text-sm text-primary" href="#sources">{t.sources[lang]}</a>:null}</nav></aside>
+ </div></div></Layout>
 }

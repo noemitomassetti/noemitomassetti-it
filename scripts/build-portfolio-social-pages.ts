@@ -14,7 +14,7 @@ import { esLocale } from "../src/lib/i18n/locales/es";
 import { ITALIAN_LOCALISATION_META } from "../src/lib/i18n/italianLocalisationMeta";
 import { getBlogPosts, isBlogPostPublic, getBlogIndexPath, getBlogPostPath } from "../src/lib/blogData";
 import { alignLegacyBlogCopy } from "../src/lib/blogEditorialOverrides";
-import { PORTFOLIO_DOCUMENTS } from "../src/lib/portfolioData";
+import { WORKS } from "../src/lib/portfolioWorks";
 import { getPortfolioDocumentPath } from "../src/lib/portfolioDocumentPaths";
 
 type Language = "it" | "en" | "fr" | "es";
@@ -141,12 +141,12 @@ for (const entry of DEEP_PORTFOLIO_ITEMS) {
 }
 
 // The 22 full-document readers are first-class portfolio routes, not invisible SPA links.
-for(const doc of PORTFOLIO_DOCUMENTS){
+for(const doc of WORKS){
   for(const lang of LANGS){
     const title=doc.title[lang]+" · DOC "+doc.num+" | Noemi Tomassetti";
-    const description=(doc.subtitle[lang]+". "+FICTIONAL[lang]).slice(0,235);
+    const description=(doc.summary[lang]).slice(0,235);
     render(getPortfolioDocumentPath(doc.num,lang),lang,title,description,
-      l=>getPortfolioDocumentPath(doc.num,l),doc.subtitle[lang]);
+      l=>getPortfolioDocumentPath(doc.num,l),doc.summary[lang]);
     count++;
   }
 }
@@ -188,7 +188,7 @@ for(const lang of LANGS) {
   count++;
 }
 const expected = PAGE_META.length*LANGS.length + 4 + DEEP_PORTFOLIO_ITEMS.length*4
-  + PORTFOLIO_DOCUMENTS.length*LANGS.length + 4 + publishedIds.length*4 + 4;
+  + WORKS.length*LANGS.length + 4 + publishedIds.length*4 + 4;
 if (count !== expected) throw new Error("Incomplete page generation: "+count+"/"+expected);
 
 if (!isProduction) {
@@ -197,3 +197,4 @@ if (!isProduction) {
   writeFileSync(templatePath,shell,"utf8");
 }
 console.log("PASS: "+count+" static multilingual pages (all public sitemap URLs except root), production="+isProduction);
+

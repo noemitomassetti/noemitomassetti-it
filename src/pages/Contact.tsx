@@ -39,14 +39,14 @@ export default function ContactPage() {
   return (
     <Layout lang={lang}>
       {/* ── HERO ── */}
-      <section className="relative overflow-hidden pt-12 pb-14 md:pt-18 md:pb-20 border-b border-border/40">
+      <section className="nt-hero relative overflow-hidden pt-12 pb-14 md:pt-18 md:pb-20 border-b border-border/40">
         <div className="container max-w-5xl px-4 sm:px-6 text-center">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/30 text-primary text-xs font-semibold uppercase tracking-wider mb-4">
             <Sparkles className="w-3.5 h-3.5" />
             <span>{c.tag}</span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-foreground mb-4">
+          <h1 className="nt-editorial-heading text-4xl sm:text-5xl text-foreground mb-5">
             {c.title}
           </h1>
 
@@ -149,3 +149,4 @@ export default function ContactPage() {
     </Layout>
   );
 }
+

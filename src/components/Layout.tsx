@@ -29,7 +29,7 @@ interface LayoutProps {
   lang?: Language;
 }
 
-export const BrandLogo = ({ className = "w-[180px] sm:w-[240px] h-auto" }: { className?: string }) => (
+export const BrandLogo = ({ className = "w-[165px] sm:w-[220px] h-auto" }: { className?: string }) => (
   <svg
     viewBox="0 0 240 46"
     className={className}
@@ -146,7 +146,7 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
       isPage: true,
       badge: undefined,
     },
-    { href: portfolioPath, label: currentLang === "it" ? "Esempi di lavoro" : currentLang === "fr" ? "Exemples de projets" : currentLang === "es" ? "Ejemplos de trabajo" : "Work Examples", isPage: true },
+    { href: portfolioPath, label: "Portfolio", isPage: true },
     { href: resourcesPath, label: currentLang === "it" ? "Risorse" : currentLang === "fr" ? "Ressources" : currentLang === "es" ? "Recursos" : "Resources", isPage: true },
     ...(PUBLICATIONS_VISIBLE ? [{ href: getLocalizedPath("publications", currentLang),
       label: currentLang === "it" ? "Libri e pubblicazioni" : currentLang === "fr" ? "Livres et publications" : currentLang === "es" ? "Libros y publicaciones" : "Books & publications",
@@ -181,8 +181,8 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
         {({it:"Vai al contenuto principale",en:"Skip to main content",fr:"Aller au contenu principal",es:"Ir al contenido principal"} as const)[currentLang]}
       </a>
       {/* ── HEADER ── */}
-      <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/75">
-        <div className="container px-4 md:px-6 flex h-16 items-center justify-between gap-4">
+      <header className="nt-site-header sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/75">
+        <div className="mx-auto w-full max-w-[1480px] px-4 sm:px-7 lg:px-10 flex min-h-[72px] items-center justify-between gap-4">
           {/* Brand Logo */}
           <Link
             to={homePath}
@@ -197,99 +197,17 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
             <BrandLogo />
           </Link>
 
-          {/* Laptop navigation: keep the most requested paths visible before the full desktop breakpoint. */}
-          <nav
-            aria-label={currentLang === "it" ? "Navigazione principale" : currentLang === "fr" ? "Navigation principale" : currentLang === "es" ? "Navegación principal" : "Primary navigation"}
-            className="hidden xl:flex 2xl:hidden items-center gap-3 text-sm whitespace-nowrap"
-          >
-            <Link to={getLocalizedPath("services", currentLang)} className="font-medium text-foreground/80 hover:text-primary">{dict.nav.services}</Link>
-            <Link to={portfolioPath} className="font-medium text-foreground/80 hover:text-primary">{navLinks.find(item => item.href === portfolioPath)?.label}</Link>
-            <Link to={getLocalizedPath("contact", currentLang)} className="font-medium text-foreground/80 hover:text-primary">{dict.nav.contact}</Link>
-          </nav>
-
-          {/* Desktop Navigation Links */}
-          <nav aria-label={dict.nav.home + " · " + dict.nav.services} className="hidden 2xl:flex items-center gap-4 text-sm">
-            {navLinks.map((item) => {
-              if (item.isPage) {
-                return (
-                  <Link
-                    key={item.href}
-                    to={item.href}
-                    className="relative text-foreground/80 hover:text-primary transition-colors font-medium flex items-center gap-1.5"
-                  >
-                    <span>{item.label}</span>
-                    {item.badge && (
-                      <span className="text-[10px] uppercase font-bold tracking-wider px-1.5 py-0.2 rounded bg-primary/20 text-primary border border-primary/30">
-                        {item.badge}
-                      </span>
-                    )}
-                  </Link>
-                );
-              }
-              return (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  onClick={(e) => handleNavClick(item.href, e)}
-                  className="text-foreground/80 hover:text-primary transition-colors font-medium cursor-pointer"
-                >
-                  {item.label}
-                </a>
-              );
-            })}
+          <nav aria-label={{it:"Navigazione principale",en:"Primary navigation",fr:"Navigation principale",es:"Navegación principal"}[currentLang]} className="hidden xl:flex items-center gap-5 text-sm whitespace-nowrap">
+            {([
+              ["services",dict.nav.services],
+              ["portfolio",({it:"Portfolio",en:"Portfolio",fr:"Portfolio",es:"Portfolio"})[currentLang]],
+              ["about",({it:"Chi sono",en:"About",fr:"À propos",es:"Sobre mí"})[currentLang]],
+              ["contact",dict.nav.contact],
+            ] as const).map(([key,label])=>{const href=getLocalizedPath(key,currentLang);return <Link key={key} to={href} aria-current={location.pathname===href||key==="portfolio"&&location.pathname.startsWith(href+"/")?"page":undefined} className="relative font-medium text-foreground/90 hover:text-primary transition-colors">{label}</Link>})}
           </nav>
 
           {/* Header Right Actions */}
           <div className="flex items-center gap-2 sm:gap-3">
-            {/* Social Icons (Desktop) */}
-            <div className="hidden 2xl:flex items-center gap-1">
-              <Button
-                variant="ghost"
-                size="icon"
-                asChild
-                className="text-muted-foreground hover:text-primary h-8 w-8"
-              >
-                <a
-                  href="https://www.instagram.com/noemitomassetti_va"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Instagram"
-                >
-                  <Instagram className="h-4 w-4" />
-                </a>
-              </Button>
-              <Button
-                variant="ghost"
-                size="icon"
-                asChild
-                className="text-muted-foreground hover:text-primary h-8 w-8"
-              >
-                <a
-                  href="https://www.facebook.com/profile.php?id=61588891083364"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Facebook"
-                >
-                  <Facebook className="h-4 w-4" />
-                </a>
-              </Button>
-              <Button
-                variant="ghost"
-                size="icon"
-                asChild
-                className="text-muted-foreground hover:text-primary h-8 w-8"
-              >
-                <a
-                  href="https://www.linkedin.com/in/noemi-tomassetti/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="LinkedIn"
-                >
-                  <Linkedin className="h-4 w-4" />
-                </a>
-              </Button>
-            </div>
-
             {/* Compact Language Selector: EN | IT | FR | ES */}
             <div className="hidden xl:flex items-center text-xs font-semibold tracking-wider text-muted-foreground px-1">
               {SUPPORTED_LANGUAGES.map((langCode, index) => (
@@ -319,7 +237,7 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
               size="sm"
               lang={currentLang}
               aria-label={dict.nav.bookCall}
-              className="hidden xl:inline-flex ml-1 text-xs px-4 py-2 rounded-full font-bold uppercase tracking-wider hover:scale-105 hover:shadow-[0_0_15px_rgba(229,192,161,0.3)] transition-all duration-300 bg-primary text-primary-foreground"
+              className="hidden xl:inline-flex ml-1 text-xs px-4 py-2.5 rounded-lg font-semibold transition-colors bg-primary text-primary-foreground hover:bg-primary/85"
             />
 
             {/* Mobile Hamburger Menu */}
@@ -626,3 +544,4 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
     </div>
   );
 };
+

@@ -8,7 +8,7 @@ import { ContactForm } from "@/components/ContactForm";
 import { PricingSection } from "@/components/PricingSection";
 import { SERVICE_DECISION_PATHS } from "@/lib/serviceDecisionPaths";
 import { COLLABORATION_GUIDANCE } from "@/lib/collaborationGuidance";
-import { getDeepPortfolioPath } from "@/lib/portfolioDeepCatalog";
+import { getPortfolioDocumentPath } from "@/lib/portfolioDocumentPaths";
 import {
   Language,
   getLanguageFromPath,
@@ -136,14 +136,14 @@ export default function ServicesPage() {
   return (
     <Layout lang={lang}>
       {/* ── HERO ── */}
-      <section className="relative overflow-hidden pt-12 pb-16 md:pt-20 md:pb-24 border-b border-border/40">
+      <section className="nt-hero relative overflow-hidden pt-12 pb-16 md:pt-20 md:pb-24 border-b border-border/40">
         <div className="container max-w-5xl px-4 sm:px-6 text-center">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/30 text-primary text-xs font-semibold uppercase tracking-wider mb-4">
             <Sparkles className="w-3.5 h-3.5" />
             <span>{s.tag}</span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-foreground mb-4">
+          <h1 className="nt-editorial-heading text-4xl sm:text-5xl text-foreground mb-5">
             {s.title}
           </h1>
 
@@ -290,8 +290,8 @@ export default function ServicesPage() {
 
                   <div className="pt-6 mt-4 border-t border-border/30 space-y-3">
                     {decision && (
-                      <Link className="inline-flex items-center gap-1.5 text-sm text-primary font-medium hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" to={getDeepPortfolioPath(decision.dossierId, lang)}>
-                        {lang === "it" ? "Esamina un dossier dimostrativo" : lang === "fr" ? "Consulter un dossier fictif" : lang === "es" ? "Consultar un dossier demostrativo" : "Explore a fictional case dossier"}
+                      <Link className="inline-flex items-center gap-1.5 text-sm text-primary font-medium hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" to={(({"inbox-calendar-triage":"12","en-it-digital-onboarding":"04","customer-care-escalations":"11","research-existing-italian-customers":"07","catalogue-price-list-proofreading":"19","website-help-page-microcopy":"06"} as Record<string,string>)[decision.dossierId] ? getPortfolioDocumentPath(({"inbox-calendar-triage":"12","en-it-digital-onboarding":"04","customer-care-escalations":"11","research-existing-italian-customers":"07","catalogue-price-list-proofreading":"19","website-help-page-microcopy":"06"} as Record<string,string>)[decision.dossierId],lang) : getLocalizedPath("portfolio",lang))}>
+                        {lang === "it" ? "Consulta un lavoro completo" : lang === "fr" ? "Consulter un travail complet" : lang === "es" ? "Consultar un trabajo completo" : "Read a complete work"}
                         <ArrowRight aria-hidden="true" className="w-3.5 h-3.5" />
                       </Link>
                     )}
@@ -455,3 +455,4 @@ export default function ServicesPage() {
     </Layout>
   );
 }
+

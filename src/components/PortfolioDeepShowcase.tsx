@@ -46,7 +46,7 @@ const languageKeywords:Record<string,string>={EN:"inglese english anglais inglé
 const control="min-h-11 rounded-lg border px-3 py-2 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors";
 const active=(value:boolean)=>value?"bg-primary text-primary-foreground border-primary":"bg-card text-foreground border-border hover:border-primary";
 
-export function PortfolioDeepShowcase({lang}:{lang:Language}) {
+export function PortfolioDeepShowcase({lang,dossiersOnly=false}:{lang:Language;dossiersOnly?:boolean}) {
  const [area,setArea]=useState<Area|"all">("all");
  const [kind,setKind]=useState<Kind>("all");
  const [direction,setDirection]=useState<PublicTranslationDirection|"all">("all");
@@ -62,8 +62,8 @@ export function PortfolioDeepShowcase({lang}:{lang:Language}) {
     const x=entry.item;
     return {id:x.id,area:CUSTOMER_IDS.has(x.id)?"customer" as const:x.category,kind:"dossier" as const,title:x.title[lang],description:x.scenario[lang],detail:x.service[lang],href:getDeepPortfolioPath(x.id,lang),keywords:[x.id,x.title[lang],x.service[lang],x.scenario[lang],x.handoff[lang],...x.artifacts.flatMap(a=>[a.title[lang],a.content])].join(" ")};
   }),
-  ...PORTFOLIO_DOCUMENTS.map(doc=>({id:"doc-"+doc.num,area:doc.num==="11"?"customer" as const:doc.num==="06"?"web" as const:doc.category,kind:"document" as const,title:doc.title[lang],description:doc.subtitle[lang],detail:t.document,href:getPortfolioDocumentPath(doc.num,lang),keywords:[doc.num,doc.title[lang],doc.subtitle[lang]].join(" ")}))
- ],[lang,t.document]);
+  ...(!dossiersOnly?PORTFOLIO_DOCUMENTS.map(doc=>({id:"doc-"+doc.num,area:doc.num==="11"?"customer" as const:doc.num==="06"?"web" as const:doc.category,kind:"document" as const,title:doc.title[lang],description:doc.subtitle[lang],detail:t.document,href:getPortfolioDocumentPath(doc.num,lang),keywords:[doc.num,doc.title[lang],doc.subtitle[lang]].join(" ")})):[])
+ ],[lang,t.document,dossiersOnly]);
  const visible=useMemo(()=>entries.filter(entry=>
   (area==="all"||area===entry.area) && (kind==="all"||kind===entry.kind) &&
   (direction==="all"||direction===entry.direction) &&
@@ -87,7 +87,7 @@ export function PortfolioDeepShowcase({lang}:{lang:Language}) {
      <div className="flex flex-wrap gap-2 items-center" role="group" aria-label={t.both}>
        <button type="button" onClick={()=>choose("all")} aria-pressed={area==="all"} className={control+" "+active(area==="all")}>{t.all}</button>
        <span className="h-6 border-l border-border mx-1" aria-hidden="true"/>
-       {(["all","dossier","document"] as Kind[]).map(k=><button type="button" key={k} aria-pressed={kind===k} onClick={()=>{setKind(k);setDirection("all");setShowAll(k==="all");}} className={control+" "+active(kind===k)}>{k==="all"?t.both:k==="dossier"?t.dossiers:t.documents}</button>)}
+       {(!dossiersOnly?(["all","dossier","document"] as Kind[]):(["dossier"] as Kind[])).map(k=><button type="button" key={k} aria-pressed={kind===k} onClick={()=>{setKind(k);setDirection("all");setShowAll(k==="all");}} className={control+" "+active(kind===k)}>{k==="all"?t.both:k==="dossier"?t.dossiers:t.documents}</button>)}
        <button type="button" onClick={reset} className="text-sm text-primary font-medium underline underline-offset-4 min-h-11 px-2">{t.reset}</button>
      </div>
      {area==="translation"&&kind!=="document"&&<div role="group" aria-label={t.directions} className="flex flex-wrap items-center gap-2"><span className="font-medium text-sm">{t.directions}:</span>{(["all",...DIRECTIONS] as const).map(d=><button key={d} type="button" aria-pressed={direction===d} onClick={()=>setDirection(d)} className={control+" "+active(direction===d)}>{d==="all"?t.all:DIRECTION_LABELS[d]}</button>)}</div>}
@@ -107,3 +107,4 @@ export function PortfolioDeepShowcase({lang}:{lang:Language}) {
   </div>
  </section>;
 }
+

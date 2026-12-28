@@ -41,10 +41,10 @@ export default function AboutPage() {
   return (
     <Layout lang={lang}>
       {/* ── HERO ── */}
-      <section className="relative overflow-hidden pt-12 pb-16 md:pt-20 md:pb-24 border-b border-border/40">
+      <section className="nt-hero relative overflow-hidden pt-12 pb-16 md:pt-20 md:pb-24 border-b border-border/40">
         <div className="container max-w-5xl px-4 sm:px-6 text-center">
 
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-foreground mb-4">
+          <h1 className="nt-editorial-heading text-4xl sm:text-5xl text-foreground mb-5">
             {a.title}
           </h1>
 
@@ -198,3 +198,4 @@ export default function AboutPage() {
     </Layout>
   );
 }
+
