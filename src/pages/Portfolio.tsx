@@ -241,8 +241,11 @@ export default function Portfolio() {
               : lang === "es" ? "Traducciones comparadas, correos, registros y procedimientos. Todos los datos son ficticios; varios documentos están escritos en italiano."
               : "Source/target translations, customer emails, trackers and procedures. All examples use fictional data; some full documents are in Italian."}
           </p>
+          <div role="group" aria-label={{it:"Scegli il tipo di lavoro",en:"Choose a type of work",fr:"Choisir un type de travail",es:"Elige un tipo de trabajo"}[lang]} className="flex flex-wrap gap-2 mb-6">
+            {categories.map(cat => <button key={cat.id} type="button" aria-pressed={selectedCategory === cat.id} onClick={() => setSelectedCategory(cat.id)} className={`min-h-[44px] rounded-lg border px-3 py-2 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${selectedCategory === cat.id ? "bg-primary text-primary-foreground border-primary" : "bg-card border-border text-foreground hover:border-primary"}`}>{cat.shortLabel[lang]}</button>)}
+          </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {featured.map(doc => (
+            {(selectedCategory === "all" ? featured : PORTFOLIO_DOCUMENTS.filter(doc => doc.category === selectedCategory)).map(doc => (
               <a key={doc.num} href={getPortfolioDocumentPath(doc.num,lang)} target="_blank" rel="noopener noreferrer"
                  className="group rounded-xl border border-border/60 bg-card p-5 hover:border-primary/60 hover:shadow-md transition-all">
                 <div className="flex justify-between items-center mb-3">
