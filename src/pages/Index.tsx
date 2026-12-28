@@ -540,8 +540,8 @@ export default function IndexPage() {
           </defs>
         </svg>
         <div className="mx-auto max-w-[1440px] px-5 pt-5 sm:px-8 sm:pt-7 lg:px-14 lg:pt-9 xl:px-16">
-          <div className="grid items-center gap-7 py-7 sm:gap-9 sm:py-9 md:grid-cols-[minmax(0,1.65fr)_minmax(0,0.35fr)] md:gap-8 lg:gap-12 lg:py-11 xl:gap-16">
-            <figure className="relative order-2 mx-auto w-full max-w-[150px] sm:max-w-[170px] md:order-2 md:max-w-[190px] lg:max-w-[210px] xl:max-w-[230px]">
+          <div className="grid items-center gap-7 py-7 sm:gap-9 sm:py-9 md:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)] md:gap-8 lg:gap-12 lg:py-11 xl:gap-16">
+            <figure className="relative order-2 mx-auto w-full max-w-[190px] sm:max-w-[210px] md:order-2 md:max-w-[240px] lg:max-w-[280px] xl:max-w-[320px]">
               <div className={editorialPortraitUnavailable ? "relative aspect-[4/5] overflow-hidden" : "relative aspect-[2/3] overflow-hidden"}>
                 {editorialPortraitUnavailable ? (
                 <img src="/noemi-ritratto-approvato.webp" alt="Noemi Tomassetti" width="1122" height="1402" loading="eager" decoding="async" fetchPriority="high" className="absolute inset-0 h-full w-full object-contain" style={{maskImage:"url('/noemi-ritratto-maschera.png')",WebkitMaskImage:"url('/noemi-ritratto-maschera.png')",maskSize:"100% 100%",WebkitMaskSize:"100% 100%",maskRepeat:"no-repeat",WebkitMaskRepeat:"no-repeat"}} />
