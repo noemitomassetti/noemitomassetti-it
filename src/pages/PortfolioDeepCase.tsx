@@ -146,6 +146,17 @@ export default function PortfolioDeepCase() {
           </section>
           <section className="mt-8 rounded-xl bg-secondary/30 border border-border/60 p-6"><h2 className="text-xl font-bold mb-3">{t.result}</h2><p className="leading-relaxed">{entry.item.output[lang]}</p></section>
         </> : <>
+          <section className="mt-14">
+            <h2 className="text-2xl font-bold mb-3">{t.artifacts}</h2>
+            <p className="text-sm text-muted-foreground mb-3">{t.authored} · {t.note}</p>
+            <p className="text-sm text-foreground/75 mb-7 leading-relaxed">{entry.item.artifacts.every(art=>!art.language || art.language==="it") ? t.italianWorkNote : t.multilingualWorkNote}</p>
+            <div className="space-y-7">{entry.item.artifacts.map((art,i)=><article key={i} className="border border-border/70 rounded-xl overflow-hidden bg-card">
+              <div className="p-5 sm:p-6 border-b border-border/60 bg-secondary/25"><h3 className="font-bold text-xl flex gap-3 items-center"><FileText size={21} className="text-primary"/>{art.title[lang]}</h3></div>
+              <div className="p-5 sm:p-7"><a className="inline-flex mb-4 rounded-lg border border-primary px-4 py-2 font-semibold text-primary" href={"data:text/plain;charset=utf-8,"+encodeURIComponent(art.content)} download={`${entry.item.id}-${i+1}-${art.language ?? "it"}.txt`}>{({it:"Scarica elaborato",en:"Download deliverable",fr:"Télécharger le livrable",es:"Descargar documento"})[lang]} (.txt)</a><ArtifactBody content={art.content} language={art.language ?? "it"} title={art.title[lang]} />
+                <p className="mt-5 text-sm leading-relaxed text-foreground/75"><strong>{t.note}: </strong>{art.explanation[lang]}</p>
+              </div>
+            </article>)}</div>
+          </section>
           <section className="mt-9 grid md:grid-cols-2 gap-5">
             <article className="border border-border/70 rounded-xl bg-card p-6"><h2 className="text-xl font-bold mb-3">{t.objective}</h2><p className="leading-relaxed">{entry.item.objective[lang]}</p></article>
             <article className="border border-border/70 rounded-xl bg-card p-6"><h2 className="text-xl font-bold mb-3">{t.inputs}</h2><p className="leading-relaxed">{entry.item.inputs[lang]}</p></article>
@@ -157,17 +168,7 @@ export default function PortfolioDeepCase() {
               <span className="text-foreground/90 leading-relaxed">{step[lang]}</span>
             </li>)}</ol>
           </section>
-          <section className="mt-14">
-            <h2 className="text-2xl font-bold mb-3">{t.artifacts}</h2>
-            <p className="text-sm text-muted-foreground mb-3">{t.authored} · {t.note}</p>
-            <p className="text-sm text-foreground/75 mb-7 leading-relaxed">{entry.item.artifacts.every(art=>!art.language || art.language==="it") ? t.italianWorkNote : t.multilingualWorkNote}</p>
-            <div className="space-y-7">{entry.item.artifacts.map((art,i)=><article key={i} className="border border-border/70 rounded-xl overflow-hidden bg-card">
-              <div className="p-5 sm:p-6 border-b border-border/60 bg-secondary/25"><h3 className="font-bold text-xl flex gap-3 items-center"><FileText size={21} className="text-primary"/>{art.title[lang]}</h3></div>
-              <div className="p-5 sm:p-7"><ArtifactBody content={art.content} language={art.language ?? "it"} title={art.title[lang]} />
-                <p className="mt-5 text-sm leading-relaxed text-foreground/75"><strong>{t.note}: </strong>{art.explanation[lang]}</p>
-              </div>
-            </article>)}</div>
-          </section>
+
           <section className="mt-14">
             <h2 className="text-2xl font-bold mb-5">{t.quality}</h2>
             <ul className="grid gap-3">{entry.item.qualityChecks.map((check,i)=><li key={i} className="border border-border/60 rounded-lg bg-card p-4 flex gap-3 items-start"><CheckCircle2 className="text-primary shrink-0 mt-0.5" size={19}/><span>{check[lang]}</span></li>)}</ul>
