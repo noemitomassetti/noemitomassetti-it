@@ -39,7 +39,7 @@ export function PricingSection({ lang }: PricingSectionProps) {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 sm:gap-8">
           {PRICING_DATA.categories.map((srv) => {
             const catTitle = srv.title[lang] || srv.title.en;
             const catRate = srv.rate[lang] || srv.rate.en;
