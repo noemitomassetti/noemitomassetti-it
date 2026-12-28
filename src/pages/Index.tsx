@@ -330,12 +330,12 @@ export default function IndexPage() {
           : "Written enquiry",
       description:
         lang === "it"
-          ? "Raccontami le attività da delegare tramite il modulo: nessuna telefonata obbligatoria."
+          ? "Raccontami tramite il modulo quali attività vorresti delegare."
           : lang === "fr"
-          ? "Décrivez les tâches à déléguer par écrit, sans appel préalable obligatoire."
+          ? "Décrivez dans le formulaire les tâches que vous souhaitez déléguer."
           : lang === "es"
-          ? "Explícame por escrito las tareas que quieres delegar, sin llamada obligatoria."
-          : "Describe the work you want to delegate in a written enquiry, without a mandatory call.",
+          ? "Cuéntame en el formulario qué tareas quieres delegar."
+          : "Use the enquiry form to describe the tasks you would like to delegate.",
     },
     {
       number: "02",
