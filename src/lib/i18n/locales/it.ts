@@ -7,7 +7,7 @@ export const itLocale: TranslationDictionary = {
     homeTitle: "Assistente virtuale freelance e traduzioni | Noemi Tomassetti",
     homeDesc: "Supporto professionale da remoto, segreteria virtuale freelance, back office, traduzioni e servizi linguistici online in italiano, inglese, francese e spagnolo.",
     servicesTitle: "Traduzioni, localizzazione e assistenza virtuale | Noemi Tomassetti",
-    servicesDesc: "Traduzioni professionali, localizzazione, revisione testi, comunicazione multilingue, segreteria organizzativa e gestione documentale.",
+    servicesDesc: "Segretaria da remoto e assistente virtuale freelance: gestione agenda, email, documenti, back office, assistenza clienti scritta, traduzioni e localizzazione.",
     noetomTitle: 'NoeTom | Progetto operativo interno',
     noetomDesc: 'NoeTom è il mio sistema operativo interno in sviluppo, pensato per organizzare incarichi, scadenze e attività.',
     aboutTitle: "Noemi Tomassetti | Assistente virtuale e traduttrice freelance",
