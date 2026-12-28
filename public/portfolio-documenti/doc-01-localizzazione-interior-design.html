@@ -44,7 +44,7 @@
     footer {margin-top:45px;padding-top:24px;border-top:1px solid var(--line);font-size:.93rem}
     @media(max-width:700px){.facts,.paired,.langgrid{grid-template-columns:1fr}.panel{padding:20px}main{padding:22px 14px 54px}}
   </style>
-</head>
+<style>@media print{.portfolio-print-action,.actions,button{display:none!important} @page{size:A4;margin:16mm} body{background:#fff!important} thead{display:table-header-group} tr{break-inside:avoid} table{width:100%!important} }@media(max-width:620px){table{font-size:.85em;overflow-wrap:anywhere} }</style></head>
 <body>
 <nav aria-label="Guide multilingue / Multilingual reading guide" style="padding:12px 16px;text-align:center;background:#103c35;color:#fff;font:600 14px/1.7 system-ui,sans-serif"><span style="margin-right:12px">Lettura guidata · Reading guide · Guide de lecture · Guía:</span> <a lang="it" href="/it/esempi-di-lavoro/esempio/01" style="display:inline-block;margin:3px 5px;padding:3px 10px;border:1px solid #e4b89f;border-radius:18px;color:#f0c9ae;text-decoration:none">IT</a> <a lang="en" href="/work-examples/sample/01" style="display:inline-block;margin:3px 5px;padding:3px 10px;border:1px solid #e4b89f;border-radius:18px;color:#f0c9ae;text-decoration:none">EN</a> <a lang="fr" href="/fr/exemples-de-projets/exemple/01" style="display:inline-block;margin:3px 5px;padding:3px 10px;border:1px solid #e4b89f;border-radius:18px;color:#f0c9ae;text-decoration:none">FR</a> <a lang="es" href="/es/ejemplos-de-trabajo/ejemplo/01" style="display:inline-block;margin:3px 5px;padding:3px 10px;border:1px solid #e4b89f;border-radius:18px;color:#f0c9ae;text-decoration:none">ES</a></nav>
 <main>
@@ -52,7 +52,7 @@
   <span class="badge">DOCUMENTO 01 · ESEMPIO DIMOSTRATIVO</span>
   <h1>Localizzazione di un sito di interior design <span aria-label="dall'inglese all'italiano">EN → IT</span></h1>
   <p class="intro">Un esempio completo di adattamento editoriale per parlare a un pubblico italiano: messaggi originali in inglese, proposte in italiano, terminologia, note e controlli qualitativi.</p>
-  <aside class="notice" aria-label="Trasparenza"><strong>Avvertenza.</strong> Questo è un lavoro dimostrativo indipendente. Studio, scenario, testi e dati sono inventati per illustrare il metodo professionale; <strong>non</strong> sono un incarico di un cliente reale, una testimonianza o un risultato commerciale ottenuto. Non viene offerto sviluppo tecnico del sito.</aside>
+  <aside class="notice" aria-label="Trasparenza"><strong>Nota sui materiali.</strong> Elaborato indipendente con testi originali di prova. Il confronto non documenta un incarico commissionato. Il servizio illustrato riguarda la localizzazione dei contenuti, non lo sviluppo tecnico.</aside>
   <dl class="facts">
     <div class="fact"><dt>Combinazione linguistica</dt><dd>Inglese → Italiano</dd></div>
     <div class="fact"><dt>Pubblico</dt><dd>Persone residenti in Italia</dd></div>
@@ -61,7 +61,7 @@
 
   <section class="panel">
     <h2>01 · Contesto e brief</h2>
-    <p><strong>Scenario simulato.</strong> Uno studio internazionale specializzato in consulenza d'arredo desidera predisporre una versione italiana dei testi per un sito esistente. Il materiale di partenza comprende headline, descrizione della consulenza, fasi operative, FAQ e invito al contatto.</p>
+    <p><strong>Attività professionale.</strong> Localizzazione di una versione italiana dei testi per un sito esistente. Il materiale di partenza comprende headline, descrizione della consulenza, fasi operative, FAQ e invito al contatto.</p>
     <p><strong>Obiettivo linguistico.</strong> Rendere le informazioni naturali per i lettori italiani, senza introdurre servizi, tempi di risposta, prezzi o garanzie non indicati dal committente.</p>
     <p><strong>Limite dell'intervento.</strong> Traduzione, editing, glossario e consegna dei contenuti pronti per il CMS. Pubblicazione, sviluppo web, campagne marketing e acquisizione clienti rimangono esclusi.</p>
   </section>
@@ -142,5 +142,5 @@
     <p><a href="/it/esempi-di-lavoro">Torna agli esempi di lavoro</a> · <a href="/it/contatti">Richiedi un preventivo</a></p>
   </footer>
 </main>
-</body>
+<div class="portfolio-print-action" style="max-width:900px;margin:24px auto;text-align:center"><button type="button" onclick="window.print()" style="padding:12px 20px;border:1px solid #25645f;border-radius:6px;background:#fff;color:#173c3a;font:inherit;cursor:pointer">Stampa / salva PDF</button></div></body>
 </html>

@@ -17,11 +17,11 @@ export const OPERATIONAL_SAMPLES_A: OperationalDeepCase[] = [
       "fr": "Secrétariat organisationnel",
       "es": "Secretaría organizativa"
     },
-    "scenario": {
-      "it": "Una consulente immaginaria riceve 27 messaggi di clienti e collaboratori già acquisiti in tre giorni lavorativi. Deve coordinare quattro richieste di appuntamento e tre decisioni riservate.",
-      "en": "A fictional consultant receives 27 messages from existing clients and collaborators in three working days, including four scheduling requests and three owner decisions.",
-      "fr": "Une consultante fictive reçoit 27 messages de clients et collaborateurs existants sur trois jours ouvrés, dont quatre demandes de rendez-vous et trois décisions réservées.",
-      "es": "Una consultora ficticia recibe 27 mensajes de clientes y colaboradores actuales en tres días laborables, con cuatro solicitudes de cita y tres decisiones reservadas."
+    scenario: {
+      "it": "Classificare 27 messaggi ricevuti in tre giorni lavorativi, gestire quattro richieste di appuntamento e individuare tre decisioni riservate al referente.",
+      "en": "Classify 27 messages over three working days, handle four scheduling requests and flag three decisions reserved for the responsible person.",
+      "fr": "Classer 27 messages sur trois jours ouvrés, traiter quatre demandes de rendez-vous et identifier trois décisions réservées au responsable.",
+      "es": "Clasificar 27 mensajes de tres días laborables, gestionar cuatro citas y detectar tres decisiones reservadas al responsable."
     },
     "objective": {
       "it": "Separare richieste urgenti, attività rinviabili e messaggi informativi; predisporre risposte autorizzabili e un'agenda senza prenotazioni inventate.",
@@ -168,11 +168,11 @@ export const OPERATIONAL_SAMPLES_A: OperationalDeepCase[] = [
       "fr": "Relation écrite avec clients existants",
       "es": "Atención escrita a clientes actuales"
     },
-    "scenario": {
-      "it": "Un negozio immaginario riceve richieste di assistenza su disponibilità, reso e articolo danneggiato. L’assistente deve rispondere nei limiti delle procedure, senza inventare diritti o rimborsi.",
-      "en": "A fictional shop receives availability, return and damage enquiries from existing customers; replies must follow approved policies.",
-      "fr": "Une boutique fictive traite trois demandes de clients existants en respectant les procédures.",
-      "es": "Una tienda ficticia atiende tres consultas sin inventar derechos ni reembolsos."
+    scenario: {
+      "it": "Gestire tre richieste di assistenza: disponibilità, reso e articolo danneggiato. Formulare risposte verificabili e inoltrare le richieste che richiedono autorizzazione.",
+      "en": "Handle three support enquiries: availability, return and damaged item. Draft verifiable replies and escalate decisions requiring approval.",
+      "fr": "Traiter trois demandes : disponibilité, retour et article endommagé. Rédiger des réponses vérifiables et transmettre les décisions à valider.",
+      "es": "Gestionar tres consultas: disponibilidad, devolución y artículo dañado. Redactar respuestas verificables y escalar decisiones pendientes."
     },
     "objective": {
       "it": "Preparare risposte empatiche e operative, assegnare correttamente i casi delicati e mantenere una traccia delle verifiche.",
@@ -323,11 +323,11 @@ export const OPERATIONAL_SAMPLES_A: OperationalDeepCase[] = [
       "fr": "Saisie opérationnelle de commandes",
       "es": "Registro operativo de pedidos"
     },
-    "scenario": {
-      "it": "Un distributore immaginario deve registrare un ordine per un cliente già acquisito usando un listino approvato, senza sostituirsi al commerciale nelle decisioni su prezzi o conferme.",
-      "en": "A fictional distributor needs an existing-customer order recorded against an approved price list without independent price decisions.",
-      "fr": "Un distributeur fictif doit vérifier une commande déjà reçue selon les tarifs approuvés.",
-      "es": "Un distribuidor ficticio debe registrar un pedido existente sin decidir precios."
+    scenario: {
+      "it": "Registrare un ordine con listino di riferimento, controllare quantità e importi e sospendere le righe non verificabili senza modificare autonomamente prezzi o condizioni.",
+      "en": "Record an order against a reference price list, check quantities and totals, and hold unverified lines without changing prices or terms.",
+      "fr": "Enregistrer une commande selon un tarif de référence, vérifier quantités et montants et suspendre les lignes non vérifiables.",
+      "es": "Registrar un pedido con una tarifa de referencia, comprobar cantidades e importes y retener líneas pendientes sin modificar condiciones."
     },
     "objective": {
       "it": "Individuare codici errati, controllare moltiplicazioni e mantenere lo stato «da validare» fino alla conferma autorizzata.",
@@ -478,11 +478,11 @@ export const OPERATIONAL_SAMPLES_A: OperationalDeepCase[] = [
       "fr": "Organisation documentaire numérique",
       "es": "Organización de archivos y Drive"
     },
-    "scenario": {
-      "it": "Uno studio professionale inventato conserva presentazioni, cataloghi e comunicazioni in cartelle con nomi incoerenti e versioni duplicate.",
-      "en": "A fictional professional studio has inconsistent folder names and duplicate versions of catalogues, communications and presentations.",
-      "fr": "Un cabinet fictif retrouve difficilement ses documents, avec doublons et versions incertaines.",
-      "es": "Un despacho ficticio tiene carpetas desordenadas y documentos duplicados."
+    scenario: {
+      "it": "Riorganizzare un archivio condiviso di presentazioni, cataloghi e comunicazioni: identificare duplicati, versioni valide e autorizzazioni.",
+      "en": "Reorganise a shared archive of presentations, catalogues and communications, identifying duplicates, current versions and permissions.",
+      "fr": "Réorganiser des présentations, catalogues et communications partagés, identifier doublons, versions valides et droits d’accès.",
+      "es": "Reorganizar presentaciones, catálogos y comunicaciones compartidos, identificando duplicados, versiones vigentes y permisos."
     },
     "objective": {
       "it": "Definire una struttura semplice per i materiali operativi e ridurre il rischio di usare file non approvati, senza richiedere accesso a dati non necessari.",
@@ -633,11 +633,11 @@ export const OPERATIONAL_SAMPLES_A: OperationalDeepCase[] = [
       "fr": "Appui organisationnel aux formations",
       "es": "Apoyo organizativo a cursos"
     },
-    "scenario": {
-      "it": "Una formatrice immaginaria deve organizzare un webinar per partecipanti già iscritti: inviti, link, materiali, domande frequenti e follow-up informativo.",
-      "en": "A fictional trainer needs operational assistance for a webinar with already registered participants, not marketing or recruitment.",
-      "fr": "Une formatrice fictive prépare un webinaire pour des participants déjà inscrits, sans recrutement.",
-      "es": "Una formadora ficticia organiza un webinar para inscritos existentes, sin captación."
+    scenario: {
+      "it": "Predisporre la segreteria operativa di un webinar: inviti agli iscritti, accesso, materiali, FAQ e comunicazioni successive.",
+      "en": "Prepare webinar administration: registered-attendee invitations, access, materials, FAQs and follow-up communications.",
+      "fr": "Préparer le secrétariat d’un webinaire : invitations aux inscrits, accès, documents, FAQ et suivi.",
+      "es": "Preparar la secretaría de un seminario web: invitaciones a inscritos, acceso, materiales, preguntas frecuentes y seguimiento."
     },
     "objective": {
       "it": "Consegne corrette, comunicazioni puntuali e informazioni coerenti, senza assumere il ruolo di docente o reclutare partecipanti.",

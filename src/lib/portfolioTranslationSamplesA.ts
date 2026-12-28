@@ -17,11 +17,11 @@ export const TRANSLATION_SAMPLES_A: TranslationDeepCase[] = [
       "fr": "Parcours logiciel : anglais vers italien",
       "es": "Incorporación de software: inglés a italiano"
     },
-    "context": {
-      "it": "Una piattaforma immaginaria di gestione progetti deve adattare in italiano tre schermate di onboarding, spiegando autorizzazioni, notifiche e assistenza senza promesse non verificate.",
-      "en": "A fictional project platform needs three onboarding screens in Italian: roles, notifications and support, without unsupported product claims.",
-      "fr": "Une plateforme fictive veut adapter trois écrans en italien : autorisations, notifications et aide, sans ajouter de fonctionnalités.",
-      "es": "Una plataforma ficticia necesita tres pantallas en italiano sobre permisos, notificaciones y ayuda, sin inventar funciones."
+    context: {
+      "it": "Localizzare tre schermate di onboarding di un software di gestione progetti: autorizzazioni, notifiche e assistenza, senza aggiungere funzionalità.",
+      "en": "Localise three project-management onboarding screens: permissions, notifications and support, without adding features.",
+      "fr": "Localiser trois écrans d’accueil d’un logiciel de gestion de projets : autorisations, notifications et assistance, sans ajouter de fonctionnalités.",
+      "es": "Localizar tres pantallas iniciales de gestión de proyectos: permisos, notificaciones y ayuda, sin añadir funciones."
     },
     "source": [
       "Welcome to Northline Workspace. Start by choosing which projects you want to see on your home screen. You can change your selection at any time. This choice only affects your own view: it does not change the projects your colleagues are allowed to access.",
@@ -99,11 +99,11 @@ export const TRANSLATION_SAMPLES_A: TranslationDeepCase[] = [
       "fr": "Céramique artisanale : français vers italien",
       "es": "Cerámica artesanal: francés a italiano"
     },
-    "context": {
-      "it": "Un marchio fittizio francese vuole descrivere per i clienti italiani materiale, finitura, manutenzione e disponibilità di un vaso; senza inventare certificazioni o garanzie.",
-      "en": "A fictional French brand needs Italian product copy covering materials, care and availability without inventing certifications.",
-      "fr": "Une marque française fictive prépare une fiche italienne décrivant matières, entretien et disponibilité, sans labels inventés.",
-      "es": "Una marca francesa ficticia necesita una ficha italiana de materiales, cuidado y disponibilidad, sin certificaciones inventadas."
+    context: {
+      "it": "Tradurre una scheda prodotto dal francese all’italiano, mantenendo fedeli materiale, finitura, manutenzione e disponibilità.",
+      "en": "Translate French product copy into Italian, preserving material, finish, care and availability details.",
+      "fr": "Traduire une fiche produit du français vers l’italien, en conservant matières, finition, entretien et disponibilité.",
+      "es": "Traducir una ficha del francés al italiano, manteniendo materiales, acabado, cuidados y disponibilidad."
     },
     "source": [
       "Vase Sillage — une présence discrète, façonnée à la main. Chaque vase est réalisé dans notre atelier en grès, puis recouvert d’un émail mat qui laisse apparaître de légères variations de teinte. Ces nuances font partie du procédé artisanal et ne constituent pas des défauts.",
@@ -181,11 +181,11 @@ export const TRANSLATION_SAMPLES_A: TranslationDeepCase[] = [
       "fr": "Courriel client : espagnol vers italien",
       "es": "Correo de pedido: español a italiano"
     },
-    "context": {
-      "it": "Un fornitore immaginario comunica a un cliente italiano già acquisito un aggiornamento sulla disponibilità, senza confondere data di spedizione e consegna.",
-      "en": "A fictional supplier informs an existing Italian customer about stock and shipping without promising delivery timing.",
-      "fr": "Un fournisseur fictif informe un client italien existant sans confondre expédition et livraison.",
-      "es": "Un proveedor ficticio informa a un cliente italiano actual, sin confundir envío y entrega."
+    context: {
+      "it": "Tradurre in italiano una comunicazione commerciale spagnola sulla disponibilità, distinguendo spedizione e consegna.",
+      "en": "Translate a Spanish stock-update message into Italian, distinguishing shipping from delivery.",
+      "fr": "Traduire vers l’italien une communication espagnole sur la disponibilité, en distinguant expédition et livraison.",
+      "es": "Traducir al italiano un mensaje comercial español sobre disponibilidad, distinguiendo envío y entrega."
     },
     "source": [
       "Asunto: actualización de su pedido ES-2148. Buenos días, Lucía: gracias por su mensaje. Hemos revisado su pedido y le confirmamos que el acabado roble claro sigue pendiente de una nueva remesa del fabricante. El resto de los artículos está preparado, pero todavía no se ha enviado.",

@@ -1,4 +1,4 @@
-import { useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Layout } from "@/components/Layout";
 import { useSEO } from "@/hooks/useSEO";
 import { BookingButton } from "@/components/BookingButton";
@@ -43,10 +43,6 @@ export default function AboutPage() {
       {/* ── HERO ── */}
       <section className="relative overflow-hidden pt-12 pb-16 md:pt-20 md:pb-24 border-b border-border/40">
         <div className="container max-w-5xl px-4 sm:px-6 text-center">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/30 text-primary text-xs font-semibold uppercase tracking-wider mb-4">
-            <GraduationCap className="w-3.5 h-3.5" />
-            <span>{sec.tag}</span>
-          </div>
 
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-foreground mb-4">
             {a.title}
@@ -64,6 +60,7 @@ export default function AboutPage() {
               <Calendar className="w-4 h-4 mr-2" />
               {dict.nav.bookCall}
             </BookingButton>
+            <Link to={getLocalizedPath("portfolio",lang)} className="inline-flex items-center justify-center w-full sm:w-auto px-6 py-3 rounded-full border border-primary text-primary font-semibold text-sm hover:bg-primary/10 focus-visible:ring-2 focus-visible:ring-primary">{({it:"Consulta i miei lavori",en:"Explore my work",fr:"Consulter mes travaux",es:"Consultar mis trabajos"})[lang]}</Link>
           </div>
         </div>
       </section>

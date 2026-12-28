@@ -17,11 +17,11 @@ export const OPERATIONAL_SAMPLES_B: OperationalDeepCase[] = [
       "fr": "Recherche documentaire et comparaison",
       "es": "Investigación documental y comparación"
     },
-    "scenario": {
-      "it": "Una piccola azienda europea immaginaria con clienti italiani già acquisiti deve valutare strumenti per organizzare le richieste di assistenza; non cerca lead o contatti di vendita.",
-      "en": "A fictional EU microbusiness serving existing Italian customers needs a support-workflow comparison, not sales leads.",
-      "fr": "Une petite entreprise européenne fictive compare des outils de suivi des clients italiens existants, sans prospection.",
-      "es": "Una microempresa europea ficticia compara herramientas para atender clientes italianos actuales, sin captación."
+    scenario: {
+      "it": "Costruire una griglia di valutazione degli strumenti di assistenza destinati a clienti italiani già acquisiti, con criteri verificabili e limiti espliciti.",
+      "en": "Build a support-tool assessment framework for existing Italian customers, with verifiable criteria and explicit limits.",
+      "fr": "Construire une grille d’évaluation d’outils d’assistance pour les clients italiens existants, avec critères et limites explicites.",
+      "es": "Crear una matriz de evaluación de herramientas de atención a clientes italianos actuales, con criterios verificables y límites explícitos."
     },
     "objective": {
       "it": "Proporre un confronto verificabile di funzionalità, costi e requisiti, senza inventare fonti, listini aggiornati o certificazioni.",
@@ -156,11 +156,11 @@ export const OPERATIONAL_SAMPLES_B: OperationalDeepCase[] = [
       "fr": "Contenus de sites et pages de destination",
       "es": "Contenidos para sitios y páginas de destino"
     },
-    "scenario": {
-      "it": "Una microimpresa immaginaria con clienti già acquisiti ha una pagina servizi con promesse vaghe e nessuna spiegazione delle richieste gestibili.",
-      "en": "A fictional microbusiness has vague service copy and no useful information about supporting existing customers.",
-      "fr": "Une microentreprise fictive utilise une présentation imprécise pour ses clients existants.",
-      "es": "Una microempresa ficticia tiene mensajes vagos sobre la atención a sus clientes actuales."
+    scenario: {
+      "it": "Revisionare una pagina di servizi: definire le richieste gestibili, rendere chiaro il processo di assistenza e rimuovere promesse non supportate dal testo.",
+      "en": "Edit a services page to define supported requests, clarify the support process and remove unsupported promises.",
+      "fr": "Réviser une page de services : préciser les demandes traitées, clarifier l’assistance et supprimer les promesses non étayées.",
+      "es": "Revisar una página de servicios: definir consultas gestionables, aclarar el proceso y eliminar promesas sin respaldo."
     },
     "objective": {
       "it": "Riscrivere la pagina in modo chiaro e utile, con destinatari, limiti, modalità, FAQ e richiesta di contatto, senza inventare tempi garantiti.",
@@ -305,11 +305,11 @@ export const OPERATIONAL_SAMPLES_B: OperationalDeepCase[] = [
       "fr": "Révision de catalogues et fiches",
       "es": "Revisión de catálogos y fichas"
     },
-    "scenario": {
-      "it": "Un produttore artigiano fittizio sottopone tre schede (Sfera, Nastro, Linea) a revisione: materiali ambigui, unità mancanti, colori incoerenti e manutenzione non documentata.",
-      "en": "A fictional artisan submits three records (Sfera, Nastro, Linea) for review: ambiguous materials, missing units, colour mismatches and unverified care instructions.",
-      "fr": "Un artisan fictif soumet trois fiches (Sfera, Nastro, Linea) : matériaux ambigus, unités manquantes, couleurs incohérentes et entretien non documenté.",
-      "es": "Un artesano ficticio presenta tres fichas (Sfera, Nastro, Linea): materiales ambiguos, unidades ausentes, colores incoherentes y mantenimiento sin documentar."
+    scenario: {
+      "it": "Revisionare tre schede prodotto (Sfera, Nastro, Linea), controllando materiali, unità, colori e istruzioni di manutenzione rispetto ai dati disponibili.",
+      "en": "Review three product records (Sfera, Nastro, Linea), checking materials, units, colours and care instructions against available information.",
+      "fr": "Réviser trois fiches (Sfera, Nastro, Linea), vérifier matières, unités, couleurs et entretien selon les informations disponibles.",
+      "es": "Revisar tres fichas (Sfera, Nastro, Linea), comprobando materiales, unidades, colores y cuidados con la información disponible."
     },
     "objective": {
       "it": "Rendere i contenuti coerenti e segnalare le informazioni tecniche da approvare, senza modificare autonomamente prezzi o caratteristiche.",
@@ -444,11 +444,11 @@ export const OPERATIONAL_SAMPLES_B: OperationalDeepCase[] = [
       "fr": "Outils numériques et organisation",
       "es": "Organización de herramientas digitales"
     },
-    "scenario": {
-      "it": "Una professionista immaginaria con clienti già acquisiti riceve richieste da email e moduli, ma non dispone di un registro condiviso e teme di confondere bozze e messaggi inviati.",
-      "en": "A fictional solo professional receives messages through forms and email and needs a simple tracker with approval rules.",
-      "fr": "Une professionnelle fictive souhaite centraliser les demandes de ses clients existants.",
-      "es": "Una profesional ficticia necesita un registro para correos y formularios."
+    scenario: {
+      "it": "Centralizzare richieste ricevute via email e modulo, predisporre un registro condiviso e separare bozze, approvazioni e invii.",
+      "en": "Centralise email and form enquiries, prepare a shared tracker and distinguish drafts, approvals and sent messages.",
+      "fr": "Centraliser les demandes par courriel et formulaire, préparer un registre partagé et distinguer brouillons, validations et envois.",
+      "es": "Centralizar solicitudes por correo y formulario, preparar un registro compartido y distinguir borradores, aprobaciones y envíos."
     },
     "objective": {
       "it": "Definire un processo leggero e verificabile: ogni richiesta ha un ID, un responsabile, uno stato e un passo successivo.",

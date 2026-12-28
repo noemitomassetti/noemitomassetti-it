@@ -45,15 +45,15 @@ const TITLES: Record<Language,string> = {
 };
 const DESCRIPTIONS: Record<Language,string> = {
   it: "Esplora esempi dimostrativi originali di traduzione IT↔EN/FR/ES, segreteria, customer care, back office e scrittura professionale.",
-  en: "Explore original fictional samples of IT↔EN/FR/ES translation, customer communication, back-office organisation and editorial work.",
-  fr: "Découvrez des exemples fictifs originaux de traduction IT↔EN/FR/ES, relation client, secrétariat et rédaction professionnelle.",
-  es: "Descubre ejemplos originales ficticios de traducción IT↔EN/FR/ES, atención al cliente, organización y redacción profesional."
+  en: "Explore independent professional samples of IT↔EN/FR/ES translation, customer communication, back-office organisation and editorial work.",
+  fr: "Découvrez des documents professionnels indépendants de traduction IT↔EN/FR/ES, relation client, secrétariat et rédaction professionnelle.",
+  es: "Descubre trabajos profesionales independientes de traducción IT↔EN/FR/ES, atención al cliente, organización y redacción profesional."
 };
 const FICTIONAL: Record<Language,string> = {
   it: "Esempio dimostrativo originale, con dati fittizi; non è un incarico reale.",
-  en: "Original fictional demonstration, not a commissioned client project.",
-  fr: "Exemple original fictif, non commandé par un client.",
-  es: "Ejemplo original ficticio, no encargado por un cliente."
+  en: "Independent work sample, not a documented client commission.",
+  fr: "Document indépendant, non issu d’une mission client documentée.",
+  es: "Trabajo independiente, no procedente de un encargo documentado."
 };
 const esc = (s:string) => s.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");
 const templatePath = "dist/index.html";
@@ -94,7 +94,7 @@ function render(path:string, lang:Language, title:string, description:string, al
     "@context":"https://schema.org",
     "@type":isFictionalExample ? "CreativeWork" : pageType, name:title,description,
     inLanguage:lang,url:canonical,
-    ...(isFictionalExample ? {genre:"Original fictional portfolio demonstration"} : {}),
+    ...(isFictionalExample ? {genre:"Independent professional work sample"} : {}),
     author:{"@type":"Person",name:"Noemi Tomassetti"}
   };
   html = html.replace("</head>", altTags.join("\n")+"\n<script type=\"application/ld+json\">"+JSON.stringify(schema).replaceAll("<","\\u003c")+"</script>\n</head>");

@@ -26,10 +26,10 @@ export interface TranslationDeepCase {
 
 /** Demonstrations only: all companies, products, dates and correspondence are invented. */
 export const TRANSLATION_SAMPLE_NOTICE: Localised = {
-  it: "Esercizio professionale originale con brand, testi e dati fittizi: non è un incarico commissionato da un cliente né una testimonianza. Il confronto illustra scelte traduttive e non certifica una revisione esterna.",
-  en: "An original professional demonstration using fictional brands, texts and details: not a commissioned client project or testimonial. The comparison illustrates translation decisions; it does not certify external proofreading.",
-  fr: "Démonstration professionnelle originale à partir de marques, de textes et de données fictifs : ni mission réelle ni témoignage. La comparaison illustre les choix de traduction et n’atteste pas une révision externe.",
-  es: "Muestra profesional original con marcas, textos y datos ficticios: no es un encargo real ni un testimonio. La comparación explica decisiones traductoras y no acredita una revisión externa."
+  "it": "Elaborato professionale indipendente. I dati di prova illustrano il metodo e non provengono da un incarico documentato. Non sono pubblicati materiali riservati.",
+  "en": "Independent professional work sample. Test data illustrate the method; they are not records of a documented commission. No confidential materials are published.",
+  "fr": "Document professionnel indépendant. Les données de test illustrent la méthode et ne proviennent pas d’une mission documentée. Aucun document confidentiel n’est publié.",
+  "es": "Trabajo profesional independiente. Los datos de prueba ilustran el método y no proceden de un encargo documentado. No se publican materiales confidenciales."
 };
 
 export const DIRECTION_LABELS: Record<PublicTranslationDirection, string> = {

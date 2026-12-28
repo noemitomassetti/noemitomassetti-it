@@ -16,11 +16,11 @@ export const TRANSLATION_SAMPLES_SPECIALIST: TranslationDeepCase[] = [
       "fr": "Consignes audio : italien vers anglais",
       "es": "Instrucciones de audio: italiano a inglés"
     },
-    "context": {
-      "it": "Caso dimostrativo fittizio: traduzione di istruzioni di consegna di tracce vocali. Il servizio mostrato è la traduzione di documentazione, non la produzione audio.",
-      "en": "A fictional translation brief for vocal-track delivery instructions. The service demonstrated is document translation, not audio production.",
-      "fr": "Exemple fictif de traduction de consignes pour la livraison de pistes vocales, sans prestation de production audio.",
-      "es": "Ejemplo ficticio de traducción de instrucciones para entregar pistas vocales, sin prestar servicios de producción de audio."
+    context: {
+      "it": "Tradurre istruzioni di consegna di tracce vocali, preservando terminologia e vincoli tecnici. Il servizio mostrato è la traduzione, non la produzione audio.",
+      "en": "Translate vocal-track delivery instructions, preserving terms and technical constraints. Translation, not audio production.",
+      "fr": "Traduire des consignes de livraison de pistes vocales en conservant termes et contraintes. Traduction, non production audio.",
+      "es": "Traducir instrucciones de entrega de pistas vocales, manteniendo términos y restricciones. Traducción, no producción de audio."
     },
     "source": [
       "Per la sessione di registrazione vocale, i partecipanti devono consegnare tracce in formato WAV senza elaborazioni applicate. Ciascun file deve mantenere il nome concordato nel piano di lavoro e riportare il proprio numero di versione nel registro condiviso.",
@@ -98,11 +98,11 @@ export const TRANSLATION_SAMPLES_SPECIALIST: TranslationDeepCase[] = [
       "fr": "Note contractuelle : français vers italien",
       "es": "Nota informativa contractual: francés a italiano"
     },
-    "context": {
-      "it": "Esempio fittizio di traduzione di una comunicazione informativa sui documenti necessari a valutare una proposta. Non è consulenza legale né traduzione giurata o asseverata.",
-      "en": "Fictional translation of a document-submission notice. It is neither legal advice nor a sworn or certified translation.",
-      "fr": "Traduction fictive d'une note sur la transmission de documents, sans conseil juridique ni traduction assermentée.",
-      "es": "Traducción ficticia de un aviso de envío de documentos, sin asesoramiento jurídico ni traducción jurada."
+    context: {
+      "it": "Tradurre una nota informativa sulla trasmissione di documenti per valutare una proposta, senza consulenza legale né traduzione giurata.",
+      "en": "Translate a document-submission notice for proposal evaluation; no legal advice or sworn translation.",
+      "fr": "Traduire une note sur la transmission des documents pour évaluer une proposition, sans conseil juridique ni traduction assermentée.",
+      "es": "Traducir un aviso sobre entrega de documentos para valorar una propuesta, sin asesoramiento jurídico ni traducción jurada."
     },
     "source": [
       "La présente note précise les modalités pratiques de transmission des documents nécessaires à l'examen d'une proposition de collaboration. Elle ne constitue ni un contrat ni une acceptation des conditions commerciales envisagées.",

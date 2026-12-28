@@ -16,11 +16,11 @@ export const OPERATIONAL_SAMPLES_C: OperationalDeepCase[] = [
       "fr": "Back-office commercial et devis sur consignes",
       "es": "Back office comercial y presupuestos"
     },
-    "scenario": {
-      "it": "Uno studio di forniture per ufficio immaginario riceve da un cliente già acquisito una richiesta di prezzo per materiali di allestimento. Le tariffe sono decise dal titolare: l’assistente prepara soltanto la bozza e segnala quanto manca.",
-      "en": "A fictional office-supply business receives a quotation request from an existing customer. The owner sets prices; the assistant prepares only an approval-ready draft.",
-      "fr": "Une entreprise fictive reçoit une demande de devis d’un client existant. La responsable valide prix et conditions.",
-      "es": "Una empresa ficticia recibe una solicitud de presupuesto de un cliente actual. La responsable aprueba precios y condiciones."
+    scenario: {
+      "it": "Predisporre una bozza di preventivo per forniture da un listino di riferimento, calcolare i subtotali e segnalare condizioni economiche da approvare.",
+      "en": "Prepare an office-supply quotation draft from a reference price list, calculate subtotals and flag commercial terms requiring approval.",
+      "fr": "Préparer un projet de devis de fournitures selon un tarif de référence, calculer les sous-totaux et signaler les conditions à valider.",
+      "es": "Preparar un borrador de presupuesto de suministros a partir de una tarifa, calcular subtotales y señalar condiciones pendientes."
     },
     "objective": {
       "it": "Produrre una bozza chiara, matematicamente corretta e tracciabile senza definire sconti, imposte, trasporto o condizioni non autorizzate.",
@@ -171,11 +171,11 @@ export const OPERATIONAL_SAMPLES_C: OperationalDeepCase[] = [
       "fr": "Suivi en italien des clients d'entreprises étrangères",
       "es": "Atención en italiano para empresas extranjeras"
     },
-    "scenario": {
-      "it": "Un piccolo marchio europeo immaginario che vende già a clienti in Italia ha bisogno di risposte italiane affidabili per domande sui propri ordini. Il servizio comprende smistamento, verifica informazioni e risposte approvate, non campagne di acquisizione.",
-      "en": "A fictional European brand with established Italian customers needs accurate written replies about existing orders, without prospecting or sales outreach.",
-      "fr": "Une marque européenne fictive ayant déjà des clients italiens souhaite des réponses fiables sur les commandes existantes, sans prospection.",
-      "es": "Una marca europea ficticia con clientes italianos actuales necesita respuestas escritas fiables, sin captación."
+    scenario: {
+      "it": "Gestire assistenza scritta in italiano su ordini già ricevuti: smistamento, controllo delle informazioni e risposte soggette ad approvazione, senza attività di acquisizione.",
+      "en": "Handle Italian written support for existing orders: triage, information checks and approval-ready replies, without prospecting.",
+      "fr": "Traiter l’assistance écrite en italien sur des commandes reçues : tri, vérification et réponses à valider, sans prospection.",
+      "es": "Gestionar asistencia escrita en italiano sobre pedidos existentes: clasificación, verificación y respuestas para aprobación, sin captación."
     },
     "objective": {
       "it": "Offrire un punto di contatto italiano ordinato e cortese, mantenendo tutte le decisioni commerciali e contrattuali presso il committente.",

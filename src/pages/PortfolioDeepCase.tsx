@@ -77,7 +77,7 @@ export default function PortfolioDeepCase() {
       "description":subtitle+" — "+t.authored,
       "inLanguage":lang,
       "url":canonical,
-      "genre":({it:"Esempio professionale fittizio",en:"Independent fictional work demonstration",fr:"Exemple professionnel fictif",es:"Ejemplo profesional ficticio"})[lang],
+      "genre":({it:"Elaborato professionale indipendente",en:"Independent professional work sample",fr:"Document professionnel indépendant",es:"Trabajo profesional independiente"})[lang],
       "isAccessibleForFree":true,
       "publisher":{"@type":"Person","name":"Noemi Tomassetti"},
       "about":entry.kind==="translation" ? ({it:"Traduzione e localizzazione",en:"Translation and localisation",fr:"Traduction et localisation",es:"Traducción y localización"})[lang] : entry.item.service[lang]

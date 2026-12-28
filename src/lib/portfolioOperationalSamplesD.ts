@@ -17,11 +17,11 @@ export const OPERATIONAL_SAMPLES_D: OperationalDeepCase[] = [
       "fr": "Recherche d'informations et contrôle des sources",
       "es": "Investigación informativa y comprobación de fuentes"
     },
-    "scenario": {
-      "it": "Un'organizzatrice immaginaria deve inviare una guida a 42 partecipanti già iscritti a una formazione online. Tre file interni riportano orari e istruzioni differenti: occorre verificare quale versione sia stata approvata prima di pubblicare la FAQ.",
-      "en": "A fictional course organiser is preparing information for 42 already-registered attendees. Three internal documents disagree about timing and access instructions, so their status must be checked before publication.",
-      "fr": "Une organisatrice fictive prépare les informations destinées à 42 participants déjà inscrits. Trois documents internes indiquent des horaires différents et doivent être confrontés aux validations.",
-      "es": "Una organizadora ficticia prepara la información para 42 personas ya inscritas. Tres documentos internos presentan horarios distintos y deben revisarse antes de publicar la información."
+    scenario: {
+      "it": "Verificare tre documenti con orari e istruzioni discordanti prima di predisporre una FAQ per 42 iscritti a una formazione online.",
+      "en": "Audit three conflicting documents before preparing a FAQ for 42 online-course registrants.",
+      "fr": "Vérifier trois documents présentant des horaires et consignes contradictoires avant de préparer une FAQ pour 42 inscrits.",
+      "es": "Verificar tres documentos con horarios e instrucciones contradictorias antes de preparar preguntas frecuentes para 42 inscritos."
     },
     "objective": {
       "it": "Ricostruire la provenienza delle informazioni, distinguere dati confermati da dati in attesa e proporre una FAQ utilizzabile senza inventare orari, link o autorizzazioni.",
@@ -178,11 +178,11 @@ export const OPERATIONAL_SAMPLES_D: OperationalDeepCase[] = [
       "fr": "Rédaction et révision de communications",
       "es": "Redacción y revisión de comunicaciones"
     },
-    "scenario": {
-      "it": "Un'azienda fittizia deve informare clienti già acquisiti dell'aggiornamento della procedura di assistenza. La bozza originale usa frasi poco chiare e promette tempi di risposta e rimborsi che non risultano approvati.",
-      "en": "A fictional business needs to update existing customers about its support process. The draft contains unclear terms and unsupported response-time and refund guarantees.",
-      "fr": "Une entreprise fictive informe ses clients existants d'une nouvelle procédure. Le brouillon promet des délais sans approbation.",
-      "es": "Una empresa ficticia informa a clientes actuales sobre su proceso de ayuda, pero el borrador incluye promesas no autorizadas."
+    scenario: {
+      "it": "Revisionare un avviso sull’assistenza destinato a clienti già acquisiti, chiarendo il testo e rimuovendo promesse non approvate su tempi di risposta o rimborsi.",
+      "en": "Edit an existing-customer support notice, clarifying its message and removing unapproved response-time or refund promises.",
+      "fr": "Réviser un avis d’assistance pour les clients existants, clarifier le texte et supprimer les promesses non validées de délais ou remboursements.",
+      "es": "Revisar un aviso de asistencia para clientes actuales, aclarar el texto y eliminar promesas de plazos o reembolsos no aprobadas."
     },
     "objective": {
       "it": "Rendere il messaggio leggibile, preciso e cortese, distinguendo la presa in carico dalla risoluzione e segnalando gli elementi da approvare.",
@@ -339,11 +339,11 @@ export const OPERATIONAL_SAMPLES_D: OperationalDeepCase[] = [
       "fr": "Rédaction de contenus web",
       "es": "Redacción de contenidos web"
     },
-    "scenario": {
-      "it": "Un negozio online immaginario ha una pagina Assistenza per i clienti esistenti con formule vaghe, campi poco comprensibili e richieste di dati non necessarie. L'incarico riguarda esclusivamente i testi, non lo sviluppo del sito.",
-      "en": "A fictional online shop has a confusing existing-customer support page. The scope is editorial copy, not coding, layout implementation or hosting.",
-      "fr": "Une boutique fictive possède une page d'aide difficile à comprendre. Le travail porte uniquement sur les textes.",
-      "es": "Una tienda ficticia tiene una página de ayuda confusa. El encargo solo incluye redacción, no programación."
+    scenario: {
+      "it": "Riscrivere i testi di una pagina Assistenza, chiarendo i campi del modulo, i passaggi successivi e le informazioni da non inviare. Il lavoro riguarda i contenuti, non lo sviluppo.",
+      "en": "Rewrite support-page copy, clarifying form fields, next steps and information not to send. Editorial scope, not development.",
+      "fr": "Réécrire les textes d’une page d’aide, clarifier les champs, les étapes et les données à ne pas envoyer. Travail éditorial, non technique.",
+      "es": "Reescribir una página de ayuda, aclarar campos, pasos e información que no debe enviarse. Trabajo editorial, no de desarrollo."
     },
     "objective": {
       "it": "Preparare testi da inserire nel CMS: titoli, istruzioni, etichette dei campi, messaggi di conferma e FAQ, senza promettere funzionalità non verificate.",
@@ -397,7 +397,7 @@ export const OPERATIONAL_SAMPLES_D: OperationalDeepCase[] = [
           "fr": "Page initiale",
           "es": "Página original"
         },
-        "content": "ESTRATTO ORIGINALE — SITO E AZIENDA COMPLETAMENTE FITTIZI\nH1: AIUTO E ALTRO\nTesto iniziale: Per qualsiasi cosa scrivici e risolveremo tutto subito. Le risposte arrivano subito in automatico, quindi niente problemi!\nCampo: Nome / Cognome / Indirizzo completo / Telefono / Data di nascita / Codice fiscale / Numero ordine / Messaggio.\nPulsante: VAI\nMessaggio di invio: Perfetto, il problema è risolto!\nFAQ: Come si fa? — Scrivici. Quanto ci mettete? — Pochissimo. Devo inviare documenti? — Tutti.\nPROBLEMI: promessa non verificata di risposta e soluzione; etichette vaghe; dati superflui per molte richieste; messaggio di conferma che confonde l'invio con la chiusura del caso; FAQ priva di risposte utili.",
+        "content": "ESTRATTO ORIGINALE — TESTO DI PARTENZA\nH1: AIUTO E ALTRO\nTesto iniziale: Per qualsiasi cosa scrivici e risolveremo tutto subito. Le risposte arrivano subito in automatico, quindi niente problemi!\nCampo: Nome / Cognome / Indirizzo completo / Telefono / Data di nascita / Codice fiscale / Numero ordine / Messaggio.\nPulsante: VAI\nMessaggio di invio: Perfetto, il problema è risolto!\nFAQ: Come si fa? — Scrivici. Quanto ci mettete? — Pochissimo. Devo inviare documenti? — Tutti.\nPROBLEMI: promessa non verificata di risposta e soluzione; etichette vaghe; dati superflui per molte richieste; messaggio di conferma che confonde l'invio con la chiusura del caso; FAQ priva di risposte utili.",
         "explanation": {
           "it": "Il testo confonde l'invio di una richiesta con la sua soluzione e richiede troppe informazioni.",
           "en": "The original confuses submission with resolution and overcollects personal data.",
@@ -427,7 +427,7 @@ export const OPERATIONAL_SAMPLES_D: OperationalDeepCase[] = [
           "fr": "FAQ et notes",
           "es": "FAQ y notas de integración"
         },
-        "content": "FAQ EDITORIALE PROPOSTA — AZIENDA FITTIZIA\nD. Dove trovo il numero d'ordine?\nR. Se hai ricevuto una conferma d'acquisto, verifica il riferimento riportato nel messaggio. Se non lo trovi, descrivi comunque la richiesta.\nD. Posso modificare l'ordine con questo modulo?\nR. Il modulo consente di inviare una richiesta di verifica: non modifica automaticamente ordini già effettuati. Eventuali modifiche dipendono dalle procedure approvate dall'azienda.\nD. La conferma di invio significa che il problema è risolto?\nR. No. Significa che il sistema ha accettato la richiesta, se l'invio è effettivamente andato a buon fine. La soluzione dipende dalle verifiche successive.\nNOTE PER IL RESPONSABILE WEB: confermare che il modulo invii davvero, che il messaggio di successo sia mostrato soltanto dopo esito positivo, che la gestione privacy sia corretta, che eventuali link funzionino e che non si presentino funzionalità inesistenti. L'incarico editoriale non sostituisce sviluppo, test tecnici o consulenza privacy.",
+        "content": "FAQ EDITORIALE PROPOSTA\nD. Dove trovo il numero d'ordine?\nR. Se hai ricevuto una conferma d'acquisto, verifica il riferimento riportato nel messaggio. Se non lo trovi, descrivi comunque la richiesta.\nD. Posso modificare l'ordine con questo modulo?\nR. Il modulo consente di inviare una richiesta di verifica: non modifica automaticamente ordini già effettuati. Eventuali modifiche dipendono dalle procedure approvate dall'azienda.\nD. La conferma di invio significa che il problema è risolto?\nR. No. Significa che il sistema ha accettato la richiesta, se l'invio è effettivamente andato a buon fine. La soluzione dipende dalle verifiche successive.\nNOTE PER IL RESPONSABILE WEB: confermare che il modulo invii davvero, che il messaggio di successo sia mostrato soltanto dopo esito positivo, che la gestione privacy sia corretta, che eventuali link funzionino e che non si presentino funzionalità inesistenti. L'incarico editoriale non sostituisce sviluppo, test tecnici o consulenza privacy.",
         "explanation": {
           "it": "Le FAQ gestiscono aspettative realistiche e distinguono il lavoro editoriale dall'implementazione tecnica.",
           "en": "FAQs set truthful expectations; implementation remains outside the editing service.",
@@ -500,11 +500,11 @@ export const OPERATIONAL_SAMPLES_D: OperationalDeepCase[] = [
       "fr": "Communications écrites avec des clients existants",
       "es": "Comunicación escrita con clientes actuales"
     },
-    "scenario": {
-      "it": "Un'attività immaginaria che segue clienti internazionali già acquisiti deve scrivere tre email: in inglese per chiarire un codice ordine, in francese per richiedere l'approvazione di un documento, in spagnolo per proporre una modifica di appuntamento.",
-      "en": "A fictional business needs three messages for existing international customers: order clarification in English, document approval in French and a tentative appointment change in Spanish.",
-      "fr": "Une entreprise fictive rédige trois courriels pour des clients existants en anglais, français et espagnol, sans prospection.",
-      "es": "Una empresa ficticia necesita tres correos para clientes actuales en inglés, francés y español, sin captación."
+    scenario: {
+      "it": "Preparare tre email professionali per rapporti commerciali esistenti: chiarimento di un codice ordine in inglese, approvazione di un documento in francese e modifica di un appuntamento in spagnolo.",
+      "en": "Prepare three messages for existing customer relationships: order-code clarification in English, document approval in French and tentative rescheduling in Spanish.",
+      "fr": "Préparer trois courriels pour des relations existantes : référence de commande en anglais, validation en français et modification de rendez-vous en espagnol.",
+      "es": "Preparar tres correos para relaciones existentes: aclaración de código en inglés, aprobación documental en francés y cambio de cita en español."
     },
     "objective": {
       "it": "Mostrare comunicazioni complete, naturali e prudenti nelle tre lingue, distinguendo chiarimenti, approvazioni e appuntamenti non confermati.",

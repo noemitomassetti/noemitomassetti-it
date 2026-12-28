@@ -17,11 +17,11 @@ export const TRANSLATION_SAMPLES_B: TranslationDeepCase[] = [
       "fr": "FAQ clients : anglais vers italien",
       "es": "FAQ de clientes: inglés a italiano"
     },
-    "context": {
-      "it": "Un servizio immaginario SaaS con clienti in Italia vuole chiarire quando viene registrata una richiesta, come funzionano le notifiche e quali dati non inviare.",
-      "en": "A fictional SaaS provider adapts support FAQs for existing Italian users, with clear privacy and access instructions.",
-      "fr": "Un prestataire SaaS fictif adapte sa FAQ pour ses clients italiens existants.",
-      "es": "Un proveedor SaaS ficticio adapta sus preguntas frecuentes para Italia."
+    context: {
+      "it": "Adattare in italiano FAQ di assistenza software, chiarendo registrazione delle richieste, notifiche, accesso e dati da non inviare.",
+      "en": "Adapt software-support FAQs into Italian, clarifying request logging, notifications, access and data not to send.",
+      "fr": "Adapter en italien une FAQ d’assistance logicielle, clarifiant demandes, notifications, accès et données à ne pas envoyer.",
+      "es": "Adaptar al italiano preguntas frecuentes de asistencia, aclarando solicitudes, notificaciones, acceso y datos que no deben enviarse."
     },
     "source": [
       "How do I know my request has been received? When you submit the support form, a confirmation screen displays a reference number. Keep that number for future enquiries. The confirmation means that the form has been recorded; it does not mean that a support specialist has reviewed it.",
@@ -89,11 +89,11 @@ export const TRANSLATION_SAMPLES_B: TranslationDeepCase[] = [
       "fr": "Formation et inscriptions : français vers italien",
       "es": "Programa e inscripción: francés a italiano"
     },
-    "context": {
-      "it": "Un ente formativo francese immaginario comunica a professionisti italiani contenuto, durata, condizioni di partecipazione e limiti degli attestati.",
-      "en": "A fictional French training provider needs Italian information on course duration, enrolment and certificates.",
-      "fr": "Un organisme fictif de formation explique en italien les conditions d’un atelier professionnel.",
-      "es": "Una entidad ficticia francesa explica condiciones de un curso en italiano."
+    context: {
+      "it": "Tradurre dal francese informazioni su un laboratorio professionale: contenuti, durata, iscrizione e limiti degli attestati.",
+      "en": "Translate French professional workshop information, including content, duration, enrolment and certificate limitations.",
+      "fr": "Traduire les informations en français d’un atelier professionnel : contenu, durée, inscription et limites des attestations.",
+      "es": "Traducir información francesa de un taller profesional: contenido, duración, inscripción y límites de certificados."
     },
     "source": [
       "Atelier : organiser les échanges écrits avec les clients existants. Cette formation à distance s’adresse aux indépendants et aux petites équipes souhaitant améliorer leur organisation quotidienne. Elle présente des méthodes de classement des demandes, de préparation des réponses et de suivi des décisions en attente.",
@@ -161,11 +161,11 @@ export const TRANSLATION_SAMPLES_B: TranslationDeepCase[] = [
       "fr": "Activation d’un service : espagnol vers italien",
       "es": "Activación del servicio: español a italiano"
     },
-    "context": {
-      "it": "Una società immaginaria spagnola presenta ai suoi clienti italiani già acquisiti i passaggi per accedere a un portale, distinguendo attivazione e conferma delle autorizzazioni.",
-      "en": "A fictional Spanish provider explains access activation to existing Italian clients, without promising permissions before verification.",
-      "fr": "Un prestataire espagnol fictif explique l’activation à ses clients italiens existants.",
-      "es": "Una empresa ficticia española explica cómo acceder a su portal a clientes italianos actuales."
+    context: {
+      "it": "Tradurre dallo spagnolo le istruzioni per attivare l’accesso a un portale, distinguendo richiesta, verifica e autorizzazione.",
+      "en": "Translate Spanish portal-access instructions, distinguishing requests, verification and authorisation.",
+      "fr": "Traduire des consignes espagnoles d’accès à un portail, en distinguant demande, vérification et autorisation.",
+      "es": "Traducir instrucciones españolas de acceso a un portal, distinguiendo solicitud, verificación y autorización."
     },
     "source": [
       "Asunto: pasos para activar el acceso a su espacio de clientes. Buenos días: le confirmamos que hemos recibido la solicitud de acceso asociada a su empresa. Antes de habilitar las funciones compartidas, nuestro equipo debe comprobar qué usuarios figuran como autorizados por el responsable de la cuenta.",

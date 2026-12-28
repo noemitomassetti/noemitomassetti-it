@@ -57,17 +57,17 @@ export default function Portfolio() {
 
   // SEO configuration
   const titles = {
-    it: "Esempi di lavoro e progetti dimostrativi | Noemi Tomassetti",
-    en: "Work samples and illustrative case studies | Noemi Tomassetti",
-    fr: "Exemples de travaux et études de cas fictives | Noemi Tomassetti",
-    es: "Muestras de trabajo y casos prácticos ficticios | Noemi Tomassetti",
+    it: "Portfolio e lavori professionali | Noemi Tomassetti",
+    en: "Professional portfolio and work samples | Noemi Tomassetti",
+    fr: "Portfolio et travaux professionnels | Noemi Tomassetti",
+    es: "Portfolio y trabajos profesionales | Noemi Tomassetti",
   };
 
   const descriptions = {
     it: "Portfolio approfondito: traduzioni professionali IT ↔ EN/FR/ES con testi a fronte, assistenza virtuale, customer care, back office, ricerche, revisioni e contenuti web. Casi dimostrativi.",
-    en: "Detailed IT ↔ EN/FR/ES translation samples, parallel texts, written customer support, operational back office, desk research and website copy. Original fictional dossiers.",
-    fr: "Portfolio détaillé : traductions professionnelles IT ↔ EN/FR/ES, textes comparés, relation client, back-office, recherche documentaire et contenus web. Exemples fictifs.",
-    es: "Portfolio detallado: traducciones profesionales IT ↔ EN/FR/ES, textos paralelos, atención al cliente, back office, investigación y textos web. Ejemplos ficticios.",
+    en: "Detailed IT ↔ EN/FR/ES translation samples, parallel texts, written customer support, operational back office, desk research and website copy. Independent work samples and documented research.",
+    fr: "Portfolio détaillé : traductions professionnelles IT ↔ EN/FR/ES, textes comparés, relation client, back-office, recherche documentaire et contenus web. Documents indépendants et recherches documentées.",
+    es: "Portfolio detallado: traducciones profesionales IT ↔ EN/FR/ES, textos paralelos, atención al cliente, back office, investigación y textos web. Trabajos independientes e investigación documentada.",
   };
 
   useSEO({
@@ -136,7 +136,7 @@ export default function Portfolio() {
   const browseSections = [
     { id:"portfolio-complete-dossiers", number:"02",
       labels:{it:"Dossier approfonditi",en:"In-depth dossiers",fr:"Dossiers détaillés",es:"Dosieres detallados"},
-      details:{it:"Traduzioni a fronte e processi operativi simulati",en:"Parallel translations and complete workflows",fr:"Traductions en regard et méthodes détaillées",es:"Traducciones en paralelo y procesos completos"} },
+      details:{it:"Traduzioni a fronte e procedure operative documentate",en:"Parallel translations and complete workflows",fr:"Traductions en regard et méthodes détaillées",es:"Traducciones en paralelo y procesos completos"} },
     { id:"portfolio-legacy-cases", number:"03",
       labels:{it:"Casi di studio",en:"Case studies",fr:"Études de cas",es:"Casos prácticos"},
       details:{it:"Scelte operative e revisioni commentate",en:"Decisions and editorial notes",fr:"Décisions et commentaires de révision",es:"Decisiones y notas de revisión"} },
@@ -153,7 +153,16 @@ export default function Portfolio() {
         <div className="container px-4 md:px-6 max-w-6xl mx-auto">
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-primary mb-4">{({it:"Portfolio professionale",en:"Professional portfolio",fr:"Portfolio professionnel",es:"Portfolio profesional"})[lang]}</h1>
           <p className="text-base md:text-lg text-foreground/85 leading-relaxed max-w-3xl mb-5">{({it:"Traduzioni a fronte, documenti operativi, ricerche e contenuti editoriali. Consulta gli elaborati per conoscere le mie competenze, le scelte linguistiche e il metodo che applico ai diversi incarichi.",en:"Explore parallel translations, operational documents, research and editorial work to understand my skills, language choices and approach to different assignments.",fr:"Découvrez mes compétences et ma méthode à travers des traductions en regard, des documents opérationnels, des recherches et des contenus éditoriaux.",es:"Consulta traducciones en paralelo, documentos operativos, investigaciones y contenidos editoriales para conocer mis competencias, decisiones lingüísticas y método de trabajo."})[lang]}</p>
-          <p className="flex items-start gap-2 text-sm text-muted-foreground max-w-3xl"><Info aria-hidden="true" className="w-4 h-4 shrink-0 mt-0.5 text-primary"/><span>{({it:"Gli elaborati sono esempi indipendenti con dati fittizi, non incarichi commissionati o testimonianze. I servizi disponibili sono descritti nella pagina Servizi.",en:"These independent samples use fictional data and are not commissioned client work or testimonials. Available services are listed on the Services page.",fr:"Ces exemples indépendants utilisent des données fictives et ne constituent ni des missions clients ni des témoignages. Les prestations proposées figurent sur la page Services.",es:"Son ejemplos independientes con datos ficticios, no encargos de clientes ni testimonios. Los servicios disponibles se describen en la página Servicios."})[lang]}</span></p>
+          <p className="flex items-start gap-2 text-sm text-muted-foreground max-w-3xl"><Info aria-hidden="true" className="w-4 h-4 shrink-0 mt-0.5 text-primary"/><span>{({"it":"Elaborato professionale indipendente. I dati di prova illustrano il metodo e non provengono da un incarico documentato. Non sono pubblicati materiali riservati.","en":"Independent professional work sample. Test data illustrate the method; they are not records of a documented commission. No confidential materials are published.","fr":"Document professionnel indépendant. Les données de test illustrent la méthode et ne proviennent pas d’une mission documentée. Aucun document confidentiel n’est publié.","es":"Trabajo profesional independiente. Los datos de prueba ilustran el método y no proceden de un encargo documentado. No se publican materiales confidenciales."})[lang]}</span></p>
+          <div className="mt-7 rounded-xl border border-primary/40 bg-background p-5 sm:p-6">
+            <p className="text-sm font-semibold text-primary mb-2">{({it:"Progetto personale online",en:"Live personal project",fr:"Projet personnel en ligne",es:"Proyecto personal publicado"})[lang]}</p>
+            <h2 className="text-xl sm:text-2xl font-semibold mb-2">Noemi Tomassetti · {({it:"Sito professionale multilingue",en:"Multilingual professional website",fr:"Site professionnel multilingue",es:"Sitio profesional multilingüe"})[lang]}</h2>
+            <p className="text-sm sm:text-base text-foreground/85 leading-relaxed max-w-3xl">{({it:"Un progetto reale e consultabile: presentazione dei servizi in italiano, inglese, francese e spagnolo, organizzazione del portfolio, testi e percorsi di contatto. Esplora direttamente il sito per valutarne i contenuti e la struttura.",en:"A real, accessible project: service information in Italian, English, French and Spanish, portfolio organisation, copy and contact paths. Explore the website to assess its content and structure.",fr:"Un projet réel et consultable : présentation des services en italien, anglais, français et espagnol, organisation du portfolio, textes et parcours de contact. Explorez directement le site.",es:"Un proyecto real y consultable: servicios en italiano, inglés, francés y español, organización del portfolio, textos y vías de contacto. Explora el sitio directamente."})[lang]}</p>
+            <div className="flex flex-wrap gap-3 mt-4">
+              <Link to={getLocalizedPath("home",lang)} className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-3 text-primary-foreground font-semibold text-sm">{({it:"Visita il progetto",en:"View live project",fr:"Voir le projet",es:"Ver proyecto"})[lang]}<ArrowRight className="w-4 h-4" aria-hidden="true"/></Link>
+              <Link to={getLocalizedPath("services",lang)} className="inline-flex items-center gap-2 px-4 py-3 border border-border rounded-md text-sm font-medium">{({it:"Esplora i contenuti dei servizi",en:"Explore service content",fr:"Voir la présentation des services",es:"Explorar los contenidos de servicios"})[lang]}</Link>
+            </div>
+          </div>
           <nav aria-label={({it:"Esplora il portfolio",en:"Browse the portfolio",fr:"Explorer le portfolio",es:"Explorar el portfolio"})[lang]} className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-6">
             {browseSections.map(section=>(
               <a key={section.id} href={"#"+section.id} onClick={()=>{if(section.id==="portfolio-document-library"){const archive=document.getElementById(section.id);if(archive instanceof HTMLDetailsElement) archive.open=true;}}} className="group flex items-center justify-between gap-3 border-b border-border py-3 text-sm font-medium text-foreground hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">

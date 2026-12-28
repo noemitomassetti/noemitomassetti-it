@@ -17,11 +17,11 @@ export const TRANSLATION_SAMPLES_REVERSE: TranslationDeepCase[] = [
       "fr": "Suivi de commande : italien vers anglais",
       "es": "Actualización de pedido: italiano a inglés"
     },
-    "context": {
-      "it": "Scenario fittizio: un fornitore italiano informa un cliente già acquisito su una spedizione parziale, senza promettere una data di consegna.",
-      "en": "Fictional brief: an Italian supplier explains a partial shipment to an existing customer without promising a delivery date.",
-      "fr": "Scénario fictif : un fournisseur italien annonce un envoi partiel sans promettre de date de livraison.",
-      "es": "Caso ficticio: un proveedor italiano comunica un envío parcial sin prometer una fecha de entrega."
+    context: {
+      "it": "Tradurre in inglese un avviso di spedizione parziale, preservando i limiti relativi alla consegna.",
+      "en": "Translate a partial-shipment notice into English without adding delivery promises.",
+      "fr": "Traduire en anglais un avis d’expédition partielle, sans promesse de livraison ajoutée.",
+      "es": "Traducir al inglés un aviso de envío parcial sin añadir promesas de entrega."
     },
     "source": [
       "Oggetto: aggiornamento ordine IT-482. Gentile cliente, confermiamo che due dei tre articoli ordinati sono pronti per la spedizione. Il terzo articolo è ancora in attesa di riassortimento.",
@@ -89,11 +89,11 @@ export const TRANSLATION_SAMPLES_REVERSE: TranslationDeepCase[] = [
       "fr": "Informations sur une formation : italien vers français",
       "es": "Información sobre un curso: italiano a francés"
     },
-    "context": {
-      "it": "Scenario fittizio: comunicazione informativa rivolta a partecipanti già iscritti a un laboratorio professionale.",
-      "en": "Fictional brief: information for participants already registered for a professional workshop.",
-      "fr": "Scénario fictif : informations destinées aux personnes déjà inscrites à un atelier professionnel.",
-      "es": "Caso ficticio: información para participantes ya inscritos en un taller profesional."
+    context: {
+      "it": "Tradurre in francese una comunicazione destinata ai partecipanti già iscritti a un laboratorio professionale.",
+      "en": "Translate information for registered professional workshop attendees into French.",
+      "fr": "Traduire en français une communication destinée aux personnes déjà inscrites à un atelier professionnel.",
+      "es": "Traducir al francés información para participantes ya inscritos en un taller profesional."
     },
     "source": [
       "Gentile partecipante, il laboratorio «Comunicare con chiarezza» si terrà giovedì 26 novembre, dalle 9:30 alle 12:30, in modalità online. Riceverà il collegamento il giorno precedente.",
@@ -161,11 +161,11 @@ export const TRANSLATION_SAMPLES_REVERSE: TranslationDeepCase[] = [
       "fr": "Fiche produit : italien vers espagnol",
       "es": "Ficha de producto: italiano a español"
     },
-    "context": {
-      "it": "Scenario fittizio: adattamento in spagnolo di una scheda per un accessorio da scrivania, mantenendo dati e limitazioni.",
-      "en": "Fictional brief: Spanish product copy for a desk accessory, preserving specifications and limitations.",
-      "fr": "Scénario fictif : adaptation d'une fiche produit en espagnol, sans modifier les caractéristiques.",
-      "es": "Caso ficticio: adaptación al español de una ficha de producto sin alterar los datos."
+    context: {
+      "it": "Localizzare in spagnolo una scheda di un accessorio da scrivania mantenendo invariati caratteristiche e limitazioni.",
+      "en": "Localise a desk-accessory listing into Spanish without altering specifications and limitations.",
+      "fr": "Localiser en espagnol une fiche d’accessoire de bureau, sans modifier caractéristiques ni limites.",
+      "es": "Localizar al español una ficha de accesorio de escritorio sin alterar características ni límites."
     },
     "source": [
       "Portadocumenti Linea — un accessorio essenziale per tenere in ordine fogli e appunti sulla scrivania. Realizzato in feltro riciclato, è disponibile nei colori grigio e verde.",

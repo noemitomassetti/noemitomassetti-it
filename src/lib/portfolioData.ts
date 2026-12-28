@@ -43,10 +43,10 @@ export interface PortfolioCase {
 }
 
 export const DEMO_DISCLAIMER: Record<Language, string> = {
-  it: "Esempio dimostrativo originale, con dati fittizi: non è un incarico svolto per un cliente reale. Eventuali documenti dei clienti vengono pubblicati soltanto con autorizzazione.",
-  en: "Original illustrative work sample using fictional data. It is not a commissioned client project. Client documents are published only with permission.",
-  fr: "Exemple de travail original réalisé à partir de données fictives. Il ne s’agit pas d’une mission confiée par un client. Aucun document client n’est publié sans autorisation.",
-  es: "Muestra profesional original con datos ficticios, no un encargo real. Los documentos de clientes solo se publican con autorización.",
+  "it": "Elaborato professionale indipendente. I dati di prova illustrano il metodo e non provengono da un incarico documentato. Non sono pubblicati materiali riservati.",
+  "en": "Independent professional work sample. Test data illustrate the method; they are not records of a documented commission. No confidential materials are published.",
+  "fr": "Document professionnel indépendant. Les données de test illustrent la méthode et ne proviennent pas d’une mission documentée. Aucun document confidentiel n’est publié.",
+  "es": "Trabajo profesional independiente. Los datos de prueba ilustran el método y no proceden de un encargo documentado. No se publican materiales confidenciales."
 };
 
 export const PORTFOLIO_CASES: PortfolioCase[] = [
@@ -63,15 +63,15 @@ export const PORTFOLIO_CASES: PortfolioCase[] = [
     },
     "subtitle": {
       "it": "Testi web, call to action e note traduttologiche per un pubblico italiano",
-      "en": "Original fictional source/target samples for Italian website copy",
+      "en": "English source and Italian adaptation of website copy",
       "fr": "Exemples concrets de textes web anglais et de leur adaptation italienne",
       "es": "Ejemplos concretos de textos web en inglés adaptados al italiano"
     },
-    "brief": {
-      "it": "Scenario simulato: uno studio internazionale di interior design desidera presentare servizi di consulenza d’arredo a persone residenti in Italia.",
-      "en": "Fictional brief: an international interior-design studio needs clear Italian-language copy for customers based in Italy.",
-      "fr": "Scénario fictif : un studio international d’aménagement intérieur s’adresse à des clients résidant en Italie.",
-      "es": "Supuesto ficticio: un estudio internacional de interiorismo necesita textos para clientes residentes en Italia."
+    brief: {
+      "it": "Localizzare testi web di consulenza d’arredo dall’inglese all’italiano, con presentazione dei servizi e invito all’azione adatti al pubblico italiano.",
+      "en": "Localise interior-design service copy from English into Italian, including the service introduction and call to action.",
+      "fr": "Localiser en italien des textes de conseil en aménagement, avec présentation des services et appel à l’action.",
+      "es": "Localizar al italiano textos de asesoramiento de interiorismo, con presentación de servicios y llamada a la acción."
     },
     "startingMaterial": {
       "it": "Headline, presentazione del servizio e invito all’azione redatti originariamente in inglese.",
@@ -525,7 +525,7 @@ export const PORTFOLIO_CASES: PortfolioCase[] = [
       it: [
         "Sostituzione di 'Get started' con 'Inizia ora' e di 'Skip for now' con 'Potrai farlo più tardi' per un tono più accogliente.",
         "Esplicitazione dei vantaggi della privacy: 'I tuoi dati restano privati e non saranno mai condivisi con terze parti'.",
-        "Conformità con le linee guida WCAG su leggibilità ed etichette dei campi modulo.",
+        "Criteri di leggibilità ed etichette dei campi modulo; nessuna certificazione WCAG.",
       ],
       en: [
         "Localized 'Get started' into encouraging Italian actions ('Inizia ora', 'Configura il tuo spazio').",
@@ -567,104 +567,189 @@ export const PORTFOLIO_CASES: PortfolioCase[] = [
 
   // 07. SUPPLIER RESEARCH & BENCHMARK
   {
-    id: "07-supplier-research-benchmark",
-    order: 7,
-    category: "research",
-    title: {
-      it: "Ricerca fornitori: Analisi comparativa per packaging ecologico e logistica",
-      en: "Supplier Research: Comparative Benchmark for Eco-Packaging & Logistics",
-      fr: "Recherche de fournisseurs : Analyse comparative d'emballages écologiques",
-      es: "Investigación de proveedores: Análisis comparativo de embalaje ecológico",
+    "id": "07-supplier-research-benchmark",
+    "order": 7,
+    "category": "research",
+    "title": {
+      "it": "Ricerca fornitori: confronto documentato di imballaggi per spedizione",
+      "en": "Supplier research: documented shipping-box comparison",
+      "fr": "Recherche fournisseurs : comparaison documentée de cartons d’expédition",
+      "es": "Investigación de proveedores: comparación documentada de cajas de envío"
     },
-    subtitle: {
-      it: "Scouting, raccolta dati pubblici e sintesi decisionale per una piccola attività manifatturiera",
-      en: "Market scouting, public data gathering, and decision matrix for a boutique producer",
-      fr: "Recherche de fournisseurs, collecte de données publiques et synthèse pour une marque artisanale",
-      es: "Búsqueda, recopilación de datos y matriz comparativa para pequeña empresa",
+    "subtitle": {
+      "it": "Desk research su tre fornitori reali, con fonti pubbliche e punti da verificare",
+      "en": "Desk research on three real suppliers, with sources and open checks",
+      "fr": "Recherche documentaire sur trois fournisseurs réels, sources et vérifications",
+      "es": "Investigación documental de tres proveedores reales, fuentes y verificaciones"
     },
-    brief: {
-      it: "Una piccola realtà artigianale italiana deve selezionare un nuovo fornitore di scatole in cartone riciclato certificato FSC e gestione spedizioni.",
-      en: "An artisan Italian business needs to identify a certified FSC packaging supplier and reliable small-batch logistics partner.",
-      fr: "Une petite entreprise artisanale doit identifier un fournisseur d'emballages en carton recyclé FSC et logistique.",
-      es: "Un negocio artesanal necesita seleccionar un proveedor de envases de cartón reciclado FSC y envíos.",
+    "brief": {
+      "it": "Confrontare tre offerte pubbliche di scatole da spedizione, distinguendo caratteristiche dichiarate, quantità minime e dati da richiedere prima di un acquisto.",
+      "en": "Compare three public shipping-box offerings, distinguishing stated specifications, minimum quantities and information needed before purchase.",
+      "fr": "Comparer trois offres publiques de cartons d’expédition, distinguer caractéristiques, quantités minimales et informations à demander.",
+      "es": "Comparar tres ofertas públicas de cajas de envío y distinguir especificaciones, cantidades mínimas y datos pendientes."
     },
-    startingMaterial: {
-      it: "Parametri del cliente: budget massimo per pezzo, quantitativi minimi d'ordine (MOQ), tempi di consegna e certificazioni ecologiche richieste.",
-      en: "Client specifications: unit price targets, minimum order quantities (MOQ), turnaround times, and ecological certifications.",
-      fr: "Cahier des charges client : prix unitaire, quantités minimales (MOQ), délais et certifications.",
-      es: "Parámetros del cliente: precio objetivo por unidad, pedidos mínimos (MOQ), plazos y certificados.",
+    "startingMaterial": {
+      "it": "Cataloghi e FAQ ufficiali di Ratioform, Packhelp e RAJA consultati il 28 dicembre 2026. Nessun dato di un cliente.",
+      "en": "Official catalogues and FAQs from Ratioform, Packhelp and RAJA consulted on 28 December 2026. No client data.",
+      "fr": "Catalogues et FAQ officiels de Ratioform, Packhelp et RAJA consultés le 28 décembre 2026. Aucune donnée client.",
+      "es": "Catálogos y preguntas frecuentes oficiales de Ratioform, Packhelp y RAJA consultados el 28 de diciembre de 2026. Sin datos de clientes."
     },
-    objective: {
-      it: "Raccogliere, verificare e sintetizzare le informazioni pubbliche di 5 fornitori italiani ed europei in una matrice trasparente e subito utilizzabile.",
-      en: "Identify, verify, and summarize public offerings from 5 suppliers into an actionable, decision-ready comparison matrix.",
-      fr: "Recueillir et synthétiser les offres de 5 fournisseurs européens dans une matrice décisionnelle claire.",
-      es: "Recopilar y sintetizar información pública de 5 proveedores en una matriz estructurada y transparente.",
+    "objective": {
+      "it": "Preparare una prima selezione documentata senza confondere le dichiarazioni dei fornitori con verifiche indipendenti.",
+      "en": "Prepare a documented shortlist without treating supplier claims as independent verification.",
+      "fr": "Préparer une présélection documentée sans confondre déclarations et vérifications indépendantes.",
+      "es": "Preparar una preselección documentada sin confundir declaraciones con verificaciones independientes."
     },
-    approach: {
-      it: "Analisi desk-research su siti ufficiali, listini pubblici, schede tecniche di prodotto, condizioni di reso e recensioni verificate.",
-      en: "Exhaustive desk research analyzing official websites, public price tiers, technical data sheets, and verified fulfillment times.",
-      fr: "Recherche documentaire approfondie sur les catalogues officiels, fiches techniques et conditions de livraison.",
-      es: "Investigación documental sobre sitios web oficiales, catálogos, fichas técnicas y condiciones de envío.",
+    "approach": {
+      "it": "Rilevazione delle caratteristiche dalle fonti ufficiali, normalizzazione dei criteri, indicazione dei dati mancanti e definizione della prossima verifica.",
+      "en": "Extract characteristics from official sources, standardise criteria, mark missing data and define next checks.",
+      "fr": "Extraire les caractéristiques des sources officielles, uniformiser les critères, signaler les données manquantes et définir les prochaines vérifications.",
+      "es": "Extraer características de fuentes oficiales, normalizar criterios, señalar datos ausentes y definir las siguientes verificaciones."
     },
-    keyDecisions: {
-      it: [
-        "Creazione di criteri ponderati: Sostenibilità (FSC/riciclabilità), Costo unitario a scaglioni (100, 500, 1.000 pz), Tempi di produzione.",
-        "Evidenziati costi nascosti come spese di fustella una tantum e minimi di fatturazione non immediati sui siti.",
-        "Fornito riassunto esecutivo di 1 pagina con raccomandazione finale motivata per le 2 migliori opzioni.",
+    "keyDecisions": {
+      "it": [
+        "Non confrontare prezzi senza formato, quantità, IVA e spedizione omogenei.",
+        "Distinguere FSC dichiarato da conferma sul codice articolo.",
+        "Richiedere preventivi confrontabili prima di qualsiasi scelta."
       ],
-      en: [
-        "Structured weighted criteria: ecological credentials, tiered pricing brackets (100, 500, 1000 units), lead times.",
-        "Uncovered hidden costs such as initial die-cut setup fees and minimum order charges not highlighted on landing pages.",
-        "Produced a concise 1-page executive summary highlighting the top two actionable candidates.",
+      "en": [
+        "Do not compare prices without matching format, quantity, taxes and shipping.",
+        "Distinguish stated FSC status from product-code verification.",
+        "Obtain comparable quotations before choosing a supplier."
       ],
-      fr: [
-        "Définition de critères objectifs : certifications écologiques, dégressivité des prix, délais de fabrication.",
-        "Mise en lumière des frais annexes (frais de calage/matrice, frais de port masqués).",
-        "Synthèse exécutive d'une page mettant en valeur les deux meilleures options.",
+      "fr": [
+        "Ne pas comparer les prix sans format, quantité, taxes et transport identiques.",
+        "Distinguer la déclaration FSC de sa vérification par référence.",
+        "Demander des devis comparables avant toute sélection."
       ],
-      es: [
-        "Establecimiento de criterios ponderados: sostenibilidad, precios por escala y tiempos de entrega.",
-        "Identificación de costes ocultos como costes de cliché inicial y mínimos de facturación.",
-        "Resumen ejecutivo de una página con la recomendación fundamentada de las dos mejores alternativas.",
-      ],
+      "es": [
+        "No comparar precios sin formato, cantidad, impuestos y transporte equivalentes.",
+        "Distinguir la declaración FSC de la verificación por referencia.",
+        "Solicitar presupuestos comparables antes de seleccionar proveedor."
+      ]
     },
-    deliverable: {
-      it: "Tabella comparativa dimostrativa di fornitori fittizi, con criteri e sintesi delle informazioni.",
-      en: "Illustrative supplier comparison table using fictional data, criteria and a concise summary.",
-      fr: "Tableau comparatif de fournisseurs fictifs, critères et synthèse informative.",
-      es: "Tabla comparativa de proveedores ficticios, criterios y resumen informativo.",
+    "deliverable": {
+      "it": "Matrice comparativa con fonti cliccabili, limiti e checklist per richiedere offerte omogenee.",
+      "en": "Comparison matrix with source links, limitations and a quotation checklist.",
+      "fr": "Matrice comparative avec liens, limites et liste de contrôle pour les devis.",
+      "es": "Matriz comparativa con enlaces, límites y lista de comprobación de presupuestos."
     },
-    tableData: {
-      headers: {
-        it: ["Fornitore", "Certificazione", "MOQ Minimo", "Costo Unitario (500 pz)", "Tempi Consegna", "Valutazione"],
-        en: ["Supplier", "Certification", "Minimum MOQ", "Unit Cost (500 pcs)", "Lead Time", "Verdict"],
-        fr: ["Fournisseur", "Certification", "MOQ Minimum", "Coût Unitaire (500 pcs)", "Délai", "Évaluation"],
-        es: ["Proveedor", "Certificación", "MOQ Mínimo", "Coste Unitario (500 uds)", "Plazo Entrega", "Valoración"],
+    "tableData": {
+      "headers": {
+        "it": [
+          "Fornitore",
+          "Tipologia",
+          "Minimo dichiarato",
+          "Documentazione"
+        ],
+        "en": [
+          "Supplier",
+          "Type",
+          "Stated minimum",
+          "Documentation"
+        ],
+        "fr": [
+          "Fournisseur",
+          "Type",
+          "Minimum indiqué",
+          "Justificatifs"
+        ],
+        "es": [
+          "Proveedor",
+          "Tipo",
+          "Mínimo declarado",
+          "Documentación"
+        ]
       },
-      rows: {
-        it: [
-          ["EcoPack Italia (MI)", "FSC Recycled 100%", "250 pz", "€ 1,15 / pz", "5-7 gg lavorativi", "Scelta Consigliata"],
-          ["GreenBox Europe", "FSC Mix / Cradle2Cradle", "500 pz", "€ 1,28 / pz", "10-12 gg", "Ottima qualità, tempi più lunghi"],
-          ["Cartotecnica Centro", "PEFC Certified", "1.000 pz", "€ 0,98 / pz", "15 gg", "MOQ troppo elevato per avvio"],
+      "rows": {
+        "it": [
+          [
+            "Ratioform",
+            "Scatole americane",
+            "Da verificare per formato",
+            "FSC e carta riciclata dichiarati"
+          ],
+          [
+            "Packhelp",
+            "Scatole da spedizione",
+            "30 pezzi senza stampa",
+            "Cartone ondulato; FSC da verificare"
+          ],
+          [
+            "RAJA",
+            "Scatole a un’onda",
+            "Da verificare per articolo",
+            "Carta kraft esterna; FSC da verificare"
+          ]
         ],
-        en: [
-          ["EcoPack Italia (MI)", "FSC Recycled 100%", "250 pcs", "€ 1.15 / pc", "5-7 business days", "Recommended Pick"],
-          ["GreenBox Europe", "FSC Mix / Cradle2Cradle", "500 pcs", "€ 1.28 / pc", "10-12 days", "High quality, longer turnaround"],
-          ["Cartotecnica Centro", "PEFC Certified", "1,000 pcs", "€ 0.98 / pc", "15 days", "MOQ exceeds current volume"],
+        "en": [
+          [
+            "Ratioform",
+            "Shipping cartons",
+            "Check by size",
+            "FSC and recycled paper stated"
+          ],
+          [
+            "Packhelp",
+            "Shipping boxes",
+            "30 unprinted boxes",
+            "Corrugated board; check FSC"
+          ],
+          [
+            "RAJA",
+            "Single-wall cartons",
+            "Check by SKU",
+            "Kraft outer; check FSC"
+          ]
         ],
-        fr: [
-          ["EcoPack Italia (MI)", "FSC Recycled 100%", "250 pcs", "1,15 € / pc", "5-7 jours ouvrés", "Option Recommandée"],
-          ["GreenBox Europe", "FSC Mix / Cradle2Cradle", "500 pcs", "1,28 € / pc", "10-12 jours", "Très bonne qualité, délais plus longs"],
-          ["Cartotecnica Centro", "PEFC Certified", "1.000 pcs", "0,98 € / pc", "15 jours", "Seuil de commande trop élevé"],
+        "fr": [
+          [
+            "Ratioform",
+            "Cartons américains",
+            "À vérifier par format",
+            "FSC et papier recyclé déclarés"
+          ],
+          [
+            "Packhelp",
+            "Cartons d’expédition",
+            "30 cartons sans impression",
+            "Carton ondulé ; FSC à vérifier"
+          ],
+          [
+            "RAJA",
+            "Cartons simple cannelure",
+            "À vérifier par référence",
+            "Kraft extérieur ; FSC à vérifier"
+          ]
         ],
-        es: [
-          ["EcoPack Italia (MI)", "FSC Recycled 100%", "250 uds", "1,15 € / ud", "5-7 días laborables", "Opción Recomendada"],
-          ["GreenBox Europe", "FSC Mix / Cradle2Cradle", "500 uds", "1,28 € / ud", "10-12 días", "Excelente calidad, mayor plazo"],
-          ["Cartotecnica Centro", "PEFC Certified", "1.000 uds", "0,98 € / ud", "15 días", "Volumen mínimo excesivo para inicio"],
-        ],
-      },
+        "es": [
+          [
+            "Ratioform",
+            "Cajas americanas",
+            "Verificar por formato",
+            "FSC y papel reciclado declarados"
+          ],
+          [
+            "Packhelp",
+            "Cajas de envío",
+            "30 cajas sin impresión",
+            "Cartón ondulado; verificar FSC"
+          ],
+          [
+            "RAJA",
+            "Cajas de canal simple",
+            "Verificar por referencia",
+            "Kraft exterior; verificar FSC"
+          ]
+        ]
+      }
     },
-    disclaimer: DEMO_DISCLAIMER,
+    "disclaimer": {
+      "it": "Ricerca indipendente su aziende reali e fonti pubbliche. Non è un incarico commissionato né una raccomandazione di acquisto.",
+      "en": "Independent research on real companies and public sources. Not commissioned work or a purchase recommendation.",
+      "fr": "Recherche indépendante sur des entreprises réelles et sources publiques. Ni mission client ni recommandation d’achat.",
+      "es": "Investigación independiente de empresas reales y fuentes públicas. No es un encargo ni una recomendación de compra."
+    }
   },
 
   // 08. INTERNATIONAL COMPETITOR RESEARCH
@@ -679,28 +764,28 @@ export const PORTFOLIO_CASES: PortfolioCase[] = [
       es: "Investigación de competencia: Análisis de posicionamiento en el mercado europeo",
     },
     subtitle: {
-      it: "Studio comparativo su offerta, listini pubblici, canali e value proposition di 4 realtà",
-      en: "Comparative study across public pricing, service models, and value propositions of 4 firms",
-      fr: "Étude comparative sur les offres, tarifs publics et propositions de valeur de 4 acteurs",
-      es: "Estudio comparativo sobre servicios, precios públicos y propuesta de valor de 4 negocios",
+      "it": "Matrice di confronto di offerta, messaggio, trasparenza e contatto",
+      "en": "Framework for comparing services, messaging, transparency and contact",
+      "fr": "Grille de comparaison des services, messages, transparence et contact",
+      "es": "Matriz para comparar servicios, mensajes, transparencia y contacto"
     },
     brief: {
-      it: "Consulente freelance italiano intenzionato a offrire servizi a clienti francofoni e anglofoni necessita di una mappatura dell'offerta concorrente.",
-      en: "An independent Italian consultant expanding into French and English-speaking markets requires a clear competitive landscape mapping.",
-      fr: "Un consultant indépendant italien souhaite cartographier l'offre concurrente sur les marchés francophones et anglophones.",
-      es: "Un consultor independiente italiano necesita analizar el panorama competitivo antes de expandir sus servicios a otros países europeos.",
+      "it": "Impostare una griglia di analisi dell’offerta professionale internazionale, confrontando messaggio, servizi, trasparenza e percorsi di contatto.",
+      "en": "Build a framework for comparing international professional services, messaging, transparency and contact paths.",
+      "fr": "Construire une grille comparative des services professionnels internationaux, de leur présentation et des moyens de contact.",
+      "es": "Crear una matriz de comparación de servicios profesionales internacionales, mensajes, transparencia y canales de contacto."
     },
     startingMaterial: {
-      it: "Informazioni pubbliche ricavate da siti web, pagine LinkedIn, cataloghi servizi e newsletter aperte di 4 competitor diretti in UK, Francia e Germania.",
-      en: "Public data gathered from websites, LinkedIn company profiles, service decks, and open newsletters of 4 competitors.",
-      fr: "Données publiques issues de sites web, profils LinkedIn et présentations publiques de 4 concurrents en France et en Europe.",
-      es: "Información pública recopilada de páginas web, perfiles profesionales y boletines de 4 empresas competidoras.",
+      "it": "Criteri di rilevazione delle fonti pubbliche: pagine servizi, listini, lingue e canali di contatto.",
+      "en": "Public-source collection criteria: service pages, pricing, languages and contact channels.",
+      "fr": "Critères de collecte : pages de services, tarifs, langues et moyens de contact.",
+      "es": "Criterios de recopilación: páginas de servicios, tarifas, idiomas y contacto."
     },
     objective: {
-      it: "Individuare spazi di posizionamento non presidiati, fasce di prezzo medie e stili di comunicazione prevalenti senza fare speculazioni.",
-      en: "Identify underserved market niches, baseline pricing benchmarks, and dominant messaging angles based strictly on verified public facts.",
-      fr: "Identifier les segments sous-exploités et les fourchettes tarifaires moyennes sans spéculation.",
-      es: "Localizar oportunidades de diferenciación y rangos de tarifas basándose exclusivamente en hechos públicos comprobables.",
+      "it": "Costruire una griglia replicabile per confrontare offerte e individuare elementi da verificare.",
+      "en": "Build a repeatable comparison framework and identify items to verify.",
+      "fr": "Construire une grille comparative reproductible et identifier les points à vérifier.",
+      "es": "Crear una matriz reproducible e identificar aspectos pendientes de verificar."
     },
     approach: {
       it: "Netta separazione metodologica tra DATO DI FATTO verificabile (prezzo pubblicato, lingue supportate) e INTERPRETAZIONE strategica.",
@@ -709,32 +794,32 @@ export const PORTFOLIO_CASES: PortfolioCase[] = [
       es: "Diferenciación metodológica estricta entre datos contrastables (precios visibles, idiomas) e interpretación analítica.",
     },
     keyDecisions: {
-      it: [
-        "Esclusi loghi protetti da copyright; utilizzati descrittori neutri per la tutela della riservatezza dei marchi terzi.",
-        "Analizzati i modelli di tariffazione: pacchetti orari fissi vs formule a retainers mensili.",
-        "Individuato un possibile elemento di differenziazione nel supporto in più lingue, nell’ambito del confronto dimostrativo.",
+      "it": [
+        "Registrare data, fonte e informazioni effettivamente pubblicate.",
+        "Non stimare prezzi o qualità in assenza di dati.",
+        "Distinguere possibili differenze dalle conclusioni verificabili."
       ],
-      en: [
-        "Excluded proprietary third-party logos, utilizing neutral descriptive identifiers to uphold fair research practices.",
-        "Compared pricing models: hourly ad-hoc billing versus monthly recurring retainer retainers.",
-        "Identified a potential gap in multilingual services within the illustrative comparison.",
+      "en": [
+        "Record date, source and published facts.",
+        "Do not estimate prices or quality without evidence.",
+        "Distinguish possible differences from verified findings."
       ],
-      fr: [
-        "Exclusion des logos protégés et recours à des descriptions neutres et factuelles.",
-        "Comparaison des modèles économiques : tarification horaire contre forfaits mensuels récurrents.",
-        "Identification du déficit d'accompagnement réellement multilingue chez les concurrents.",
+      "fr": [
+        "Noter date, source et informations publiées.",
+        "Ne pas estimer prix ou qualité sans données.",
+        "Distinguer différences possibles et constats vérifiés."
       ],
-      es: [
-        "Exclusión de logotipos protegidos y adopción de nombres descriptivos neutros.",
-        "Comparativa de modelos de facturación: bolsa de horas frente a cuotas mensuales recurrentes.",
-        "Detección de una clara ventaja competitiva en la oferta de soporte multilingüe real.",
-      ],
+      "es": [
+        "Registrar fecha, fuente y datos publicados.",
+        "No estimar precios ni calidad sin datos.",
+        "Distinguir diferencias posibles y conclusiones verificadas."
+      ]
     },
     deliverable: {
-      it: "Scheda dimostrativa di confronto tra concorrenti fittizi, criteri di posizionamento e osservazioni.",
-      en: "Short fictional competitor-comparison example with positioning criteria and editorial observations.",
+      it: "Griglia di analisi competitiva, criteri di posizionamento e osservazioni.",
+      en: "Competitive assessment framework with positioning criteria and editorial observations.",
       fr: "Exemple synthétique de comparaison d’entreprises fictives et de critères de positionnement.",
-      es: "Ejemplo breve de comparación de competidores ficticios y criterios de posicionamiento.",
+      es: "Matriz de análisis competitivo y criterios de posicionamiento.",
     },
     disclaimer: DEMO_DISCLAIMER,
   },
@@ -757,10 +842,10 @@ export const PORTFOLIO_CASES: PortfolioCase[] = [
       es: "Gestión de correo, tiempos de descanso en agenda y seguimiento de clientes",
     },
     brief: {
-      it: "Un consulente professionista sovraccarico dalla gestione quotidiana perde opportunità commerciali e fatica a tenere traccia delle scadenze.",
-      en: "An overloaded independent consultant is losing potential engagements due to disorganized inbox triage and irregular follow-ups.",
-      fr: "Un professionnel débordé par la gestion quotidienne perd des opportunités par manque de suivi et d'organisation.",
-      es: "Un profesional autónomo con demasiadas tareas de organización y seguimiento puede tener dificultades para cumplir los plazos.",
+      "it": "Organizzare email, richieste e scadenze con criteri di priorità, assegnazione e controllo delle azioni da confermare.",
+      "en": "Organise email, requests and deadlines using priority, ownership and approval criteria.",
+      "fr": "Organiser les courriels, demandes et échéances selon les priorités, responsabilités et validations.",
+      "es": "Organizar correos, solicitudes y plazos mediante criterios de prioridad, responsables y aprobación."
     },
     startingMaterial: {
       it: "Scenario sintetico con 50 comunicazioni in entrata, richieste appuntamenti disordinate e 3 clienti in attesa di preventivo (Clienti Demo A, B, C).",
@@ -913,11 +998,11 @@ export const PORTFOLIO_CASES: PortfolioCase[] = [
       "fr": "Accroches, FAQ et appels à l’action en italien ; prestation éditoriale, sans développement web",
       "es": "Titulares, preguntas frecuentes y llamadas a la acción en italiano, sin desarrollo técnico"
     },
-    "brief": {
-      "it": "Scenario simulato: un consulente internazionale ha una pagina in inglese e vuole renderne il messaggio comprensibile a visitatori italiani.",
-      "en": "Fictional scenario: an international consultant has an English landing page and wants to communicate clearly with Italian visitors.",
-      "fr": "Scénario fictif : un consultant international souhaite adapter une page anglophone au public italien.",
-      "es": "Supuesto ficticio: un consultor internacional quiere adaptar una página en inglés a lectores italianos."
+    brief: {
+      "it": "Adattare in italiano una landing page di servizi professionali, rispettando significato, tono e promesse del testo inglese.",
+      "en": "Adapt a professional services landing page into Italian, preserving source meaning, tone and claims.",
+      "fr": "Adapter en italien une page de services professionnels, dans le respect du sens, du ton et des promesses de départ.",
+      "es": "Adaptar al italiano una página de servicios profesionales, respetando significado, tono y afirmaciones del original."
     },
     "startingMaterial": {
       "it": "Una bozza in inglese contenente titolo, testo introduttivo, servizi, FAQ e invito a chiedere informazioni.",
@@ -1093,11 +1178,11 @@ Non si congedò. Un respiro, il leggero scatto metallico del gas che veniva abba
       "fr": "Description, caractéristiques et microtextes pour le marché italien",
       "es": "Descripción, especificaciones y microtextos para el público italiano"
     },
-    "brief": {
-      "it": "Marchio francese immaginario di articoli per la casa che vuole presentare un prodotto sul proprio sito italiano.",
-      "en": "A fictional French homeware brand needs a consistent Italian product listing.",
-      "fr": "Une marque fictive française d’articles pour la maison prépare une fiche en italien.",
-      "es": "Una marca francesa ficticia prepara una ficha de producto para Italia."
+    brief: {
+      "it": "Localizzare dal francese una scheda prodotto per articoli per la casa: descrizione, specifiche e terminologia coerente in italiano.",
+      "en": "Localise French homeware product copy into Italian, including specifications and consistent terminology.",
+      "fr": "Localiser en italien une fiche d’article pour la maison : description, caractéristiques et terminologie.",
+      "es": "Localizar del francés al italiano una ficha de artículos para el hogar, con descripción, especificaciones y terminología."
     },
     "startingMaterial": {
       "it": "Titolo, descrizione e specifiche in francese, con informazioni di prodotto non negoziabili.",
@@ -1177,11 +1262,11 @@ Non si congedò. Un respiro, il leggero scatto metallico del gas che veniva abba
       "fr": "Correspondance professionnelle, sans prospection commerciale",
       "es": "Correspondencia profesional sin captación de clientes"
     },
-    "brief": {
-      "it": "Un fornitore spagnolo immaginario risponde a un cliente italiano già attivo chiedendo un riscontro su una proposta precedentemente inviata.",
-      "en": "A fictional Spanish supplier follows up with an existing Italian customer about a previously requested proposal.",
-      "fr": "Un fournisseur espagnol fictif écrit à un client italien déjà acquis au sujet d’une proposition demandée.",
-      "es": "Un proveedor español ficticio escribe a un cliente italiano ya existente sobre una propuesta solicitada."
+    brief: {
+      "it": "Tradurre dallo spagnolo all’italiano un sollecito relativo a una proposta già richiesta, rispettando il rapporto commerciale in essere.",
+      "en": "Translate a Spanish follow-up on a previously requested proposal into Italian, preserving its existing-customer context.",
+      "fr": "Traduire de l’espagnol vers l’italien une relance concernant une proposition déjà demandée.",
+      "es": "Traducir del español al italiano un seguimiento sobre una propuesta solicitada previamente."
     },
     "startingMaterial": {
       "it": "Messaggio di follow-up in spagnolo, con richiesta di conferma e disponibilità a chiarire le informazioni.",
@@ -1261,11 +1346,11 @@ Non si congedò. Un respiro, il leggero scatto metallico del gas che veniva abba
       "fr": "Tri des demandes, réponses et règles de validation",
       "es": "Clasificación, respuestas y criterios de escalado"
     },
-    "brief": {
-      "it": "Scenario simulato: un piccolo negozio online deve gestire richieste su disponibilità, ordini e tempi di consegna da clienti esistenti.",
-      "en": "Fictional small online shop needs organised Italian replies to current customers about stock, orders and delivery.",
-      "fr": "Boutique en ligne fictive : demandes de clients italiens sur stock, commandes et livraison.",
-      "es": "Tienda online ficticia: consultas de clientes italianos sobre stock, pedidos y entregas."
+    brief: {
+      "it": "Gestire richieste scritte su disponibilità, ordini e consegna, distinguendo risposte verificabili da quelle che richiedono conferma.",
+      "en": "Handle written enquiries about stock, orders and delivery, separating verified replies from those needing confirmation.",
+      "fr": "Traiter les demandes écrites sur les stocks, commandes et livraisons en distinguant les réponses vérifiables des validations nécessaires.",
+      "es": "Gestionar consultas escritas sobre disponibilidad, pedidos y entregas, distinguiendo respuestas verificables de las pendientes."
     },
     "startingMaterial": {
       "it": "Tre email simulate, catalogo approvato e procedura di rinvio delle domande non risolvibili.",
@@ -1426,11 +1511,11 @@ Non si congedò. Un respiro, il leggero scatto metallico del gas che veniva abba
       "fr": "Données fictives, contrôles de cohérence et journal d’anomalies",
       "es": "Datos ficticios, controles de coherencia y registro de incidencias"
     },
-    "brief": {
-      "it": "Un'attività immaginaria deve trascrivere ordini già acquisiti e mantenere coerenti i prezzi pubblicati con un listino approvato.",
-      "en": "A fictional business needs to log existing orders and check published prices against an approved list.",
-      "fr": "Entreprise fictive : enregistrer des commandes reçues et contrôler les tarifs affichés.",
-      "es": "Empresa ficticia: registrar pedidos recibidos y comprobar precios publicados."
+    brief: {
+      "it": "Registrare ordini ricevuti, verificare codici, quantità e prezzi rispetto al listino approvato e documentare le difformità prima dell’inoltro.",
+      "en": "Record received orders, verify codes, quantities and prices against an approved list, and document exceptions before submission.",
+      "fr": "Enregistrer les commandes reçues, vérifier références, quantités et prix selon le tarif approuvé et consigner les écarts avant transmission.",
+      "es": "Registrar pedidos recibidos, comprobar códigos, cantidades y precios con la tarifa aprobada y documentar las discrepancias antes del envío."
     },
     "startingMaterial": {
       "it": "Ordini ricevuti, foglio di inserimento, catalogo e listino validato dal titolare.",
@@ -1607,11 +1692,11 @@ Non si congedò. Un respiro, il leggero scatto metallico del gas che veniva abba
       "fr": "E-mail d’accueil, dossiers, FAQ et messages aux participants",
       "es": "Correo de bienvenida, carpetas, preguntas frecuentes y avisos"
     },
-    "brief": {
-      "it": "Un formatore immaginario organizza un corso per partecipanti italiani e deve coordinare messaggi e materiali approvati.",
-      "en": "A fictional educator offers a course to Italian learners and needs organised communications and files.",
-      "fr": "Formateur fictif proposant un cours à des apprenants italiens.",
-      "es": "Formador ficticio que ofrece un curso a participantes italianos."
+    brief: {
+      "it": "Coordinare comunicazioni, materiali, iscrizioni e richieste dei partecipanti a un corso online in italiano.",
+      "en": "Coordinate communications, materials, enrolments and participant enquiries for an Italian-language course.",
+      "fr": "Coordonner les communications, documents, inscriptions et demandes des participants à une formation en italien.",
+      "es": "Coordinar comunicaciones, materiales, inscripciones y consultas de los participantes de un curso en italiano."
     },
     "startingMaterial": {
       "it": "Programma, calendario del corso, accessi forniti dal responsabile e file di lezione non organizzati.",
@@ -1691,11 +1776,11 @@ Non si congedò. Un respiro, il leggero scatto metallico del gas che veniva abba
       "fr": "Avant/après, terminologie et informations vérifiées",
       "es": "Antes/después, terminología e información aprobada"
     },
-    "brief": {
-      "it": "Un piccolo marchio immaginario deve rendere coerenti i testi di schede prodotto, listino e FAQ.",
-      "en": "A fictional small brand needs consistent Italian product descriptions, price-list labels and FAQs.",
-      "fr": "Marque fictive : harmoniser les fiches produits, les tarifs et la FAQ en italien.",
-      "es": "Marca ficticia: unificar fichas, lista de precios y preguntas frecuentes en italiano."
+    brief: {
+      "it": "Uniformare schede prodotto, listino e FAQ, verificando corrispondenza tra le fonti e segnalando dati mancanti o incoerenti.",
+      "en": "Align product descriptions, price lists and FAQs, checking sources and flagging missing or inconsistent information.",
+      "fr": "Harmoniser fiches produits, tarifs et FAQ, vérifier les sources et signaler les informations manquantes ou incohérentes.",
+      "es": "Unificar fichas, tarifas y preguntas frecuentes, comprobando fuentes y señalando datos ausentes o incoherentes."
     },
     "startingMaterial": {
       "it": "Descrizioni italiane vaghe, titoli non uniformi e schede con informazioni ripetute.",
@@ -1986,7 +2071,7 @@ export const PORTFOLIO_DOCUMENTS: PortfolioDocument[] = [
   {
     num: "17",
     title: { it: "Localizzazione FR → IT di una scheda prodotto", en: "FR → IT product description localisation", fr: "Localisation FR → IT d’une fiche produit", es: "Localización FR → IT de una ficha de producto" },
-    subtitle: { it: "Esempio per un marchio immaginario di articoli per la casa, con descrizione, specifiche e glossario.", en: "Product copy, specifications and bilingual glossary", fr: "Fiche produit, caractéristiques et glossaire bilingue", es: "Ficha de producto, características y glosario bilingüe" },
+    subtitle: { it: "Scheda di articoli per la casa: descrizione localizzata, specifiche e glossario.", en: "Product copy, specifications and bilingual glossary", fr: "Fiche produit, caractéristiques et glossaire bilingue", es: "Ficha de producto, características y glosario bilingüe" },
     category: "translation",
     url: "/portfolio-documenti/doc-17-fr-it-scheda-prodotto.html",
   },
@@ -2007,7 +2092,7 @@ export const PORTFOLIO_DOCUMENTS: PortfolioDocument[] = [
   {
     num: "20",
     title: { it: "Richiesta cliente e preventivo: flusso completo", en: "Client enquiry and quote: complete workflow", fr: "Demande client et devis : procédure complète", es: "Solicitud y presupuesto: proceso completo" },
-    subtitle: { it: "Brief sintetico, stima, verifica delle condizioni, approvazione e registro ore: esempio senza cliente reale.", en: "Fictional brief, estimate, approval checkpoints and time log: a practical example.", fr: "Brief fictif, estimation, validation et suivi des heures : exemple concret.", es: "Brief ficticio, estimación, aprobación y registro de horas: ejemplo práctico." },
+    subtitle: { it: "Brief, stima, verifica delle condizioni, approvazione e registro ore.", en: "Brief, estimate, approval checkpoints and time log.", fr: "Brief, estimation, validation et suivi des heures.", es: "Brief, estimación, aprobación y registro de horas." },
     category: "backoffice",
     url: "/portfolio-documenti/doc-20-richiesta-preventivo-workflow.html",
   },
