@@ -540,8 +540,8 @@ export default function IndexPage() {
           </defs>
         </svg>
         <div className="mx-auto max-w-[1440px] px-5 pt-5 sm:px-8 sm:pt-7 lg:px-14 lg:pt-9 xl:px-16">
-          <div className="grid items-center gap-7 py-7 sm:gap-9 sm:py-9 md:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)] md:gap-8 lg:gap-12 lg:py-11 xl:gap-16">
-            <figure className="relative order-2 mx-auto w-full max-w-[190px] sm:max-w-[210px] md:order-2 md:max-w-[240px] lg:max-w-[280px] xl:max-w-[320px]">
+          <div className="grid items-center gap-7 py-7 sm:gap-9 sm:py-9 md:grid-cols-[minmax(0,0.6fr)_minmax(0,1.4fr)] md:gap-8 lg:gap-12 lg:py-11 xl:gap-16">
+            <figure className="relative order-2 mx-auto w-full max-w-[190px] sm:max-w-[210px] md:order-1 md:max-w-[240px] lg:max-w-[280px] xl:max-w-[320px]">
               <div className={editorialPortraitUnavailable ? "relative aspect-[4/5] overflow-hidden" : "relative aspect-[2/3] overflow-hidden"}>
                 {editorialPortraitUnavailable ? (
                 <img src="/noemi-ritratto-approvato.webp" alt="Noemi Tomassetti" width="1122" height="1402" loading="eager" decoding="async" fetchPriority="high" className="absolute inset-0 h-full w-full object-contain" style={{maskImage:"url('/noemi-ritratto-maschera.png')",WebkitMaskImage:"url('/noemi-ritratto-maschera.png')",maskSize:"100% 100%",WebkitMaskSize:"100% 100%",maskRepeat:"no-repeat",WebkitMaskRepeat:"no-repeat"}} />
@@ -550,7 +550,7 @@ export default function IndexPage() {
                 )}
               </div>
             </figure>
-            <div className="order-1 min-w-0">
+            <div className="order-1 min-w-0 md:order-2">
               <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#d8b89c] sm:mb-4">{{it:"Supporto professionale da remoto",en:"Professional remote support",fr:"Accompagnement professionnel à distance",es:"Apoyo profesional a distancia"}[lang]}</p>
               <h1 className="mb-4 max-w-[850px] break-words text-[clamp(1.95rem,5.2vw,3rem)] font-normal leading-[1.1] tracking-[-0.035em] md:mb-5 md:text-[clamp(2rem,4.1vw,4.45rem)] lg:leading-[1.07] lg:tracking-[-0.045em]" style={{fontFamily:"Georgia, 'Times New Roman', serif"}}>{{it:"Assistenza virtuale e servizi linguistici per professionisti e aziende",en:"Italian-language support and translation for businesses working with Italy",fr:"Assistance professionnelle en italien et traduction pour les entreprises travaillant avec l’Italie",es:"Asistencia profesional en italiano y traducción para empresas que trabajan con Italia"}[lang]}</h1>
               <div className="max-w-[650px] space-y-3 text-[15px] leading-[1.65] text-[#d3dfd8] lg:text-[17px]">
