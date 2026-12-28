@@ -27,6 +27,7 @@ export default function AboutPage() {
   const lang = getLanguageFromPath(location.pathname);
   const dict = getDictionary(lang);
   const a = dict.aboutPage;
+  const collaboration = ({"it":{"title":"Cosa puoi aspettarti dalla nostra collaborazione","items":[["Organizzazione e autonomia","Gestisco le attività concordate con metodo, rispettando priorità e scadenze."],["Precisione e competenza linguistica","Curo documenti, contenuti e comunicazione multilingue, con attenzione al contesto e alla qualità."],["Continuità e riservatezza","Mantengo una comunicazione chiara, condivido gli aggiornamenti e tratto le informazioni con discrezione."]]},"en":{"title":"What you can expect from working with me","items":[["Organisation and autonomy","I manage agreed tasks systematically, respecting priorities and deadlines."],["Accuracy and language expertise","I handle documents, content and multilingual communication with attention to context and quality."],["Continuity and confidentiality","I communicate clearly, share progress updates and handle information discreetly."]]},"fr":{"title":"Ce que vous pouvez attendre de notre collaboration","items":[["Organisation et autonomie","Je gère les tâches convenues avec méthode, dans le respect des priorités et des délais."],["Précision et expertise linguistique","Je soigne les documents, les contenus et la communication multilingue, en tenant compte du contexte et de la qualité."],["Continuité et confidentialité","Je communique clairement, vous informe de l’avancement et traite les informations avec discrétion."]]},"es":{"title":"Qué puedes esperar de nuestra colaboración","items":[["Organización y autonomía","Gestiono las tareas acordadas con método, respetando las prioridades y los plazos."],["Precisión y competencia lingüística","Cuido los documentos, los contenidos y la comunicación multilingüe, prestando atención al contexto y a la calidad."],["Continuidad y confidencialidad","Mantengo una comunicación clara, informo de los avances y trato la información con discreción."]]}})[lang];
   const sec = dict.aboutSection;
   const canonicalUrl = `https://www.noemitomassetti.it${getLocalizedPath("about", lang)}`;
 
@@ -127,34 +128,34 @@ export default function AboutPage() {
 
 
       {/* ── CORE PRINCIPLES & VALUES ── */}
-      <section className="py-16 md:py-24">
+      <section className="py-12 md:py-16">
         <div className="container max-w-5xl px-4 sm:px-6">
-          <div className="text-center max-w-2xl mx-auto mb-14">
+          <div className="text-center max-w-2xl mx-auto mb-8">
             <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-3">
-              {a.valuesTitle}
+              {collaboration.title}
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {a.values.map((v, i) => (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+            {collaboration.items.map(([title, desc], i) => (
               <div
                 key={i}
                 className="bg-card border border-border/60 rounded-2xl p-7 shadow-sm flex flex-col justify-between"
               >
                 <div className="space-y-3">
                   <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary font-bold">
-                    {i + 1}
+                    {i === 0 ? <Briefcase className="w-5 h-5" aria-hidden="true"/> : i === 1 ? <Globe className="w-5 h-5" aria-hidden="true"/> : <ShieldCheck className="w-5 h-5" aria-hidden="true"/>}
                   </div>
-                  <h3 className="text-lg font-bold text-foreground">{v.title}</h3>
+                  <h3 className="text-lg font-bold text-foreground">{title}</h3>
                   <p className="text-xs sm:text-sm text-foreground/75 leading-relaxed">
-                    {v.desc}
+                    {desc}
                   </p>
                 </div>
               </div>
             ))}
           </div>
 
-          <div className="mt-14 text-center">
+          <div className="mt-9 text-center">
             <BookingButton
               size="lg"
               className="px-8 py-6 rounded-full font-bold text-sm uppercase tracking-wider shadow-md"
