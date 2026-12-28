@@ -361,7 +361,8 @@ export const frLocale: TranslationDictionary = {
     ],
     credentials: [
       { title: 'Plus de 20 ans d’expérience', detail: 'Service client, back-office, organisation et gestion opérationnelle' },
-      { title: 'Formation linguistique spécialisée', detail: 'Diplôme en médiation linguistique et master en traduction spécialisée' },
+      { title: 'Diplôme universitaire en disciplines de la médiation linguistique – 110/110 avec mention d’honneur', detail: 'Università degli Studi di Macerata' },
+      { title: 'Master italien de premier niveau en traduction spécialisée – anglais', detail: 'SSML Ancona' },
       { title: 'Quatre langues de travail', detail: 'Italien langue maternelle, anglais et français avancés, espagnol intermédiaire supérieur' },
       { title: 'Organisation numérique', detail: 'Classement cloud, outils collaboratifs et procédures de travail' },
     ],
