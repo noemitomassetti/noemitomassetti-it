@@ -60,7 +60,7 @@ const templatePath = "dist/index.html";
 if (!existsSync(templatePath)) throw new Error("Build output not found. Run vite build first.");
 const template = readFileSync(templatePath, "utf8");
 const isProduction = process.env.VERCEL_ENV === "production" || process.env.CONTEXT === "production" || process.env.SITE_PUBLIC_RELEASE === "true";
-const robots = isProduction ? "index, follow" : "noindex, nofollow";
+const robots = isProduction ? "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" : "noindex, nofollow";
 
 function updateMeta(html:string, attr:string, key:string, value:string) {
   const rex = new RegExp('<meta\\s+'+attr+'="'+key+'"\\s+content="[^"]*"\\s*\\/?>', "i");
@@ -95,7 +95,8 @@ function render(path:string, lang:Language, title:string, description:string, al
     "@type":isFictionalExample ? "CreativeWork" : pageType, name:title,description,
     inLanguage:lang,url:canonical,
     ...(isFictionalExample ? {genre:"Independent professional work sample"} : {}),
-    author:{"@type":"Person",name:"Noemi Tomassetti"}
+    author:{"@type":"Person","@id":BASE+"/#person",name:"Noemi Tomassetti",url:BASE+"/en"},
+    isPartOf:{"@type":"WebSite","@id":BASE+"/#website",name:"Noemi Tomassetti",url:BASE+"/",inLanguage:LANGS}
   };
   html = html.replace("</head>", altTags.join("\n")+"\n<script type=\"application/ld+json\">"+JSON.stringify(schema).replaceAll("<","\\u003c")+"</script>\n</head>");
   html = html.replace('<div id="root"></div>','<div id="root"><noscript><main><h1>'+esc(title)+'</h1><p>'+esc(summary)+'</p>'+(isFictionalExample?'<p>'+esc(FICTIONAL[lang])+'</p>':'')+'<a href="'+esc(BASE+ROOTS[lang])+'">Portfolio</a></main></noscript></div>');
