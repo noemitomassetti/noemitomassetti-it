@@ -37,7 +37,11 @@ const copy={
 } satisfies Record<Language,Record<string,string>>;
 const FEATURED = ["inbox-calendar-triage","en-it-digital-onboarding","customer-care-escalations","research-existing-italian-customers","catalogue-price-list-proofreading","website-help-page-microcopy"];
 const DIRECTIONS:PublicTranslationDirection[]=["EN-IT","FR-IT","ES-IT","IT-EN","IT-FR","IT-ES"];
-const norm=(value:string)=>value.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[→↔–—/_-]+/g," ").replace(/\s+/g," ").toLocaleLowerCase().trim();
+const norm=(value:string)=>value.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^\p{L}\p{N}]+/gu," ").replace(/\s+/g," ").toLocaleLowerCase().trim();
+// Short acronyms (e.g. NDA, CRM) must match whole words, not fragments of "agenda".
+const tokens=(value:string)=>norm(value).split(" ").filter(Boolean);
+const matches=(word:string, value:string)=>tokens(value).some(token=>word.length<=3?token===word:token.startsWith(word));
+const score=(entry:Entry,query:string)=>tokens(query).reduce((sum,word)=>sum+(matches(word,entry.title)?5:matches(word,entry.detail+" "+entry.description)?2:0),0);
 const languageKeywords:Record<string,string>={EN:"inglese english anglais inglés",IT:"italiano italian italien",FR:"francese french français francés",ES:"spagnolo spanish espagnol español"};
 const control="min-h-11 rounded-lg border px-3 py-2 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors";
 const active=(value:boolean)=>value?"bg-primary text-primary-foreground border-primary":"bg-card text-foreground border-border hover:border-primary";
@@ -63,8 +67,8 @@ export function PortfolioDeepShowcase({lang}:{lang:Language}) {
  const visible=useMemo(()=>entries.filter(entry=>
   (area==="all"||area===entry.area) && (kind==="all"||kind===entry.kind) &&
   (direction==="all"||direction===entry.direction) &&
-  norm(query).split(" ").every(word=>norm([entry.keywords,labels[entry.area][lang],descriptions[entry.area][lang]].join(" ")).includes(word))
- ),[area,kind,direction,query,entries,lang]);
+  tokens(query).every(word=>matches(word,[entry.keywords,labels[entry.area][lang],descriptions[entry.area][lang]].join(" ")))
+ ).sort((a,b)=>query.trim()?score(b,query)-score(a,query):0),[area,kind,direction,query,entries,lang]);
  const selected=area==="all"&&kind==="all"&&direction==="all"&&!query.trim()&&!showAll;
  const shown=selected?FEATURED.map(id=>id==="en-it-digital-onboarding"?(lang==="fr"?"fr-it-handmade-product":lang==="es"?"es-it-existing-customer":id):id).flatMap(id=>visible.filter(x=>x.id===id)):visible;
  const reset=()=>{setArea("all");setKind("all");setDirection("all");setQuery("");setShowAll(false);};

@@ -18,6 +18,38 @@ const labels = {
 const CTA_HEADINGS:Record<Language,string>={it:"Hai un progetto simile?",en:"Working on something similar?",fr:"Vous avez un projet similaire ?",es:"¿Tienes un proyecto similar?"};
 const OG_LOCALES:Record<Language,string>={it:"it_IT",en:"en_GB",fr:"fr_FR",es:"es_ES"};
 
+// Keep source text intact; only pipe-delimited registers with an explicit header
+// are presented as accessible tables. Prose and email drafts retain their paragraphs.
+function ArtifactBody({content,language,title}:{content:string;language:Language;title:string}) {
+  const lines=content.split("\n");
+  const blocks: JSX.Element[]=[];
+  const cells=(line:string)=>line.split("|").map(cell=>cell.trim());
+  const isHeader=(line:string)=>/^(ID|SKU|Codice|Criterio|Blocco)\s*\|/.test(line);
+  let i=0;
+  while(i<lines.length){
+    const header=isHeader(lines[i])?cells(lines[i]):[];
+    let end=i+1;
+    if(header.length>2){
+      while(end<lines.length&&lines[end].includes("|")&&cells(lines[end]).length===header.length)end++;
+    }
+    if(header.length>2&&end>i+1){
+      const rows=lines.slice(i+1,end).map(cells);
+      blocks.push(<div key={i} role="region" aria-label={title} tabIndex={0} className="overflow-x-auto rounded-md border border-border focus-visible:outline focus-visible:outline-primary">
+        <table className="w-full text-sm text-left border-collapse min-w-[36rem]"><caption className="sr-only">{title}</caption>
+          <thead className="bg-secondary"><tr>{header.map((cell,j)=><th key={j} scope="col" className="px-3 py-3 align-top font-semibold border-b border-border">{cell}</th>)}</tr></thead>
+          <tbody>{rows.map((row,j)=><tr key={j} className="even:bg-secondary/20">{row.map((cell,k)=>k===0?<th key={k} scope="row" className="px-3 py-3 border-b border-border/60 align-top font-medium">{cell}</th>:<td key={k} className="px-3 py-3 border-b border-border/60 align-top">{cell}</td>)}</tr>)}</tbody>
+        </table>
+      </div>);
+      i=end;
+    }else{
+      const start=i++;
+      while(i<lines.length&&!isHeader(lines[i]))i++;
+      blocks.push(<p key={start} className="whitespace-pre-wrap break-words leading-relaxed">{lines.slice(start,i).join("\n")}</p>);
+    }
+  }
+  return <div lang={language} className="min-w-0 text-sm sm:text-base leading-relaxed text-foreground bg-background border border-border/60 rounded-lg p-4 sm:p-5 space-y-4">{blocks}</div>;
+}
+
 export default function PortfolioDeepCase() {
   const { pathname } = useLocation();
   const lang = getLanguageFromPath(pathname);
@@ -131,7 +163,7 @@ export default function PortfolioDeepCase() {
             <p className="text-sm text-foreground/75 mb-7 leading-relaxed">{entry.item.artifacts.every(art=>!art.language || art.language==="it") ? t.italianWorkNote : t.multilingualWorkNote}</p>
             <div className="space-y-7">{entry.item.artifacts.map((art,i)=><article key={i} className="border border-border/70 rounded-xl overflow-hidden bg-card">
               <div className="p-5 sm:p-6 border-b border-border/60 bg-secondary/25"><h3 className="font-bold text-xl flex gap-3 items-center"><FileText size={21} className="text-primary"/>{art.title[lang]}</h3></div>
-              <div className="p-5 sm:p-7"><div lang={art.language ?? "it"} className="whitespace-pre-wrap font-mono text-sm leading-relaxed text-foreground/85 bg-background border border-border/60 rounded-lg p-5 overflow-x-auto">{art.content}</div>
+              <div className="p-5 sm:p-7"><ArtifactBody content={art.content} language={art.language ?? "it"} title={art.title[lang]} />
                 <p className="mt-5 text-sm leading-relaxed text-foreground/75"><strong>{t.note}: </strong>{art.explanation[lang]}</p>
               </div>
             </article>)}</div>
