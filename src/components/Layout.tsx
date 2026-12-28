@@ -244,7 +244,7 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
             <Button
               variant="default"
               size="icon"
-              className="2xl:hidden h-10 w-10 rounded-full bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground shadow-sm"
+              className="h-10 w-10 rounded-full bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground shadow-sm"
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-expanded={mobileOpen}
               aria-controls="noetom-navigation-drawer"
@@ -257,7 +257,7 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
 
         {/* Mobile Dropdown Menu */}
         {mobileOpen && (
-          <div id="noetom-navigation-drawer" className="2xl:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-border/50 bg-background/98 backdrop-blur-md px-6 py-6 space-y-5 animate-in slide-in-from-top-3 duration-200">
+          <div id="noetom-navigation-drawer" className="max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-border/50 bg-background/98 backdrop-blur-md px-6 py-6 space-y-5 animate-in slide-in-from-top-3 duration-200">
             {/* Mobile Language Switcher */}
             <div className="flex items-center justify-between pb-3 border-b border-border/40">
               <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">

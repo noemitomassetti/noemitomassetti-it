@@ -1,6 +1,6 @@
 import { Language } from "@/lib/i18n";
 import { BookingButton } from "@/components/BookingButton";
-import { ShieldCheck, CheckCircle2, ArrowRight, Sparkles } from "lucide-react";
+import { CheckCircle2, ArrowRight } from "lucide-react";
 import { PRICING_DATA } from "@/lib/pricingData";
 
 interface PricingSectionProps {
@@ -8,7 +8,6 @@ interface PricingSectionProps {
 }
 
 export function PricingSection({ lang }: PricingSectionProps) {
-  const badge = PRICING_DATA.badge[lang] || PRICING_DATA.badge.en;
   const title = PRICING_DATA.title[lang] || PRICING_DATA.title.en;
   const subtitle = PRICING_DATA.subtitle[lang] || PRICING_DATA.subtitle.en;
   const disclaimer = PRICING_DATA.disclaimer[lang] || PRICING_DATA.disclaimer.en;
@@ -24,14 +23,10 @@ export function PricingSection({ lang }: PricingSectionProps) {
       : "Transparency notice: ";
 
   return (
-    <section id="pricing" className="py-16 md:py-24 bg-card/40 border-b border-border/40">
-      <div className="container max-w-6xl px-4 sm:px-6">
-        <div className="text-center max-w-3xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold uppercase tracking-wider mb-3">
-            <ShieldCheck className="w-4 h-4" />
-            <span>{badge}</span>
-          </div>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-foreground mb-4">
+    <section id="pricing" className="nt-section nt-section-accent">
+      <div className="nt-section-inner">
+        <div className="max-w-3xl mb-8">
+          <h2 className="nt-section-title mb-4">
             {title}
           </h2>
           <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
@@ -39,36 +34,25 @@ export function PricingSection({ lang }: PricingSectionProps) {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 sm:gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
           {PRICING_DATA.categories.map((srv) => {
             const catTitle = srv.title[lang] || srv.title.en;
             const catRate = srv.rate[lang] || srv.rate.en;
             const catRateDetail = srv.rateDetail[lang] || srv.rateDetail.en;
             const catItems = srv.items[lang] || srv.items.en;
-            const catHighlight = srv.highlight ? (srv.highlight[lang] || srv.highlight.en) : undefined;
 
             return (
               <div
                 key={srv.id}
-                className={`bg-card border rounded-2xl p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 shadow-sm hover:shadow-md ${
-                  catHighlight
-                    ? "border-primary/50 ring-1 ring-primary/20 bg-primary/[0.02]"
-                    : "border-border/60 hover:border-primary/40"
-                }`}
+                className="nt-service-card flex flex-col"
               >
                 <div className="space-y-4">
-                  {catHighlight && (
-                    <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-primary/15 text-primary border border-primary/25">
-                      <Sparkles className="w-3 h-3" />
-                      <span>{catHighlight}</span>
-                    </div>
-                  )}
                   <div>
-                    <h3 className="text-lg sm:text-xl font-bold text-foreground">
+                    <h3 className="text-xl font-semibold text-foreground">
                       {catTitle}
                     </h3>
                     <div className="mt-2 flex items-baseline gap-2">
-                      <span className="text-2xl sm:text-3xl font-extrabold text-primary">
+                      <span className="nt-editorial-heading text-3xl sm:text-4xl text-primary">
                         {catRate}
                       </span>
                     </div>
@@ -78,11 +62,11 @@ export function PricingSection({ lang }: PricingSectionProps) {
                   </div>
 
                   <div className="pt-4 border-t border-border/40">
-                    <ul className="space-y-2.5">
+                    <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
                       {catItems.map((it, idx) => (
                         <li
                           key={idx}
-                          className="flex items-start gap-2 text-xs sm:text-sm text-foreground/85 leading-normal"
+                          className="flex items-start gap-2 text-sm text-foreground/90 leading-relaxed"
                         >
                           <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
                           <span>{it}</span>
@@ -95,8 +79,8 @@ export function PricingSection({ lang }: PricingSectionProps) {
                 <div className="pt-6 mt-6 border-t border-border/40">
                   <BookingButton
                     lang={lang}
-                    variant={catHighlight ? "default" : "outline"}
-                    className="w-full py-4 rounded-xl text-xs font-bold uppercase tracking-wider"
+                    variant="outline"
+                    className="nt-outline-cta w-full sm:w-auto px-6 py-3 h-auto rounded-lg text-sm font-semibold"
                   >
                     <span>{bookCall}</span>
                     <ArrowRight className="w-3.5 h-3.5 ml-2" />
@@ -108,7 +92,7 @@ export function PricingSection({ lang }: PricingSectionProps) {
         </div>
 
         {/* Disclaimer box */}
-        <div className="mt-10 max-w-3xl mx-auto bg-muted/30 border border-border/60 rounded-xl p-5 text-center text-xs sm:text-sm text-muted-foreground leading-relaxed">
+        <div className="mt-7 border-t border-border pt-5 max-w-5xl text-sm text-muted-foreground leading-relaxed">
           <p>
             <strong className="text-foreground">{disclaimerPrefix}</strong>
             {disclaimer}
@@ -118,3 +102,4 @@ export function PricingSection({ lang }: PricingSectionProps) {
     </section>
   );
 }
+

@@ -105,7 +105,7 @@ export default function AboutPage() {
                   Castelfidardo (AN), Marche, Italia
                 </p>
                 <p className="leading-relaxed">
-                  {lang === "it" ? "Collaborazione da remoto su misura per professionisti, formatori e aziende in Italia e in tutta l'Unione Europea." : lang === "fr" ? "Accompagnement à distance pour les professionnels et petites entreprises travaillant avec l’Italie." : lang === "es" ? "Colaboración a distancia para profesionales y pequeñas empresas que trabajan con Italia." : "Tailored remote collaboration for professionals, educators, and boutique businesses across Europe."}
+                  {lang === "it" ? "Collaborazione da remoto su misura per attività indipendenti, realtà formative e aziende in Italia e nell’Unione Europea." : lang === "fr" ? "Accompagnement à distance pour les activités indépendantes, organismes de formation et entreprises en Italie et à l’étranger." : lang === "es" ? "Colaboración a distancia para actividades independientes, entidades de formación y empresas de Italia y del extranjero." : "Tailored remote collaboration for independent practices, training providers and businesses across Europe."}
                 </p>
               </div>
             </div>

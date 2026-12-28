@@ -290,7 +290,7 @@ export default function ServicesPage() {
 
                   <div className="pt-6 mt-4 border-t border-border/30 space-y-3">
                     {decision && (
-                      <Link className="inline-flex items-center gap-1.5 text-sm text-primary font-medium hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" to={(({"inbox-calendar-triage":"12","en-it-digital-onboarding":"04","customer-care-escalations":"11","research-existing-italian-customers":"07","catalogue-price-list-proofreading":"19","website-help-page-microcopy":"06"} as Record<string,string>)[decision.dossierId] ? getPortfolioDocumentPath(({"inbox-calendar-triage":"12","en-it-digital-onboarding":"04","customer-care-escalations":"11","research-existing-italian-customers":"07","catalogue-price-list-proofreading":"19","website-help-page-microcopy":"06"} as Record<string,string>)[decision.dossierId],lang) : getLocalizedPath("portfolio",lang))}>
+                      <Link className="inline-flex items-center gap-1.5 text-sm text-primary font-medium hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" to={getPortfolioDocumentPath(({"virtual-assistance":"13","translation-localization":"22","content-writing":"10","online-research":"07","digital-support":"14","web-landing":"21"} as Record<string,string>)[cat.id]||"01",lang)}>
                         {lang === "it" ? "Consulta un lavoro completo" : lang === "fr" ? "Consulter un travail complet" : lang === "es" ? "Consultar un trabajo completo" : "Read a complete work"}
                         <ArrowRight aria-hidden="true" className="w-3.5 h-3.5" />
                       </Link>

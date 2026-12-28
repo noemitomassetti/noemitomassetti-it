@@ -150,3 +150,19 @@
 .nt-work-preview::after {content:"";position:absolute;inset:auto 0 0 0;height:2px;background:#b58d64;}
 @media (max-width:767px){.nt-hero-grid{gap:1.5rem}.nt-display{font-size:clamp(2.35rem,9vw,3.55rem)}.nt-portrait{max-width:210px!important}.nt-doc-table th,.nt-doc-table td{padding:.55rem}}
 @media print {.nt-site-header,footer,.nt-no-print,aside,.fixed,[role="dialog"]{display:none!important}.nt-document-paper{background:white!important;color:#172d26!important;border:0!important;box-shadow:none!important;padding:0!important}.nt-document-paper h1,.nt-document-paper h2,.nt-document-paper h3{color:#172d26!important}body{background:white!important;color:#172d26!important} main{display:block!important}.nt-doc-table thead{display:table-header-group}.nt-doc-table tr{break-inside:avoid} @page{size:A4;margin:16mm}}
+.nt-section{padding:clamp(2.6rem,5.3vw,5rem) 0;border-bottom:1px solid rgba(201,218,206,.13);scroll-margin-top:85px}
+.nt-section-inner{width:min(100%,1320px);margin-inline:auto;padding-inline:clamp(1.25rem,3.8vw,3rem)}
+.nt-section-accent{background:#173830}
+.nt-section-heading{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1.25rem;margin-bottom:1.75rem}
+.nt-section-heading>div{max-width:760px}
+.nt-section-heading p{margin-top:.8rem;color:#d4e0d8;font-size:1rem;line-height:1.65}
+.nt-section-title{font:400 clamp(1.95rem,3.6vw,3.15rem)/1.08 Georgia,"Times New Roman",serif;letter-spacing:-.035em;color:#f4e8d9;text-wrap:pretty}
+.nt-service-card{border:1px solid #40594e;border-radius:.9rem;background:#19332c;padding:1.45rem;color:#f6f3eb;transition:border-color .2s,transform .2s}
+.nt-service-card:hover{border-color:#d4b598}
+.nt-text-link{display:inline-flex;align-items:center;gap:.45rem;color:#e8c8a9;font-size:.875rem;font-weight:650;min-height:28px;line-height:1.4;text-underline-offset:4px}
+.nt-text-link:hover{text-decoration:underline}
+.nt-output{display:flex;align-items:flex-start;gap:.55rem;font-size:.84rem;line-height:1.45;color:#dce7dc;background:#213e34;border-radius:.4rem;padding:.7rem}
+.nt-output svg{color:#e8c8a9;margin-top:2px}
+.nt-credential-panel{background:#efe8d9;color:#203a32;border:1px solid #d6cdb9}
+.nt-credential-panel h3{color:#173b30}
+@media (max-width:767px){.nt-section-heading{align-items:flex-start}.nt-service-card{padding:1.15rem}.nt-section-title{font-size:clamp(1.8rem,7.5vw,2.4rem)}}

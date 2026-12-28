@@ -7,7 +7,6 @@ import { BookingButton } from "@/components/BookingButton";
 import { ContactForm } from "@/components/ContactForm";
 import { PricingSection } from "@/components/PricingSection";
 import { PUBLICATIONS_VISIBLE, getPublishedBooks } from "@/lib/publicationsCatalog";
-import { SERVICE_DECISION_PATHS } from "@/lib/serviceDecisionPaths";
 import { getPortfolioDocumentPath } from "@/lib/portfolioDocumentPaths";
 import {
   Language,
@@ -65,263 +64,32 @@ export default function IndexPage() {
   const resourcesPath = getLocalizedPath("resources", lang);
   const publishedBooks = getPublishedBooks();
 
-  const getServiceIcon = (id: string) => {
-    switch (id) {
-      case "virtual-assistance":
-        return Mail;
-      case "translation-localization":
-        return Globe;
-      case "content-writing":
-        return PenTool;
-      case "online-research":
-        return Search;
-      case "digital-support":
-        return Cpu;
-      case "web-landing":
-        return LayoutIcon;
-      default:
-        return CheckCircle2;
-    }
-  };
-
-  const delegationBenefits = [
-    {
-      title:
-        lang === "it"
-          ? "Lavorare con più ordine"
-          : lang === "fr"
-          ? "Travailler avec plus d'ordre"
-          : lang === "es"
-          ? "Trabajar con más orden"
-          : "Work with greater clarity",
-      description:
-        lang === "it"
-          ? "Avere una gestione più organizzata delle attività quotidiane."
-          : lang === "fr"
-          ? "Bénéficier d'une organisation fluide pour vos activités quotidiennes."
-          : lang === "es"
-          ? "Disfrutar de una gestión más estructurada en el día a día."
-          : "Keep day-to-day tasks organised and easier to follow.",
-    },
-    {
-      title:
-        lang === "it"
-          ? "Recuperare tempo"
-          : lang === "fr"
-          ? "Gagner du temps précieux"
-          : lang === "es"
-          ? "Recuperar tiempo"
-          : "Make more time for your work",
-      description:
-        lang === "it"
-          ? "Ridurre il tempo dedicato alle attività operative e organizzative."
-          : lang === "fr"
-          ? "Réduire le temps consacré aux tâches opérationnelles et organisationnelles."
-          : lang === "es"
-          ? "Reducir el tiempo dedicado a tareas operativas y de organización."
-          : "Spend less time on repetitive operational and organisational tasks.",
-    },
-    {
-      title:
-        lang === "it"
-          ? "Essere più presente per i tuoi clienti"
-          : lang === "fr"
-          ? "Être plus disponible pour vos clients"
-          : lang === "es"
-          ? "Estar más presente para tus clientes"
-          : "Be fully present for your clients",
-      description:
-        lang === "it"
-          ? "Senza dover interrompere continuamente il tuo lavoro."
-          : lang === "fr"
-          ? "Sans devoir interrompre continuellement votre travail principal."
-          : lang === "es"
-          ? "Sin tener que interrumpir constantemente tu trabajo de fondo."
-          : "Spend less time switching between client work and routine tasks.",
-    },
-    {
-      title:
-        lang === "it"
-          ? "Avere un punto di riferimento"
-          : lang === "fr"
-          ? "Avoir un repère de confiance"
-          : lang === "es"
-          ? "Contar con un punto de referencia"
-          : "Have a reliable point of contact",
-      description:
-        lang === "it"
-          ? "Una persona con cui coordinarti e a cui affidare attività definite."
-          : lang === "fr"
-          ? "Une professionnelle à qui confier des tâches précises, selon vos besoins."
-          : lang === "es"
-          ? "Una persona de confianza con quien coordinar tareas definidas."
-          : "A professional you can delegate clearly defined tasks to.",
-    },
+  const pick=(it:string,en:string,fr:string,es:string)=>({it,en,fr,es}[lang]);
+  const services=[
+    {id:"virtual-assistance",icon:Mail,doc:"13",title:pick("Segreteria e back office","Secretarial & back-office support","Secrétariat & back-office","Secretaría y back office"),body:pick("Organizzo email, agenda, ordini e richieste. Gestisco le comunicazioni scritte con la clientela e i contatti che mi indichi, seguendo le tue istruzioni.","I organise email, calendars, orders and enquiries. I handle written communication with customers and contacts you provide, following your instructions.","J’organise courriels, agenda, commandes et demandes. Je gère les échanges écrits avec la clientèle et les contacts que vous indiquez, selon vos consignes.","Organizo correos, agenda, pedidos y solicitudes. Gestiono la comunicación escrita con la clientela y los contactos que indiques, según tus instrucciones."),out:pick("Registro ordini, scadenze e follow-up","Order, deadline and follow-up trackers","Registres de commandes, délais et suivi","Registros de pedidos, plazos y seguimiento")},
+    {id:"translation-localization",icon:Globe,doc:"22",title:pick("Traduzione e localizzazione","Translation & localisation","Traduction & localisation","Traducción y localización"),body:pick("Traduco tra italiano, inglese, francese e spagnolo, adattando tono, terminologia e contenuti al pubblico di destinazione. Valuto il testo prima di confermare l’incarico.","I translate between Italian and English, French or Spanish, adapting tone, terminology and content for the intended audience. I assess the material before accepting a project.","Je traduis entre l’italien et l’anglais, le français ou l’espagnol, en adaptant ton, terminologie et contenus au public visé. J’évalue le texte avant d’accepter la mission.","Traduzco entre italiano e inglés, francés o español, adaptando tono, terminología y contenidos al público de destino. Evalúo el texto antes de confirmar el encargo."),out:pick("Traduzioni integrali e testi a fronte","Complete translations and parallel texts","Traductions intégrales et textes en regard","Traducciones íntegras y textos en paralelo")},
+    {id:"content-writing",icon:PenTool,doc:"10",title:pick("Scrittura e revisione testi","Writing & editing","Rédaction & révision","Redacción y revisión"),body:pick("Preparo e revisiono comunicazioni, newsletter, schede di servizio, articoli e materiali informativi, anche partendo da bozze esistenti.","I prepare and edit communications, newsletters, service descriptions, articles and informational material, including existing drafts.","Je rédige et révise communications, newsletters, fiches de prestation, articles et documents informatifs, y compris à partir de brouillons.","Preparo y reviso comunicaciones, boletines, fichas de servicios, artículos y materiales informativos, también a partir de borradores."),out:pick("Testi chiari, coerenti e pronti all’uso","Clear, consistent, ready-to-use copy","Textes clairs, cohérents et prêts à l’emploi","Textos claros, coherentes y listos para usar")},
+    {id:"online-research",icon:Search,doc:"07",title:pick("Ricerca documentale","Desk research","Recherche documentaire","Investigación documental"),body:pick("Raccolgo informazioni pubbliche, confronto fornitori e strumenti, verifico le fonti e sintetizzo i dati per esigenze di progetto definite.","I gather public information, compare suppliers and tools, verify sources and summarise findings for clearly defined project needs.","Je collecte des informations publiques, compare fournisseurs et outils, vérifie les sources et synthétise les données selon les besoins définis.","Recopilo información pública, comparo proveedores y herramientas, verifico fuentes y sintetizo datos para necesidades definidas."),out:pick("Report, confronti e fonti consultabili","Reports, comparisons and traceable sources","Rapports, comparatifs et sources consultables","Informes, comparativas y fuentes consultables")},
+    {id:"digital-support",icon:Cpu,doc:"14",title:pick("Organizzazione digitale","Digital organisation","Organisation numérique","Organización digital"),body:pick("Strutturo cartelle e archivi condivisi, organizzo dati e materiali e preparo procedure per gli strumenti digitali che utilizzi già.","I organise shared folders and archives, structure data and materials, and prepare procedures for the digital tools you already use.","Je structure les dossiers et archives partagés, organise les données et prépare des procédures pour les outils numériques existants.","Estructuro carpetas y archivos compartidos, organizo datos y materiales y preparo procedimientos para las herramientas digitales que ya utilizas."),out:pick("Archivi ordinati e procedure riutilizzabili","Organised archives and reusable procedures","Archives structurées et procédures réutilisables","Archivos organizados y procedimientos reutilizables")},
+    {id:"web-landing",icon:LayoutIcon,doc:"21",title:pick("Contenuti per siti web","Website content","Contenus web","Contenidos web"),body:pick("Rendo più chiari i testi delle pagine esistenti: titoli, struttura, FAQ, percorsi di contatto e adattamento multilingue. Il servizio è editoriale.","I refine copy for existing pages: headings, structure, FAQs, contact journeys and multilingual adaptation. This is an editorial service.","J’améliore les textes des pages existantes : titres, structure, FAQ, parcours de contact et adaptation multilingue. La prestation est éditoriale.","Mejoro los textos de páginas existentes: títulos, estructura, preguntas frecuentes, procesos de contacto y adaptación multilingüe. Es un servicio editorial."),out:pick("Copy strutturato, pronto per il CMS","Structured, CMS-ready copy","Contenus structurés, prêts pour le CMS","Textos estructurados, listos para el CMS")},
   ];
-
-  const experienceItems = [
-    {
-      icon: Clock,
-      title:
-        lang === "it"
-          ? "Oltre 20 anni di esperienza"
-          : lang === "fr"
-          ? "Plus de 20 ans d'expérience"
-          : lang === "es"
-          ? "Más de 20 años de experiencia"
-          : "Over 20 years of experience",
-      description:
-        lang === "it"
-          ? "Un percorso professionale maturato attraverso attività organizzative, linguistiche e di supporto."
-          : lang === "fr"
-          ? "Un parcours riche forgé dans l'organisation, le support opérationnel et les langues."
-          : lang === "es"
-          ? "Una trayectoria sólida en labores organizativas, lingüísticas y de soporte."
-          : "A professional background spanning organisational, customer-facing and language-related roles.",
-    },
-    {
-      icon: GraduationCap,
-      title:
-        lang === "it"
-          ? "Una formazione specialistica"
-          : lang === "fr"
-          ? "Une formation spécialisée"
-          : lang === "es"
-          ? "Una formación especializada"
-          : "Specialist language training",
-      description:
-        lang === "it"
-          ? "Laurea in Discipline della Mediazione Linguistica (110 e lode), Università degli Studi di Macerata\nMaster di I livello in Traduzione Specialistica – Inglese, SSML Ancona"
-          : lang === "fr"
-          ? "Diplôme universitaire italien en médiation linguistique (110/110 avec mention d’honneur), Université de Macerata\nMaster italien de premier niveau en traduction spécialisée – anglais, SSML Ancona"
-          : lang === "es"
-          ? "Título universitario italiano en Mediación Lingüística (110/110 con mención de honor), Universidad de Macerata\nMáster italiano de primer nivel en Traducción Especializada – inglés, SSML Ancona"
-          : "Degree in Language Mediation (110/110 with honours), University of Macerata\nFirst-level Italian master’s qualification in Specialised Translation (English), SSML Ancona",
-    },
-    {
-      icon: Globe,
-      title:
-        lang === "it"
-          ? "Quattro lingue di lavoro"
-          : lang === "fr"
-          ? "Quatre langues de travail"
-          : lang === "es"
-          ? "Cuatro idiomas de trabajo"
-          : "Four working languages",
-      description:
-        lang === "it"
-          ? "Italiano, inglese, francese e spagnolo."
-          : lang === "fr"
-          ? "Italien, anglais, français et espagnol."
-          : lang === "es"
-          ? "Italiano, inglés, francés y español."
-          : "Italian, English, French, and Spanish.",
-    },
-    {
-      icon: CheckCircle2,
-      title:
-        lang === "it"
-          ? "Un approccio concreto"
-          : lang === "fr"
-          ? "Une approche concrète"
-          : lang === "es"
-          ? "Un enfoque práctico"
-          : "A pragmatic approach",
-      description:
-        lang === "it"
-          ? "Organizzazione, precisione, attenzione alle comunicazioni e alle esigenze delle persone con cui lavoro."
-          : lang === "fr"
-          ? "Rigueur, discrétion et écoute attentive pour s'adapter parfaitement à vos habitudes."
-          : lang === "es"
-          ? "Organización, rigor y atención a los detalles y necesidades de cada persona."
-          : "Careful work, discretion and clear communication, adapted to the way you work.",
-    },
+  const benefits=[
+    [pick("Più ordine","More structure","Plus de clarté","Más orden"),pick("Richieste, scadenze e attività raccolte in un flusso di lavoro condiviso.","Enquiries, deadlines and tasks kept in a shared workflow.","Demandes, délais et tâches dans un processus de travail partagé.","Solicitudes, plazos y tareas en un flujo de trabajo compartido.")],
+    [pick("Più tempo","More time","Plus de temps","Más tiempo"),pick("Delega ciò che assorbe attenzione e concentrati sulle priorità della tua attività.","Delegate the tasks that take attention away from your priorities.","Déléguez les tâches qui détournent votre attention des priorités de votre activité.","Delega las tareas que desvían tu atención de las prioridades de tu actividad.")],
+    [pick("Comunicazioni curate","Clear communication","Échanges soignés","Comunicación cuidada"),pick("Documenti, testi e risposte coerenti con il tuo tono e le lingue di lavoro.","Documents, copy and replies aligned with your tone and working languages.","Documents, textes et réponses cohérents avec votre ton et vos langues de travail.","Documentos, textos y respuestas coherentes con tu tono e idiomas de trabajo.")],
+    [pick("Controllo e riservatezza","Control and discretion","Contrôle et discrétion","Control y discreción"),pick("Attività concordate, aggiornamenti scritti e gestione attenta delle informazioni.","Agreed tasks, written updates and careful handling of information.","Tâches convenues, suivi écrit et traitement attentif des informations.","Tareas acordadas, actualizaciones escritas y tratamiento cuidadoso de la información.")],
   ];
-
-  const targets = [
-    {
-      icon: Briefcase,
-      title:
-        lang === "it"
-          ? "Professionisti e consulenti"
-          : lang === "fr"
-          ? "Professionnels et consultants"
-          : lang === "es"
-          ? "Profesionales y consultores"
-          : "Professionals & Consultants",
-      description:
-        lang === "it"
-          ? "Se lavori su appuntamento o gestisci direttamente i tuoi clienti, posso supportarti nella gestione di agenda, email, richieste e comunicazioni."
-          : lang === "fr"
-          ? "Si vous travaillez sur rendez-vous, je peux organiser votre agenda, vos courriels et les demandes de vos clients selon vos consignes."
-          : lang === "es"
-          ? "Si trabajas con citas o clientes directos, te ayudo a gestionar agenda, correos y comunicaciones."
-          : "If your work involves appointments and customers, I can manage agreed scheduling, email organisation and professional correspondence.",
-    },
-    {
-      icon: GraduationCap,
-      title:
-        lang === "it"
-          ? "Formatori e creatori di corsi"
-          : lang === "fr"
-          ? "Formateurs et créateurs de cours"
-          : lang === "es"
-          ? "Formadores y creadores de cursos"
-          : "Trainers & Course Creators",
-      description:
-        lang === "it"
-          ? "Posso aiutarti nell'organizzazione di corsi ed eventi, nelle iscrizioni, nelle comunicazioni e nel rapporto con i partecipanti."
-          : lang === "fr"
-          ? "Je vous accompagne dans la coordination des inscriptions, la préparation des supports et les échanges avec les participants."
-          : lang === "es"
-          ? "Te acompaño en la coordinación de cursos, inscripciones, avisos y atención a los participantes."
-          : "I can help coordinate courses and events, manage registrations and prepare communications for participants.",
-    },
-    {
-      icon: Clock,
-      title:
-        lang === "it"
-          ? "Piccole aziende e studi professionali"
-          : lang === "fr"
-          ? "Petites entreprises et cabinets professionnels"
-          : lang === "es"
-          ? "Pequeñas empresas y despachos"
-          : "Small businesses and professional practices",
-      description:
-        lang === "it"
-          ? "Un supporto operativo per le attività di segreteria, organizzazione e back office che richiedono tempo e continuità."
-          : lang === "fr"
-          ? "Un soutien fiable pour le secrétariat organisationnel, le classement documentaire et le back-office opérationnel."
-          : lang === "es"
-          ? "Un respaldo continuo para secretaría, organización de datos y gestiones de back office."
-          : "Practical organisational and back-office support for agreed day-to-day activities.",
-    },
-    {
-      icon: Globe,
-      title:
-        lang === "it"
-          ? "Professionisti che lavorano con l'estero"
-          : lang === "fr"
-          ? "Professionnels travaillant à l’international"
-          : lang === "es"
-          ? "Profesionales con actividad internacional"
-          : "Professionals Working Internationally",
-      description:
-        lang === "it"
-          ? "Traduco dall’italiano verso l’inglese, il francese e lo spagnolo e da queste lingue verso l’italiano. Supporto inoltre le comunicazioni professionali con interlocutori internazionali."
-          : lang === "fr"
-          ? "Je traduis dans les deux sens entre l’italien et l’anglais, le français et l’espagnol. J’accompagne également les échanges écrits convenus avec vos clients et interlocuteurs professionnels que vous avez identifiés."
-          : lang === "es"
-          ? "Traduzco en ambas direcciones entre el italiano y el inglés, francés y español. También apoyo las comunicaciones escritas acordadas con tus clientes y contactos profesionales existentes."
-          : "I translate in both directions between Italian and English, French and Spanish. I also support agreed written communication with customers and professional contacts.",
-    },
+  const audiences=[
+    {icon:Briefcase,title:pick("Attività indipendenti e consulenza","Independent practice & consulting","Activités indépendantes et conseil","Actividad independiente y consultoría"),body:pick("Agenda, richieste, documenti e comunicazioni per chi gestisce in autonomia la propria attività.","Scheduling, enquiries, documents and communication for people running their own practice.","Agenda, demandes, documents et échanges pour toute activité exercée en autonomie.","Agenda, solicitudes, documentos y comunicación para quienes gestionan su propia actividad.")},
+    {icon:GraduationCap,title:pick("Formazione e corsi","Training & courses","Formation et cours","Formación y cursos"),body:pick("Organizzazione di iscrizioni, materiali, inviti e informazioni per le persone che partecipano.","Organisation of enrolments, materials, invitations and participant information.","Organisation des inscriptions, supports, invitations et informations pour les personnes participantes.","Organización de inscripciones, materiales, invitaciones e información para las personas participantes.")},
+    {icon:Clock,title:pick("Studi, team e imprese","Practices, teams & businesses","Cabinets, équipes et entreprises","Despachos, equipos y empresas"),body:pick("Continuità operativa, archivi, comunicazioni e back office per sostenere il lavoro del team.","Operational continuity, archives, communication and back-office support for teams.","Continuité opérationnelle, archives, échanges et back-office pour soutenir les équipes.","Continuidad operativa, archivos, comunicación y back office para apoyar al equipo.")},
+    {icon:Globe,title:pick("Attività internazionali","International business","Activités internationales","Actividad internacional"),body:pick("Traduzione, localizzazione e assistenza scritta in italiano, inglese, francese e spagnolo.","Translation, localisation and written support in Italian, English, French and Spanish.","Traduction, localisation et assistance écrite en italien, anglais, français et espagnol.","Traducción, localización y asistencia escrita en italiano, inglés, francés y español.")},
   ];
-
-  const steps = [
-    { number: "01", icon: Mail, title: ({it: "Mi racconti le tue esigenze", en: "Tell me what you need", fr: "Présentez-moi vos besoins", es: "Cuéntame qué necesitas"})[lang], description: ({it: "Descrivimi il servizio di cui hai bisogno, i tuoi obiettivi e le eventuali scadenze.", en: "Describe the service you need, your objectives and any deadlines.", fr: "Précisez le service recherché, vos objectifs et vos éventuelles échéances.", es: "Descríbeme el servicio que necesitas, tus objetivos y los plazos previstos."})[lang] },
-    { number: "02", icon: Search, title: ({it: "Valuto la tua richiesta", en: "I review your request", fr: "J’étudie votre demande", es: "Valoro tu solicitud"})[lang], description: ({it: "Analizzo le tue esigenze e individuo il supporto più adatto al tuo incarico.", en: "I review your needs and identify how I can best support your project.", fr: "J’analyse vos besoins et identifie les prestations adaptées à votre projet.", es: "Analizo tus necesidades y determino cómo puedo ayudarte."})[lang] },
-    { number: "03", icon: Briefcase, title: ({it: "Concordiamo il preventivo", en: "We agree the quote", fr: "Nous validons le devis", es: "Acordamos el presupuesto"})[lang], description: ({it: "Definiamo attività, modalità di collaborazione, tempi di consegna e compenso.", en: "We agree the scope, working arrangements, deadlines and fees.", fr: "Nous convenons des prestations, des modalités de collaboration, des délais et des honoraires.", es: "Acordamos las tareas, las condiciones de colaboración, los plazos y los honorarios."})[lang] },
-    { number: "04", icon: CheckCircle2, title: ({it: "Avviamo il lavoro", en: "Work begins", fr: "La mission commence", es: "Empezamos a trabajar"})[lang], description: ({it: "Mi occupo delle attività concordate, mantenendoti aggiornato sul loro avanzamento.", en: "I carry out the agreed work and keep you informed of progress.", fr: "Je réalise les prestations convenues et vous tiens au courant de leur avancement.", es: "Me ocupo de las tareas acordadas y te mantengo al tanto de su evolución."})[lang] },
+  const process=[
+    [pick("Descrivi il progetto","Share your project","Décrivez votre projet","Describe tu proyecto"),pick("Invia esigenze, obiettivi, materiali e scadenze.","Send your needs, goals, materials and deadlines.","Transmettez vos besoins, objectifs, documents et délais.","Envía necesidades, objetivos, materiales y plazos.")],
+    [pick("Valuto la richiesta","I assess the enquiry","J’évalue la demande","Evalúo la solicitud"),pick("Chiarisco attività, lingue e condizioni necessarie.","I clarify tasks, languages and requirements.","Je précise les tâches, les langues et les conditions.","Aclaro tareas, idiomas y condiciones.")],
+    [pick("Concordiamo il preventivo","Agree a written quote","Convenons d’un devis","Acordamos el presupuesto"),pick("Ricevi una proposta scritta con tempi, consegne e compenso.","Receive a written proposal with timing, deliverables and fees.","Recevez une proposition écrite : délais, livrables et honoraires.","Recibe una propuesta escrita con plazos, entregas y honorarios.")],
+    [pick("Esecuzione e consegna","Work and handover","Réalisation et livraison","Ejecución y entrega"),pick("Svolgo le attività concordate, condivido gli aggiornamenti e consegno i materiali verificati.","I carry out the agreed tasks, share updates and deliver checked materials.","Je réalise les tâches convenues, partage le suivi et livre les documents vérifiés.","Realizo las tareas acordadas, comparto avances y entrego materiales revisados.")],
   ];
 
   const blogPosts = getBlogPosts(lang).filter(post => isBlogPostPublic(post)).sort((a,b) => b.dateISO.localeCompare(a.dateISO)).slice(0, 3);
@@ -374,11 +142,11 @@ export default function IndexPage() {
           : "Are you available for international clients?",
       a:
         lang === "it"
-          ? "Sì. Lavoro da remoto con professionisti italiani e attività estere che hanno già clienti o progetti in Italia. Offro traduzioni professionali in entrambe le direzioni tra italiano, inglese, francese e spagnolo, adattamento dei contenuti per il pubblico italiano o estero e supporto scritto ai clienti in italiano, inglese, francese e spagnolo."
+          ? "Sì. Lavoro da remoto con attività professionali italiane e realtà estere che hanno già clienti o progetti in Italia. Offro traduzioni professionali in entrambe le direzioni tra italiano, inglese, francese e spagnolo, adattamento dei contenuti per il pubblico italiano o estero e supporto scritto ai clienti in italiano, inglese, francese e spagnolo."
           : lang === "fr"
-          ? "Oui. Je travaille à distance avec des professionnels et de petites entreprises, en Italie comme à l'étranger. Je propose du secrétariat organisationnel, du back-office, un soutien écrit aux clients et des traductions dans les deux sens entre l’italien et l’anglais, le français et l’espagnol."
+          ? "Oui. Je travaille à distance avec des activités indépendantes et de petites entreprises, en Italie comme à l'étranger. Je propose du secrétariat organisationnel, du back-office, un soutien écrit aux clients et des traductions dans les deux sens entre l’italien et l’anglais, le français et l’espagnol."
           : lang === "es"
-          ? "Sí. Trabajo a distancia con profesionales y pequeñas empresas de Italia y del extranjero. Ofrezco secretaría organizativa, back office, atención escrita a clientes y traducción en ambas direcciones entre el italiano y el inglés, francés y español."
+          ? "Sí. Trabajo a distancia con actividades independientes y pequeñas empresas de Italia y del extranjero. Ofrezco secretaría organizativa, back office, atención escrita a clientes y traducción en ambas direcciones entre el italiano y el inglés, francés y español."
           : "Yes. I work remotely with professionals and small businesses in Italy and abroad. My services include organisational secretarial work, operational back office, written support for customers and translation in both directions between Italian and English, French and Spanish.",
     },
     {
@@ -453,6 +221,8 @@ export default function IndexPage() {
           ? "Describe tu necesidad en el formulario. Te responderé por escrito, con las aclaraciones y un presupuesto antes de empezar."
           : "Send a written brief using the contact form. I will reply with any questions and a tailored quote before any work starts.",
     },
+    {q:pick("Come gestisci le informazioni riservate?","How do you handle confidential information?","Comment traitez-vous les informations confidentielles ?","¿Cómo gestionas la información confidencial?"),a:pick("Concordiamo in anticipo materiali, accessi e modalità di condivisione. Utilizzo soltanto i documenti necessari alle attività definite; eventuali condizioni specifiche di riservatezza vengono formalizzate prima di iniziare.","We agree on materials, access and sharing arrangements in advance. I use only the documents required for the agreed tasks; any specific confidentiality terms are confirmed before work begins.","Nous convenons à l’avance des documents, accès et modalités de partage. Je n’utilise que les documents nécessaires aux tâches définies ; les conditions particulières de confidentialité sont formalisées avant le début.","Acordamos previamente materiales, accesos y formas de compartir. Uso únicamente los documentos necesarios para las tareas definidas; las condiciones específicas de confidencialidad se formalizan antes de empezar.")},
+    {q:pick("Posso vedere i lavori completi prima di contattarti?","Can I review complete work before contacting you?","Puis-je consulter des travaux intégraux avant de vous contacter ?","¿Puedo consultar trabajos completos antes de contactar?"),a:pick("Sì. Il portfolio contiene elaborati indipendenti integrali, strumenti scaricabili e ricerche con fonti pubbliche. Puoi leggerli nelle quattro lingue di lavoro, prima di valutare una collaborazione.","Yes. The portfolio contains complete independent work, downloadable tools and research with public sources. Read it in all four working languages before deciding whether to enquire.","Oui. Le portfolio contient des travaux indépendants intégraux, des outils téléchargeables et des recherches sur sources publiques. Consultez-les dans les quatre langues de travail avant d’envisager une collaboration.","Sí. El portfolio contiene trabajos independientes íntegros, herramientas descargables e investigaciones con fuentes públicas. Puedes consultarlos en los cuatro idiomas de trabajo antes de valorar una colaboración.")},
   ];
 
   return (
@@ -462,9 +232,9 @@ export default function IndexPage() {
         <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12">
           <div className="nt-hero-grid grid items-center gap-8 pt-10 pb-8 md:pt-14 md:pb-12 lg:pt-16 lg:pb-14 md:grid-cols-[minmax(0,1.65fr)_minmax(0,.8fr)] lg:gap-16">
             <div className="min-w-0">
-              <p className="nt-kicker mb-4">{{it:"Assistenza virtuale · Traduzione · Comunicazione",en:"Virtual assistance · Translation · Italian communication",fr:"Assistance virtuelle · Traduction · Communication en italien",es:"Asistencia virtual · Traducción · Comunicación en italiano"}[lang]}</p>
+              <p className="nt-kicker mb-4">{{it:"Assistenza virtuale · Traduzione · Comunicazione",en:"Virtual assistance · Translation · Communication",fr:"Assistance virtuelle · Traduction · Communication",es:"Asistencia virtual · Traducción · Comunicación"}[lang]}</p>
               <h1 className="nt-display max-w-[900px]">{{it:"Assistenza virtuale e traduzione.",en:"Virtual assistance and translation.",fr:"Assistance virtuelle et traduction.",es:"Asistencia virtual y traducción."}[lang]} <span className="nt-display-accent">{{it:"Più tempo per il tuo lavoro.",en:"More time for your business.",fr:"Plus de temps pour votre activité.",es:"Más tiempo para tu actividad."}[lang]}</span></h1>
-              <p className="mt-5 max-w-[690px] text-[16px] sm:text-[18px] leading-relaxed text-[#d9e3dd]">{{it:"Supporto professionisti e aziende nella gestione operativa, nelle comunicazioni con i clienti e nella traduzione di documenti e contenuti. Da remoto, in italiano, inglese, francese e spagnolo.",en:"Native Italian speaker supporting businesses with Italian-language customer communication, translation, content and day-to-day organisational tasks. Reliable remote collaboration, with a clearly agreed scope.",fr:"Italienne de langue maternelle, j’accompagne les entreprises dans leurs échanges écrits avec le marché italien, la traduction, les contenus et l’organisation quotidienne. Une collaboration à distance, au périmètre défini.",es:"Italiana nativa, apoyo a empresas en la comunicación escrita con el mercado italiano, la traducción, los contenidos y la organización diaria. Colaboración profesional a distancia con un alcance acordado."}[lang]}</p>
+              <p className="mt-5 max-w-[690px] text-[16px] sm:text-[18px] leading-relaxed text-[#d9e3dd]">{{it:"Supporto attività indipendenti, studi e aziende nella gestione operativa, nelle comunicazioni con i clienti e nella traduzione di documenti e contenuti. Da remoto, in italiano, inglese, francese e spagnolo.",en:"I support independent practices, teams and businesses with day-to-day operations, written customer communication, translation and content. Working remotely in Italian, English, French and Spanish.",fr:"J’accompagne les activités indépendantes, cabinets et entreprises dans leur organisation, les échanges écrits, la traduction et les contenus. À distance, en italien, anglais, français et espagnol.",es:"Apoyo a actividades independientes, despachos y empresas en la gestión diaria, la comunicación escrita, la traducción y los contenidos. A distancia, en italiano, inglés, francés y español."}[lang]}</p>
               <div className="mt-6 grid gap-2 sm:grid-cols-3 text-[13px] text-[#e2ece4]">
                 {({it:["Richieste e scadenze sotto controllo","Documenti e testi pronti all’uso","Comunicazioni chiare in quattro lingue"],en:["Organised tasks and deadlines","Ready-to-use documents and copy","Clear communication in four languages"],fr:["Demandes et délais suivis","Documents et textes prêts à l’emploi","Échanges clairs en quatre langues"],es:["Solicitudes y plazos organizados","Documentos y textos listos para usar","Comunicación clara en cuatro idiomas"]})[lang].map(item=><div key={item} className="flex items-start gap-2 border-t border-[#d4b69c]/30 pt-3"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#e7c6a9]" aria-hidden="true"/><span>{item}</span></div>)}
               </div>
@@ -488,440 +258,59 @@ export default function IndexPage() {
           </div>
         </div>
       </section>
-      <section aria-label={{it:"Aree di intervento",en:"Areas of support",fr:"Domaines d’intervention",es:"Áreas de apoyo"}[lang]} className="nt-service-ribbon">
-        <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12 py-5 flex flex-wrap items-center gap-x-5 gap-y-3">
-          {({it:["Segreteria e back office","Assistenza clienti","Traduzione e localizzazione","Ricerca documentale","Scrittura e revisione","Contenuti web"],en:["Secretarial & back office","Customer support","Translation & localisation","Desk research","Writing & editing","Web content"],fr:["Secrétariat & back-office","Relation client","Traduction & localisation","Recherche documentaire","Rédaction & révision","Contenus web"],es:["Secretaría y back office","Atención al cliente","Traducción y localización","Investigación documental","Redacción y revisión","Contenidos web"]})[lang].map(item=><Link key={item} to={servicesPath} className="inline-flex items-center gap-2 text-sm font-medium hover:underline underline-offset-4"><span className="h-1 w-1 rounded-full bg-[#eed0b5]" aria-hidden="true"/>{item}</Link>)}
+      <section className="nt-service-ribbon" aria-label={pick("Aree di intervento","Areas of support","Domaines d’intervention","Áreas de apoyo")}>
+        <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12 py-4 flex flex-wrap gap-2">
+          {services.map(x=><a key={x.id} href={"#home-"+x.id} className="text-sm font-medium border border-white/15 hover:border-primary rounded-full px-3 py-2">{x.title}</a>)}
         </div>
       </section>
 
-      {/* ── SECTION 2: TASKS AND OUTCOMES ── */}
-      <section className="bg-muted/50 border-y border-border/30">
-        <div className="container px-4 md:px-6 py-12 md:py-16 max-w-6xl mx-auto">
-          <h2 className="text-2xl sm:text-3xl font-bold text-primary mb-3">{PUBLIC_SERVICE_COPY[lang].heading}</h2>
-          <p className="text-base text-foreground/80 mb-6">{PUBLIC_SERVICE_COPY[lang].intro}</p>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {PUBLIC_SERVICE_COPY[lang].items.map(([need, result]) => (
-              <Link key={need} to={servicesPath} className="block rounded-xl border border-border bg-card p-5 hover:border-primary focus-visible:ring-2 focus-visible:ring-primary">
-                <h3 className="text-lg font-semibold text-primary mb-2">{need}</h3>
-                <p className="text-sm leading-relaxed text-foreground/80">{result}</p>
-                <span className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-primary">{dict.hero.ctaServices}<ArrowRight className="h-4 w-4" aria-hidden="true" /></span>
-              </Link>
-            ))}
+      <section id="servizi" className="nt-section">
+        <div className="nt-section-inner">
+          <div className="nt-section-heading"><div><h2 className="nt-section-title">{pick("Le attività che puoi affidarmi","Work you can delegate","Les missions que vous pouvez me confier","Las tareas que puedes delegar")}</h2><p>{pick("Dalla gestione quotidiana alla comunicazione multilingue: scegli il supporto più adatto alle tue esigenze.","From day-to-day operations to multilingual communication, choose the support that fits your needs.","De l’organisation quotidienne à la communication multilingue, choisissez l’accompagnement adapté à vos besoins.","De la gestión diaria a la comunicación multilingüe, elige el apoyo que mejor se adapte a tus necesidades.")}</p></div><Link to={servicesPath} className="nt-text-link">{pick("Tutti i servizi","All services","Toutes les prestations","Todos los servicios")}<ArrowRight size={17}/></Link></div>
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {services.map(x=><article key={x.id} id={"home-"+x.id} className="nt-service-card scroll-mt-24 flex flex-col"><x.icon className="text-primary mb-5" size={27} strokeWidth={1.5}/><h3 className="text-xl font-semibold leading-snug mb-3">{x.title}</h3><p className="text-sm leading-relaxed text-foreground/85 mb-5">{x.body}</p><p className="nt-output mt-auto"><CheckCircle2 size={16} className="shrink-0"/>{x.out}</p><div className="mt-4 border-t border-border pt-4 flex flex-wrap gap-x-4 gap-y-2"><Link className="nt-text-link" to={servicesPath+"#"+x.id}>{pick("Dettagli servizio","Service details","Détails de la prestation","Detalles del servicio")}<ArrowRight size={16}/></Link><Link className="text-sm text-foreground/80 hover:text-primary hover:underline" to={getPortfolioDocumentPath(x.doc,lang)}>{pick("Lavoro completo","Complete work","Travail intégral","Trabajo completo")}</Link></div></article>)}
           </div>
-          <p className="mt-6 border-t border-border pt-4 text-sm leading-relaxed text-muted-foreground">{PUBLIC_SERVICE_COPY[lang].scope}</p>
+          <details className="mt-6 border-t border-border pt-4 text-sm text-muted-foreground"><summary className="cursor-pointer font-medium text-foreground/90">{pick("Ambito e limiti delle prestazioni","Scope and service boundaries","Périmètre et limites des prestations","Alcance y límites de los servicios")}</summary><p className="mt-3 max-w-4xl leading-relaxed">{PUBLIC_SERVICE_COPY[lang].scope}</p></details>
         </div>
       </section>
 
-      {/* ── SECTION 3: PIACERE, SONO NOEMI (#chi-sono) ── */}
-      <section
-        id="chi-sono"
-        className="container px-4 md:px-6 py-12 md:py-20 max-w-4xl mx-auto scroll-mt-16 animate-in fade-in slide-in-from-bottom-8 duration-1000 fill-mode-both"
-      >
-        <div className="space-y-5 text-base md:text-lg text-foreground/85 leading-relaxed">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-primary mb-6">
-            {lang === "it"
-              ? "Piacere, sono Noemi."
-              : lang === "fr"
-              ? "Enchantée, je suis Noemi."
-              : lang === "es"
-              ? "Encantada, soy Noemi."
-              : "Hello, I am Noemi."}
-          </h2>
-          <p>
-            {lang === "it" ? (
-              <>
-                Metto a disposizione{" "}
-                <strong>oltre 20 anni di esperienza professionale</strong> maturata in customer care, back office, organizzazione e supporto operativo, unita a una solida formazione linguistica.
-              </>
-            ) : lang === "fr" ? (
-              <>
-                Je mets à votre disposition{" "}
-                <strong>plus de 20 ans d’expérience professionnelle</strong> acquise dans le service client, le back-office, l’organisation et le soutien opérationnel, alliée à une solide formation linguistique.
-              </>
-            ) : lang === "es" ? (
-              <>
-                Pongo a tu disposición{" "}
-                <strong>más de 20 años de experiencia profesional</strong> adquirida en atención al cliente, back office, organización y soporte operativo, junto con una sólida formación lingüística.
-              </>
-            ) : (
-              <>
-                I offer{" "}
-                <strong>over 20 years of professional experience</strong> gained across customer care, back-office operations, organisational support, and operational support, paired with strong linguistic credentials.
-              </>
-            )}
-          </p>
-          <p>
-            {lang === "it" ? (
-              <>Ho una <strong>laurea in Discipline della Mediazione Linguistica (110 e lode), Università degli Studi di Macerata</strong> e un <strong>Master di I livello in Traduzione Specialistica – Inglese, SSML Ancona</strong>.</>
-            ) : lang === "fr" ? (
-              <>Je suis titulaire d’un <strong>diplôme universitaire italien en médiation linguistique (110/110 avec mention d’honneur), Université de Macerata</strong> et d’un <strong>master italien de premier niveau en traduction spécialisée (anglais), SSML Ancona</strong>.</>
-            ) : lang === "es" ? (
-              <>Tengo un <strong>título universitario italiano en Mediación Lingüística (110/110 con honores), Universidad de Macerata</strong> y un <strong>máster italiano de primer nivel en Traducción Especializada (inglés), SSML Ancona</strong>.</>
-            ) : (
-              <>I hold a <strong>degree in Language Mediation (110/110 with honours), University of Macerata</strong> and a <strong>First-level Italian master’s qualification in Specialised Translation (English), SSML Ancona</strong>.</>
-            )}
-          </p>
-          <p>
-            {lang === "it" ? (
-              <>
-                L'italiano è la mia lingua madre. Traduco professionalmente dall'italiano verso l'inglese, il francese e lo spagnolo e da queste lingue verso l'italiano, valutando il testo e l'ambito specialistico prima di accettare l'incarico. Offro inoltre supporto operativo per le comunicazioni multilingue con clienti, nell'ambito concordato.
-              </>
-            ) : lang === "fr" ? (
-              <>
-                L’italien est ma langue maternelle. Je traduis dans les deux sens entre l’italien et l’anglais, le français et l’espagnol. J’assure également un soutien opérationnel convenu pour les échanges multilingues avec des clients.
-              </>
-            ) : lang === "es" ? (
-              <>
-                Mi lengua materna es el italiano. Traduzco en ambas direcciones entre el italiano y el inglés, francés y español. También ofrezco apoyo operativo acordado para la comunicación multilingüe con clientes.
-              </>
-            ) : (
-              <>
-                Italian is my native language. I translate in both directions between Italian and English, French and Spanish, assessing each text by subject and intended use. I also provide agreed operational support for multilingual correspondence with customers and partners.
-              </>
-            )}
-          </p>
-          <p>
-            {lang === "it" ? (
-              <>
-                Oggi metto queste competenze al servizio di{" "}
-                <strong>professionisti, consulenti, formatori e piccole attività</strong> che hanno bisogno di un supporto affidabile per gestire meglio il lavoro quotidiano, con precisione, puntualità e riservatezza.
-              </>
-            ) : lang === "fr" ? (
-              <>
-                Aujourd’hui, j’apporte ces compétences aux{" "}
-                <strong>professionnels indépendants, consultants, formateurs et petites structures</strong> en quête d’un soutien d’excellence pour simplifier leur gestion quotidienne.
-              </>
-            ) : lang === "es" ? (
-              <>
-                Hoy pongo estas competencias al servicio de{" "}
-                <strong>profesionales independientes, consultores, formadores y pequeñas actividades</strong> que buscan un respaldo riguroso para optimizar su gestión diaria.
-              </>
-            ) : (
-              <>
-                Today, I bring these capabilities to{" "}
-                <strong>independent professionals, consultants, trainers, and small business owners</strong> seeking high-standard, dependable support to streamline operations and elevate their client experience.
-              </>
-            )}
-          </p>
-
-          <div className="my-8 p-6 bg-primary/10 border-l-4 border-primary rounded-r-xl space-y-3">
-            <h3 className="text-xl md:text-2xl font-bold text-primary">
-              {lang === "it" ? "Il mio modo di lavorare" : lang === "fr" ? "Ma manière de travailler" : lang === "es" ? "Mi forma de trabajar" : "My Way of Working"}
-            </h3>
-            <p className="text-foreground/90 leading-relaxed">
-              {lang === "it"
-                ? "Ogni collaborazione parte dall'ascolto."
-                : lang === "fr" ? "Chaque collaboration commence par l’écoute." : lang === "es" ? "Cada colaboración empieza por escuchar." : "Every collaboration begins with attentive listening."}
-            </p>
-            <p className="text-foreground/90 leading-relaxed">
-              {lang === "it"
-                ? "Mi racconti la tua attività, le tue esigenze e le attività che ti occupano più tempo. Insieme individuiamo ciò che ha senso delegare e definiamo una modalità di lavoro semplice e sostenibile."
-                : lang === "fr" ? "Vous me présentez votre activité, vos besoins et vos priorités. Nous définissons ensemble les tâches à déléguer et une méthode de travail claire et adaptée." : lang === "es" ? "Me explicas cómo funciona tu actividad y cuáles son tus prioridades. Juntos definimos qué tareas delegar y una forma de trabajar clara y sostenible." : "You share your business rhythm, daily friction points, and key priorities. Together, we identify what makes practical sense to delegate and design a sustainable workflow."}
-            </p>
-            <p className="text-foreground font-semibold">
-              {lang === "it"
-                ? "Nessuna formula standard. Partiamo da ciò che ti serve davvero."
-                : lang === "fr" ? "Pas de formule imposée : nous partons de vos besoins concrets." : lang === "es" ? "Sin fórmulas rígidas: partimos de lo que realmente necesitas." : "No rigid templates. We start from what you genuinely need."}
-            </p>
+      <section id="portfolio" className="nt-section nt-section-accent">
+        <div className="nt-section-inner">
+          <div className="nt-section-heading"><div><h2 className="nt-section-title">{pick("Il mio lavoro, da vicino","A closer look at my work","Mon travail, de près","Mi trabajo, de cerca")}</h2><p>{pick("Esplora 22 elaborati integrali: traduzioni, documenti operativi, ricerche documentate e contenuti web, in quattro lingue.","Explore 22 complete works: translations, operational documents, documented research and web content, in four languages.","Découvrez 22 travaux intégraux : traductions, documents opérationnels, recherches documentées et contenus web, en quatre langues.","Explora 22 trabajos íntegros: traducciones, documentos operativos, investigaciones documentadas y contenidos web, en cuatro idiomas.")}</p></div><Link to={getLocalizedPath("portfolio",lang)} className="nt-primary-cta rounded-lg px-5 py-3.5 text-sm font-semibold flex items-center gap-2 shrink-0">{pick("Esplora il portfolio","Explore the portfolio","Découvrir le portfolio","Explorar el portfolio")}<ArrowRight size={18}/></Link></div>
+          <div className="grid gap-4 md:grid-cols-3">
+          {[
+            {icon:Briefcase,doc:"13",category:pick("Back office","Back office","Back-office","Back office"),title:pick("Controllo ordini e listini","Order and price-list control","Contrôle des commandes et tarifs","Control de pedidos y tarifas"),body:pick("Registro operativo e tabelle CSV riutilizzabili.","Operational register and reusable CSV tables.","Registre opérationnel et tableaux CSV réutilisables.","Registro operativo y tablas CSV reutilizables.")},
+            {icon:BookOpen,doc:"22",category:pick("Traduzione","Translation","Traduction","Traducción"),title:pick("Kate Chopin — Storia di un’ora","Kate Chopin — The Story of an Hour","Kate Chopin — Histoire d’une heure","Kate Chopin — Historia de una hora"),body:pick("Racconto integrale e confronto tra quattro lingue.","Complete story and four-language comparison.","Récit intégral et comparaison en quatre langues.","Relato íntegro y comparación en cuatro idiomas.")},
+            {icon:Search,doc:"07",category:pick("Ricerca","Research","Recherche","Investigación"),title:pick("Ricerca fornitori: imballaggi","Supplier research: packaging","Recherche fournisseurs : emballages","Investigación de proveedores: embalajes"),body:pick("Confronto strutturato con fonti pubbliche reali.","Structured comparison with real public sources.","Comparatif structuré à partir de sources publiques réelles.","Comparativa estructurada con fuentes públicas reales.")},
+          ].map(x=><Link key={x.doc} to={getPortfolioDocumentPath(x.doc,lang)} className="nt-work-card rounded-xl border border-border p-3 flex flex-col"><div className="nt-work-preview px-5 py-4 flex flex-wrap items-center justify-between gap-3"><x.icon size={29} strokeWidth={1.5}/><span className="text-sm font-semibold">{x.category}</span></div><div className="p-3 flex flex-col flex-1"><h3 className="text-lg font-semibold mb-2">{x.title}</h3><p className="text-sm leading-relaxed text-foreground/80 mb-4">{x.body}</p><span className="nt-text-link mt-auto">{pick("Apri il documento","Open document","Ouvrir le document","Abrir documento")}<ArrowRight size={16}/></span></div></Link>)}
           </div>
-
-          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 pt-4">
-            <BookingButton
-              size="lg"
-              className="text-sm md:text-base px-8 py-6 rounded-md font-semibold bg-primary text-primary-foreground hover:scale-105 transition-all duration-300 uppercase tracking-wide"
-            >
-              {lang === "it" ? "RICHIEDI PREVENTIVO" : lang === "fr" ? "DEMANDER UN DEVIS" : lang === "es" ? "SOLICITAR UN PRESUPUESTO" : "REQUEST A QUOTE"}
-            </BookingButton>
-          </div>
+          <p className="text-xs text-muted-foreground mt-5">{pick("Elaborati indipendenti, ricerche su fonti pubbliche e materiali per il sito reale; non incarichi attribuiti a clienti.","Independent work, public-source research and materials for the live site; not attributed to client commissions.","Travaux indépendants, recherches sur sources publiques et contenus du site réel ; sans attribution à des missions client.","Trabajos independientes, investigación con fuentes públicas y materiales para el sitio real; no atribuidos a encargos de clientes.")}</p>
         </div>
       </section>
 
-      {/* ── SECTION 4: DELEGARE NON SIGNIFICA PERDERE IL CONTROLLO ── */}
-      <section className="bg-muted/50 border-y border-border/30 scroll-mt-16 animate-in fade-in slide-in-from-bottom-8 duration-1000 fill-mode-both">
-        <div className="container px-4 md:px-6 py-12 md:py-20 max-w-5xl mx-auto">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-primary mb-4">
-            {lang === "it"
-              ? "Delegare non significa perdere il controllo."
-              : lang === "fr" ? "Déléguer, ce n’est pas perdre le contrôle." : lang === "es" ? "Delegar no significa perder el control." : "Delegating does not mean losing control."}
-          </h2>
-          <p className="text-base md:text-lg text-foreground/80 mb-8 leading-relaxed">
-            {lang === "it"
-              ? "Significa scegliere con attenzione quali attività continuare a gestire personalmente e quali affidare a qualcuno che possa occuparsene con precisione e continuità."
-              : lang === "fr" ? "C’est choisir les tâches que vous souhaitez conserver et confier les autres à une professionnelle attentive et fiable." : lang === "es" ? "Significa elegir qué tareas quieres seguir gestionando personalmente y cuáles puedes confiar a una profesional que se ocupe de ellas con rigor." : "It means deliberately choosing which high-value areas to keep close, and entrusting operational execution to a dependable professional."}
-          </p>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-            {delegationBenefits.map((b, i) => (
-              <div
-                key={i}
-                className="flex items-start gap-4 p-5 bg-background border border-border/60 rounded-xl"
-              >
-                <CheckCircle2 className="w-6 h-6 text-primary mt-0.5 flex-shrink-0" />
-                <div>
-                  <h3 className="text-lg font-semibold text-primary mb-1">{b.title}</h3>
-                  <p className="text-foreground/80 text-base">{b.description}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <p className="text-lg md:text-xl font-semibold text-foreground mb-12">
-            {lang === "it"
-              ? "Il mio obiettivo non è sostituirti. È aiutarti a gestire meglio il lavoro."
-              : lang === "fr" ? "Mon rôle n’est pas de vous remplacer, mais de vous aider à mieux organiser votre travail." : lang === "es" ? "Mi objetivo no es sustituirte, sino ayudarte a organizar mejor tu trabajo." : "My goal is not to replace you. It is to help you operate with greater ease and focus."}
-          </p>
-
-          <div className="border-t border-border/40 pt-10">
-            <h3 className="text-xl md:text-2xl font-bold text-primary mb-6">
-              {lang === "it" ? "Competenze costruite nel tempo" : lang === "fr" ? "Des compétences acquises au fil des années" : lang === "es" ? "Competencias desarrolladas con la experiencia" : "Skills Built Over Time"}
-            </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              {experienceItems.map((item, i) => {
-                const IconComp = item.icon;
-                return (
-                  <div key={i} className="p-5 bg-card border border-border rounded-xl">
-                    <div className="flex items-center gap-3 mb-2">
-                      <IconComp className="w-5 h-5 text-primary flex-shrink-0" />
-                      <h4 className="font-semibold text-primary text-base md:text-lg">
-                        {item.title}
-                      </h4>
-                    </div>
-                    <p className="text-foreground/80 text-base whitespace-pre-line leading-relaxed">
-                      {item.description}
-                    </p>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
+      <section id="chi-sono" className="nt-section">
+        <div className="nt-section-inner grid lg:grid-cols-[1fr_1fr] gap-8 lg:gap-16 items-start">
+         <div><h2 className="nt-section-title">{pick("Esperienza che diventa supporto concreto","Experience that becomes practical support","Une expérience au service de votre activité","Experiencia que se traduce en apoyo concreto")}</h2><p className="text-lg text-foreground/90 mt-5 leading-relaxed">{pick("Sono Noemi Tomassetti. Metto a disposizione oltre vent’anni di esperienza in customer care, back office e organizzazione, insieme a una formazione specialistica in mediazione linguistica e traduzione.","I’m Noemi Tomassetti. I bring more than twenty years of experience in customer care, back office and organisation, combined with specialist training in linguistic mediation and translation.","Je suis Noemi Tomassetti. Je mets à votre disposition plus de vingt ans d’expérience en relation client, back-office et organisation, associés à une formation spécialisée en médiation linguistique et traduction.","Soy Noemi Tomassetti. Aporto más de veinte años de experiencia en atención al cliente, back office y organización, junto con formación especializada en mediación lingüística y traducción.")}</p><p className="mt-4 text-foreground/80 leading-relaxed">{pick("L’italiano è la mia lingua madre. Lavoro anche in inglese, francese e spagnolo, con un approccio basato sulla chiarezza, sulla cura dei dettagli e su accordi scritti.","Italian is my native language. I also work in English, French and Spanish, with an approach grounded in clarity, attention to detail and written agreements.","L’italien est ma langue maternelle. Je travaille aussi en anglais, français et espagnol, avec une approche fondée sur la clarté, le soin des détails et des accords écrits.","El italiano es mi lengua materna. También trabajo en inglés, francés y español, con un enfoque basado en la claridad, el cuidado de los detalles y acuerdos escritos.")}</p><Link className="nt-text-link mt-6" to={getLocalizedPath("about",lang)}>{pick("Il mio profilo professionale","My professional profile","Mon profil professionnel","Mi perfil profesional")}<ArrowRight size={18}/></Link></div>
+         <aside className="nt-credential-panel p-6 md:p-8 rounded-xl"><h3 className="nt-editorial-heading text-2xl mb-5">{pick("Formazione e competenze","Qualifications & skills","Formation et compétences","Formación y competencias")}</h3><div className="space-y-5"><div><p className="text-sm font-semibold">{pick("Laurea in Discipline della Mediazione Linguistica","Degree in Linguistic Mediation","Diplôme en médiation linguistique","Grado en Mediación Lingüística")}</p><p className="text-sm mt-1">{pick("Università di Macerata · 110 e lode","University of Macerata · highest honours","Université de Macerata · mention maximale","Universidad de Macerata · máxima calificación con honores")}</p></div><div className="border-t border-[#ced8ce] pt-4"><p className="font-semibold text-sm">{pick("Master di I livello in Traduzione Specialistica — Inglese","First-level Master’s in Specialist Translation — English","Master universitaire de premier niveau en traduction spécialisée — anglais","Máster universitario de primer nivel en Traducción Especializada — inglés")}</p><p className="text-sm mt-1">SSML Ancona</p></div><div className="border-t border-[#ced8ce] pt-4"><p className="font-semibold text-sm">{pick("Quattro lingue di lavoro","Four working languages","Quatre langues de travail","Cuatro idiomas de trabajo")}</p><p className="text-sm mt-1">{pick("Italiano · Inglese · Francese · Spagnolo","Italian · English · French · Spanish","Italien · Anglais · Français · Espagnol","Italiano · Inglés · Francés · Español")}</p></div></div></aside>
         </div>
+        <div className="nt-section-inner mt-10"><div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+           {benefits.map(([title,body])=><div key={title} className="border-t border-primary/40 pt-5"><h3 className="text-lg font-semibold text-primary mb-3">{title}</h3><p className="text-sm text-foreground/80 leading-relaxed">{body}</p></div>)}
+        </div></div>
       </section>
 
-      {/* ── SECTION 5: COME POSSO AIUTARTI (#servizi) ── */}
-      <section
-        id="servizi"
-        className="container px-4 md:px-6 py-12 md:py-20 scroll-mt-16 animate-in fade-in slide-in-from-bottom-8 duration-1000 fill-mode-both"
-      >
-        <div className="max-w-4xl mb-12">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-primary mb-4">
-            {lang === "it" ? "Come posso aiutarti" : lang === "fr" ? "Comment puis-je vous aider ?" : lang === "es" ? "¿Cómo puedo ayudarte?" : "How I Can Support You"}
-          </h2>
-          <p className="text-base md:text-lg text-foreground/90 leading-relaxed">
-            {lang === "it"
-              ? "Ti presento alcune attività che posso svolgere. Puoi richiedere un intervento specifico o una collaborazione continuativa: contenuti, modalità e tempi vengono definiti insieme nel preventivo."
-              : lang === "fr" ? "Voici des exemples de tâches que je peux prendre en charge. Une mission ponctuelle ou une collaboration suivie est définie avec vous dans un devis précisant les prestations, les modalités et les délais." : lang === "es" ? "Estos son ejemplos de tareas que puedo realizar. Tanto en encargos puntuales como en colaboraciones continuadas, el presupuesto define las actividades, las condiciones y los plazos acordados." : "These are examples of tasks I can take on. Whether you need a one-off assignment or ongoing support, the written quote will specify the agreed activities, working arrangements and deadlines."}
-          </p>
-        </div>
+      <PricingSection lang={lang}/>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {dict.servicesSection.categories.map((svc) => {
-            const Icon = getServiceIcon(svc.id);
-            const decision = SERVICE_DECISION_PATHS[svc.id];
-            return (
-              <div
-                key={svc.id}
-                className="flex flex-col bg-card p-6 md:p-8 rounded-2xl border border-border hover:border-primary/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-primary/5"
-              >
-                <div className="bg-primary/10 w-14 h-14 rounded-xl flex items-center justify-center mb-6">
-                  <Icon className="w-7 h-7 text-primary stroke-[1.5]" />
-                </div>
-                <h3 className="text-xl font-bold text-primary mb-2">{svc.title}</h3>
-                {svc.subtitle && (
-                  <p className="text-xs font-semibold text-primary/85 mb-3">
-                    {svc.subtitle}
-                  </p>
-                )}
-                {decision && (
-                  <p className="text-sm font-medium text-foreground/90 bg-secondary/25 rounded-lg px-3 py-2 mb-3">
-                    {decision.need[lang]}
-                  </p>
-                )}
-                <p className="text-sm text-foreground/80 leading-relaxed mb-4">
-                  {svc.description}
-                </p>
-                <div className="space-y-2 text-foreground/80 text-sm leading-relaxed mb-6 flex-grow">
-                  <p className="font-semibold text-foreground/90 text-xs uppercase tracking-wider">
-                    {lang === "it"
-                      ? "Esempi di attività possibili:"
-                      : lang === "fr"
-                      ? "Exemples de tâches possibles :"
-                      : lang === "es"
-                      ? "Ejemplos de tareas posibles:"
-                      : "Examples of tasks I can take on:"}
-                  </p>
-                  <ul className="space-y-1.5 pl-2">
-                    {svc.items.map((b, idx) => (
-                      <li key={idx} className="flex items-start gap-2 text-xs sm:text-sm">
-                        <span className="text-primary text-xs mt-1">•</span>
-                        <span>{b}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="pt-4 border-t border-border/40 mt-auto space-y-3">
-                  {decision && (
-                    <Link className="inline-flex items-center gap-1.5 text-sm text-primary font-medium hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" to={(({"inbox-calendar-triage":"12","en-it-digital-onboarding":"04","customer-care-escalations":"11","research-existing-italian-customers":"07","catalogue-price-list-proofreading":"19","website-help-page-microcopy":"06"} as Record<string,string>)[decision.dossierId] ? getPortfolioDocumentPath(({"inbox-calendar-triage":"12","en-it-digital-onboarding":"04","customer-care-escalations":"11","research-existing-italian-customers":"07","catalogue-price-list-proofreading":"19","website-help-page-microcopy":"06"} as Record<string,string>)[decision.dossierId],lang) : getLocalizedPath("portfolio",lang))}>
-                      {lang === "it" ? "Consulta un lavoro completo" : lang === "fr" ? "Consulter un travail complet" : lang === "es" ? "Consultar un trabajo completo" : "Read a complete work"}
-                      <ArrowRight aria-hidden="true" className="w-3.5 h-3.5" />
-                    </Link>
-                  )}
-                  <Button
-                    asChild
-                    variant="outline"
-                    className="w-full text-xs font-bold uppercase tracking-wider border-primary/40 text-primary hover:bg-primary/10"
-                  >
-                    <Link to={`${servicesPath}#${svc.id}`}>
-                      {lang === "it"
-                        ? "SCOPRI IL SERVIZIO"
-                        : lang === "fr"
-                        ? "DÉCOUVRIR LE SERVICE"
-                        : lang === "es"
-                        ? "CONOCER EL SERVICIO"
-                        : "LEARN MORE"}
-                    </Link>
-                  </Button>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Pricing Teaser & Table directly on homepage (Point 36) */}
-        <div className="mt-16">
-          <PricingSection lang={lang} />
-        </div>
+      <section id="supporto" className="nt-section">
+       <div className="nt-section-inner"><div className="nt-section-heading"><div><h2 className="nt-section-title">{pick("Un supporto per attività diverse","Support for different types of work","Un accompagnement pour différentes activités","Apoyo para distintas actividades")}</h2><p>{pick("Ogni realtà professionale ha esigenze diverse. Adatto le attività al tuo modo di lavorare.","Every professional setting has different needs. I adapt the work to your way of operating.","Chaque activité a des besoins différents. J’adapte les prestations à votre manière de travailler.","Cada actividad tiene necesidades distintas. Adapto las tareas a tu manera de trabajar.")}</p></div></div><div className="grid md:grid-cols-2 xl:grid-cols-4 gap-4">{audiences.map(x=><article key={x.title} className="nt-service-card"><x.icon className="text-primary mb-4" size={26} strokeWidth={1.5}/><h3 className="text-lg font-semibold mb-3">{x.title}</h3><p className="text-sm leading-relaxed text-foreground/80">{x.body}</p></article>)}</div><p className="mt-6 text-sm text-foreground/80">{pick("Hai esigenze diverse? Raccontami il tuo progetto.","Have different needs? Tell me about your project.","Vous avez d’autres besoins ? Parlez-moi de votre projet.","¿Tienes otras necesidades? Cuéntame tu proyecto.")} <Link className="text-primary hover:underline font-semibold" to={getLocalizedPath("contact",lang)}>{pick("Contattami","Get in touch","Contactez-moi","Contacta conmigo")} →</Link></p></div>
       </section>
 
-      {/* ── SECTION 6: UN SUPPORTO PENSATO PER ATTIVITÀ DIVERSE (#supporto) ── */}
-      <section
-        id="supporto"
-        className="bg-muted/50 border-y border-border/30 container px-4 md:px-6 py-12 md:py-20 scroll-mt-16 animate-in fade-in slide-in-from-bottom-8 duration-1000 fill-mode-both"
-      >
-        <div className="max-w-4xl mb-10">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-primary mb-4">
-            {lang === "it"
-              ? "Un supporto pensato per attività diverse"
-              : lang === "fr" ? "Un accompagnement adapté à différentes activités" : lang === "es" ? "Apoyo adaptado a distintos profesionales" : "Support Tailored to Diverse Needs"}
-          </h2>
-          <p className="text-base md:text-lg text-foreground/90 leading-relaxed">
-            {lang === "it"
-              ? "Ogni professione ha le sue specificità, ma molte esigenze organizzative e di gestione sono comuni:" : lang === "fr" ? "Chaque activité a ses particularités, mais de nombreuses tâches d’organisation se ressemblent." : lang === "es" ? "Cada actividad tiene sus particularidades, pero muchas necesidades de organización son similares." : "Every business has unique characteristics, yet core organisational needs are often similar."}
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {targets.map((tgt, idx) => {
-            const Icon = tgt.icon;
-            return (
-              <div
-                key={idx}
-                className="flex flex-col bg-background p-6 rounded-2xl border border-border hover:border-primary/30 transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
-              >
-                <div className="bg-primary/10 w-12 h-12 rounded-xl flex items-center justify-center mb-4">
-                  <Icon className="w-6 h-6 text-primary stroke-[1.5]" />
-                </div>
-                <h3 className="text-lg font-bold text-primary mb-2">{tgt.title}</h3>
-                <p className="text-foreground/80 leading-relaxed text-sm">
-                  {tgt.description}
-                </p>
-              </div>
-            );
-          })}
-        </div>
-
-        <div className="mt-10 border-t border-border/40 pt-6 space-y-2">
-          <h3 className="text-lg md:text-xl font-bold text-primary">
-            {lang === "it" ? "La tua attività è diversa?" : lang === "fr" ? "Votre activité est différente ?" : lang === "es" ? "¿Tu actividad es diferente?" : "Is your business different?"}
-          </h3>
-          <p className="text-base md:text-lg text-foreground/85">
-            {lang === "it"
-              ? "Raccontami di cosa ti occupi. Possiamo valutare insieme se e come posso esserti utile."
-              : lang === "fr" ? "Décrivez-moi votre activité : nous verrons ensemble si mes services répondent à vos besoins." : lang === "es" ? "Cuéntame a qué te dedicas y valoraremos si mis servicios encajan con tus necesidades." : "Tell me about your distinct activities. Together we can determine how my support can be most effective."}
-          </p>
-        </div>
+      <section id="collaborazione" className="nt-section nt-section-accent">
+        <div className="nt-section-inner"><div className="nt-section-heading"><div><h2 className="nt-section-title">{pick("Come lavoriamo insieme","How we work together","Comment nous collaborons","Cómo trabajamos en conjunto")}</h2><p>{pick("Un percorso chiaro, dalla prima richiesta alla consegna.","A clear process, from the first enquiry to delivery.","Un parcours clair, de la première demande à la livraison.","Un proceso claro, desde la primera solicitud hasta la entrega.")}</p></div></div><ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">{process.map(([title,body],i)=><li className="border-t border-primary/50 py-5" key={title}><span className="text-primary font-serif text-3xl">{i+1}.</span><h3 className="text-lg font-semibold my-3">{title}</h3><p className="text-sm leading-relaxed text-foreground/80">{body}</p></li>)}</ol><BookingButton lang={lang} className="nt-primary-cta rounded-lg px-6 py-3.5 h-auto mt-5 font-semibold">{pick("Richiedi un preventivo","Request a quote","Demander un devis","Solicitar presupuesto")}<ArrowRight className="ml-2" size={17}/></BookingButton></div>
       </section>
 
-      {/* ── SECTION 7: INIZIARE È SEMPLICE (#collaborazione) ── */}
-      <section
-        id="collaborazione"
-        className="container px-4 md:px-6 py-12 md:py-20 scroll-mt-16 animate-in fade-in slide-in-from-bottom-8 duration-1000 fill-mode-both"
-      >
-        <div className="max-w-3xl mx-auto text-center mb-8 space-y-3">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-primary">
-            {({it: "Come lavoriamo insieme", en: "How we work together", fr: "Comment nous travaillons ensemble", es: "Cómo trabajamos juntos"})[lang]}
-          </h2>
-          <p className="text-foreground/80 text-base md:text-lg">{({it: "Un processo semplice e trasparente, dalla prima richiesta alla consegna del lavoro.", en: "A clear, straightforward process from your first enquiry to delivery.", fr: "Une démarche simple et transparente, du premier contact à la livraison.", es: "Un proceso sencillo y transparente, desde la primera consulta hasta la entrega."})[lang]}</p>
-        </div>
-        <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 list-none">
-          {steps.map((step) => {
-            const Icon = step.icon;
-            return (
-              <li key={step.number} className="rounded-2xl border border-primary/30 bg-card p-5 xl:p-6 flex flex-col gap-3">
-                <div className="flex items-center justify-between text-primary">
-                  <Icon aria-hidden="true" className="w-6 h-6 stroke-[1.5]" />
-                  <span className="text-sm font-semibold">{step.number}</span>
-                </div>
-                <h3 className="text-lg font-semibold text-primary">{step.title}</h3>
-                <p className="text-foreground/80 text-sm leading-relaxed">{step.description}</p>
-              </li>
-            );
-          })}
-        </ol>
-        <div className="mt-8 flex flex-col items-center gap-4 text-center">
-          <p className="text-foreground/80 text-sm">{({it: "Per un singolo incarico o una collaborazione continuativa.", en: "For a one-off assignment or ongoing support.", fr: "Pour une mission ponctuelle ou une collaboration régulière.", es: "Para un encargo puntual o una colaboración continuada."})[lang]}</p>
-          <BookingButton size="lg" className="px-8 py-6 rounded-md font-semibold bg-primary text-primary-foreground uppercase tracking-wide">
-            {dict.hero.ctaButton || "RICHIEDI UN PREVENTIVO"}
-          </BookingButton>
-        </div>
-      </section>
-
-      {/* ── SECTION 9: EVIDENCE OF WORK & TRUST LAYER ── */}
-      <section className="container px-4 md:px-6 py-12 md:py-16" aria-labelledby="experience-heading">
-        <div className="max-w-4xl mb-8 space-y-3">
-          <h2 id="experience-heading" className="text-2xl sm:text-3xl md:text-4xl font-semibold text-primary">{({it: "Esperienza e competenze al servizio del tuo lavoro", en: "Experience and skills to support your work", fr: "Mon expérience et mes compétences au service de votre activité", es: "Experiencia y competencias al servicio de tu actividad"})[lang]}</h2>
-          <p className="text-base md:text-lg text-foreground/80 leading-relaxed">{({it: "Metto a disposizione la mia esperienza professionale e la mia formazione linguistica per supportare professionisti e aziende nella gestione delle attività operative e della comunicazione, in Italia e all’estero.", en: "I draw on my professional experience and language training to help businesses and independent professionals with operational tasks and communication, in Italy and abroad.", fr: "Je mets mon expérience professionnelle et ma formation linguistique au service des entreprises et des indépendants pour leurs activités opérationnelles et leur communication, en Italie et à l’étranger.", es: "Pongo mi experiencia profesional y mi formación lingüística al servicio de empresas y profesionales para apoyar sus tareas operativas y su comunicación, en Italia y en el extranjero."})[lang]}</p>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-6 mb-10">
-          <div className="flex items-start gap-4 py-3">
-            <Briefcase aria-hidden="true" className="w-6 h-6 shrink-0 text-primary mt-1 stroke-[1.5]" />
-            <div className="space-y-2"><h3 className="text-lg font-semibold text-primary">{({it: "Esperienza professionale", en: "Professional experience", fr: "Expérience professionnelle", es: "Experiencia profesional"})[lang]}</h3><p className="text-sm md:text-base text-foreground/80 leading-relaxed">{({it: "Oltre vent’anni di esperienza in diversi contesti professionali, tra assistenza clienti, organizzazione e back office.", en: "Over twenty years of professional experience across customer support, organisation and back-office roles.", fr: "Plus de vingt ans d’expérience professionnelle dans différents contextes, notamment la relation client, l’organisation et le back-office.", es: "Más de veinte años de experiencia en distintos ámbitos profesionales, entre atención al cliente, organización y back office."})[lang]}</p></div>
-          </div>
-          <div className="flex items-start gap-4 py-3">
-            <GraduationCap aria-hidden="true" className="w-6 h-6 shrink-0 text-primary mt-1 stroke-[1.5]" />
-            <div className="space-y-2"><h3 className="text-lg font-semibold text-primary">{({it: "Formazione linguistica", en: "Language qualifications", fr: "Formation linguistique", es: "Formación lingüística"})[lang]}</h3><p className="text-sm md:text-base text-foreground/80 leading-relaxed">{({it: "Laurea in Discipline della Mediazione Linguistica (110 e lode), Università di Macerata. Master di I livello in Traduzione Specialistica – Inglese, SSML Ancona.", en: "Degree in Language Mediation (110/110 with honours), University of Macerata. First-level Italian master’s qualification in Specialised Translation (English), SSML Ancona.", fr: "Diplôme universitaire italien en médiation linguistique (110/110 avec mention d’honneur), Université de Macerata. Master italien de premier niveau en traduction spécialisée (anglais), SSML Ancona.", es: "Título universitario italiano en Mediación Lingüística (110/110 con mención de honor), Universidad de Macerata. Máster italiano de primer nivel en Traducción Especializada (inglés), SSML Ancona."})[lang]}</p></div>
-          </div>
-          <div className="flex items-start gap-4 py-3">
-            <Globe aria-hidden="true" className="w-6 h-6 shrink-0 text-primary mt-1 stroke-[1.5]" />
-            <div className="space-y-2"><h3 className="text-lg font-semibold text-primary">{({it: "Competenze multilingue", en: "Multilingual skills", fr: "Compétences multilingues", es: "Competencias multilingües"})[lang]}</h3><p className="text-sm md:text-base text-foreground/80 leading-relaxed">{({it: "Italiano madrelingua, inglese, francese e spagnolo. Traduzione, adattamento dei contenuti e comunicazione professionale.", en: "Native Italian, English, French and Spanish. Translation, content adaptation and professional communication.", fr: "Italien langue maternelle, anglais, français et espagnol. Traduction, adaptation de contenus et communication professionnelle.", es: "Italiano nativo, inglés, francés y español. Traducción, adaptación de contenidos y comunicación profesional."})[lang]}</p></div>
-          </div>
-          <div className="flex items-start gap-4 py-3">
-            <CheckCircle2 aria-hidden="true" className="w-6 h-6 shrink-0 text-primary mt-1 stroke-[1.5]" />
-            <div className="space-y-2"><h3 className="text-lg font-semibold text-primary">{({it: "Metodo di lavoro", en: "Working arrangements", fr: "Méthode de travail", es: "Método de trabajo"})[lang]}</h3><p className="text-sm md:text-base text-foreground/80 leading-relaxed">{({it: "Attività, obiettivi, scadenze e compensi definiti prima dell’avvio di ogni incarico.", en: "Scope, objectives, deadlines and fees agreed before each assignment begins.", fr: "Prestations, objectifs, délais et honoraires définis avant chaque mission.", es: "Tareas, objetivos, plazos y honorarios acordados antes de iniciar cada encargo."})[lang]}</p></div>
-          </div>
-        </div>
-        <div className="border-t border-border pt-8 space-y-5">
-          <p className="text-xs font-medium uppercase tracking-wider text-primary">{({it:"Portfolio professionale",en:"Professional portfolio",fr:"Portfolio professionnel",es:"Portfolio profesional"})[lang]}</p>
-          <h3 className="text-2xl md:text-3xl font-semibold text-primary">{({it:"Le mie competenze, in pratica",en:"My skills in practice",fr:"Mes compétences en pratique",es:"Mis competencias en la práctica"})[lang]}</h3>
-          <p className="max-w-3xl text-foreground/80 leading-relaxed">{({it:"Consulta documenti operativi completi, ricerche documentate, traduzioni integrali e contenuti professionali per valutare il mio metodo di lavoro.",en:"Explore complete operational documents, documented research, full translations and professional content to see how I work.",fr:"Découvrez ma méthode de travail à travers des exemples de démonstration, des documents opérationnels, des traductions commentées et des contenus professionnels.",es:"Descubre mi método de trabajo a través de ejemplos demostrativos, documentos operativos, traducciones comentadas y contenidos profesionales."})[lang]}</p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 border-t border-border/50 pt-5">
-            <Link to={getPortfolioDocumentPath("12",lang)} className="group rounded-lg border border-border p-4 hover:border-primary focus-visible:ring-2 focus-visible:ring-primary"><div className="flex items-start gap-2 justify-between"><span className="font-semibold text-sm text-primary">{({"it": "Segreteria e back office", "en": "Secretarial and back-office support", "fr": "Secrétariat et back-office", "es": "Secretaría y back office"})[lang]}</span><ArrowRight className="h-4 w-4 shrink-0 text-primary" aria-hidden="true"/></div><p className="text-sm text-foreground/80 mt-2 leading-relaxed">{({"it": "Registro richieste e piano operativo", "en": "Request tracker and action plan", "fr": "Registre et plan opérationnel", "es": "Registro y plan operativo"})[lang]}</p></Link>
-            <Link to={getPortfolioDocumentPath("22",lang)} className="group rounded-lg border border-border p-4 hover:border-primary focus-visible:ring-2 focus-visible:ring-primary"><div className="flex items-start gap-2 justify-between"><span className="font-semibold text-sm text-primary">{({"it": "Traduzione e localizzazione", "en": "Translation and localisation", "fr": "Traduction et localisation", "es": "Traducción y localización"})[lang]}</span><ArrowRight className="h-4 w-4 shrink-0 text-primary" aria-hidden="true"/></div><p className="text-sm text-foreground/80 mt-2 leading-relaxed">{({"it": "Traduzione letteraria integrale con testo a fronte", "en": "Complete literary translation with parallel text", "fr": "Traduction littéraire intégrale avec texte en regard", "es": "Traducción literaria íntegra con texto en paralelo"})[lang]}</p></Link>
-            <Link to={getPortfolioDocumentPath("18",lang)} className="group rounded-lg border border-border p-4 hover:border-primary focus-visible:ring-2 focus-visible:ring-primary"><div className="flex items-start gap-2 justify-between"><span className="font-semibold text-sm text-primary">{({"it": "Comunicazione multilingue", "en": "Multilingual communication", "fr": "Communication multilingue", "es": "Comunicación multilingüe"})[lang]}</span><ArrowRight className="h-4 w-4 shrink-0 text-primary" aria-hidden="true"/></div><p className="text-sm text-foreground/80 mt-2 leading-relaxed">{({"it": "Email professionali in quattro lingue", "en": "Professional emails in four languages", "fr": "Courriels professionnels en quatre langues", "es": "Correos profesionales en cuatro idiomas"})[lang]}</p></Link>
-            <Link to={getPortfolioDocumentPath("07",lang)} className="group rounded-lg border border-border p-4 hover:border-primary focus-visible:ring-2 focus-visible:ring-primary"><div className="flex items-start gap-2 justify-between"><span className="font-semibold text-sm text-primary">{({"it": "Ricerca documentale", "en": "Documentary research", "fr": "Recherche documentaire", "es": "Investigación documental"})[lang]}</span><ArrowRight className="h-4 w-4 shrink-0 text-primary" aria-hidden="true"/></div><p className="text-sm text-foreground/80 mt-2 leading-relaxed">{({"it": "Matrici e criteri di verifica", "en": "Assessment matrices and verification criteria", "fr": "Matrices et critères de vérification", "es": "Matrices y criterios de verificación"})[lang]}</p></Link>
-            <Link to={getPortfolioDocumentPath("19",lang)} className="group rounded-lg border border-border p-4 hover:border-primary focus-visible:ring-2 focus-visible:ring-primary"><div className="flex items-start gap-2 justify-between"><span className="font-semibold text-sm text-primary">{({"it": "Scrittura e revisione", "en": "Writing and editing", "fr": "Rédaction et révision", "es": "Redacción y revisión"})[lang]}</span><ArrowRight className="h-4 w-4 shrink-0 text-primary" aria-hidden="true"/></div><p className="text-sm text-foreground/80 mt-2 leading-relaxed">{({"it": "Revisione cataloghi e controllo coerenza", "en": "Catalogue review and consistency checks", "fr": "Révision des catalogues et cohérence", "es": "Revisión de catálogos y coherencia"})[lang]}</p></Link>
-            <Link to={getPortfolioDocumentPath("06",lang)} className="group rounded-lg border border-border p-4 hover:border-primary focus-visible:ring-2 focus-visible:ring-primary"><div className="flex items-start gap-2 justify-between"><span className="font-semibold text-sm text-primary">{({"it": "Contenuti per il web", "en": "Web content", "fr": "Contenus web", "es": "Contenidos web"})[lang]}</span><ArrowRight className="h-4 w-4 shrink-0 text-primary" aria-hidden="true"/></div><p className="text-sm text-foreground/80 mt-2 leading-relaxed">{({"it": "Microcopy e percorso di assistenza", "en": "Microcopy and support journey", "fr": "Microtextes et parcours d’assistance", "es": "Microtextos y recorrido de asistencia"})[lang]}</p></Link>
-          </div>
-          <Link to={getLocalizedPath("portfolio", lang)} className="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-6 py-4 text-sm font-semibold text-primary-foreground hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
-            {({it:"Esplora il portfolio",en:"Explore the portfolio",fr:"Découvrir le portfolio",es:"Explorar el portfolio"})[lang]} <ArrowRight aria-hidden="true" className="w-4 h-4" />
-          </Link>
-        </div>
-      </section>
-
-      {/* Books: show prelaunch honestly; Amazon sales only after verified listings exist. */}
       {PUBLICATIONS_VISIBLE && (
         <section aria-labelledby="books-home-title" className="border-y border-border/40 bg-card/35">
-          <div className="container px-4 md:px-6 py-10 md:py-14">
+          <div className="nt-section-inner py-12 md:py-16">
             <div className="max-w-6xl mx-auto rounded-2xl border border-primary/25 bg-card p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div className="max-w-3xl">
                 <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary mb-3">
@@ -951,10 +340,10 @@ export default function IndexPage() {
 
       {/* ── SECTION 10: BLOG & RISORSE (#blog) ── */}
       <section id="blog" className="bg-muted/30 border-y border-border/30 scroll-mt-16">
-        <div className="container px-4 md:px-6 py-10 md:py-14">
+        <div className="nt-section-inner py-12 md:py-16">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8">
             <div className="max-w-3xl space-y-3">
-              <h2 className="text-2xl md:text-3xl font-semibold text-primary">{({it:"Articoli e risorse professionali",en:"Articles and professional resources",fr:"Articles et ressources professionnelles",es:"Artículos y recursos profesionales"})[lang]}</h2>
+              <h2 className="nt-section-title">{({it:"Articoli e risorse professionali",en:"Articles and professional resources",fr:"Articles et ressources professionnelles",es:"Artículos y recursos profesionales"})[lang]}</h2>
               <p className="text-base text-foreground/80 leading-relaxed">{({it:"Metodi, esempi e strumenti per organizzare le attività quotidiane, gestire le comunicazioni e lavorare con contenuti in più lingue.",en:"Practical methods, examples and resources for organising daily tasks, managing communications and working with Italian-language content.",fr:"Méthodes, exemples et outils pour organiser les tâches quotidiennes, gérer les échanges professionnels et travailler avec des contenus en italien.",es:"Métodos, ejemplos y recursos para organizar las tareas diarias, gestionar la comunicación profesional y trabajar con contenidos en italiano."})[lang]}</p>
             </div>
             <Link to={getBlogIndexPath(lang)} className="inline-flex items-center gap-2 self-start md:self-end shrink-0 text-sm font-semibold text-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
@@ -989,9 +378,9 @@ export default function IndexPage() {
         id="faq"
         className="scroll-mt-16 animate-in fade-in slide-in-from-bottom-8 duration-1000 fill-mode-both"
       >
-        <div className="container px-4 md:px-6 py-12 md:py-20 max-w-4xl mx-auto">
-          <div className="text-center mb-10">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-primary mb-4">
+        <div className="nt-section-inner py-12 md:py-16 max-w-4xl">
+          <div className="mb-8">
+            <h2 className="nt-section-title mb-4">
               {lang === "it" ? "Domande frequenti" : lang === "fr" ? "Questions fréquentes" : lang === "es" ? "Preguntas frecuentes" : "Frequently asked questions"}
             </h2>
             <p className="text-base md:text-lg text-foreground/80">
@@ -1004,7 +393,7 @@ export default function IndexPage() {
               <AccordionItem
                 key={idx}
                 value={`faq-${idx}`}
-                className="bg-background border border-border rounded-xl px-6 data-[state=open]:border-primary/50 transition-colors"
+                className="bg-card border border-border rounded-lg px-5 data-[state=open]:border-primary/50 transition-colors"
               >
                 <AccordionTrigger className="text-left text-base md:text-lg font-medium text-foreground hover:text-primary py-4 hover:no-underline">
                   {faq.q}
@@ -1021,11 +410,11 @@ export default function IndexPage() {
       {/* ── SECTION 12: CONTATTI (#contatti) ── */}
       <section
         id="contatti"
-        className="bg-muted/50 border-t border-border/30 scroll-mt-16 animate-in fade-in slide-in-from-bottom-8 duration-1000 fill-mode-both"
+        className="nt-section-accent border-t border-border/30 scroll-mt-24"
       >
-        <div className="container px-4 md:px-6 py-12 md:py-20 max-w-6xl mx-auto">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-primary mb-4">
-            {lang === "it" ? "C'è qualcosa che vorresti smettere di gestire da solo?" : lang === "fr" ? "Besoin d’aide pour vos tâches et communications professionnelles ?" : lang === "es" ? "¿Necesitas apoyo con tus tareas y comunicaciones profesionales?" : "Need support with your daily tasks or multilingual communication?"}
+        <div className="nt-section-inner py-12 md:py-16">
+          <h2 className="nt-section-title mb-4">
+            {lang === "it" ? "Parliamo del tuo prossimo progetto." : lang === "fr" ? "Parlons de votre prochain projet." : lang === "es" ? "Hablemos de tu próximo proyecto." : "Let’s discuss your next project."}
           </h2>
           <div className="text-foreground/85 text-base md:text-lg mb-10 max-w-2xl space-y-3 leading-relaxed">
             <p className="font-semibold text-primary">
@@ -1100,7 +489,7 @@ export default function IndexPage() {
                       <span itemProp="addressCountry">ITALIA</span>
                     </span>
                     <span className="text-muted-foreground text-xs sm:text-sm">
-                      {lang === "it" ? "Supporto da remoto in tutta Italia" : lang === "fr" ? "Prestations à distance en Italie et à l’international" : lang === "es" ? "Servicios a distancia en Italia y otros países" : "Remote support for clients in Italy and abroad"}
+                      {lang === "it" ? "Supporto da remoto in Italia e all’estero" : lang === "fr" ? "Prestations à distance en Italie et à l’international" : lang === "es" ? "Servicios a distancia en Italia y otros países" : "Remote support for clients in Italy and abroad"}
                     </span>
                   </div>
                 </div>
