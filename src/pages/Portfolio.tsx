@@ -147,16 +147,16 @@ export default function Portfolio() {
   const contactPath = getLocalizedPath("contact", lang);
   const browseSections = [
     { id:"tangible-work", number:"01",
-      labels:{it:"Documenti in evidenza",en:"Featured samples",fr:"Exemples à la une",es:"Muestras destacadas"},
+      labels:{it:"Consulta gli elaborati",en:"Browse samples",fr:"Consulter les exemples",es:"Consultar las muestras"},
       details:{it:"Una selezione da leggere subito",en:"Start with a curated selection",fr:"Une première sélection à découvrir",es:"Una selección para empezar"} },
     { id:"portfolio-complete-dossiers", number:"02",
-      labels:{it:"26 dossier approfonditi",en:"26 in-depth dossiers",fr:"26 dossiers détaillés",es:"26 dosieres detallados"},
+      labels:{it:"Dossier approfonditi",en:"In-depth dossiers",fr:"Dossiers détaillés",es:"Dosieres detallados"},
       details:{it:"Traduzioni a fronte e processi operativi simulati",en:"Parallel translations and complete workflows",fr:"Traductions en regard et méthodes détaillées",es:"Traducciones en paralelo y procesos completos"} },
     { id:"portfolio-legacy-cases", number:"03",
-      labels:{it:"18 casi di metodo",en:"18 methodology cases",fr:"18 études méthodologiques",es:"18 casos metodológicos"},
+      labels:{it:"Casi di studio",en:"Case studies",fr:"Études de cas",es:"Casos prácticos"},
       details:{it:"Scelte operative e revisioni commentate",en:"Decisions and editorial notes",fr:"Décisions et commentaires de révision",es:"Decisiones y notas de revisión"} },
     { id:"portfolio-document-library", number:"04",
-      labels:{it:"22 documenti consultabili",en:"22 sample documents",fr:"22 documents à consulter",es:"22 documentos de muestra"},
+      labels:{it:"Archivio documenti",en:"Document library",fr:"Bibliothèque de documents",es:"Archivo de documentos"},
       details:{it:"File di esempio con contesto multilingue",en:"Full examples with multilingual context",fr:"Documents et explications multilingues",es:"Documentos y explicaciones multilingües"} }
   ] as const;
 
@@ -164,82 +164,28 @@ export default function Portfolio() {
   return (
     <Layout lang={lang}>
       {/* ── HEADER BANNER ── */}
-      <section className="border-b border-border/40 bg-secondary/20 py-9 sm:py-12 md:py-20">
-        <div className="container px-4 md:px-6 max-w-5xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold uppercase tracking-wider mb-6">
-            <GraduationCap className="w-3.5 h-3.5" />
-            {lang === "it"
-              ? "Portfolio Metodologico · Casi Dimostrativi"
-              : lang === "fr"
-              ? "Portfolio Méthodologique · Cas Démonstratifs"
-              : lang === "es"
-              ? "Muestras de Trabajo · Casos Prácticos"
-              : "Methodological Portfolio · Demonstration Cases"}
-          </div>
-
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-foreground mb-4 md:mb-6">
-            {lang === "it"
-              ? "Esempi di lavoro"
-              : lang === "fr"
-              ? "Exemples de projets"
-              : lang === "es"
-              ? "Ejemplos de trabajo"
-              : "Work Examples"}
-          </h1>
-
-          <p className="text-base sm:text-lg md:text-xl text-foreground/80 leading-relaxed mb-5 md:mb-8 max-w-3xl">
-            {lang === "it"
-              ? "Esempi completi per conoscere il mio metodo di lavoro: testi e traduzioni a fronte, procedure, documenti e controlli di qualità, con situazioni realistiche."
-              : lang === "fr"
-              ? "Des exemples complets pour découvrir ma méthode : traductions en regard, procédures, documents et contrôles, dans des situations plausibles."
-              : lang === "es"
-              ? "Ejemplos completos que muestran mi método: traducciones en paralelo, procedimientos, documentos y controles con situaciones verosímiles."
-              : "Detailed work examples showing the process behind each service: parallel translations, complete documents, procedures and quality checks built around plausible scenarios."}
-          </p>
-
-          {/* DEMO TRANSPARENCY NOTICE */}
-          <div className="bg-background/80 backdrop-blur border border-primary/20 rounded-xl p-4 md:p-5 text-sm text-foreground/85 flex items-start gap-3.5 shadow-sm">
-            <Info className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
-            <div>
-              <span className="font-semibold text-foreground">
-                {lang === "it"
-                  ? "Trasparenza e Tutela della Riservatezza: "
-                  : lang === "fr"
-                  ? "Transparence et Confidentialité : "
-                  : lang === "es"
-                  ? "Transparencia y Confidencialidad: "
-                  : "Transparency & Client Confidentiality: "}
-              </span>
-              <span>{lang === "it"
-                  ? "Tutti i casi sono esempi indipendenti con dati fittizi, non incarichi commissionati né testimonianze. Le attività disponibili sono quelle indicate nella pagina Servizi."
-                  : lang === "fr"
-                  ? "Tous les cas sont des exemples indépendants utilisant des données fictives, et non des missions clients ou des témoignages. Seules les prestations décrites dans la page Services sont proposées."
-                  : lang === "es"
-                  ? "Todos los casos son ejemplos independientes con datos ficticios, no encargos reales ni testimonios. Los servicios disponibles son los descritos en la página Servicios."
-                  : "All cases are independent demonstrations using fictional data, not commissioned client projects or testimonials. The services available are those stated on the Services page."}</span>
-            </div>
-          </div>
-          <nav aria-label={({it:"Percorsi di consultazione del portfolio",en:"Browse the portfolio",fr:"Explorer le portfolio",es:"Explorar el portfolio"} as const)[lang]}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-7">
+      <section className="border-b border-border/40 bg-secondary/20 py-8 md:py-12">
+        <div className="container px-4 md:px-6 max-w-6xl mx-auto">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-primary mb-4">{({it:"Portfolio professionale",en:"Professional portfolio",fr:"Portfolio professionnel",es:"Portfolio profesional"})[lang]}</h1>
+          <p className="text-base md:text-lg text-foreground/85 leading-relaxed max-w-3xl mb-5">{({it:"Traduzioni a fronte, documenti operativi, ricerche e contenuti editoriali. Consulta gli elaborati per conoscere le mie competenze, le scelte linguistiche e il metodo che applico ai diversi incarichi.",en:"Explore parallel translations, operational documents, research and editorial work to understand my skills, language choices and approach to different assignments.",fr:"Découvrez mes compétences et ma méthode à travers des traductions en regard, des documents opérationnels, des recherches et des contenus éditoriaux.",es:"Consulta traducciones en paralelo, documentos operativos, investigaciones y contenidos editoriales para conocer mis competencias, decisiones lingüísticas y método de trabajo."})[lang]}</p>
+          <p className="flex items-start gap-2 text-sm text-muted-foreground max-w-3xl"><Info aria-hidden="true" className="w-4 h-4 shrink-0 mt-0.5 text-primary"/><span>{({it:"Gli elaborati sono esempi indipendenti con dati fittizi, non incarichi commissionati o testimonianze. I servizi disponibili sono descritti nella pagina Servizi.",en:"These independent samples use fictional data and are not commissioned client work or testimonials. Available services are listed on the Services page.",fr:"Ces exemples indépendants utilisent des données fictives et ne constituent ni des missions clients ni des témoignages. Les prestations proposées figurent sur la page Services.",es:"Son ejemplos independientes con datos ficticios, no encargos de clientes ni testimonios. Los servicios disponibles se describen en la página Servicios."})[lang]}</span></p>
+          <nav aria-label={({it:"Esplora il portfolio",en:"Browse the portfolio",fr:"Explorer le portfolio",es:"Explorar el portfolio"})[lang]} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-6">
             {browseSections.map(section=>(
-              <a key={section.id} href={"#"+section.id}
-                className="group rounded-xl border border-border/70 bg-background/70 p-4 transition-colors hover:border-primary/70 hover:bg-primary/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
-                <span className="block text-xs font-bold tracking-widest text-primary mb-2">{section.number}</span>
-                <span className="block font-semibold leading-snug text-foreground group-hover:text-primary">{section.labels[lang]}</span>
-                <span className="block text-xs leading-relaxed text-muted-foreground mt-2">{section.details[lang]}</span>
+              <a key={section.id} href={"#"+section.id} className="group flex items-center justify-between gap-3 border-b border-border py-3 text-sm font-medium text-foreground hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                <span>{section.labels[lang]}</span><ArrowRight aria-hidden="true" className="w-4 h-4 shrink-0 text-primary"/>
               </a>
             ))}
           </nav>
         </div>
       </section>
 
-      <section aria-labelledby="tangible-work" className="scroll-mt-24 py-12 border-b border-border/40 bg-card/30">
+      <section aria-labelledby="tangible-work" className="scroll-mt-24 py-8 border-b border-border/40 bg-card/30">
         <div className="container px-4 md:px-6 max-w-5xl mx-auto">
           <h2 id="tangible-work" className="text-2xl md:text-3xl font-bold text-primary mb-3">
-            {lang === "it" ? "Esempi concreti da consultare" : lang === "fr" ? "Exemples de travaux à consulter" : lang === "es" ? "Ejemplos de trabajos" : "Browse work samples"}
+            {lang === "it" ? "Esplora gli elaborati" : lang === "fr" ? "Exemples de travaux à consulter" : lang === "es" ? "Ejemplos de trabajos" : "Browse work samples"}
           </h2>
           <p className="text-foreground/75 mb-8 max-w-3xl">
-            {lang === "it" ? "Email, registri operativi, traduzioni a fronte, schede prodotto e procedure. Tutti gli esempi sono dimostrativi e utilizzano dati fittizi."
+            {lang === "it" ? "Seleziona un ambito professionale oppure cerca un documento per titolo o argomento."
               : lang === "fr" ? "Traductions en regard, courriels, tableaux de suivi et procédures. Les données sont fictives. Certains documents sont en italien afin d’illustrer mon travail dans ma langue maternelle."
               : lang === "es" ? "Traducciones con el texto original y su versión traducida, correos, registros y procedimientos. Los datos son ficticios. Algunos documentos están en italiano para mostrar mi trabajo en mi lengua materna."
               : "Browse translations with source and target texts, customer emails, tracking sheets and procedures. All examples use fictional data. Some documents are in Italian to demonstrate my work in my native language."}
