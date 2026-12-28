@@ -898,141 +898,38 @@ export default function IndexPage() {
       </section>
 
       {/* ── SECTION 9: EVIDENCE OF WORK & TRUST LAYER ── */}
-      <section className="container px-4 md:px-6 py-12 md:py-20 scroll-mt-16 animate-in fade-in slide-in-from-bottom-8 duration-1000 fill-mode-both">
-        <div className="max-w-3xl mx-auto text-center mb-12 space-y-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold uppercase tracking-wider">
-            <ShieldCheck className="w-3.5 h-3.5" />
-            {lang === "it"
-              ? "Trasparenza & Valore Reale"
-              : lang === "fr"
-              ? "Transparence & Preuves Concrètes"
-              : lang === "es"
-              ? "Transparencia & Compromiso Real"
-              : "Transparent Background & Work Examples"}
-          </div>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground">
-            {lang === "it"
-              ? "Una persona reale. Un supporto concreto."
-              : lang === "fr"
-              ? "Une personne réelle. Un soutien concret."
-              : lang === "es"
-              ? "Una persona real. Un apoyo concreto."
-              : "A real person. Concrete professional support."}
-          </h2>
-          <p className="text-base md:text-lg text-foreground/80 leading-relaxed">
-            {lang === "it"
-              ? "La fiducia si costruisce con esperienza, competenze ed esempi concreti del mio lavoro."
-              : lang === "fr"
-              ? "La confiance repose sur l’expérience, les compétences et des exemples concrets de mon travail."
-              : lang === "es"
-              ? "La confianza se construye con experiencia, competencias y ejemplos concretos de mi trabajo."
-              : "Trust is built on experience, specialist skills and tangible examples of my work."}
-          </p>
+      <section className="container px-4 md:px-6 py-12 md:py-16" aria-labelledby="experience-heading">
+        <div className="max-w-4xl mb-8 space-y-3">
+          <h2 id="experience-heading" className="text-2xl sm:text-3xl md:text-4xl font-semibold text-primary">{({it: "Esperienza e competenze al servizio del tuo lavoro", en: "Experience and skills to support your work", fr: "Mon expérience et mes compétences au service de votre activité", es: "Experiencia y competencias al servicio de tu actividad"})[lang]}</h2>
+          <p className="text-base md:text-lg text-foreground/80 leading-relaxed">{({it: "Metto a disposizione la mia esperienza professionale e la mia formazione linguistica per supportare professionisti e aziende nella gestione delle attività operative e della comunicazione, in Italia e all’estero.", en: "I draw on my professional experience and language training to help businesses and independent professionals with operational tasks and communication, in Italy and abroad.", fr: "Je mets mon expérience professionnelle et ma formation linguistique au service des entreprises et des indépendants pour leurs activités opérationnelles et leur communication, en Italie et à l’étranger.", es: "Pongo mi experiencia profesional y mi formación lingüística al servicio de empresas y profesionales para apoyar sus tareas operativas y su comunicación, en Italia y en el extranjero."})[lang]}</p>
         </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-          {/* Pillar 1 */}
-          <div className="p-6 rounded-2xl bg-card border border-border/70 hover:border-primary/40 transition-all flex flex-col justify-between space-y-4 shadow-sm">
-            <div className="space-y-2">
-              <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center font-bold">
-                <GraduationCap className="w-5 h-5" />
-              </div>
-              <h3 className="font-bold text-foreground text-base">
-                {lang === "it" ? "Formazione Specialistica" : lang === "fr" ? "Une formation linguistique spécialisée" : lang === "es" ? "Formación lingüística especializada" : "Specialist Language Training"}
-              </h3>
-              <p className="text-xs text-foreground/80 leading-relaxed">
-                {lang === "it"
-                  ? "Laurea in Discipline della Mediazione Linguistica (110 e lode), Università degli Studi di Macerata e Master di I livello in Traduzione Specialistica – Inglese, SSML Ancona." : lang === "fr" ? "Diplôme universitaire italien en médiation linguistique (110/110 avec mention d’honneur), Université de Macerata et master italien de premier niveau en traduction spécialisée (anglais), SSML Ancona." : lang === "es" ? "Título universitario italiano en Mediación Lingüística (110/110 con mención de honor), Universidad de Macerata y máster italiano de primer nivel en Traducción Especializada (inglés), SSML Ancona." : "Degree in Language Mediation (110/110 with honours), University of Macerata and First-level Italian master’s qualification in Specialised Translation (English), SSML Ancona."}
-              </p>
-            </div>
-            <div className="text-[11px] text-primary font-semibold">
-              {lang === "it" ? "IT · EN · FR · ES" : lang === "fr" ? "IT · EN · FR · ES" : lang === "es" ? "IT · EN · FR · ES" : "IT · EN · FR · ES"}
-            </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-6 mb-10">
+          <div className="flex items-start gap-4 py-3">
+            <Briefcase aria-hidden="true" className="w-6 h-6 shrink-0 text-primary mt-1 stroke-[1.5]" />
+            <div className="space-y-2"><h3 className="text-lg font-semibold text-primary">{({it: "Esperienza professionale", en: "Professional experience", fr: "Expérience professionnelle", es: "Experiencia profesional"})[lang]}</h3><p className="text-sm md:text-base text-foreground/80 leading-relaxed">{({it: "Oltre vent’anni di esperienza in diversi contesti professionali, tra assistenza clienti, organizzazione e back office.", en: "Over twenty years of professional experience across customer support, organisation and back-office roles.", fr: "Plus de vingt ans d’expérience professionnelle dans différents contextes, notamment la relation client, l’organisation et le back-office.", es: "Más de veinte años de experiencia en distintos ámbitos profesionales, entre atención al cliente, organización y back office."})[lang]}</p></div>
           </div>
-
-          {/* Pillar 2 */}
-          <div className="p-6 rounded-2xl bg-card border border-border/70 hover:border-primary/40 transition-all flex flex-col justify-between space-y-4 shadow-sm">
-            <div className="space-y-2">
-              <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center font-bold">
-                <Clock className="w-5 h-5" />
-              </div>
-              <h3 className="font-bold text-foreground text-base">
-                {lang === "it" ? "20+ Anni di Esperienza" : lang === "fr" ? "Plus de 20 ans d’expérience" : lang === "es" ? "Más de 20 años de experiencia" : "20+ Years in Operations"}
-              </h3>
-              <p className="text-xs text-foreground/80 leading-relaxed">
-                {lang === "it"
-                  ? "Oltre vent’anni di esperienze professionali in diversi contesti, tra assistenza clienti, organizzazione e attività di back office."
-                  : lang === "fr" ? "Plus de vingt ans d’expérience dans la relation client, l’organisation, le back-office et la communication professionnelle." : lang === "es" ? "Más de veinte años de experiencia en atención al cliente, organización, back office y comunicación profesional." : "Over twenty years of professional experience across customer care, organisation, back-office tasks and client communication."}
-              </p>
-            </div>
-            <div className="text-[11px] text-primary font-semibold">
-              {lang === "it" ? "Precisione & Continuità" : lang === "fr" ? "Précision et continuité" : lang === "es" ? "Precisión y continuidad" : "Precision & Continuity"}
-            </div>
+          <div className="flex items-start gap-4 py-3">
+            <GraduationCap aria-hidden="true" className="w-6 h-6 shrink-0 text-primary mt-1 stroke-[1.5]" />
+            <div className="space-y-2"><h3 className="text-lg font-semibold text-primary">{({it: "Formazione linguistica", en: "Language qualifications", fr: "Formation linguistique", es: "Formación lingüística"})[lang]}</h3><p className="text-sm md:text-base text-foreground/80 leading-relaxed">{({it: "Laurea in Discipline della Mediazione Linguistica (110 e lode), Università di Macerata. Master di I livello in Traduzione Specialistica – Inglese, SSML Ancona.", en: "Degree in Language Mediation (110/110 with honours), University of Macerata. First-level Italian master’s qualification in Specialised Translation (English), SSML Ancona.", fr: "Diplôme universitaire italien en médiation linguistique (110/110 avec mention d’honneur), Université de Macerata. Master italien de premier niveau en traduction spécialisée (anglais), SSML Ancona.", es: "Título universitario italiano en Mediación Lingüística (110/110 con mención de honor), Universidad de Macerata. Máster italiano de primer nivel en Traducción Especializada (inglés), SSML Ancona."})[lang]}</p></div>
           </div>
-
-          {/* Pillar 3 */}
-          <div className="p-6 rounded-2xl bg-card border border-border/70 hover:border-primary/40 transition-all flex flex-col justify-between space-y-4 shadow-sm">
-            <div className="space-y-2">
-              <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center font-bold">
-                <CheckCircle2 className="w-5 h-5" />
-              </div>
-              <h3 className="font-bold text-foreground text-base">
-                {lang === "it" ? "Tariffe & Metodo Chiari" : lang === "fr" ? "Tarifs et méthode transparents" : lang === "es" ? "Tarifas y método transparentes" : "Clear Pricing & Method"}
-              </h3>
-              <p className="text-xs text-foreground/80 leading-relaxed">
-                {lang === "it"
-                  ? "Preventivo confermato per iscritto prima dell'avvio, tracciamento trasparente dei task, nessun costo nascosto a fine mese."
-                  : lang === "fr" ? "Chaque mission fait l’objet d’un devis préalable précisant les prestations, les délais et les tarifs, sans frais imprévus." : lang === "es" ? "Cada encargo se define mediante un presupuesto previo que detalla servicios, plazos y tarifas, sin costes imprevistos." : "Written quotes agreed before work begins, clear per-hour and per-word rates, zero unexpected surcharges."}
-              </p>
-            </div>
-            <div className="text-[11px] text-primary font-semibold">
-              {lang === "it" ? "Da € 28/h · Traduzioni su preventivo" : lang === "fr" ? "Dès 28 €/heure · Traduction sur devis" : lang === "es" ? "Desde 28 €/hora · Traducción según presupuesto" : "From €28/hr · Translation on request"}
-            </div>
+          <div className="flex items-start gap-4 py-3">
+            <Globe aria-hidden="true" className="w-6 h-6 shrink-0 text-primary mt-1 stroke-[1.5]" />
+            <div className="space-y-2"><h3 className="text-lg font-semibold text-primary">{({it: "Competenze multilingue", en: "Multilingual skills", fr: "Compétences multilingues", es: "Competencias multilingües"})[lang]}</h3><p className="text-sm md:text-base text-foreground/80 leading-relaxed">{({it: "Italiano madrelingua, inglese, francese e spagnolo. Traduzione, adattamento dei contenuti e comunicazione professionale.", en: "Native Italian, English, French and Spanish. Translation, content adaptation and professional communication.", fr: "Italien langue maternelle, anglais, français et espagnol. Traduction, adaptation de contenus et communication professionnelle.", es: "Italiano nativo, inglés, francés y español. Traducción, adaptación de contenidos y comunicación profesional."})[lang]}</p></div>
           </div>
-
-          {/* Pillar 4 */}
-          <div className="p-6 rounded-2xl bg-card border border-border/70 hover:border-primary/40 transition-all flex flex-col justify-between space-y-4 shadow-sm">
-            <div className="space-y-2">
-              <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center font-bold">
-                <Globe className="w-5 h-5" />
-              </div>
-              <h3 className="font-bold text-foreground text-base">
-                {lang === "it" ? "Identità e contatto diretto" : lang === "fr" ? "Contact direct avec Noemi" : lang === "es" ? "Contacto directo con Noemi" : "Direct contact with Noemi"}
-              </h3>
-              <p className="text-xs text-foreground/80 leading-relaxed">
-                {lang === "it"
-                  ? "Sede a Castelfidardo (AN), supporto operativo da remoto in tutta Italia ed estero. Parli direttamente con Noemi, senza agenzie o intermediari."
-                  : lang === "fr" ? "Installée à Castelfidardo (Italie), je travaille à distance avec des professionnels en Italie et à l’international, pour des missions de secrétariat, de back-office et de traduction. Vous échangez directement avec moi." : lang === "es" ? "Trabajo desde Castelfidardo (Italia) y colaboro a distancia con profesionales de Italia y del extranjero en tareas de secretaría, back office y traducción. Tratarás directamente conmigo." : "Based in Castelfidardo (Italy), I support professionals remotely in Italy and internationally. You work directly with me, without an agency intermediary."}
-              </p>
-            </div>
-            <div className="text-[11px] text-primary font-semibold">
-              info@noemitomassetti.it
-            </div>
+          <div className="flex items-start gap-4 py-3">
+            <CheckCircle2 aria-hidden="true" className="w-6 h-6 shrink-0 text-primary mt-1 stroke-[1.5]" />
+            <div className="space-y-2"><h3 className="text-lg font-semibold text-primary">{({it: "Metodo di lavoro", en: "Working arrangements", fr: "Méthode de travail", es: "Método de trabajo"})[lang]}</h3><p className="text-sm md:text-base text-foreground/80 leading-relaxed">{({it: "Attività, obiettivi, scadenze e compensi definiti prima dell’avvio di ogni incarico.", en: "Scope, objectives, deadlines and fees agreed before each assignment begins.", fr: "Prestations, objectifs, délais et honoraires définis avant chaque mission.", es: "Tareas, objetivos, plazos y honorarios acordados antes de iniciar cada encargo."})[lang]}</p></div>
           </div>
         </div>
-
-        {/* Portfolio & Case Studies Banner */}
-        <div className="p-8 rounded-3xl bg-secondary/40 border border-primary/25 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="space-y-2 text-center md:text-left">
-            <h3 className="text-xl font-bold text-foreground">
-              {lang === "it"
-                ? "Guarda concretamente come lavoro attraverso esempi dimostrativi e traduzioni commentate." : lang === "fr" ? "Découvrez mes méthodes à travers des exemples de projets et des traductions commentées." : lang === "es" ? "Descubre mi forma de trabajar a través de ejemplos de proyectos y traducciones comentadas." : "Explore my approach through illustrative projects and annotated translation samples."}
-            </h3>
-            <p className="text-xs sm:text-sm text-muted-foreground max-w-xl">
-              {lang === "it"
-                ? "Consulta i casi studio, i confronti prima/dopo e i documenti dimostrativi su traduzione, ricerche informative, back office e contenuti per siti web."
-                : lang === "fr" ? "Consultez des exemples de traduction, de révision et de soutien opérationnel. Ce sont des démonstrations, et non des missions commandées par des clients." : lang === "es" ? "Consulta ejemplos de traducción, revisión y apoyo operativo. Son muestras demostrativas, no encargos de clientes reales." : "Review illustrative methods, source/target translations and operational work samples created for demonstration."}
-            </p>
+        <div className="border-t border-border pt-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="max-w-3xl space-y-3">
+            <h3 className="text-xl md:text-2xl font-semibold text-primary">{({it: "Il mio lavoro, in pratica", en: "My work in practice", fr: "Mon travail en pratique", es: "Mi trabajo en la práctica"})[lang]}</h3>
+            <p className="text-foreground/80 leading-relaxed">{({it: "Una selezione di esempi dimostrativi, traduzioni commentate, documenti operativi, ricerche e contenuti editoriali per conoscere le mie competenze e il mio metodo di lavoro.", en: "Explore illustrative work samples, annotated translations, operational documents, research and editorial content to see my skills and approach in practice.", fr: "Découvrez mes compétences et ma méthode à travers des exemples de démonstration, des traductions commentées, des documents opérationnels, des recherches et des contenus éditoriaux.", es: "Conoce mis competencias y mi método de trabajo a través de ejemplos demostrativos, traducciones comentadas, documentos operativos, búsquedas y contenidos editoriales."})[lang]}</p>
+            <p className="text-sm text-muted-foreground">{({it: "Traduzioni · Back office · Ricerche · Contenuti web", en: "Translation · Back office · Research · Web content", fr: "Traduction · Back-office · Recherche · Contenus web", es: "Traducción · Back office · Investigación · Contenidos web"})[lang]}</p>
           </div>
-          <div className="flex flex-col sm:flex-row items-center gap-3 w-full md:w-auto">
-            <Link
-              to={getLocalizedPath("portfolio", lang)}
-              className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3.5 rounded-full font-bold text-xs uppercase tracking-wider bg-primary text-primary-foreground hover:scale-105 transition-all shadow-md gap-2"
-            >
-              <span>{lang === "it" ? "Esplora gli Esempi di Lavoro" : lang === "fr" ? "DÉCOUVRIR LES EXEMPLES DE TRAVAUX" : lang === "es" ? "VER EJEMPLOS DE TRABAJO" : "View Work Examples"}</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
+          <Link to={getLocalizedPath("portfolio", lang)} className="inline-flex self-start lg:self-center shrink-0 items-center justify-center gap-2 rounded-md bg-primary px-6 py-4 text-sm font-semibold text-primary-foreground hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            {({it: "Esplora il portfolio", en: "Explore the portfolio", fr: "Découvrir le portfolio", es: "Explorar el portfolio"})[lang]} <ArrowRight aria-hidden="true" className="w-4 h-4" />
+          </Link>
         </div>
       </section>
 
