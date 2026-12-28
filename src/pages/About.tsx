@@ -73,15 +73,17 @@ export default function AboutPage() {
             {/* Visual avatar / card */}
             <div className="lg:col-span-5 space-y-6">
               <div className="bg-card border border-border/60 rounded-3xl p-6 sm:p-8 shadow-sm">
+                <svg aria-hidden="true" focusable="false" width="0" height="0" className="absolute pointer-events-none"><defs><filter id="noemi-about-chroma-key" x="0%" y="0%" width="100%" height="100%" colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  12.75 -6.375 -6.375 0 1.5" /></filter></defs></svg>
                 <img
                   src="/noemi-ritratto-editoriale.webp"
-                  onError={(event) => { if (!event.currentTarget.src.endsWith("/noemi-ritratto-approvato.webp")) event.currentTarget.src = "/noemi-ritratto-approvato.webp"; }}
                   alt="Noemi Tomassetti"
                   width="1024"
                   height="1536"
                   loading="eager"
                   decoding="async"
-                  className="block w-full max-w-[240px] h-auto mx-auto rounded-2xl object-contain border border-primary/30 shadow-md mb-6"
+                  onError={(event) => { if (!event.currentTarget.src.endsWith("/noemi-ritratto-approvato.webp")) { event.currentTarget.src = "/noemi-ritratto-approvato.webp"; event.currentTarget.style.filter = "none"; event.currentTarget.style.maskImage = "url('/noemi-ritratto-maschera.png')"; event.currentTarget.style.maskSize = "100% 100%"; } }}
+                  className="block w-full max-w-[240px] h-auto mx-auto object-contain mb-6"
+                  style={{filter:"url(#noemi-about-chroma-key)",maskImage:"linear-gradient(to bottom, black 80%, transparent 100%)",WebkitMaskImage:"linear-gradient(to bottom, black 80%, transparent 100%)"}}
                 />
                 <h2 className="text-2xl font-bold text-foreground">Noemi Tomassetti</h2>
                 <p className="text-xs font-semibold uppercase tracking-wider text-primary mt-1">
