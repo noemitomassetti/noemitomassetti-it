@@ -76,11 +76,11 @@ export default function AboutPage() {
                   src="/noemi-ritratto-editoriale.webp"
                   onError={(event) => { if (!event.currentTarget.src.endsWith("/noemi-ritratto-approvato.webp")) event.currentTarget.src = "/noemi-ritratto-approvato.webp"; }}
                   alt="Noemi Tomassetti"
-                  width="96"
-                  height="96"
+                  width="1024"
+                  height="1536"
                   loading="eager"
                   decoding="async"
-                  className="w-24 h-24 rounded-2xl object-cover object-[center_33%] border-2 border-primary/30 shadow-md mb-6"
+                  className="block w-full max-w-[240px] h-auto mx-auto rounded-2xl object-contain border border-primary/30 shadow-md mb-6"
                 />
                 <h2 className="text-2xl font-bold text-foreground">Noemi Tomassetti</h2>
                 <p className="text-xs font-semibold uppercase tracking-wider text-primary mt-1">
