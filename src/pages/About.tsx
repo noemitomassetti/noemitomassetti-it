@@ -42,7 +42,7 @@ export default function AboutPage() {
   return (
     <Layout lang={lang}>
       {/* ── HERO ── */}
-      <section className="nt-hero relative overflow-hidden pt-12 pb-16 md:pt-20 md:pb-24 border-b border-border/40">
+      <section className="nt-hero relative overflow-hidden pt-10 pb-12 md:pt-14 md:pb-16 border-b border-border/40">
         <div className="container max-w-5xl px-4 sm:px-6 text-center">
 
           <h1 className="nt-editorial-heading text-4xl sm:text-5xl text-foreground mb-5">
@@ -50,7 +50,7 @@ export default function AboutPage() {
           </h1>
 
           <p className="text-base sm:text-xl text-foreground/80 leading-relaxed max-w-3xl mx-auto mb-8">
-            {a.subtitle}
+            {({it:"Esperienza, competenze linguistiche e supporto operativo per la tua attività.",en:"Experience, language expertise and practical support for your business.",fr:"Expérience, expertise linguistique et soutien opérationnel pour votre activité.",es:"Experiencia, competencia lingüística y apoyo operativo para tu actividad."})[lang]}
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -67,7 +67,7 @@ export default function AboutPage() {
       </section>
 
       {/* ── BIO & STORY ── */}
-      <section className="py-16 md:py-24 border-b border-border/40">
+      <section className="py-12 md:py-16 border-b border-border/40">
         <div className="container max-w-5xl px-4 sm:px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             {/* Visual avatar / card */}
@@ -117,7 +117,7 @@ export default function AboutPage() {
             {/* Story text */}
             <div className="lg:col-span-7 space-y-6 text-base sm:text-lg text-foreground/80 leading-relaxed">
               <h3 className="text-2xl sm:text-3xl font-bold text-foreground">
-                {a.storyTitle}
+                {({it:"Esperienza al servizio del tuo lavoro",en:"Experience that supports your work",fr:"Une expérience au service de votre activité",es:"Experiencia al servicio de tu trabajo"})[lang]}
               </h3>
               {a.storyParagraphs.map((para, i) => (
                 <p key={i}>{para}</p>
