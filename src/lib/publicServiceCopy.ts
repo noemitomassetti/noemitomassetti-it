@@ -12,8 +12,8 @@ export const PUBLIC_SERVICE_COPY: Record<Language, { heading: string; intro: str
         "Segreteria, back office e assistenza scritta ai clienti: meno arretrati e scadenze sotto controllo. Gestisco anche comunicazioni e follow-up con potenziali clienti indicati dal committente, secondo le sue istruzioni, senza ricercare o procacciare nuovi clienti."
       ],
       [
-        "Documenti e comunicazioni in altre lingue",
-        "Traduzione specialistica IT ↔ EN/FR/ES e localizzazione: contenuti adatti ai destinatari."
+        "Traduzione di documenti, contenuti e comunicazioni",
+        "Traduzione tra italiano e inglese, francese o spagnolo, revisione e localizzazione di documenti aziendali, email, schede prodotto e contenuti web. Valuto ogni incarico in base alla materia e alla destinazione del testo."
       ],
       [
         "Testi da preparare o revisionare",
@@ -36,7 +36,7 @@ export const PUBLIC_SERVICE_COPY: Record<Language, { heading: string; intro: str
   "en": {
     "heading": "What I can help you with",
     "intro": "Choose the service that fits your operational needs. Every assignment is agreed in writing.",
-    "scope": "I provide organisational secretarial support, operational back office, communications, translation and informational research. I do not offer business administration, accounting, invoicing, prospecting or customer acquisition, telemarketing, recruitment or software development. I can support contacts identified by the client.",
+    "scope": "I provide remote organisational support, back-office assistance, written communications, translation into Italian and desk research. I do not offer business administration, accounting, invoicing, prospecting or customer acquisition, telemarketing, recruitment or software development. I can support contacts identified by the client.",
     "short": "No business administration, accounting, invoicing, tax services or sourcing new customers.",
     "items": [
       [
@@ -44,8 +44,8 @@ export const PUBLIC_SERVICE_COPY: Record<Language, { heading: string; intro: str
         "Secretarial and back-office support, including written customer service, to help manage pending tasks and deadlines. I also handle communications and follow-ups with prospective customers identified by the client, following their instructions, without sourcing or acquiring new customers."
       ],
       [
-        "Documents and communications in other languages",
-        "Specialised IT ↔ EN/FR/ES translation and localisation: content tailored to its audience."
+        "Translation into Italian",
+        "English-to-Italian translation of business documents, emails, product descriptions and website content, with editing and localisation for Italian readers. I assess each assignment according to its subject and intended use."
       ],
       [
         "Texts to write or revise",
@@ -68,7 +68,7 @@ export const PUBLIC_SERVICE_COPY: Record<Language, { heading: string; intro: str
   "fr": {
     "heading": "Les tâches que vous pouvez me confier",
     "intro": "Choisissez la prestation adaptée à vos besoins opérationnels. Chaque mission est définie par écrit.",
-    "scope": "Je propose du secrétariat organisationnel, du back-office opérationnel, de la communication, de la traduction et de la recherche documentaire. Je n’assure ni gestion administrative, ni comptabilité, ni facturation, ni prospection ou acquisition de clients, ni télémarketing, recrutement ou développement logiciel. Je peux suivre des contacts indiqués par le client.",
+    "scope": "Je propose une assistance organisationnelle à distance, un soutien aux tâches de back-office, la gestion des échanges écrits, la traduction vers l’italien et la recherche documentaire. Je n’assure ni gestion administrative, ni comptabilité, ni facturation, ni prospection ou acquisition de clients, ni télémarketing, recrutement ou développement logiciel. Je peux suivre des contacts indiqués par le client.",
     "short": "Hors gestion administrative, comptabilité, facturation, fiscalité et recherche de nouveaux clients.",
     "items": [
       [
@@ -76,8 +76,8 @@ export const PUBLIC_SERVICE_COPY: Record<Language, { heading: string; intro: str
         "Secrétariat, back-office et assistance écrite aux clients : moins de retards et des échéances mieux suivies. Je gère également les échanges et le suivi des clients potentiels identifiés par le client, selon ses consignes, sans rechercher ni acquérir de nouveaux clients."
       ],
       [
-        "Documents et échanges en langues étrangères",
-        "Traduction spécialisée IT ↔ EN/FR/ES et localisation : des contenus adaptés aux destinataires."
+        "Traduction vers l’italien",
+        "Traduction du français vers l’italien de documents professionnels, de courriels, de fiches produits et de contenus web, avec révision et adaptation au public italien. Chaque mission est étudiée selon le domaine et l’usage prévu du texte."
       ],
       [
         "Textes à rédiger ou à réviser",
@@ -100,7 +100,7 @@ export const PUBLIC_SERVICE_COPY: Record<Language, { heading: string; intro: str
   "es": {
     "heading": "En qué puedo ayudarte",
     "intro": "Elige el servicio según tus necesidades operativas. Cada encargo se define por escrito.",
-    "scope": "Ofrezco secretaría organizativa, back office operativo, comunicaciones, traducción e investigación informativa. No realizo administración empresarial, contabilidad, facturación, prospección o captación de clientes, telemarketing, selección de participantes ni desarrollo de software. Puedo dar seguimiento a contactos indicados por el cliente.",
+    "scope": "Ofrezco apoyo organizativo a distancia, tareas de back office, gestión de comunicaciones escritas, traducción al italiano y búsqueda documental. No realizo administración empresarial, contabilidad, facturación, prospección o captación de clientes, telemarketing, selección de personal ni desarrollo de software. Puedo dar seguimiento a contactos indicados por el cliente.",
     "short": "No incluye administración, contabilidad, facturación, fiscalidad ni búsqueda de nuevos clientes.",
     "items": [
       [
@@ -108,8 +108,8 @@ export const PUBLIC_SERVICE_COPY: Record<Language, { heading: string; intro: str
         "Secretaría, back office y atención escrita a clientes: menos tareas pendientes y mejor seguimiento de plazos. También gestiono comunicaciones y seguimientos con potenciales clientes indicados por el cliente, según sus instrucciones, sin buscar ni captar nuevos clientes."
       ],
       [
-        "Documentos y comunicaciones en otros idiomas",
-        "Traducción especializada IT ↔ EN/FR/ES y localización: contenidos adaptados a sus destinatarios."
+        "Traducción al italiano",
+        "Traducción del español al italiano de documentos profesionales, correos, fichas de producto y contenidos web, con revisión y adaptación al público italiano. Valoro cada encargo según la materia y la finalidad del texto."
       ],
       [
         "Textos que necesitan redacción o revisión",
