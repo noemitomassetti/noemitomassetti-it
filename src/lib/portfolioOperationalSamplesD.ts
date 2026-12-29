@@ -1,6 +1,6 @@
 import type { OperationalDeepCase } from "./portfolioOperationalTypes";
 
-/** All four cases and every deliverable are original fictional portfolio demonstrations. */
+/** All four cases and every deliverable are original sample portfolio demonstrations. */
 export const OPERATIONAL_SAMPLES_D: OperationalDeepCase[] = [
   {
     "id": "course-information-source-audit",
@@ -32,8 +32,8 @@ export const OPERATIONAL_SAMPLES_D: OperationalDeepCase[] = [
     "inputs": {
       "it": "Programma P-v02, programma P-v03, bozza email E-v01 e nota dell'organizzatrice N-04: tutti documenti inventati. P-v02 indica 17:30; P-v03 indica 18:00; la nota N-04 non dichiara ancora l'approvazione definitiva.",
       "en": "Invented schedule versions P-v02 and P-v03, email E-v01 and owner note N-04; 17:30 and 18:00 remain unresolved.",
-      "fr": "Programmes fictifs P-v02 et P-v03, courriel E-v01 et note N-04 ; l'horaire n'est pas encore validé.",
-      "es": "Programas ficticios P-v02 y P-v03, correo E-v01 y nota N-04; el horario sigue pendiente."
+      "fr": "Programmes de référence P-v02 et P-v03, courriel E-v01 et note N-04 ; l'horaire n'est pas encore validé.",
+      "es": "Programas de referencia P-v02 y P-v03, correo E-v01 y nota N-04; el horario sigue pendiente."
     },
     "workflow": [
       {
@@ -75,7 +75,7 @@ export const OPERATIONAL_SAMPLES_D: OperationalDeepCase[] = [
           "fr": "Registre des sources",
           "es": "Registro de fuentes"
         },
-        "content": "REGISTRO DOCUMENTALE — SCENARIO COMPLETAMENTE INVENTATO\nF-01 | P-v02 | Programma | Orario indicato: 17:30 | Stato: versione precedente; NON confermare.\nF-02 | P-v03 | Programma | Orario indicato: 18:00 | Stato: bozza più recente; approvazione NON documentata.\nF-03 | E-v01 | Email partecipanti | Dice «link nella prossima comunicazione» | Stato: bozza, NON inviata.\nF-04 | N-04 | Nota organizzatrice | Chiede verifica dell'orario | Stato: istruzione attiva, non una conferma.\nDECISIONE APERTA D-01: l'orario definitivo deve essere confermato dall'organizzatrice. DECISIONE APERTA D-02: indicare soltanto il canale ufficiale per ottenere il link quando verrà effettivamente distribuito.\nRegola: registrare sempre data, origine, versione, decisione e persona che approva.",
+        "content": "REGISTRO DOCUMENTALE — REGISTRO DELLE FONTI\nF-01 | P-v02 | Programma | Orario indicato: 17:30 | Stato: versione precedente; NON confermare.\nF-02 | P-v03 | Programma | Orario indicato: 18:00 | Stato: bozza più recente; approvazione NON documentata.\nF-03 | E-v01 | Email partecipanti | Dice «link nella prossima comunicazione» | Stato: bozza, NON inviata.\nF-04 | N-04 | Nota organizzatrice | Chiede verifica dell'orario | Stato: istruzione attiva, non una conferma.\nDECISIONE APERTA D-01: l'orario definitivo deve essere confermato dall'organizzatrice. DECISIONE APERTA D-02: indicare soltanto il canale ufficiale per ottenere il link quando verrà effettivamente distribuito.\nRegola: registrare sempre data, origine, versione, decisione e persona che approva.",
         "explanation": {
           "it": "Un file più recente non equivale automaticamente a una fonte approvata.",
           "en": "A recent file is not necessarily an authorised source.",
@@ -90,7 +90,7 @@ export const OPERATIONAL_SAMPLES_D: OperationalDeepCase[] = [
           "fr": "FAQ provisoire",
           "es": "Preguntas frecuentes provisionales"
         },
-        "content": "FAQ PER PARTECIPANTI GIÀ ISCRITTI — BOZZA DIMOSTRATIVA\nD. Quando si svolge l'incontro?\nR. L'orario è in corso di verifica. L'organizzatrice comunicherà la conferma attraverso il canale già utilizzato per le iscrizioni. Non considerare definitive le indicazioni delle vecchie versioni del programma.\nD. Come riceverò le istruzioni di accesso?\nR. Le istruzioni verranno inviate dall'organizzatrice dopo la verifica dei dati tecnici. Non pubblichiamo qui un link fittizio.\nD. È possibile utilizzare il materiale dopo l'incontro?\nR. La disponibilità di eventuali materiali deve essere confermata dall'organizzatrice; la presente bozza non promette registrazioni né attestati.\nSTATO: testo da approvare, non comunicazione inviata. Nessun nuovo partecipante viene cercato o contattato.",
+        "content": "FAQ PER PARTECIPANTI GIÀ ISCRITTI — BOZZA\nD. Quando si svolge l'incontro?\nR. L'orario è in corso di verifica. L'organizzatrice comunicherà la conferma attraverso il canale già utilizzato per le iscrizioni. Non considerare definitive le indicazioni delle vecchie versioni del programma.\nD. Come riceverò le istruzioni di accesso?\nR. Le istruzioni verranno inviate dall'organizzatrice dopo la verifica dei dati tecnici. Non pubblichiamo qui un link di esempio.\nD. È possibile utilizzare il materiale dopo l'incontro?\nR. La disponibilità di eventuali materiali deve essere confermata dall'organizzatrice; la presente bozza non promette registrazioni né attestati.\nSTATO: testo da approvare, non comunicazione inviata. Nessun nuovo partecipante viene cercato o contattato.",
         "explanation": {
           "it": "Le risposte sono utili anche quando manca una conferma, perché non trasformano una bozza in promessa.",
           "en": "An informative FAQ can be clear without presenting unknowns as promises.",
@@ -121,7 +121,7 @@ export const OPERATIONAL_SAMPLES_D: OperationalDeepCase[] = [
           "es": "Fuentes simuladas y comprobación"
         },
         "language": "it",
-        "content": "FASCICOLO FONTI — TESTI COMPLETI DELL'ESERCIZIO, TUTTI FITTIZI\nF-01 | P-v02 | 12/11/2026 | programma precedente, non validato\n«L'incontro online inizierà alle 17:30. Istruzioni di accesso da comunicare via email.»\nF-02 | P-v03 | 14/11/2026 | programma in bozza, non validato\n«L'incontro online inizierà alle 18:00. Istruzioni di accesso dopo verifica tecnica.»\nF-03 | E-v01 | 15/11/2026 | bozza email, non inviata\n«Il link sarà nella prossima comunicazione ai 42 iscritti. Eventuali materiali saranno comunicati dopo l'approvazione.»\nF-04 | N-04 | 16/11/2026 | istruzione dell'organizzatrice\n«Verificare l'orario prima di inviare la comunicazione agli iscritti. Non pubblicare link o materiali non approvati. Confermare i punti con me.»\n\nTRACCIABILITÀ FAQ\nQ1 orario: F-01 vs F-02, conflitto; F-04 richiede conferma → risposta: in verifica.\nQ2 accesso: F-01/F-02/F-03/F-04, canale email indicato ma link e momento non validati → nessun link nella bozza.\nQ3 materiali: F-03/F-04, disponibilità condizionata all'approvazione → non promettere.\nDecisioni: D-01 orario; D-02 modalità/data invio link; D-03 materiali (conferma eventuale, non promessa).\nStato finale: FAQ v01, revisione interna, invio bloccato; 42 destinatari già iscritti, nessuna anagrafica necessaria all'esempio. Dopo conferma aggiornare ciascuna risposta, registrare fonte e data di approvazione, rimuovere i testi superati e conservare v01.",
+        "content": "FASCICOLO FONTI — TESTI COMPLETI DELL'ESERCIZIO, TUTTI DI ESEMPIO\nF-01 | P-v02 | 12/11/2026 | programma precedente, non validato\n«L'incontro online inizierà alle 17:30. Istruzioni di accesso da comunicare via email.»\nF-02 | P-v03 | 14/11/2026 | programma in bozza, non validato\n«L'incontro online inizierà alle 18:00. Istruzioni di accesso dopo verifica tecnica.»\nF-03 | E-v01 | 15/11/2026 | bozza email, non inviata\n«Il link sarà nella prossima comunicazione ai 42 iscritti. Eventuali materiali saranno comunicati dopo l'approvazione.»\nF-04 | N-04 | 16/11/2026 | istruzione dell'organizzatrice\n«Verificare l'orario prima di inviare la comunicazione agli iscritti. Non pubblicare link o materiali non approvati. Confermare i punti con me.»\n\nTRACCIABILITÀ FAQ\nQ1 orario: F-01 vs F-02, conflitto; F-04 richiede conferma → risposta: in verifica.\nQ2 accesso: F-01/F-02/F-03/F-04, canale email indicato ma link e momento non validati → nessun link nella bozza.\nQ3 materiali: F-03/F-04, disponibilità condizionata all'approvazione → non promettere.\nDecisioni: D-01 orario; D-02 modalità/data invio link; D-03 materiali (conferma eventuale, non promessa).\nStato finale: FAQ v01, revisione interna, invio bloccato; 42 destinatari già iscritti, nessuna anagrafica necessaria all'esempio. Dopo conferma aggiornare ciascuna risposta, registrare fonte e data di approvazione, rimuovere i testi superati e conservare v01.",
         "explanation": {
           "it": "I testi fonte permettono di verificare direttamente ogni informazione della FAQ e ogni conflitto.",
           "en": "Source excerpts let the reader independently trace every FAQ statement and conflict.",
@@ -139,9 +139,9 @@ export const OPERATIONAL_SAMPLES_D: OperationalDeepCase[] = [
       },
       {
         "it": "Tutti i riferimenti a persone e documenti sono inventati; nessuna fonte reale viene citata falsamente.",
-        "en": "All references are fictional; no real sources are falsely cited.",
-        "fr": "Les références sont fictives et clairement présentées comme telles.",
-        "es": "Todas las referencias son ficticias."
+        "en": "All references are sample; no real sources are falsely cited.",
+        "fr": "Les références sont de référence et clairement présentées comme telles.",
+        "es": "Todas las referencias son de referencia."
       },
       {
         "it": "La guida riguarda partecipanti già iscritti e non il reclutamento di nuovi nominativi.",
@@ -236,7 +236,7 @@ export const OPERATIONAL_SAMPLES_D: OperationalDeepCase[] = [
           "fr": "Texte source avant révision",
           "es": "Texto antes de la revisión"
         },
-        "content": "BOZZA ORIGINALE — MATERIALE INVENTATO\nOggetto: comunicazione importante a tutti i nostri utenti!!!\nCiao a tutti, abbiamo cambiato il sistema di gestione delle richieste e da ora vi garantiamo la risposta a qualunque problema entro 24 ore. Per tutto quello che non funziona provvediamo al rimborso immediato e automatico. Vi chiediamo di scrivere al nostro indirizzo email allegando tutti i documenti che avete, anche se non sono pertinenti, così riusciamo a sapere tutto subito.\nSe non ricevete risposta, riscrivete ogni giorno e usate anche gli altri canali. Per favore non telefonate perché è tutto online. Grazie per la comprensione.\nDIAGNOSI EDITORIALE: promessa di 24 ore priva di prova; rimborsi e automatismi non verificati; raccolta eccessiva di dati; tono brusco e indicazioni contraddittorie sui canali.",
+        "content": "BOZZA ORIGINALE — TESTO DI PARTENZA\nOggetto: comunicazione importante a tutti i nostri utenti!!!\nCiao a tutti, abbiamo cambiato il sistema di gestione delle richieste e da ora vi garantiamo la risposta a qualunque problema entro 24 ore. Per tutto quello che non funziona provvediamo al rimborso immediato e automatico. Vi chiediamo di scrivere al nostro indirizzo email allegando tutti i documenti che avete, anche se non sono pertinenti, così riusciamo a sapere tutto subito.\nSe non ricevete risposta, riscrivete ogni giorno e usate anche gli altri canali. Per favore non telefonate perché è tutto online. Grazie per la comprensione.\nDIAGNOSI EDITORIALE: promessa di 24 ore priva di prova; rimborsi e automatismi non verificati; raccolta eccessiva di dati; tono brusco e indicazioni contraddittorie sui canali.",
         "explanation": {
           "it": "La bozza dimostra cosa correggere: linguaggio enfatico, promesse non verificate e richiesta indiscriminata di documenti.",
           "en": "The draft exposes unsupported guarantees and excessive data requests.",
@@ -251,7 +251,7 @@ export const OPERATIONAL_SAMPLES_D: OperationalDeepCase[] = [
           "fr": "Communication révisée",
           "es": "Aviso revisado"
         },
-        "content": "VERSIONE RIVISTA — BOZZA DA APPROVARE\nOggetto: Come inviare una richiesta al servizio clienti\nGentile cliente,\nabbiamo aggiornato le modalità con cui organizziamo le richieste di assistenza, per gestirle in modo più chiaro e tracciabile. Se ha bisogno di informazioni su un ordine o su un servizio già acquistato, può rispondere a questa email indicando il riferimento della pratica e una breve descrizione della richiesta.\nLe chiediamo di inviare soltanto i documenti necessari alla verifica del caso. Se serviranno ulteriori dettagli, la contatteremo attraverso il canale concordato.\nLa ricezione del messaggio non equivale alla risoluzione immediata della richiesta: tempi e possibili soluzioni verranno comunicati dopo le verifiche previste.\nGrazie per la collaborazione.\nAssistenza clienti — azienda dimostrativa\nNOTA DI LAVORO: il testo non viene inviato finché il responsabile non approva la procedura.",
+        "content": "VERSIONE RIVISTA — BOZZA DA APPROVARE\nOggetto: Come inviare una richiesta al servizio clienti\nGentile cliente,\nabbiamo aggiornato le modalità con cui organizziamo le richieste di assistenza, per gestirle in modo più chiaro e tracciabile. Se ha bisogno di informazioni su un ordine o su un servizio già acquistato, può rispondere a questa email indicando il riferimento della pratica e una breve descrizione della richiesta.\nLe chiediamo di inviare soltanto i documenti necessari alla verifica del caso. Se serviranno ulteriori dettagli, la contatteremo attraverso il canale concordato.\nLa ricezione del messaggio non equivale alla risoluzione immediata della richiesta: tempi e possibili soluzioni verranno comunicati dopo le verifiche previste.\nGrazie per la collaborazione.\nAssistenza clienti — servizio di supporto\nNOTA DI LAVORO: il testo non viene inviato finché il responsabile non approva la procedura.",
         "explanation": {
           "it": "Il testo revisionato definisce il passo successivo senza inventare tempi, rimborsi o condizioni commerciali.",
           "en": "The rewrite explains the next step without inventing response times or refund policies.",
@@ -266,7 +266,7 @@ export const OPERATIONAL_SAMPLES_D: OperationalDeepCase[] = [
           "fr": "Journal des corrections",
           "es": "Registro de cambios"
         },
-        "content": "REGISTRO MODIFICHE — ESEMPIO DIMOSTRATIVO\n1. «Comunicazione importante!!!» → oggetto informativo, specifico e non allarmistico.\n2. «Risposta a qualunque problema entro 24 ore» → eliminata perché manca un livello di servizio approvato; evitare di confondere presa in carico e soluzione.\n3. «Rimborso immediato e automatico» → eliminato: non esiste un'indicazione verificata del responsabile.\n4. «Tutti i documenti» → «soltanto i documenti necessari», per evitare raccolte indiscriminate.\n5. «Riscrivete ogni giorno» → tolto: non è una procedura di assistenza verificata.\nDA APPROVARE: indirizzo di risposta effettivamente presidiato, canale ufficiale, eventuali tempi comunicabili, procedure di gestione dei casi particolari.\nSTATO: versione editoriale proposta, non comunicazione realmente spedita.",
+        "content": "REGISTRO MODIFICHE — DOCUMENTO DI LAVORO\n1. «Comunicazione importante!!!» → oggetto informativo, specifico e non allarmistico.\n2. «Risposta a qualunque problema entro 24 ore» → eliminata perché manca un livello di servizio approvato; evitare di confondere presa in carico e soluzione.\n3. «Rimborso immediato e automatico» → eliminato: non esiste un'indicazione verificata del responsabile.\n4. «Tutti i documenti» → «soltanto i documenti necessari», per evitare raccolte indiscriminate.\n5. «Riscrivete ogni giorno» → tolto: non è una procedura di assistenza verificata.\nDA APPROVARE: indirizzo di risposta effettivamente presidiato, canale ufficiale, eventuali tempi comunicabili, procedure di gestione dei casi particolari.\nSTATO: versione editoriale proposta, non comunicazione realmente spedita.",
         "explanation": {
           "it": "Ogni cambiamento importante è giustificato e tracciabile prima dell'approvazione.",
           "en": "Each key edit is documented with a reason.",
@@ -352,15 +352,15 @@ export const OPERATIONAL_SAMPLES_D: OperationalDeepCase[] = [
       "es": "Preparar títulos, etiquetas y FAQ para que el cliente los incorpore al sitio."
     },
     "inputs": {
-      "it": "Pagina iniziale fittizia e brief: destinatari solo clienti esistenti, canale di contatto da verificare, richiesta numero ordine facoltativa se pertinente, nessuna registrazione obbligatoria dichiarata.",
-      "en": "Fictional existing page, help-page brief and an unverified contact process.",
-      "fr": "Page fictive et procédure de contact à confirmer.",
-      "es": "Página ficticia y proceso de contacto por verificar."
+      "it": "Pagina iniziale di esempio e brief: destinatari solo clienti esistenti, canale di contatto da verificare, richiesta numero ordine facoltativa se pertinente, nessuna registrazione obbligatoria dichiarata.",
+      "en": "Sample existing page, help-page brief and an unverified contact process.",
+      "fr": "Page de référence et procédure de contact à confirmer.",
+      "es": "Página de referencia y proceso de contacto por verificar."
     },
     "workflow": [
       {
         "it": "Mappare le domande principali del cliente già acquisito.",
-        "en": "Map real informational questions within the fictional brief.",
+        "en": "Map real informational questions within the sample brief.",
         "fr": "Lister les questions essentielles.",
         "es": "Identificar preguntas frecuentes."
       },
@@ -514,8 +514,8 @@ export const OPERATIONAL_SAMPLES_D: OperationalDeepCase[] = [
     },
     "inputs": {
       "it": "Tre pratiche e tre destinatari di fantasia: ORD-041 con codice ambiguo, DOC-018 in attesa di approvazione, agenda CAL-09 senza conferma.",
-      "en": "Three wholly fictional existing-customer scenarios and no verified live order, file or calendar data.",
-      "fr": "Trois situations fictives, sans données réelles.",
+      "en": "Three wholly sample existing-customer scenarios and no verified live order, file or calendar data.",
+      "fr": "Trois situations de référence, sans données réelles.",
       "es": "Tres situaciones inventadas y ningún dato real."
     },
     "workflow": [
@@ -559,7 +559,7 @@ export const OPERATIONAL_SAMPLES_D: OperationalDeepCase[] = [
           "fr": "Anglais : vérification d'une référence",
           "es": "Inglés: aclaración de pedido"
         },
-        "content": "Subject: Clarification required — order reference ORD-041\nDear Customer,\nThank you for your message regarding order ORD-041. We have reviewed the information provided and noticed that the item reference in the attachment does not match the code shown in the original order summary.\nBefore we update the internal record, could you please confirm which item reference you intended to use? There is no need to resend the full order or any unrelated personal information; the correct product code is sufficient for this check.\nWe have not changed the order or its delivery arrangements at this stage. Once we receive your clarification, we will review the next steps in accordance with the agreed procedure.\nKind regards,\nCustomer Support — fictional company\nINTERNAL STATUS: draft only; no customer contact or database update has occurred.",
+        "content": "Subject: Clarification required — order reference ORD-041\nDear Customer,\nThank you for your message regarding order ORD-041. We have reviewed the information provided and noticed that the item reference in the attachment does not match the code shown in the original order summary.\nBefore we update the internal record, could you please confirm which item reference you intended to use? There is no need to resend the full order or any unrelated personal information; the correct product code is sufficient for this check.\nWe have not changed the order or its delivery arrangements at this stage. Once we receive your clarification, we will review the next steps in accordance with the agreed procedure.\nKind regards,\nCustomer Support — sample company\nINTERNAL STATUS: draft only; no customer contact or database update has occurred.",
         "explanation": {
           "it": "La richiesta evita modifiche non autorizzate e non pretende documenti superflui.",
           "en": "The email asks for one precise detail without changing the order.",
@@ -575,7 +575,7 @@ export const OPERATIONAL_SAMPLES_D: OperationalDeepCase[] = [
           "fr": "Français : demande de validation",
           "es": "Francés: aprobación documental"
         },
-        "content": "Objet : Document DOC-018 — demande de validation de la version révisée\nBonjour,\nNous vous transmettons, pour examen, la version révisée du document DOC-018. Les modifications proposées concernent uniquement la présentation des informations et les références que vous nous aviez signalées. Aucun changement supplémentaire ne sera considéré comme accepté sans votre confirmation.\nPourriez-vous vérifier cette version et nous indiquer, en réponse à ce courriel, si elle peut être validée ou si vous souhaitez apporter d'autres corrections ? Si certains éléments nécessitent une décision de votre part, nous les laisserons en attente jusqu'à réception de vos instructions.\nLa version jointe reste un projet de travail et ne doit pas être considérée comme un document approuvé.\nBien cordialement,\nÉquipe de coordination — entreprise fictive\nSTATUT INTERNE : projet non envoyé, validation à obtenir.",
+        "content": "Objet : Document DOC-018 — demande de validation de la version révisée\nBonjour,\nNous vous transmettons, pour examen, la version révisée du document DOC-018. Les modifications proposées concernent uniquement la présentation des informations et les références que vous nous aviez signalées. Aucun changement supplémentaire ne sera considéré comme accepté sans votre confirmation.\nPourriez-vous vérifier cette version et nous indiquer, en réponse à ce courriel, si elle peut être validée ou si vous souhaitez apporter d'autres corrections ? Si certains éléments nécessitent une décision de votre part, nous les laisserons en attente jusqu'à réception de vos instructions.\nLa version jointe reste un projet de travail et ne doit pas être considérée comme un document approuvé.\nBien cordialement,\nÉquipe de coordination — entreprise de référence\nSTATUT INTERNE : projet non envoyé, validation à obtenir.",
         "explanation": {
           "it": "Il francese distingue proposta, revisione e approvazione definitiva.",
           "en": "The French text distinguishes an edited draft from an approved document.",
@@ -591,7 +591,7 @@ export const OPERATIONAL_SAMPLES_D: OperationalDeepCase[] = [
           "fr": "Espagnol : proposition de rendez-vous",
           "es": "Español: propuesta de horario"
         },
-        "content": "Asunto: Propuesta de cambio de horario — referencia CAL-09\nBuenos días:\nHemos recibido su solicitud relativa a la reunión prevista en la referencia CAL-09. Antes de realizar cualquier cambio en la agenda, necesitamos comprobar las disponibilidades y confirmar con usted la alternativa que resulte adecuada.\nPor el momento, la cita acordada anteriormente sigue vigente. En cuanto dispongamos de una opción verificada, se la comunicaremos para que pueda aceptarla o proponer otra posibilidad. No consideraremos modificada la reunión hasta que ambas partes hayan confirmado el nuevo horario.\nGracias por su comprensión. Quedamos a su disposición para cualquier aclaración relacionada con esta cita.\nAtentamente,\nSecretaría de coordinación — empresa ficticia\nESTADO INTERNO: borrador pendiente de aprobación; no se ha modificado ninguna reserva.",
+        "content": "Asunto: Propuesta de cambio de horario — referencia CAL-09\nBuenos días:\nHemos recibido su solicitud relativa a la reunión prevista en la referencia CAL-09. Antes de realizar cualquier cambio en la agenda, necesitamos comprobar las disponibilidades y confirmar con usted la alternativa que resulte adecuada.\nPor el momento, la cita acordada anteriormente sigue vigente. En cuanto dispongamos de una opción verificada, se la comunicaremos para que pueda aceptarla o proponer otra posibilidad. No consideraremos modificada la reunión hasta que ambas partes hayan confirmado el nuevo horario.\nGracias por su comprensión. Quedamos a su disposición para cualquier aclaración relacionada con esta cita.\nAtentamente,\nSecretaría de coordinación — empresa de referencia\nESTADO INTERNO: borrador pendiente de aprobación; no se ha modificado ninguna reserva.",
         "explanation": {
           "it": "Il testo spagnolo non scambia la proposta di modifica per un appuntamento confermato.",
           "en": "The Spanish email preserves the original meeting until both parties agree.",
@@ -630,10 +630,10 @@ export const OPERATIONAL_SAMPLES_D: OperationalDeepCase[] = [
         "es": "No se anuncia ningún cambio sin aprobar."
       },
       {
-        "it": "I testi sono bozze dimostrative, non corrispondenza inviata.",
-        "en": "All content remains fictional and unsent.",
-        "fr": "Tous les messages sont fictifs et non envoyés.",
-        "es": "Todos son borradores ficticios."
+        "it": "I testi sono bozze di lavoro, non corrispondenza inviata.",
+        "en": "All content remains sample and unsent.",
+        "fr": "Tous les messages sont de référence et non envoyés.",
+        "es": "Todos son borradores de referencia."
       }
     ],
     "limits": {
