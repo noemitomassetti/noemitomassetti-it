@@ -1,20 +1,20 @@
 import { Link, useLocation, useParams } from "react-router-dom";
-import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, FileText, Globe2, ShieldCheck } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, FileText, Globe2 } from "lucide-react";
 import { Layout } from "@/components/Layout";
 import { useSEO } from "@/hooks/useSEO";
 import { BASE_DOMAIN, getLanguageFromPath, getLocalizedPath } from "@/lib/i18n/routes";
-import { DIRECTION_LABELS, TRANSLATION_SAMPLE_NOTICE } from "@/lib/portfolioDeepTypes";
-import { OPERATIONAL_NOTICE } from "@/lib/portfolioOperationalTypes";
+import { DIRECTION_LABELS } from "@/lib/portfolioDeepTypes";
+import { PortfolioDownload } from "@/components/PortfolioDownload";
+import { getPortfolioTitle, RESULT_ARTIFACT } from "@/lib/portfolioPresentation";
 import { getDeepPortfolioItem, getDeepPortfolioPath } from "@/lib/portfolioDeepCatalog";
 import type { Language } from "@/lib/i18n/types";
 
-function csvContent(content:string){const rows=content.split("\n").filter(line=>line.split("|").length>=3);if(rows.length<2)return null;const width=rows[0].split("|").length;return "\uFEFF"+rows.filter(line=>line.split("|").length===width).map(line=>line.split("|").map(cell=>'"'+cell.trim().replace(/"/g,'""')+'"').join(";")).join("\r\n");}
 const LANGS: Language[] = ["it", "en", "fr", "es"];
 const labels = {
-  it: { back:"Torna al portfolio", eyebrow:"Elaborato professionale", disclaimer:"Come interpretare l’esempio", context:"Contesto operativo", source:"Testo originale", target:"Traduzione", italianWorkNote:"Il documento è in italiano perché rappresenta un incarico di supporto rivolto a clienti italiani; l’analisi è disponibile nella lingua selezionata.", multilingualWorkNote:"In questo esempio i documenti sono presentati nella lingua indicata per ciascun elaborato; le spiegazioni sono disponibili nella lingua di navigazione.", method:"Metodo di lavoro e decisioni", glossary:"Scelte terminologiche a confronto", quality:"Controlli di qualità e limiti", output:"Elaborato e consegna", workflow:"Procedura operativa", inputs:"Materiali iniziali", objective:"Obiettivo del lavoro", artifacts:"Documenti di lavoro", limits:"Cosa non comprende il servizio", contact:"Richiedi un preventivo per un progetto simile", services:"Vedi tutti i servizi", note:"Nota operativa", missing:"Dossier non disponibile", authored:"Esempio originale, non commissionato", result:"Cosa riceverebbe il cliente" },
-  en: { back:"Back to work samples", eyebrow:"Professional work", disclaimer:"How to interpret this example", context:"Scenario and business need", source:"Original source", target:"Translation", italianWorkNote:"The sample deliverable is in Italian because it illustrates work for Italian-speaking customers. The context and professional explanations are available in your selected language.", multilingualWorkNote:"This example includes actual sample deliverables in the language shown for each document; the explanations are available in your selected language.", method:"Working method and decisions", glossary:"Terminology and translation choices", quality:"Quality checks and limitations", output:"Deliverable and handover", workflow:"Operational workflow", inputs:"Starting materials", objective:"Objective", artifacts:"Work documents", limits:"What this service does not include", contact:"Request a quote for similar work", services:"Explore all services", note:"Work note", missing:"Dossier not found", authored:"Original sample, not commissioned", result:"What a client would receive" },
-  fr: { back:"Retour au portfolio", eyebrow:"Travail professionnel", disclaimer:"Comment lire cet exemple", context:"Contexte et besoin", source:"Texte source", target:"Traduction", italianWorkNote:"Le document d’exemple est en italien car il illustre un travail destiné à des clients italiens. Les explications sont disponibles dans la langue sélectionnée.", multilingualWorkNote:"Cet exemple présente des livrables dans la langue indiquée pour chaque document ; les explications sont disponibles dans la langue de navigation.", method:"Méthode et décisions", glossary:"Terminologie et choix de traduction", quality:"Contrôles de qualité et limites", output:"Livrable et transmission", workflow:"Procédure opérationnelle", inputs:"Documents de départ", objective:"Objectif", artifacts:"Documents de travail", limits:"Ce que la prestation n’inclut pas", contact:"Demander un devis pour un projet similaire", services:"Voir les prestations", note:"Note de travail", missing:"Dossier indisponible", authored:"Exemple original, non commandé", result:"Ce que recevrait le client" },
-  es: { back:"Volver al portfolio", eyebrow:"Trabajo profesional", disclaimer:"Cómo interpretar el ejemplo", context:"Contexto y necesidad", source:"Texto de origen", target:"Traducción", italianWorkNote:"El documento de muestra está en italiano porque representa tareas destinadas a clientes italianos. Las explicaciones están disponibles en el idioma elegido.", multilingualWorkNote:"Este ejemplo presenta documentos en el idioma indicado en cada uno; las explicaciones están disponibles en el idioma de navegación.", method:"Método y decisiones", glossary:"Terminología y decisiones", quality:"Controles de calidad y límites", output:"Entrega y resultado", workflow:"Proceso operativo", inputs:"Materiales iniciales", objective:"Objetivo", artifacts:"Documentos de trabajo", limits:"Qué no incluye el servicio", contact:"Solicitar presupuesto para un trabajo similar", services:"Ver los servicios", note:"Nota de trabajo", missing:"Dossier no disponible", authored:"Muestra original, no encargada", result:"Qué recibiría el cliente" }
+  it: { back:"Torna al portfolio", eyebrow:"Elaborato professionale", disclaimer:"Nota professionale", context:"Contesto operativo", source:"Testo originale", target:"Traduzione", italianWorkNote:"Documenti in italiano; descrizioni e note nella lingua selezionata.", multilingualWorkNote:"In questo esempio i documenti sono presentati nella lingua indicata per ciascun elaborato; le spiegazioni sono disponibili nella lingua di navigazione.", method:"Metodo di lavoro e decisioni", glossary:"Scelte terminologiche a confronto", quality:"Controlli di qualità e limiti", output:"Elaborato e consegna", workflow:"Procedura operativa", inputs:"Materiali iniziali", objective:"Obiettivo del lavoro", artifacts:"Documenti di lavoro", limits:"Cosa non comprende il servizio", contact:"Richiedi un preventivo per un progetto simile", services:"Vedi tutti i servizi", note:"Nota operativa", missing:"Dossier non disponibile", authored:"Esempio originale, non commissionato", result:"Cosa riceverebbe il cliente" },
+  en: { back:"Back to work samples", eyebrow:"Professional work", disclaimer:"Professional note", context:"Scenario and business need", source:"Original source", target:"Translation", italianWorkNote:"Documents in Italian; descriptions and notes in your selected language.", multilingualWorkNote:"This example includes actual sample deliverables in the language shown for each document; the explanations are available in your selected language.", method:"Working method and decisions", glossary:"Terminology and translation choices", quality:"Quality checks and limitations", output:"Deliverable and handover", workflow:"Operational workflow", inputs:"Starting materials", objective:"Objective", artifacts:"Work documents", limits:"What this service does not include", contact:"Request a quote for similar work", services:"Explore all services", note:"Work note", missing:"Dossier not found", authored:"Original sample, not commissioned", result:"What a client would receive" },
+  fr: { back:"Retour au portfolio", eyebrow:"Travail professionnel", disclaimer:"Note professionnelle", context:"Contexte et besoin", source:"Texte source", target:"Traduction", italianWorkNote:"Documents en italien ; descriptions et notes dans la langue sélectionnée.", multilingualWorkNote:"Cet exemple présente des livrables dans la langue indiquée pour chaque document ; les explications sont disponibles dans la langue de navigation.", method:"Méthode et décisions", glossary:"Terminologie et choix de traduction", quality:"Contrôles de qualité et limites", output:"Livrable et transmission", workflow:"Procédure opérationnelle", inputs:"Documents de départ", objective:"Objectif", artifacts:"Documents de travail", limits:"Ce que la prestation n’inclut pas", contact:"Demander un devis pour un projet similaire", services:"Voir les prestations", note:"Note de travail", missing:"Dossier indisponible", authored:"Exemple original, non commandé", result:"Ce que recevrait le client" },
+  es: { back:"Volver al portfolio", eyebrow:"Trabajo profesional", disclaimer:"Nota profesional", context:"Contexto y necesidad", source:"Texto de origen", target:"Traducción", italianWorkNote:"Documentos en italiano; descripciones y notas en el idioma elegido.", multilingualWorkNote:"Este ejemplo presenta documentos en el idioma indicado en cada uno; las explicaciones están disponibles en el idioma de navegación.", method:"Método y decisiones", glossary:"Terminología y decisiones", quality:"Controles de calidad y límites", output:"Entrega y resultado", workflow:"Proceso operativo", inputs:"Materiales iniciales", objective:"Objetivo", artifacts:"Documentos de trabajo", limits:"Qué no incluye el servicio", contact:"Solicitar presupuesto para un trabajo similar", services:"Ver los servicios", note:"Nota de trabajo", missing:"Dossier no disponible", authored:"Muestra original, no encargada", result:"Qué recibiría el cliente" }
 } satisfies Record<Language,Record<string,string>>;
 const CTA_HEADINGS:Record<Language,string>={it:"Hai un progetto simile?",en:"Working on something similar?",fr:"Vous avez un projet similaire ?",es:"¿Tienes un proyecto similar?"};
 const OG_LOCALES:Record<Language,string>={it:"it_IT",en:"en_GB",fr:"fr_FR",es:"es_ES"};
@@ -57,7 +57,7 @@ export default function PortfolioDeepCase() {
   const { slug } = useParams<{slug:string}>();
   const entry = getDeepPortfolioItem(slug || "");
   const t=labels[lang];
-  const title = entry?.item.title[lang] || t.missing;
+  const title = entry ? getPortfolioTitle(entry.item.id,entry.item.title,lang) : t.missing;
   const subtitle = !entry ? "" : entry.kind === "translation" ? entry.item.domain[lang] : entry.item.service[lang];
   const path = entry ? getDeepPortfolioPath(entry.item.id,lang) : getLocalizedPath("portfolio",lang);
   const canonical=BASE_DOMAIN+path;
@@ -89,31 +89,29 @@ export default function PortfolioDeepCase() {
   const isTranslation=entry.kind==="translation";
   return <Layout lang={lang}>
     <div className="bg-background pb-24">
-      <header className="border-b border-border/60 bg-secondary/20 py-6 md:py-9">
+      <header className="border-b border-border/60 bg-secondary/20 py-4 md:py-6">
         <div className="container max-w-5xl mx-auto px-5">
-          <Link to={getLocalizedPath("portfolio",lang)} className="inline-flex items-center gap-2 font-semibold text-primary hover:underline text-sm mb-7">
+          <Link to={getLocalizedPath("portfolio",lang)} className="inline-flex items-center gap-2 font-semibold text-primary hover:underline text-sm mb-3">
             <ArrowLeft size={17}/>{t.back}
           </Link>
-          <p className="text-xs uppercase tracking-widest font-semibold text-primary flex items-center gap-2"><BookOpen size={16}/>{t.eyebrow}</p>
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-foreground mt-4 mb-5 leading-tight">{title}</h1>
-          <p className="text-lg text-foreground/80 max-w-3xl leading-relaxed">{subtitle}</p>
+
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-foreground mt-2 mb-3 leading-tight">{title}</h1>
+          <p className="text-base text-foreground/80 max-w-3xl leading-relaxed">{subtitle}</p>
           {isTranslation && <p className="mt-4 font-semibold text-primary text-sm">{DIRECTION_LABELS[entry.item.direction]}</p>}
-          <nav aria-label="Language / Lingua / Langue / Idioma" className="flex flex-wrap gap-2 mt-8">
-            {LANGS.map(l=><Link key={l} to={getDeepPortfolioPath(entry.item.id,l)} lang={l} aria-current={lang===l?"page":undefined}
-               className={"px-4 py-2 text-xs rounded-full border font-semibold focus-visible:ring-2 focus-visible:ring-primary " + (lang===l?"bg-primary border-primary text-primary-foreground":"border-border hover:border-primary")}>{l.toUpperCase()}</Link>)}
-          </nav>
+
         </div>
       </header>
 
       <div className="container max-w-5xl mx-auto px-5">
-        <p className="mt-5 text-xs text-muted-foreground">{t.authored}</p>
+
 
 
 
         {entry.kind==="translation" ? <>
           <section className="mt-8" aria-label={t.source}>
             <h2 className="text-2xl font-bold mb-3">{t.source} / {t.target}</h2>
-            <p className="text-sm text-muted-foreground mb-7">{DIRECTION_LABELS[entry.item.direction]} · {t.authored}</p>
+            <p className="text-sm text-muted-foreground mb-3">{DIRECTION_LABELS[entry.item.direction]}</p>
+            <PortfolioDownload title={title} content={t.source+" · "+entry.item.direction.split("-")[0]+"\n"+entry.item.source.join("\n\n")+"\n\n"+t.target+" · "+entry.item.direction.split("-")[1]+"\n"+entry.item.target.join("\n\n")} filename={entry.item.id+"-"+lang} lang={lang}/>
             <div className="grid gap-5 lg:grid-cols-2">
               <article className="rounded-xl border border-border/70 bg-card p-5 sm:p-7">
                 <h3 className="text-xs uppercase tracking-widest text-muted-foreground font-bold mb-5">{t.source} · {entry.item.direction.split("-")[0]}</h3>
@@ -125,8 +123,8 @@ export default function PortfolioDeepCase() {
               </article>
             </div>
           </section>
-          <section className="mt-8">
-            <h2 className="text-2xl font-bold mb-6">{t.glossary}</h2>
+          <details className="mt-6 border border-border rounded-lg p-4"><summary className="font-semibold cursor-pointer">{t.glossary}</summary>
+            <section className="mt-4">
             <div className="grid gap-4">{entry.item.terminology.map((choice,i)=><article key={i} className="rounded-xl border border-border/70 bg-card p-5">
               <div className="grid sm:grid-cols-2 gap-4 mb-4">
                 <div><p className="text-xs text-muted-foreground uppercase font-semibold mb-1">{t.source}</p><p className="font-semibold">{choice.source}</p></div>
@@ -140,19 +138,21 @@ export default function PortfolioDeepCase() {
             <article className="rounded-xl border border-border/70 p-6"><h2 className="text-xl font-bold mb-3">{t.quality}</h2><p className="leading-relaxed text-foreground/85">{entry.item.review[lang]}</p></article>
           </section>
           <section className="mt-8 rounded-xl bg-secondary/30 border border-border/60 p-6"><h2 className="text-xl font-bold mb-3">{t.result}</h2><p className="leading-relaxed">{entry.item.output[lang]}</p></section>
+          </details>
         </> : <>
           <section className="mt-8">
             <h2 className="text-2xl font-bold mb-3">{t.artifacts}</h2>
             
             <p className="text-sm text-foreground/75 mb-7 leading-relaxed">{entry.item.artifacts.every(art=>!art.language || art.language==="it") ? t.italianWorkNote : t.multilingualWorkNote}</p>
-            <div className="space-y-4">{entry.item.artifacts.map((art,i)=><article key={i} className="border border-border/70 rounded-xl overflow-hidden bg-card">
+            <div className="space-y-4">{entry.item.artifacts.map((art,i)=>({art,i})).sort((a,b)=>Number(b.i===(RESULT_ARTIFACT[entry.item.id]??0))-Number(a.i===(RESULT_ARTIFACT[entry.item.id]??0))).map(({art,i})=><article key={i} className="border border-border/70 rounded-xl overflow-hidden bg-card">
               <div className="p-5 sm:p-6 border-b border-border/60 bg-secondary/25"><h3 className="font-bold text-xl flex gap-3 items-center"><FileText size={21} className="text-primary"/>{art.title[lang]}</h3></div>
-              <div className="p-3 sm:p-5"><a className="inline-flex mb-4 rounded-lg border border-primary px-4 py-2 font-semibold text-primary" href={"data:text/plain;charset=utf-8,"+encodeURIComponent(art.content)} download={`${entry.item.id}-${i+1}-${art.language ?? "it"}.txt`}>{({it:"Scarica elaborato",en:"Download deliverable",fr:"Télécharger le livrable",es:"Descargar documento"})[lang]} (.txt)</a>{csvContent(art.content)&&<a className="inline-flex mb-4 ml-2 rounded-lg border border-primary px-4 py-2 font-semibold text-primary" href={"data:text/csv;charset=utf-8,"+encodeURIComponent(csvContent(art.content)!)} download={entry.item.id+"-"+(i+1)+".csv"}>{({it:"Scarica tabella",en:"Download table",fr:"Télécharger le tableau",es:"Descargar tabla"})[lang]} (.csv)</a>}<ArtifactBody content={art.content} language={art.language ?? "it"} title={art.title[lang]} />
+              <div className="p-3 sm:p-5"><PortfolioDownload title={art.title[lang]} content={art.content} filename={entry.item.id+"-"+(i+1)+"-"+lang} lang={lang}/><ArtifactBody content={art.content} language={art.language ?? "it"} title={art.title[lang]} />
                 <p className="mt-5 text-sm leading-relaxed text-foreground/75"><strong>{t.note}: </strong>{art.explanation[lang]}</p>
               </div>
             </article>)}</div>
           </section>
-          <section className="mt-9 grid md:grid-cols-2 gap-5">
+          <details className="mt-6 border border-border rounded-lg p-4"><summary className="font-semibold cursor-pointer">{t.method}</summary>
+          <section className="mt-4 grid md:grid-cols-2 gap-5">
             <article className="border border-border/70 rounded-xl bg-card p-6"><h2 className="text-xl font-bold mb-3">{t.objective}</h2><p className="leading-relaxed">{entry.item.objective[lang]}</p></article>
             <article className="border border-border/70 rounded-xl bg-card p-6"><h2 className="text-xl font-bold mb-3">{t.inputs}</h2><p className="leading-relaxed">{entry.item.inputs[lang]}</p></article>
           </section>
@@ -170,10 +170,11 @@ export default function PortfolioDeepCase() {
             <div className="rounded-xl border border-border/70 p-6 mt-6"><h3 className="font-bold text-lg mb-2">{t.limits}</h3><p className="leading-relaxed">{entry.item.limits[lang]}</p></div>
           </section>
           <section className="mt-8 bg-secondary/30 border border-border/60 rounded-xl p-6"><h2 className="font-bold text-xl mb-3">{t.result}</h2><p className="leading-relaxed">{entry.item.handoff[lang]}</p></section>
+          </details>
         </>}
 
-        <section className="mt-12">
-          <h2 className="text-2xl font-bold mb-5">{t.context}</h2>
+        <section className="mt-7">
+          <h2 className="text-lg font-semibold mb-2">{t.context}</h2>
           <p className="text-foreground/85 leading-relaxed max-w-4xl">{entry.kind==="translation" ? entry.item.context[lang] : entry.item.scenario[lang]}</p>
         </section>
         <section className="mt-16 pt-10 border-t border-border/60">
@@ -187,3 +188,4 @@ export default function PortfolioDeepCase() {
     </div>
   </Layout>;
 }
+
