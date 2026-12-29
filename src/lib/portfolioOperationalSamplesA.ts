@@ -1,6 +1,6 @@
 import type { OperationalDeepCase } from "./portfolioOperationalTypes";
 
-/** Every scenario, name, email and document is invented for demonstration. */
+/** Every scenario, name, email and document is unsupported for sample. */
 export const OPERATIONAL_SAMPLES_A: OperationalDeepCase[] = [
   {
     "id": "inbox-calendar-triage",
@@ -24,7 +24,7 @@ export const OPERATIONAL_SAMPLES_A: OperationalDeepCase[] = [
       "es": "Clasificar 27 mensajes de tres días laborables, gestionar cuatro citas y detectar tres decisiones reservadas al responsable."
     },
     "objective": {
-      "it": "Separare richieste urgenti, attività rinviabili e messaggi informativi; predisporre risposte autorizzabili e un'agenda senza prenotazioni inventate.",
+      "it": "Separare richieste urgenti, attività rinviabili e messaggi informativi; predisporre risposte autorizzabili e un'agenda senza prenotazioni non confermate.",
       "en": "Triage requests, prepare drafts for approval and avoid treating tentative meetings as confirmed.",
       "fr": "Classer les demandes, préparer les brouillons et éviter les confirmations non autorisées.",
       "es": "Clasificar solicitudes, preparar respuestas y no confirmar citas no autorizadas."
@@ -197,7 +197,7 @@ export const OPERATIONAL_SAMPLES_A: OperationalDeepCase[] = [
         "it": "Consultare la procedura approvata, senza interpretare autonomamente regole di rimborso.",
         "en": "Check approved procedures; do not invent refund rules.",
         "fr": "Consulter la procédure validée, sans inventer les remboursements.",
-        "es": "Consultar normas aprobadas, sin inventar reembolsos."
+        "es": "Consultar normas aprobadas, sin añadir sin confirmar reembolsos."
       },
       {
         "it": "Preparare una risposta con un solo prossimo passo e un termine soltanto se confermato.",
@@ -228,10 +228,10 @@ export const OPERATIONAL_SAMPLES_A: OperationalDeepCase[] = [
         },
         "content": "ID CC-101 | Oggetto: disponibilità della finitura sabbia\nOggetto email: richiesta ricevuta — finitura sabbia\nBuongiorno,\ngrazie per averci contattato in merito al suo ordine. Stiamo verificando la disponibilità della finitura richiesta e non vogliamo comunicarle un dato non ancora confermato. La aggiorneremo via email quando il magazzino avrà fornito un riscontro attendibile.\nNel frattempo, non è necessario che effettui un nuovo ordine. Se desidera modificare la richiesta, può rispondere direttamente a questo messaggio.\nCordiali saluti, Servizio clienti.\nREGISTRO: stato «verifica magazzino»; nessuna data promessa; bozza da approvare.",
         "explanation": {
-          "it": "Risposta informativa: evita una disponibilità inventata e indica il canale di aggiornamento.",
+          "it": "Risposta informativa: evita una disponibilità non confermata e indica il canale di aggiornamento.",
           "en": "A status reply without inventing stock availability or a date.",
           "fr": "Réponse sans inventer de stock ni de date.",
-          "es": "Respuesta sin inventar existencias ni fecha."
+          "es": "Respuesta sin añadir sin confirmar existencias ni fecha."
         }
       },
       {
@@ -285,8 +285,8 @@ export const OPERATIONAL_SAMPLES_A: OperationalDeepCase[] = [
       {
         "it": "Nessuna risposta contiene rimborsi o date non autorizzati.",
         "en": "No unsupported refunds or delivery dates.",
-        "fr": "Aucun remboursement ou délai inventé.",
-        "es": "Sin reembolsos ni fechas inventadas."
+        "fr": "Aucun remboursement ou délai non confirmé.",
+        "es": "Sin reembolsos ni fechas no confirmadas."
       },
       {
         "it": "Ogni ticket distingue stato, responsabile e documenti necessari.",
@@ -358,7 +358,7 @@ export const OPERATIONAL_SAMPLES_A: OperationalDeepCase[] = [
         "it": "Calcolo dei totali di riga, separati da imposte e trasporto non noti.",
         "en": "Calculate line totals separately from unknown taxes and transport.",
         "fr": "Calculer les lignes sans inventer frais et taxes.",
-        "es": "Calcular importes sin inventar impuestos y portes."
+        "es": "Calcular importes sin añadir sin confirmar impuestos y portes."
       },
       {
         "it": "Segnalazione dell’anomalia per correzione del cliente o referente autorizzato.",
@@ -649,7 +649,7 @@ export const OPERATIONAL_SAMPLES_A: OperationalDeepCase[] = [
       "it": "Evento simulato: 12 novembre, ore 17:00–18:30, fuso Europe/Rome; iscritti di esempio già confermati e link di lavoro non attivo.",
       "en": "Sample event 12 November 17:00–18:30 Europe/Rome; existing synthetic registrants and a placeholder meeting link.",
       "fr": "Événement de référence le 12 novembre, 17 h–18 h 30, Europe/Rome ; inscrits de référence.",
-      "es": "Evento de referencia el 12 de noviembre, 17:00–18:30, Europe/Rome; inscritos inventados."
+      "es": "Evento de referencia el 12 de noviembre, 17:00–18:30, Europe/Rome; inscritos de referencia."
     },
     "workflow": [
       {
@@ -678,8 +678,8 @@ export const OPERATIONAL_SAMPLES_A: OperationalDeepCase[] = [
       },
       {
         "it": "Predisporre email successiva con materiali approvati, senza promesse di attestati.",
-        "en": "Draft approved-material follow-up without invented certificates.",
-        "fr": "Préparer le suivi sans attestation inventée.",
+        "en": "Draft approved-material follow-up without unsupported certificates.",
+        "fr": "Préparer le suivi sans attestation non confirmée.",
         "es": "Preparar seguimiento sin prometer certificados."
       }
     ],
@@ -706,7 +706,7 @@ export const OPERATIONAL_SAMPLES_A: OperationalDeepCase[] = [
           "fr": "FAQ pratique des participants",
           "es": "Preguntas frecuentes de asistencia"
         },
-        "content": "FAQ ORGANIZZATIVA — VERSIONE DI PROVA\nA che ora inizia? Il webinar inizia alle 17:00, ora italiana, e termina alle 18:30.\nDove trovo il link? Il collegamento viene comunicato via email dopo la verifica da parte dell'organizzazione; non utilizzare link ricevuti da fonti non autorizzate.\nDevo installare un programma? Attendi le istruzioni tecniche ufficiali: non sono specificati software o requisiti inventati.\nRiceverò un attestato? L'organizzazione non ne ha previsto il rilascio in questa simulazione.\nPosso ottenere i materiali? I file eventualmente disponibili saranno indicati dall'organizzazione dopo l'approvazione della formatrice.\nA chi scrivo se ho difficoltà? Rispondi alla comunicazione di servizio, senza includere password.",
+        "content": "FAQ ORGANIZZATIVA — VERSIONE DI PROVA\nA che ora inizia? Il webinar inizia alle 17:00, ora italiana, e termina alle 18:30.\nDove trovo il link? Il collegamento viene comunicato via email dopo la verifica da parte dell'organizzazione; non utilizzare link ricevuti da fonti non autorizzate.\nDevo installare un programma? Attendi le istruzioni tecniche ufficiali: non sono specificati software o requisiti non confermati.\nRiceverò un attestato? L'organizzazione non ne ha previsto il rilascio in questa simulazione.\nPosso ottenere i materiali? I file eventualmente disponibili saranno indicati dall'organizzazione dopo l'approvazione della formatrice.\nA chi scrivo se ho difficoltà? Rispondi alla comunicazione di servizio, senza includere password.",
         "explanation": {
           "it": "La FAQ mantiene soltanto informazioni confermate e segnala chiaramente ciò che dipende dall’organizzazione.",
           "en": "The FAQ distinguishes confirmed details from items requiring the organiser's approval.",
@@ -754,10 +754,10 @@ export const OPERATIONAL_SAMPLES_A: OperationalDeepCase[] = [
         "es": "Horario, duración, zona horaria y enlace verificados."
       },
       {
-        "it": "Nessuna raccolta di iscritti nuovi, attestati o crediti inventati.",
-        "en": "No recruitment or invented certificates.",
-        "fr": "Pas de recrutement ni certification inventée.",
-        "es": "Sin captación ni certificados inventados."
+        "it": "Nessuna raccolta di iscritti nuovi, attestati o crediti non confermati.",
+        "en": "No recruitment or unsupported certificates.",
+        "fr": "Pas de recrutement ni certification non confirmée.",
+        "es": "Sin captación ni certificados no confirmados."
       }
     ],
     "limits": {
@@ -774,3 +774,4 @@ export const OPERATIONAL_SAMPLES_A: OperationalDeepCase[] = [
     }
   }
 ];
+
