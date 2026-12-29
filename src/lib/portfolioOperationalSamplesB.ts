@@ -24,16 +24,16 @@ export const OPERATIONAL_SAMPLES_B: OperationalDeepCase[] = [
       "es": "Crear una matriz de evaluación de herramientas de atención a clientes italianos actuales, con criterios verificables y límites explícitos."
     },
     "objective": {
-      "it": "Proporre un confronto verificabile di funzionalità, costi e requisiti, senza inventare fonti, listini aggiornati o certificazioni.",
-      "en": "Create a reproducible comparison with explicit unknowns and no invented vendor facts.",
+      "it": "Proporre un confronto verificabile di funzionalità, costi e requisiti, senza aggiungere senza riscontro fonti, listini aggiornati o certificazioni.",
+      "en": "Create a reproducible comparison with explicit unknowns and no unsupported vendor facts.",
       "fr": "Comparer les critères de façon transparente, sans inventer des prix ou des sources.",
-      "es": "Comparar criterios sin inventar precios ni fuentes verificadas."
+      "es": "Comparar criterios sin añadir sin confirmar precios ni fuentes verificadas."
     },
     "inputs": {
       "it": "Tre soluzioni chiamate A, B e C, tutte di esempio; requisiti di prova: permessi, esportazione, italiano, semplicità e prezzi.",
       "en": "Three entirely sample product profiles; criteria: roles, export, Italian UI, complexity and pricing.",
       "fr": "Trois outils de référence et des critères explicites.",
-      "es": "Tres herramientas inventadas y criterios explícitos."
+      "es": "Tres perfiles de herramientas y criterios explícitos."
     },
     "workflow": [
       {
@@ -49,7 +49,7 @@ export const OPERATIONAL_SAMPLES_B: OperationalDeepCase[] = [
         "es": "Separar hechos, dudas e hipótesis."
       },
       {
-        "it": "Organizzare una matrice che non trasformi le lacune in punteggi inventati.",
+        "it": "Organizzare una matrice che non trasformi le lacune in punteggi non confermati.",
         "en": "Use a matrix that preserves unknowns instead of guessed scores.",
         "fr": "Afficher les informations manquantes.",
         "es": "Mostrar los datos pendientes."
@@ -84,7 +84,7 @@ export const OPERATIONAL_SAMPLES_B: OperationalDeepCase[] = [
           "fr": "Tableau et note de vérification",
           "es": "Matriz e informe"
         },
-        "content": "REGISTRO DELLE EVIDENZE | fonti integralmente inventate per l'esercizio (nessun URL reale)\nData della simulazione 18/11/2026. A, B, C rappresentano profili ipotetici, non recensioni di prodotti.\nA-01 | scheda funzionale v1: «2 livelli assegnabili; esportazione CSV di ID, stato e referente; interfaccia italiana completa; cinque passaggi per aprire un ticket; costo non indicato».\nB-01 | scheda funzionale v1: «Ruoli e possibilità di export non specificati; interfaccia solo in inglese; procedura di apertura non descritta; costo non indicato».\nC-01 | scheda funzionale v1: «3 ruoli assegnabili; esportazione JSON di ID, stato e referente; interfaccia italiana parziale; sette passaggi per aprire un ticket; costo non indicato».\nMATRICE DI RAFFRONTO\nCriterio | A | B | C\nMinimo 2 ruoli | Sì | Non documentato | Sì\nRegistro stato + referente | Sì | Non documentato | Sì\nExport leggibile | CSV tabellare | Non documentato | JSON strutturato, conversione da verificare\nItaliano | Completo | No | Parziale\nSemplicità (passaggi dichiarati) | 5 | Non documentato | 7\nCosto | Non documentato | Non documentato | Non documentato\nA e C superano in via preliminare i requisiti documentati; B resta sospesa. Nessuna prova tecnica, costo o disponibilità sul mercato è stata verificata.",
+        "content": "REGISTRO DELLE EVIDENZE | fonti di riferimento interne (non fonti esterne verificate)\nData di riferimento 18/11/2026. A, B, C rappresentano profili ipotetici, non recensioni di prodotti.\nA-01 | scheda funzionale v1: «2 livelli assegnabili; esportazione CSV di ID, stato e referente; interfaccia italiana completa; cinque passaggi per aprire un ticket; costo non indicato».\nB-01 | scheda funzionale v1: «Ruoli e possibilità di export non specificati; interfaccia solo in inglese; procedura di apertura non descritta; costo non indicato».\nC-01 | scheda funzionale v1: «3 ruoli assegnabili; esportazione JSON di ID, stato e referente; interfaccia italiana parziale; sette passaggi per aprire un ticket; costo non indicato».\nMATRICE DI RAFFRONTO\nCriterio | A | B | C\nMinimo 2 ruoli | Sì | Non documentato | Sì\nRegistro stato + referente | Sì | Non documentato | Sì\nExport leggibile | CSV tabellare | Non documentato | JSON strutturato, conversione da verificare\nItaliano | Completo | No | Parziale\nSemplicità (passaggi dichiarati) | 5 | Non documentato | 7\nCosto | Non documentato | Non documentato | Non documentato\nA e C superano in via preliminare i requisiti documentati; B resta sospesa. Nessuna prova tecnica, costo o disponibilità sul mercato è stata verificata.",
         "explanation": {
           "it": "Le lacune restano visibili: non si inventano giudizi o prezzi verificati.",
           "en": "Unknowns remain visible; the matrix does not invent live prices.",
@@ -110,7 +110,7 @@ export const OPERATIONAL_SAMPLES_B: OperationalDeepCase[] = [
     ],
     "qualityChecks": [
       {
-        "it": "Pesi sommati e nessuna fonte inventata attribuita a imprese reali.",
+        "it": "Pesi sommati e nessuna fonte non confermata attribuita a imprese reali.",
         "en": "Weights sum to 100%; no sample claims about real vendors.",
         "fr": "Pondérations à 100 %, sans fausses sources.",
         "es": "Pesos al 100 %, sin fuentes de referencia como reales."
@@ -122,10 +122,10 @@ export const OPERATIONAL_SAMPLES_B: OperationalDeepCase[] = [
         "es": "Sin captación comercial."
       },
       {
-        "it": "I pesi sommano a 100%; i punteggi parziali sono 4,20 e 3,30 su 4,50; nessun costo inventato.",
-        "en": "Weights total 100%; interim scores are 4.20 and 3.30 out of 4.50; no invented costs.",
-        "fr": "Les poids totalisent 100 % ; scores partiels 4,20 et 3,30 sur 4,50 ; aucun coût inventé.",
-        "es": "Los pesos suman 100 %; resultados parciales 4,20 y 3,30 sobre 4,50; sin costes inventados."
+        "it": "I pesi sommano a 100%; i punteggi parziali sono 4,20 e 3,30 su 4,50; nessun costo non confermato.",
+        "en": "Weights total 100%; interim scores are 4.20 and 3.30 out of 4.50; no unsupported costs.",
+        "fr": "Les poids totalisent 100 % ; scores partiels 4,20 et 3,30 sur 4,50 ; aucun coût non confirmé.",
+        "es": "Los pesos suman 100 %; resultados parciales 4,20 y 3,30 sobre 4,50; sin costes no confirmados."
       }
     ],
     "limits": {
@@ -163,13 +163,13 @@ export const OPERATIONAL_SAMPLES_B: OperationalDeepCase[] = [
       "es": "Revisar una página de servicios: definir consultas gestionables, aclarar el proceso y eliminar promesas sin respaldo."
     },
     "objective": {
-      "it": "Riscrivere la pagina in modo chiaro e utile, con destinatari, limiti, modalità, FAQ e richiesta di contatto, senza inventare tempi garantiti.",
-      "en": "Deliver accurate CMS-ready copy, FAQs and next steps without invented service promises.",
+      "it": "Riscrivere la pagina in modo chiaro e utile, con destinatari, limiti, modalità, FAQ e richiesta di contatto, senza aggiungere senza riscontro tempi garantiti.",
+      "en": "Deliver accurate CMS-ready copy, FAQs and next steps without unsupported service promises.",
       "fr": "Créer des textes fiables pour CMS, FAQ et prise de contact.",
       "es": "Crear textos claros listos para CMS, preguntas y contacto."
     },
     "inputs": {
-      "it": "Bozza inventata: «Siamo leader, rispondiamo sempre immediatamente e risolviamo ogni problema». Nel brief non ci sono prove del primato né tempi di risposta garantiti.",
+      "it": "Bozza di partenza: «Siamo leader, rispondiamo sempre immediatamente e risolviamo ogni problema». Nel brief non ci sono prove del primato né tempi di risposta garantiti.",
       "en": "Sample original claims to be a market leader and always reply instantly, without supporting evidence.",
       "fr": "Texte de référence promettant une réponse immédiate sans preuve.",
       "es": "Borrador de referencia que promete atención inmediata sin confirmación."
@@ -212,8 +212,8 @@ export const OPERATIONAL_SAMPLES_B: OperationalDeepCase[] = [
         "explanation": {
           "it": "Il testo rivisto chiarisce il valore concreto senza promettere risultati non documentati.",
           "en": "The revision explains the process without fabricating outcomes.",
-          "fr": "La version révisée explique les étapes sans promesses inventées.",
-          "es": "La versión revisada concreta el proceso sin promesas inventadas."
+          "fr": "La version révisée explique les étapes sans promesses non confirmées.",
+          "es": "La versión revisada concreta el proceso sin promesas no confirmadas."
         }
       },
       {
@@ -319,7 +319,7 @@ export const OPERATIONAL_SAMPLES_B: OperationalDeepCase[] = [
     },
     "inputs": {
       "it": "Tre schede di prova, un listino simulato in sola lettura e nessun manuale tecnico verificato.",
-      "en": "Three invented listings, read-only mock prices and no verified technical manual.",
+      "en": "Three reference listings, read-only mock prices and no verified technical manual.",
       "fr": "Trois fiches de référence et un tarif en lecture seule.",
       "es": "Tres fichas de referencia y tarifa en modo lectura."
     },
@@ -360,7 +360,7 @@ export const OPERATIONAL_SAMPLES_B: OperationalDeepCase[] = [
         "content": "CATALOGO | TESTI DI PARTENZA\nCAT-001 Sfera: «Lampada Sfera. Legno e forse ceramica. Dimensione 35x18. Pulire normalmente. Disponibile in tanti colori.»\nCAT-002 Nastro: «Custodia Nastro, tessuto 18x12 cm. Disponibile beige, cod. SAB. Prezzo 21 euro.»\nCAT-003 Linea: «Portadocumenti Linea. Feltro riciclato, 32x24 cm. Verde. Lavabile. Prezzo 18,50 euro.»\n\nREVISIONE v02 — DA SOTTOPORRE A VALIDAZIONE\nCAT-001 | Lampada Sfera\nMateriali, dimensioni e manutenzione: da confermare. La fonte non consente di attribuire materiale, unità e ordine delle misure; evitare di aggiungere informazioni non documentate. Varianti da verificare. Stato: bloccata.\nCAT-002 | Custodia Nastro\nCustodia in tessuto, 18 × 12 cm. Variante SAB: denominazione da allineare al listino (Sabbia). Prezzo: da allineare a €12,00 dopo conferma del responsabile. Stato: in revisione.\nCAT-003 | Portadocumenti Linea\nPortadocumenti in feltro riciclato, 32 × 24 cm, verde. €18,50 (coerente con listino). Istruzioni di cura: da confermare; «lavabile» rimosso, poiché non documentato. Stato: in revisione.\nNOTA: non sono state aggiunte garanzie di durata, benefici o caratteristiche non presenti nei documenti. Le schede non vengono pubblicate prima dell'approvazione.",
         "explanation": {
           "it": "Si migliora la leggibilità senza trasformare dati dubbi in caratteristiche certe.",
-          "en": "No unsupported dimensions, materials or care advice are invented.",
+          "en": "No unsupported dimensions, materials or care advice are unsupported.",
           "fr": "Les caractéristiques incertaines restent signalées.",
           "es": "Los materiales y medidas dudosos siguen pendientes."
         }
@@ -372,7 +372,7 @@ export const OPERATIONAL_SAMPLES_B: OperationalDeepCase[] = [
           "fr": "Registre et guide de style",
           "es": "Incidencias y guía de estilo"
         },
-        "content": "REGISTRO DI QUALITÀ — CASO SIMULATO\nCAT-001 Sfera | materiali ambigui | priorità alta | referente: prodotto.\nCAT-001 Sfera | dimensioni senza unità | priorità alta | referente: prodotto.\nCAT-001 Sfera | cura e varianti non documentate | priorità alta | referente: prodotto.\nCAT-002 Nastro | prezzo 21,00 in bozza vs 12,00 nel listino | priorità alta | referente: commerciale.\nCAT-002 Nastro | colori «beige» e «sabbia» non collegati ai codici | priorità media | referente: commerciale.\nCAT-003 Linea | istruzioni di cura assenti | priorità media | referente: prodotto.\n\nGUIDA EDITORIALE DI CONSEGNA\n1. Titoli: nome prodotto e tipologia, senza superlativi non documentati.\n2. Misure: dichiarare sempre unità e ordine delle dimensioni.\n3. Materiali: utilizzare soltanto denominazioni approvate.\n4. Colori: mantenere il nome associato al codice commerciale.\n5. Cura: non inventare istruzioni del produttore.\n6. Listini: correggere impaginazione e riferimenti, non prezzi.\nNessuna scheda con criticità aperte viene contrassegnata «pronta per pubblicazione».",
+        "content": "REGISTRO DI QUALITÀ — CASO SIMULATO\nCAT-001 Sfera | materiali ambigui | priorità alta | referente: prodotto.\nCAT-001 Sfera | dimensioni senza unità | priorità alta | referente: prodotto.\nCAT-001 Sfera | cura e varianti non documentate | priorità alta | referente: prodotto.\nCAT-002 Nastro | prezzo 21,00 in bozza vs 12,00 nel listino | priorità alta | referente: commerciale.\nCAT-002 Nastro | colori «beige» e «sabbia» non collegati ai codici | priorità media | referente: commerciale.\nCAT-003 Linea | istruzioni di cura assenti | priorità media | referente: prodotto.\n\nGUIDA EDITORIALE DI CONSEGNA\n1. Titoli: nome prodotto e tipologia, senza superlativi non documentati.\n2. Misure: dichiarare sempre unità e ordine delle dimensioni.\n3. Materiali: utilizzare soltanto denominazioni approvate.\n4. Colori: mantenere il nome associato al codice commerciale.\n5. Cura: non aggiungere senza riscontro istruzioni del produttore.\n6. Listini: correggere impaginazione e riferimenti, non prezzi.\nNessuna scheda con criticità aperte viene contrassegnata «pronta per pubblicazione».",
         "explanation": {
           "it": "Il registro permette al cliente di autorizzare ogni dato prima della consegna definitiva.",
           "en": "Issues are assigned for owner verification before publication.",
@@ -457,10 +457,10 @@ export const OPERATIONAL_SAMPLES_B: OperationalDeepCase[] = [
       "es": "Crear un flujo sencillo, sin software a medida."
     },
     "inputs": {
-      "it": "Tre richieste inventate, un modulo di esempio e regole ipotetiche di approvazione delle comunicazioni.",
+      "it": "Tre richieste di riferimento, un modulo di esempio e regole ipotetiche di approvazione delle comunicazioni.",
       "en": "Three sample enquiries and a sample form, with illustrative approval rules.",
       "fr": "Trois demandes de référence et des règles de validation.",
-      "es": "Tres solicitudes inventadas y reglas de aprobación."
+      "es": "Tres solicitudes de referencia y reglas de aprobación."
     },
     "workflow": [
       {
@@ -579,3 +579,4 @@ export const OPERATIONAL_SAMPLES_B: OperationalDeepCase[] = [
     }
   }
 ];
+
