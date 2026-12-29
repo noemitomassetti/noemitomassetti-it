@@ -1,6 +1,6 @@
 import type { TranslationDeepCase } from "./portfolioDeepTypes";
 
-/** Public professional translation demonstrations: source language → Italian only. */
+/** Public professional translation samples: source language → Italian only. */
 export const TRANSLATION_SAMPLES_A: TranslationDeepCase[] = [
   {
     "id": "en-it-digital-onboarding",
@@ -141,8 +141,8 @@ export const TRANSLATION_SAMPLES_A: TranslationDeepCase[] = [
         "target": "piccole serie",
         "explanation": {
           "it": "Non si aggiunge una promessa di esclusività o numerazione.",
-          "en": "No invented numbered-edition or exclusivity promise.",
-          "fr": "Aucune exclusivité inventée.",
+          "en": "No unsupported numbered-edition or exclusivity promise.",
+          "fr": "Aucune exclusivité non étayée.",
           "es": "No se inventa una edición limitada numerada."
         }
       }
@@ -237,7 +237,7 @@ export const TRANSLATION_SAMPLES_A: TranslationDeepCase[] = [
     },
     "review": {
       "it": "Controllati ordine ES-2148, stato degli articoli, distinzione spedizione/consegna, assenza di rimborsi non previsti.",
-      "en": "Checked order reference, status, dispatch/delivery distinction and no invented refunds.",
+      "en": "Checked order reference, status, dispatch/delivery distinction and no unsupported refunds.",
       "fr": "Contrôle de la référence, du statut et de l’absence de promesses.",
       "es": "Se verifica referencia, estado, diferencia envío/entrega y ausencia de promesas."
     },
@@ -249,3 +249,4 @@ export const TRANSLATION_SAMPLES_A: TranslationDeepCase[] = [
     }
   }
 ];
+
