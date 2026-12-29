@@ -1,6 +1,46 @@
 {
   "redirects": [
     {
+      "source": "/work-examples",
+      "destination": "/services",
+      "permanent": false
+    },
+    {
+      "source": "/work-examples/:rest*",
+      "destination": "/services",
+      "permanent": false
+    },
+    {
+      "source": "/it/esempi-di-lavoro",
+      "destination": "/it/servizi",
+      "permanent": false
+    },
+    {
+      "source": "/it/esempi-di-lavoro/:rest*",
+      "destination": "/it/servizi",
+      "permanent": false
+    },
+    {
+      "source": "/fr/exemples-de-projets",
+      "destination": "/fr/services",
+      "permanent": false
+    },
+    {
+      "source": "/fr/exemples-de-projets/:rest*",
+      "destination": "/fr/services",
+      "permanent": false
+    },
+    {
+      "source": "/es/ejemplos-de-trabajo",
+      "destination": "/es/servicios",
+      "permanent": false
+    },
+    {
+      "source": "/es/ejemplos-de-trabajo/:rest*",
+      "destination": "/es/servicios",
+      "permanent": false
+    },
+    {
       "source": "/",
       "destination": "/it",
       "permanent": false,
