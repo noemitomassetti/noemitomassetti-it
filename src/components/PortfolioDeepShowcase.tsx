@@ -9,7 +9,7 @@ import { DIRECTION_LABELS, type PublicTranslationDirection } from "@/lib/portfol
 
 type Area = "backoffice" | "translation" | "customer" | "research" | "writing" | "web";
 type Kind = "all" | "dossier" | "document";
-type Entry = { id: string; area: Area; kind: Exclude<Kind,"all">; title: string; description: string; detail: string; href: string; keywords: string; direction?: PublicTranslationDirection };
+type Entry = { id: string; area: Area; kind: Exclude<Kind,"all">; title: string; description: string; detail: string; href: string; keywords: string; direction?: PublicTranslationDirection; preview?: string };
 const CUSTOMER_IDS = new Set(["customer-care-escalations","international-client-italian-aftercare","existing-customer-multilingual-email-pack"]);
 const AREAS:Area[] = ["backoffice","translation","customer","research","writing","web"];
 const icons = {backoffice:BriefcaseBusiness,translation:Languages,customer:MessageSquare,research:Search,writing:PenTool,web:Globe};
@@ -57,10 +57,10 @@ export function PortfolioDeepShowcase({lang}:{lang:Language}) {
   ...DEEP_PORTFOLIO_ITEMS.map(entry=>{
     if(entry.kind==="translation"){
       const x=entry.item;
-      return {id:x.id,area:"translation" as const,kind:"dossier" as const,title:x.title[lang],description:x.context[lang],detail:DIRECTION_LABELS[x.direction]+" · "+x.domain[lang],href:getDeepPortfolioPath(x.id,lang),direction:x.direction,keywords:[x.id,x.direction,...x.direction.split("-").map(code=>languageKeywords[code]),x.title[lang],x.domain[lang],x.context[lang],x.output[lang],...x.target,...x.source,...x.terminology.map(term=>term.source+" "+term.target)].join(" ")};
+      return {id:x.id,area:"translation" as const,kind:"dossier" as const,title:x.title[lang],description:x.context[lang],detail:DIRECTION_LABELS[x.direction]+" · "+x.domain[lang],href:getDeepPortfolioPath(x.id,lang),direction:x.direction,preview:x.target[0],keywords:[x.id,x.direction,...x.direction.split("-").map(code=>languageKeywords[code]),x.title[lang],x.domain[lang],x.context[lang],x.output[lang],...x.target,...x.source,...x.terminology.map(term=>term.source+" "+term.target)].join(" ")};
     }
     const x=entry.item;
-    return {id:x.id,area:CUSTOMER_IDS.has(x.id)?"customer" as const:x.category,kind:"dossier" as const,title:x.title[lang],description:x.scenario[lang],detail:x.service[lang],href:getDeepPortfolioPath(x.id,lang),keywords:[x.id,x.title[lang],x.service[lang],x.scenario[lang],x.handoff[lang],...x.artifacts.flatMap(a=>[a.title[lang],a.content])].join(" ")};
+    return {id:x.id,area:CUSTOMER_IDS.has(x.id)?"customer" as const:x.category,kind:"dossier" as const,title:x.title[lang],description:x.scenario[lang],detail:x.service[lang],preview:x.artifacts[0]?.content,href:getDeepPortfolioPath(x.id,lang),keywords:[x.id,x.title[lang],x.service[lang],x.scenario[lang],x.handoff[lang],...x.artifacts.flatMap(a=>[a.title[lang],a.content])].join(" ")};
   }),
   ...PORTFOLIO_DOCUMENTS.map(doc=>({id:"doc-"+doc.num,area:doc.num==="11"?"customer" as const:doc.num==="06"?"web" as const:doc.category,kind:"document" as const,title:doc.title[lang],description:doc.subtitle[lang],detail:t.document,href:getPortfolioDocumentPath(doc.num,lang),keywords:[doc.num,doc.title[lang],doc.subtitle[lang]].join(" ")}))
  ],[lang,t.document]);
@@ -82,19 +82,19 @@ export function PortfolioDeepShowcase({lang}:{lang:Language}) {
        <Icon className="w-5 h-5 mt-1 shrink-0" aria-hidden="true"/><span className="flex-1"><span className="block font-semibold leading-snug">{labels[a][lang]}</span><span className="hidden sm:block mt-1 text-sm leading-snug">{descriptions[a][lang]}</span></span><span className="hidden sm:inline text-sm tabular-nums font-medium">{entries.filter(entry=>entry.area===a).length}</span>
      </button>;})}
    </div>
-   <div className="flex gap-2 justify-between items-center flex-wrap mb-4"><h3 className="text-lg font-semibold">{selected?t.featured:(area==="all"?t.both:labels[area][lang])}</h3><p role="status" aria-live="polite" className="text-sm text-muted-foreground">{shown.length}</p></div>
+   <div className="flex gap-2 justify-between items-center flex-wrap mb-4"><h3 className="text-lg font-semibold">{selected?t.featured:(area==="all"?t.both:labels[area][lang])}</h3></div>
    {area!=="all"&&<button type="button" onClick={reset} className="mb-4 text-sm text-primary underline">{t.all}</button>}
    {!shown.length&&<p className="p-5 rounded-xl border bg-card">{t.empty}</p>}
    <div id="dossier-results" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
      {shown.map(entry=><article key={entry.id} className="flex flex-col p-4 sm:p-5 rounded-xl border border-border bg-card hover:border-primary/60 transition-colors">
-      <div className="flex gap-2 items-center text-sm font-medium text-primary mb-3"><FileText size={17} aria-hidden="true"/>{entry.kind==="dossier"?t.dossier:t.document} · {labels[entry.area][lang]}</div>
+      <div className="flex gap-2 items-center text-sm font-medium text-primary mb-3"><FileText size={17} aria-hidden="true"/>{labels[entry.area][lang]}</div>
       <h4 className="font-semibold text-base sm:text-lg leading-snug mb-2">{entry.title}</h4>
-      <p className="text-sm text-foreground/80 leading-relaxed mb-3 flex-1 line-clamp-3">{entry.description}</p>
-      {entry.kind==="dossier"&&<p className="text-xs text-muted-foreground mb-4">{entry.detail}</p>}
-      <Link to={entry.href} aria-label={t.read+": "+entry.title} className="rounded-lg bg-primary text-primary-foreground px-4 py-2 flex items-center justify-between gap-2 font-semibold min-h-11 hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">{t.read}<ArrowUpRight size={17} aria-hidden="true"/></Link>
+      <p className="text-sm text-foreground/80 leading-relaxed mb-3 flex-1 line-clamp-2">{entry.description}</p>
+      {entry.preview&&<div className="mb-3 rounded-md bg-[#f5f3ed] text-[#24352e] p-3 text-xs leading-relaxed whitespace-pre-wrap overflow-hidden max-h-32"><div className="line-clamp-5">{entry.preview.slice(0,420)}</div></div>}
+      <Link to={entry.href} aria-label={t.read+": "+entry.title} className="border-t border-border pt-2 flex items-center justify-between gap-2 font-semibold text-primary min-h-11 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">{({it:"Vedi il lavoro",en:"View work",fr:"Voir le travail",es:"Ver trabajo"})[lang]}<ArrowUpRight size={17} aria-hidden="true"/></Link>
      </article>)}
    </div>
-   {area==="all"&&kind==="all"&&direction==="all"&&!query.trim()&&<div className="mt-6"><button type="button" aria-expanded={showAll} aria-controls="dossier-results" onClick={()=>setShowAll(v=>!v)} className={control+" bg-primary text-primary-foreground border-primary"}>{showAll?t.less:t.more+" ("+visible.length+")"}</button></div>}
+   {area==="all"&&kind==="all"&&direction==="all"&&!query.trim()&&<div className="mt-6"><button type="button" aria-expanded={showAll} aria-controls="dossier-results" onClick={()=>setShowAll(v=>!v)} className={control+" bg-primary text-primary-foreground border-primary"}>{showAll?t.less:t.more}</button></div>}
   </div>
  </section>;
 }
