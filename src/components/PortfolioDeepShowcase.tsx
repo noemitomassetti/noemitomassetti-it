@@ -77,9 +77,9 @@ export function PortfolioDeepShowcase({lang}:{lang:Language}) {
   <div className="container max-w-6xl mx-auto px-4 md:px-6">
    <h2 id="dossier-heading" className="text-2xl md:text-3xl font-semibold text-primary mb-3">{t.title}</h2>
    <p className="text-sm md:text-base text-foreground/80 mb-6 max-w-3xl">{t.notice}</p>
-   <div role="group" aria-label={t.title} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-6">
-     {AREAS.map(a=>{const Icon=icons[a];return <button key={a} type="button" aria-pressed={a===area} aria-controls="dossier-results" onClick={()=>choose(a)} className={"min-h-24 text-left rounded-xl border p-4 flex items-start gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary "+active(a===area)}>
-       <Icon className="w-5 h-5 mt-1 shrink-0" aria-hidden="true"/><span className="flex-1"><span className="block font-semibold leading-snug">{labels[a][lang]}</span><span className="block mt-1 text-sm leading-snug">{descriptions[a][lang]}</span></span><span className="text-sm tabular-nums font-medium">{entries.filter(entry=>entry.area===a).length}</span>
+   <div role="group" aria-label={t.title} className="grid grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-3 mb-5">
+     {AREAS.map(a=>{const Icon=icons[a];return <button key={a} type="button" aria-pressed={a===area} aria-controls="dossier-results" onClick={()=>choose(a)} className={"min-h-16 text-left rounded-lg border p-3 flex items-center gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary "+active(a===area)}>
+       <Icon className="w-5 h-5 mt-1 shrink-0" aria-hidden="true"/><span className="flex-1"><span className="block font-semibold leading-snug">{labels[a][lang]}</span><span className="hidden sm:block mt-1 text-sm leading-snug">{descriptions[a][lang]}</span></span><span className="hidden sm:inline text-sm tabular-nums font-medium">{entries.filter(entry=>entry.area===a).length}</span>
      </button>;})}
    </div>
    <div className="rounded-xl border border-border bg-card/60 p-4 md:p-5 space-y-4 mb-7">
@@ -95,12 +95,12 @@ export function PortfolioDeepShowcase({lang}:{lang:Language}) {
    <div className="flex gap-2 justify-between items-center flex-wrap mb-4"><h3 className="text-lg font-semibold">{selected?t.featured:(area==="all"?t.both:labels[area][lang])}</h3><p role="status" aria-live="polite" className="text-sm text-muted-foreground">{t.results}: {shown.length} / {visible.length}</p></div>
    {!shown.length&&<p className="p-5 rounded-xl border bg-card">{t.empty}</p>}
    <div id="dossier-results" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-     {shown.map(entry=><article key={entry.id} className="flex flex-col p-5 rounded-xl border border-border bg-card hover:border-primary/60 transition-colors">
+     {shown.map(entry=><article key={entry.id} className="flex flex-col p-4 sm:p-5 rounded-xl border border-border bg-card hover:border-primary/60 transition-colors">
       <div className="flex gap-2 items-center text-sm font-medium text-primary mb-3"><FileText size={17} aria-hidden="true"/>{entry.kind==="dossier"?t.dossier:t.document} · {labels[entry.area][lang]}</div>
-      <h4 className="font-semibold text-lg leading-snug mb-2">{entry.title}</h4>
-      <p className="text-sm text-foreground/80 leading-relaxed mb-4 flex-1">{entry.description}</p>
+      <h4 className="font-semibold text-base sm:text-lg leading-snug mb-2">{entry.title}</h4>
+      <p className="text-sm text-foreground/80 leading-relaxed mb-3 flex-1 line-clamp-3">{entry.description}</p>
       {entry.kind==="dossier"&&<p className="text-xs text-muted-foreground mb-4">{entry.detail}</p>}
-      <Link to={entry.href} aria-label={t.read+": "+entry.title} className="border-t border-border pt-3 flex items-center justify-between gap-2 font-semibold text-primary min-h-11 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">{t.read}<ArrowUpRight size={17} aria-hidden="true"/></Link>
+      <Link to={entry.href} aria-label={t.read+": "+entry.title} className="rounded-lg bg-primary text-primary-foreground px-4 py-2 flex items-center justify-between gap-2 font-semibold min-h-11 hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">{t.read}<ArrowUpRight size={17} aria-hidden="true"/></Link>
      </article>)}
    </div>
    {area==="all"&&kind==="all"&&direction==="all"&&!query.trim()&&<div className="mt-6"><button type="button" aria-expanded={showAll} aria-controls="dossier-results" onClick={()=>setShowAll(v=>!v)} className={control+" bg-primary text-primary-foreground border-primary"}>{showAll?t.less:t.more+" ("+visible.length+")"}</button></div>}
