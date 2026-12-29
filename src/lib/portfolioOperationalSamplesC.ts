@@ -26,7 +26,7 @@ export const OPERATIONAL_SAMPLES_C: OperationalDeepCase[] = [
       "it": "Produrre una bozza chiara, matematicamente corretta e tracciabile senza definire sconti, imposte, trasporto o condizioni non autorizzate.",
       "en": "Prepare an arithmetically correct draft without inventing discounts, taxes, shipping or terms.",
       "fr": "Préparer un brouillon fiable, sans inventer les frais ni les conditions.",
-      "es": "Preparar un borrador correcto sin inventar descuentos ni condiciones."
+      "es": "Preparar un borrador correcto sin añadir sin confirmar descuentos ni condiciones."
     },
     "inputs": {
       "it": "Listino approvato di esempio: contenitore A €32,50; pannello B €45,00. Cliente chiede quattro A e tre B. Trasporto e condizioni fiscali non comunicati.",
@@ -48,7 +48,7 @@ export const OPERATIONAL_SAMPLES_C: OperationalDeepCase[] = [
         "es": "Calcular importes y subtotal provisional."
       },
       {
-        "it": "Predisporre bozza con chiarimenti, evitando prezzi inventati.",
+        "it": "Predisporre bozza con chiarimenti, evitando prezzi non confermati.",
         "en": "Prepare a draft that flags unknown conditions.",
         "fr": "Préparer un brouillon avec points ouverts.",
         "es": "Preparar borrador con datos pendientes."
@@ -131,10 +131,10 @@ export const OPERATIONAL_SAMPLES_C: OperationalDeepCase[] = [
     ],
     "qualityChecks": [
       {
-        "it": "4 × 32,50 = 130; 3 × 45 = 135; totale 265; nessun onere inventato.",
-        "en": "Arithmetic verified; no invented tax or shipping.",
+        "it": "4 × 32,50 = 130; 3 × 45 = 135; totale 265; nessun onere non confermato.",
+        "en": "Arithmetic verified; no unsupported tax or shipping.",
         "fr": "Calcul exact, pas de frais ajoutés.",
-        "es": "Cálculo exacto, sin gastos inventados."
+        "es": "Cálculo exacto, sin gastos no confirmados."
       },
       {
         "it": "Autorizzazione commerciale necessaria prima dell'invio.",
@@ -185,9 +185,9 @@ export const OPERATIONAL_SAMPLES_C: OperationalDeepCase[] = [
     },
     "inputs": {
       "it": "Tre richieste di esempio di clienti già acquisiti; un codice ordine di esempio, informazioni di disponibilità non confermate e una procedura per escalation.",
-      "en": "Three invented existing-customer enquiries, mock order codes and a basic escalation policy.",
+      "en": "Three reference customer enquiries, mock order codes and a basic escalation policy.",
       "fr": "Trois demandes de référence de clients existants et des procédures de suivi.",
-      "es": "Tres solicitudes inventadas de clientes actuales y reglas de seguimiento."
+      "es": "Tres solicitudes de referencia de clientes actuales y reglas de seguimiento."
     },
     "workflow": [
       {
@@ -231,10 +231,10 @@ export const OPERATIONAL_SAMPLES_C: OperationalDeepCase[] = [
         },
         "content": "Oggetto: aggiornamento sulla richiesta relativa all'ordine INT-651\nBuongiorno,\ngrazie per averci scritto. Abbiamo ricevuto la sua richiesta relativa alla finitura richiesta per l'ordine INT-651 e stiamo verificando la disponibilità aggiornata con il nostro referente interno.\nAl momento non disponiamo ancora di una data di spedizione confermata. Preferiamo darle una risposta attendibile dopo il controllo, anziché comunicare una stima che potrebbe cambiare.\nLe scriveremo non appena avremo informazioni verificate. Se nel frattempo desidera segnalare un'esigenza legata alle tempistiche, può rispondere a questo messaggio: la inoltreremo al responsabile incaricato, senza modificare l'ordine senza autorizzazione.\nCi scusiamo per il disagio e la ringraziamo per la comprensione.\nCordiali saluti,\nServizio clienti in italiano — servizio di supporto\nNOTA: bozza di esempio, non inviata a persone reali.",
         "explanation": {
-          "it": "Tono professionale, nessuna data inventata e decisioni riservate al titolare.",
-          "en": "Natural Italian, no invented dispatch date and clear escalation.",
-          "fr": "Italien naturel, sans délai inventé.",
-          "es": "Italiano natural, sin fechas inventadas."
+          "it": "Tono professionale, nessuna data non confermata e decisioni riservate al titolare.",
+          "en": "Natural Italian, no unsupported dispatch date and clear escalation.",
+          "fr": "Italien naturel, sans délai non confirmé.",
+          "es": "Italiano natural, sin fechas no confirmadas."
         }
       },
       {
@@ -312,3 +312,4 @@ export const OPERATIONAL_SAMPLES_C: OperationalDeepCase[] = [
     }
   }
 ];
+
