@@ -1,6 +1,6 @@
 import type { TranslationDeepCase } from "./portfolioDeepTypes";
 
-/** Original fictional demonstrations; not commissioned client work. */
+/** Original independent samples; not commissioned client work. */
 export const TRANSLATION_SAMPLES_REVERSE: TranslationDeepCase[] = [
   {
     "id": "it-en-order-status-message",
@@ -50,7 +50,7 @@ export const TRANSLATION_SAMPLES_REVERSE: TranslationDeepCase[] = [
         "explanation": {
           "it": "Non implica una data di disponibilità già confermata.",
           "en": "No unconfirmed restock date is implied.",
-          "fr": "Aucune date de réapprovisionnement n'est inventée.",
+          "fr": "Aucune date de réapprovisionnement n'est non confirmée.",
           "es": "No se inventa una fecha de reposición."
         }
       }
@@ -135,7 +135,7 @@ export const TRANSLATION_SAMPLES_REVERSE: TranslationDeepCase[] = [
     },
     "review": {
       "it": "Verificati date, orari, scadenza della risposta e assenza di garanzie aggiunte.",
-      "en": "Dates, times, reply deadline and absence of invented guarantees checked.",
+      "en": "Dates, times, reply deadline and absence of unsupported guarantees checked.",
       "fr": "Vérification des dates, horaires et engagements.",
       "es": "Revisión de fechas, horarios y compromisos."
     },
@@ -184,7 +184,7 @@ export const TRANSLATION_SAMPLES_REVERSE: TranslationDeepCase[] = [
         "explanation": {
           "it": "Il materiale è mantenuto senza aggiungere certificazioni ambientali.",
           "en": "Preserves material without inventing environmental certifications.",
-          "fr": "Matériau conservé sans certification inventée.",
+          "fr": "Matériau conservé sans certification non confirmée.",
           "es": "Se mantiene el material sin añadir certificaciones."
         }
       },
@@ -219,3 +219,4 @@ export const TRANSLATION_SAMPLES_REVERSE: TranslationDeepCase[] = [
     }
   }
 ];
+
