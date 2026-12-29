@@ -198,10 +198,9 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
           <nav aria-label={{it:"Navigazione principale",en:"Primary navigation",fr:"Navigation principale",es:"Navegación principal"}[currentLang]} className="hidden xl:flex items-center gap-4 2xl:gap-6 text-sm whitespace-nowrap">
             {([
               ["services",dict.nav.services],
-              ["portfolio",({it:"Portfolio",en:"Portfolio",fr:"Portfolio",es:"Portfolio"})[currentLang]],
               ["about",({it:"Chi sono",en:"About",fr:"À propos",es:"Sobre mí"})[currentLang]],
               ["contact",dict.nav.contact],
-            ] as const).map(([key,label])=>{const href=getLocalizedPath(key,currentLang);return <Link key={key} to={href} aria-current={location.pathname===href||key==="portfolio"&&location.pathname.startsWith(href+"/")?"page":undefined} className="relative font-medium text-foreground/90 hover:text-primary transition-colors">{label}</Link>})}
+            ] as const).map(([key,label])=>{const href=getLocalizedPath(key,currentLang);return <Link key={key} to={href} aria-current={location.pathname===href?"page":undefined} className="relative font-medium text-foreground/90 hover:text-primary transition-colors">{label}</Link>})}
           </nav>
 
           {/* Header Right Actions */}
