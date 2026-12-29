@@ -1,6 +1,6 @@
 import type { OperationalDeepCase } from "./portfolioOperationalTypes";
 
-/** All four cases and every deliverable are original sample portfolio demonstrations. */
+/** All four cases and every deliverable are original sample portfolio samples. */
 export const OPERATIONAL_SAMPLES_D: OperationalDeepCase[] = [
   {
     "id": "course-information-source-audit",
@@ -24,14 +24,14 @@ export const OPERATIONAL_SAMPLES_D: OperationalDeepCase[] = [
       "es": "Verificar tres documentos con horarios e instrucciones contradictorias antes de preparar preguntas frecuentes para 42 inscritos."
     },
     "objective": {
-      "it": "Ricostruire la provenienza delle informazioni, distinguere dati confermati da dati in attesa e proporre una FAQ utilizzabile senza inventare orari, link o autorizzazioni.",
+      "it": "Ricostruire la provenienza delle informazioni, distinguere dati confermati da dati in attesa e proporre una FAQ utilizzabile senza aggiungere senza riscontro orari, link o autorizzazioni.",
       "en": "Document the provenance of each statement, label outstanding decisions and prepare a draft FAQ without fabricating times or access links.",
       "fr": "Retracer l'origine des données et élaborer une FAQ provisoire sans inventer des horaires ou des liens.",
-      "es": "Rastrear la procedencia de los datos y preparar una guía sin inventar horarios ni accesos."
+      "es": "Rastrear la procedencia de los datos y preparar una guía sin añadir sin confirmar horarios ni accesos."
     },
     "inputs": {
-      "it": "Programma P-v02, programma P-v03, bozza email E-v01 e nota dell'organizzatrice N-04: tutti documenti inventati. P-v02 indica 17:30; P-v03 indica 18:00; la nota N-04 non dichiara ancora l'approvazione definitiva.",
-      "en": "Invented schedule versions P-v02 and P-v03, email E-v01 and owner note N-04; 17:30 and 18:00 remain unresolved.",
+      "it": "Programma P-v02, programma P-v03, bozza email E-v01 e nota dell'organizzatrice N-04: tutti documenti di riferimento. P-v02 indica 17:30; P-v03 indica 18:00; la nota N-04 non dichiara ancora l'approvazione definitiva.",
+      "en": "Reference schedule versions P-v02 and P-v03, email E-v01 and owner note N-04; 17:30 and 18:00 remain unresolved.",
       "fr": "Programmes de référence P-v02 et P-v03, courriel E-v01 et note N-04 ; l'horaire n'est pas encore validé.",
       "es": "Programas de referencia P-v02 y P-v03, correo E-v01 y nota N-04; el horario sigue pendiente."
     },
@@ -138,7 +138,7 @@ export const OPERATIONAL_SAMPLES_D: OperationalDeepCase[] = [
         "es": "No se confirma ningún horario no aprobado."
       },
       {
-        "it": "Tutti i riferimenti a persone e documenti sono inventati; nessuna fonte reale viene citata falsamente.",
+        "it": "Tutti i riferimenti a persone e documenti sono di riferimento; nessuna fonte reale viene citata falsamente.",
         "en": "All references are sample; no real sources are falsely cited.",
         "fr": "Les références sont de référence et clairement présentées comme telles.",
         "es": "Todas las referencias son de referencia."
@@ -253,10 +253,10 @@ export const OPERATIONAL_SAMPLES_D: OperationalDeepCase[] = [
         },
         "content": "VERSIONE RIVISTA — BOZZA DA APPROVARE\nOggetto: Come inviare una richiesta al servizio clienti\nGentile cliente,\nabbiamo aggiornato le modalità con cui organizziamo le richieste di assistenza, per gestirle in modo più chiaro e tracciabile. Se ha bisogno di informazioni su un ordine o su un servizio già acquistato, può rispondere a questa email indicando il riferimento della pratica e una breve descrizione della richiesta.\nLe chiediamo di inviare soltanto i documenti necessari alla verifica del caso. Se serviranno ulteriori dettagli, la contatteremo attraverso il canale concordato.\nLa ricezione del messaggio non equivale alla risoluzione immediata della richiesta: tempi e possibili soluzioni verranno comunicati dopo le verifiche previste.\nGrazie per la collaborazione.\nAssistenza clienti — servizio di supporto\nNOTA DI LAVORO: il testo non viene inviato finché il responsabile non approva la procedura.",
         "explanation": {
-          "it": "Il testo revisionato definisce il passo successivo senza inventare tempi, rimborsi o condizioni commerciali.",
+          "it": "Il testo revisionato definisce il passo successivo senza aggiungere senza riscontro tempi, rimborsi o condizioni commerciali.",
           "en": "The rewrite explains the next step without inventing response times or refund policies.",
           "fr": "La nouvelle version clarifie l'étape suivante sans promesse injustifiée.",
-          "es": "La versión revisada explica el procedimiento sin inventar garantías."
+          "es": "La versión revisada explica el procedimiento sin añadir sin confirmar garantías."
         }
       },
       {
@@ -282,7 +282,7 @@ export const OPERATIONAL_SAMPLES_D: OperationalDeepCase[] = [
           "es": "Ficha editorial y criterios de aceptación"
         },
         "language": "it",
-        "content": "COMUNICAZIONE ASSISTENZA | scheda consegna v02\nPubblico: clienti già acquisiti; obiettivo informativo; canale: email aziendale in uso, da confermare. Registro: formale, cortese, persona singolare di cortesia. Voce coerente: «Gentile cliente», «Le chiediamo», «la contatteremo».\nControllo puntuale rispetto al testo sorgente:\n- Oggetto: descrive l'azione richiesta, senza punti esclamativi o urgenze inventate.\n- Primo paragrafo: introduce la procedura e spiega come inviare riferimento e descrizione.\n- Secondo: riduce documenti non pertinenti; chiarisce il canale di eventuali integrazioni.\n- Terzo: distingue ricezione, verifica e soluzione, senza tempi garantiti.\n- Chiusura: tono coerente, nessuna istruzione di duplicare richieste.\nRequisiti superati nella bozza: chiarezza dell'azione, uniformità del registro, assenza di promesse non supportate, assenza di richieste indiscriminate di dati.\nDa validare con il responsabile: indirizzo effettivo, data di adozione della procedura, tempi autorizzati, eventuale canale alternativo e condizioni di assistenza. Accettazione: testo approvato per iscritto e versione archiviata; prima, stato «bozza» e invio bloccato.",
+        "content": "COMUNICAZIONE ASSISTENZA | scheda consegna v02\nPubblico: clienti già acquisiti; obiettivo informativo; canale: email aziendale in uso, da confermare. Registro: formale, cortese, persona singolare di cortesia. Voce coerente: «Gentile cliente», «Le chiediamo», «la contatteremo».\nControllo puntuale rispetto al testo sorgente:\n- Oggetto: descrive l'azione richiesta, senza punti esclamativi o urgenze non confermate.\n- Primo paragrafo: introduce la procedura e spiega come inviare riferimento e descrizione.\n- Secondo: riduce documenti non pertinenti; chiarisce il canale di eventuali integrazioni.\n- Terzo: distingue ricezione, verifica e soluzione, senza tempi garantiti.\n- Chiusura: tono coerente, nessuna istruzione di duplicare richieste.\nRequisiti superati nella bozza: chiarezza dell'azione, uniformità del registro, assenza di promesse non supportate, assenza di richieste indiscriminate di dati.\nDa validare con il responsabile: indirizzo effettivo, data di adozione della procedura, tempi autorizzati, eventuale canale alternativo e condizioni di assistenza. Accettazione: testo approvato per iscritto e versione archiviata; prima, stato «bozza» e invio bloccato.",
         "explanation": {
           "it": "La revisione diventa una consegna tracciabile con criteri editoriali e approvazioni distinte.",
           "en": "The editorial handoff includes concrete acceptance criteria and approval steps.",
@@ -516,7 +516,7 @@ export const OPERATIONAL_SAMPLES_D: OperationalDeepCase[] = [
       "it": "Tre pratiche e tre destinatari di fantasia: ORD-041 con codice ambiguo, DOC-018 in attesa di approvazione, agenda CAL-09 senza conferma.",
       "en": "Three wholly sample existing-customer scenarios and no verified live order, file or calendar data.",
       "fr": "Trois situations de référence, sans données réelles.",
-      "es": "Tres situaciones inventadas y ningún dato real."
+      "es": "Tres situaciones de referencia y ningún dato real."
     },
     "workflow": [
       {
@@ -529,7 +529,7 @@ export const OPERATIONAL_SAMPLES_D: OperationalDeepCase[] = [
         "it": "Preparare messaggi senza introdurre fatti o autorizzazioni non verificati.",
         "en": "Draft without introducing unapproved facts.",
         "fr": "Rédiger sans inventer d'autorisations.",
-        "es": "Redactar sin inventar autorizaciones."
+        "es": "Redactar sin añadir sin confirmar autorizaciones."
       },
       {
         "it": "Evidenziare esattamente l'informazione richiesta al cliente.",
@@ -607,7 +607,7 @@ export const OPERATIONAL_SAMPLES_D: OperationalDeepCase[] = [
           "es": "Registro multilingüe de seguimiento"
         },
         "language": "it",
-        "content": "ID | Lingua | Richiesta | Stato reale della simulazione | Decisione necessaria\nORD-041 | EN | Codice discordante | Bozza non inviata | Verificare allegato e riepilogo, approvare richiesta del solo codice.\nDOC-018 | FR | Approvazione versione | Bozza non inviata | Allegare effettivamente versione revisionata e approvabile; altrimenti bloccare invio.\nCAL-09 | ES | Cambio orario | Bozza non inviata | Controllare agenda; formulare opzione solo dopo verifica.\nControllo linguistico: EN «order reference» distinto da «item reference»; FR «projet de travail» non equivale a «document approuvé»; ES «cita acordada» rimane valida fino alla conferma delle parti.\nControllo invio: destinatario già acquisito, oggetto e pratica corrispondenti, allegato DOC-018 verificato, livello di cortesia uniforme, nessuna informazione superflua. Dopo approvazione, registrare data e canale di invio effettivo; fino ad allora nessun follow-up avviato.",
+        "content": "ID | Lingua | Richiesta | Stato della richiesta | Decisione necessaria\nORD-041 | EN | Codice discordante | Bozza non inviata | Verificare allegato e riepilogo, approvare richiesta del solo codice.\nDOC-018 | FR | Approvazione versione | Bozza non inviata | Allegare effettivamente versione revisionata e approvabile; altrimenti bloccare invio.\nCAL-09 | ES | Cambio orario | Bozza non inviata | Controllare agenda; formulare opzione solo dopo verifica.\nControllo linguistico: EN «order reference» distinto da «item reference»; FR «projet de travail» non equivale a «document approuvé»; ES «cita acordada» rimane valida fino alla conferma delle parti.\nControllo invio: destinatario già acquisito, oggetto e pratica corrispondenti, allegato DOC-018 verificato, livello di cortesia uniforme, nessuna informazione superflua. Dopo approvazione, registrare data e canale di invio effettivo; fino ad allora nessun follow-up avviato.",
         "explanation": {
           "it": "Il controllo preserva la precisione linguistica e la tracciabilità delle tre pratiche.",
           "en": "The log preserves linguistic accuracy and traceability across three cases.",
@@ -650,3 +650,4 @@ export const OPERATIONAL_SAMPLES_D: OperationalDeepCase[] = [
     }
   }
 ];
+
