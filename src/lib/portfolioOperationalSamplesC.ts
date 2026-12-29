@@ -1,5 +1,5 @@
 import type { OperationalDeepCase } from "./portfolioOperationalTypes";
-/** Independent fictional work samples, not client deliverables. */
+/** Independent sample work samples, not client deliverables. */
 export const OPERATIONAL_SAMPLES_C: OperationalDeepCase[] = [
   {
     "id": "commercial-quote-from-approved-pricelist",
@@ -31,7 +31,7 @@ export const OPERATIONAL_SAMPLES_C: OperationalDeepCase[] = [
     "inputs": {
       "it": "Listino approvato di esempio: contenitore A €32,50; pannello B €45,00. Cliente chiede quattro A e tre B. Trasporto e condizioni fiscali non comunicati.",
       "en": "Approved sample prices: A €32.50, B €45.00; customer wants four A and three B. Shipping and tax treatment unknown.",
-      "fr": "Tarifs fictifs validés : A 32,50 €, B 45 €. Quatre A et trois B ; frais et taxes inconnus.",
+      "fr": "Tarifs de référence validés : A 32,50 €, B 45 €. Quatre A et trois B ; frais et taxes inconnus.",
       "es": "Tarifa aprobada de ejemplo: A 32,50 € y B 45 €; cuatro A y tres B; envío e impuestos pendientes."
     },
     "workflow": [
@@ -74,7 +74,7 @@ export const OPERATIONAL_SAMPLES_C: OperationalDeepCase[] = [
           "fr": "Tableau de calcul",
           "es": "Cálculo comprobado"
         },
-        "content": "RICHIESTA CLIENTE ESISTENTE — RIF. PREV-027\nListino di riferimento L-2026-11 v02 — DATI INTERAMENTE INVENTATI\nArticolo A, codice CON-101: 4 × €32,50 = €130,00.\nArticolo B, codice PAN-205: 3 × €45,00 = €135,00.\nSOMMA ARITMETICA DELLE RIGHE: €265,00.\nDA DEFINIRE CON IL TITOLARE: eventuali spese di trasporto, trattamento fiscale, termini di consegna, validità dell'offerta, sconti eventualmente autorizzati.\nSTATO: BOZZA INTERNA NON INVIABILE. La somma non rappresenta un totale definitivo da pagare. Nessun prezzo viene cambiato dall'assistente.",
+        "content": "RICHIESTA CLIENTE ESISTENTE — RIF. PREV-027\nListino di riferimento L-2026-11 v02 — DATI DI RIFERIMENTO\nArticolo A, codice CON-101: 4 × €32,50 = €130,00.\nArticolo B, codice PAN-205: 3 × €45,00 = €135,00.\nSOMMA ARITMETICA DELLE RIGHE: €265,00.\nDA DEFINIRE CON IL TITOLARE: eventuali spese di trasporto, trattamento fiscale, termini di consegna, validità dell'offerta, sconti eventualmente autorizzati.\nSTATO: BOZZA INTERNA NON INVIABILE. La somma non rappresenta un totale definitivo da pagare. Nessun prezzo viene cambiato dall'assistente.",
         "explanation": {
           "it": "Il calcolo è verificabile e il totale resta provvisorio finché mancano condizioni essenziali.",
           "en": "Arithmetic is transparent; the figure is not presented as a final payable quote.",
@@ -120,7 +120,7 @@ export const OPERATIONAL_SAMPLES_C: OperationalDeepCase[] = [
           "es": "Borrador de ficha de presupuesto"
         },
         "language": "it",
-        "content": "PREV-027 v01 | prospetto interno — NON INVIARE AL CLIENTE\nFonte: richiesta fittizia «4 contenitori A, 3 pannelli B»; listino L-2026-11 v02.\nCodice | Descrizione | Q.tà | Unitario EUR | Importo EUR | Esito\nCON-101 | Contenitore A | 4 | 32,50 | 130,00 | Coerente con listino\nPAN-205 | Pannello B | 3 | 45,00 | 135,00 | Coerente con listino\nSubtotale righe: 265,00 EUR\nSconto autorizzato: non indicato; non applicato. Trasporto: non definito. Imposte: non definite. Totale pagabile: non calcolabile. Tempi e validità: da confermare.\nRegistro approvazione: data non disponibile; responsabile titolare; stato in attesa. Nessuna emissione, fatturazione, accettazione o conferma di condizioni.\nPasso successivo: ottenere istruzioni complete, aggiornare v02, ripetere il calcolo e far approvare il documento prima dell'invio. Conservare v01 e autorità della variazione.",
+        "content": "PREV-027 v01 | prospetto interno — NON INVIARE AL CLIENTE\nFonte: richiesta di esempio «4 contenitori A, 3 pannelli B»; listino L-2026-11 v02.\nCodice | Descrizione | Q.tà | Unitario EUR | Importo EUR | Esito\nCON-101 | Contenitore A | 4 | 32,50 | 130,00 | Coerente con listino\nPAN-205 | Pannello B | 3 | 45,00 | 135,00 | Coerente con listino\nSubtotale righe: 265,00 EUR\nSconto autorizzato: non indicato; non applicato. Trasporto: non definito. Imposte: non definite. Totale pagabile: non calcolabile. Tempi e validità: da confermare.\nRegistro approvazione: data non disponibile; responsabile titolare; stato in attesa. Nessuna emissione, fatturazione, accettazione o conferma di condizioni.\nPasso successivo: ottenere istruzioni complete, aggiornare v02, ripetere il calcolo e far approvare il documento prima dell'invio. Conservare v01 e autorità della variazione.",
         "explanation": {
           "it": "Un prospetto pronto per la verifica interna, con campi mancanti espliciti e calcolo riconciliato.",
           "en": "An internal review worksheet with explicit missing fields and reconciled calculations.",
@@ -184,9 +184,9 @@ export const OPERATIONAL_SAMPLES_C: OperationalDeepCase[] = [
       "es": "Ofrecer respuestas claras sin decidir condiciones comerciales."
     },
     "inputs": {
-      "it": "Tre richieste fittizie di clienti già acquisiti; un codice ordine di esempio, informazioni di disponibilità non confermate e una procedura per escalation.",
+      "it": "Tre richieste di esempio di clienti già acquisiti; un codice ordine di esempio, informazioni di disponibilità non confermate e una procedura per escalation.",
       "en": "Three invented existing-customer enquiries, mock order codes and a basic escalation policy.",
-      "fr": "Trois demandes fictives de clients existants et des procédures de suivi.",
+      "fr": "Trois demandes de référence de clients existants et des procédures de suivi.",
       "es": "Tres solicitudes inventadas de clientes actuales y reglas de seguimiento."
     },
     "workflow": [
@@ -229,7 +229,7 @@ export const OPERATIONAL_SAMPLES_C: OperationalDeepCase[] = [
           "fr": "Courriel italien : suivi de commande",
           "es": "Correo italiano: estado del pedido"
         },
-        "content": "Oggetto: aggiornamento sulla richiesta relativa all'ordine INT-651\nBuongiorno,\ngrazie per averci scritto. Abbiamo ricevuto la sua richiesta relativa alla finitura richiesta per l'ordine INT-651 e stiamo verificando la disponibilità aggiornata con il nostro referente interno.\nAl momento non disponiamo ancora di una data di spedizione confermata. Preferiamo darle una risposta attendibile dopo il controllo, anziché comunicare una stima che potrebbe cambiare.\nLe scriveremo non appena avremo informazioni verificate. Se nel frattempo desidera segnalare un'esigenza legata alle tempistiche, può rispondere a questo messaggio: la inoltreremo al responsabile incaricato, senza modificare l'ordine senza autorizzazione.\nCi scusiamo per il disagio e la ringraziamo per la comprensione.\nCordiali saluti,\nServizio clienti in italiano — marchio dimostrativo\nNOTA: bozza di esempio, non inviata a persone reali.",
+        "content": "Oggetto: aggiornamento sulla richiesta relativa all'ordine INT-651\nBuongiorno,\ngrazie per averci scritto. Abbiamo ricevuto la sua richiesta relativa alla finitura richiesta per l'ordine INT-651 e stiamo verificando la disponibilità aggiornata con il nostro referente interno.\nAl momento non disponiamo ancora di una data di spedizione confermata. Preferiamo darle una risposta attendibile dopo il controllo, anziché comunicare una stima che potrebbe cambiare.\nLe scriveremo non appena avremo informazioni verificate. Se nel frattempo desidera segnalare un'esigenza legata alle tempistiche, può rispondere a questo messaggio: la inoltreremo al responsabile incaricato, senza modificare l'ordine senza autorizzazione.\nCi scusiamo per il disagio e la ringraziamo per la comprensione.\nCordiali saluti,\nServizio clienti in italiano — servizio di supporto\nNOTA: bozza di esempio, non inviata a persone reali.",
         "explanation": {
           "it": "Tono professionale, nessuna data inventata e decisioni riservate al titolare.",
           "en": "Natural Italian, no invented dispatch date and clear escalation.",
