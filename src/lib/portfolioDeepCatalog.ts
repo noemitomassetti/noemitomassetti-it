@@ -10,7 +10,7 @@ import { OPERATIONAL_SAMPLES_D } from "./portfolioOperationalSamplesD";
 import type { TranslationDeepCase } from "./portfolioDeepTypes";
 import type { OperationalDeepCase } from "./portfolioOperationalTypes";
 
-/** Fictional professional samples cover all six IT ↔ EN/FR/ES translation directions. */
+/** Independent professional samples cover all six IT ↔ EN/FR/ES translation directions. */
 
 export const TRANSLATION_DEEP_CASES: TranslationDeepCase[] = [...TRANSLATION_SAMPLES_A, ...TRANSLATION_SAMPLES_B, ...TRANSLATION_SAMPLES_REVERSE, ...TRANSLATION_SAMPLES_SPECIALIST];
 export const OPERATIONAL_DEEP_CASES: OperationalDeepCase[] = [...OPERATIONAL_SAMPLES_A, ...OPERATIONAL_SAMPLES_B, ...OPERATIONAL_SAMPLES_C, ...OPERATIONAL_SAMPLES_D];
@@ -41,3 +41,4 @@ export function getDeepPortfolioLanguagePaths(id:string) {
   const langs:Language[]=["it","en","fr","es"];
   return langs.map(lang=>({lang,url:getDeepPortfolioPath(id,lang)}));
 }
+
