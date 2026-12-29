@@ -8,6 +8,7 @@ import { OPERATIONAL_NOTICE } from "@/lib/portfolioOperationalTypes";
 import { getDeepPortfolioItem, getDeepPortfolioPath } from "@/lib/portfolioDeepCatalog";
 import type { Language } from "@/lib/i18n/types";
 
+function csvContent(content:string){const rows=content.split("\n").filter(line=>line.split("|").length>=3);if(rows.length<2)return null;const width=rows[0].split("|").length;return "\uFEFF"+rows.filter(line=>line.split("|").length===width).map(line=>line.split("|").map(cell=>'"'+cell.trim().replace(/"/g,'""')+'"').join(";")).join("\r\n");}
 const LANGS: Language[] = ["it", "en", "fr", "es"];
 const labels = {
   it: { back:"Torna al portfolio", eyebrow:"Elaborato professionale", disclaimer:"Come interpretare l’esempio", context:"Contesto operativo", source:"Testo originale", target:"Traduzione", italianWorkNote:"Il documento è in italiano perché rappresenta un incarico di supporto rivolto a clienti italiani; l’analisi è disponibile nella lingua selezionata.", multilingualWorkNote:"In questo esempio i documenti sono presentati nella lingua indicata per ciascun elaborato; le spiegazioni sono disponibili nella lingua di navigazione.", method:"Metodo di lavoro e decisioni", glossary:"Scelte terminologiche a confronto", quality:"Controlli di qualità e limiti", output:"Elaborato e consegna", workflow:"Procedura operativa", inputs:"Materiali iniziali", objective:"Obiettivo del lavoro", artifacts:"Documenti di lavoro", limits:"Cosa non comprende il servizio", contact:"Richiedi un preventivo per un progetto simile", services:"Vedi tutti i servizi", note:"Nota operativa", missing:"Dossier non disponibile", authored:"Esempio originale, non commissionato", result:"Cosa riceverebbe il cliente" },
@@ -24,7 +25,7 @@ function ArtifactBody({content,language,title}:{content:string;language:Language
   const lines=content.split("\n");
   const blocks: JSX.Element[]=[];
   const cells=(line:string)=>line.split("|").map(cell=>cell.trim());
-  const isHeader=(line:string)=>/^(ID|SKU|Codice|Criterio|Blocco)\s*\|/.test(line);
+  const isHeader=(line:string)=>/^(ID|SKU|Codice|Criterio|Blocco|Date|Data|Fecha|Code|Critère|Criterion|Código)\s*\|/i.test(line);
   let i=0;
   while(i<lines.length){
     const header=isHeader(lines[i])?cells(lines[i]):[];
@@ -34,9 +35,9 @@ function ArtifactBody({content,language,title}:{content:string;language:Language
     }
     if(header.length>2&&end>i+1){
       const rows=lines.slice(i+1,end).map(cells);
-      blocks.push(<div key={i} role="region" aria-label={title} tabIndex={0} className="overflow-x-auto rounded-md border border-border focus-visible:outline focus-visible:outline-primary">
+      blocks.push(<div key={i} role="region" aria-label={title} tabIndex={0} className="overflow-auto max-h-[32rem] rounded-md border border-border focus-visible:outline focus-visible:outline-primary">
         <table className="w-full text-sm text-left border-collapse min-w-[36rem]"><caption className="sr-only">{title}</caption>
-          <thead className="bg-secondary"><tr>{header.map((cell,j)=><th key={j} scope="col" className="px-2 py-2 align-top font-semibold border-b border-border">{cell}</th>)}</tr></thead>
+          <thead className="bg-secondary sticky top-0 z-10"><tr>{header.map((cell,j)=><th key={j} scope="col" className="px-2 py-2 align-top font-semibold border-b border-border">{cell}</th>)}</tr></thead>
           <tbody>{rows.map((row,j)=><tr key={j} className="even:bg-secondary/20">{row.map((cell,k)=>k===0?<th key={k} scope="row" className="px-2 py-2 border-b border-border/60 align-top font-medium">{cell}</th>:<td key={k} className="px-2 py-2 border-b border-border/60 align-top">{cell}</td>)}</tr>)}</tbody>
         </table>
       </div>);
@@ -107,10 +108,7 @@ export default function PortfolioDeepCase() {
       <div className="container max-w-5xl mx-auto px-5">
         <p className="mt-5 text-xs text-muted-foreground">{t.authored}</p>
 
-        <section className="mt-12">
-          <h2 className="text-2xl font-bold mb-5">{t.context}</h2>
-          <p className="text-foreground/85 leading-relaxed max-w-4xl">{entry.kind==="translation" ? entry.item.context[lang] : entry.item.scenario[lang]}</p>
-        </section>
+
 
         {entry.kind==="translation" ? <>
           <section className="mt-8" aria-label={t.source}>
@@ -149,7 +147,7 @@ export default function PortfolioDeepCase() {
             <p className="text-sm text-foreground/75 mb-7 leading-relaxed">{entry.item.artifacts.every(art=>!art.language || art.language==="it") ? t.italianWorkNote : t.multilingualWorkNote}</p>
             <div className="space-y-4">{entry.item.artifacts.map((art,i)=><article key={i} className="border border-border/70 rounded-xl overflow-hidden bg-card">
               <div className="p-5 sm:p-6 border-b border-border/60 bg-secondary/25"><h3 className="font-bold text-xl flex gap-3 items-center"><FileText size={21} className="text-primary"/>{art.title[lang]}</h3></div>
-              <div className="p-3 sm:p-5"><a className="inline-flex mb-4 rounded-lg border border-primary px-4 py-2 font-semibold text-primary" href={"data:text/plain;charset=utf-8,"+encodeURIComponent(art.content)} download={`${entry.item.id}-${i+1}-${art.language ?? "it"}.txt`}>{({it:"Scarica elaborato",en:"Download deliverable",fr:"Télécharger le livrable",es:"Descargar documento"})[lang]} (.txt)</a><ArtifactBody content={art.content} language={art.language ?? "it"} title={art.title[lang]} />
+              <div className="p-3 sm:p-5"><a className="inline-flex mb-4 rounded-lg border border-primary px-4 py-2 font-semibold text-primary" href={"data:text/plain;charset=utf-8,"+encodeURIComponent(art.content)} download={`${entry.item.id}-${i+1}-${art.language ?? "it"}.txt`}>{({it:"Scarica elaborato",en:"Download deliverable",fr:"Télécharger le livrable",es:"Descargar documento"})[lang]} (.txt)</a>{csvContent(art.content)&&<a className="inline-flex mb-4 ml-2 rounded-lg border border-primary px-4 py-2 font-semibold text-primary" href={"data:text/csv;charset=utf-8,"+encodeURIComponent(csvContent(art.content)!)} download={entry.item.id+"-"+(i+1)+".csv"}>{({it:"Scarica tabella",en:"Download table",fr:"Télécharger le tableau",es:"Descargar tabla"})[lang]} (.csv)</a>}<ArtifactBody content={art.content} language={art.language ?? "it"} title={art.title[lang]} />
                 <p className="mt-5 text-sm leading-relaxed text-foreground/75"><strong>{t.note}: </strong>{art.explanation[lang]}</p>
               </div>
             </article>)}</div>
@@ -174,6 +172,10 @@ export default function PortfolioDeepCase() {
           <section className="mt-8 bg-secondary/30 border border-border/60 rounded-xl p-6"><h2 className="font-bold text-xl mb-3">{t.result}</h2><p className="leading-relaxed">{entry.item.handoff[lang]}</p></section>
         </>}
 
+        <section className="mt-12">
+          <h2 className="text-2xl font-bold mb-5">{t.context}</h2>
+          <p className="text-foreground/85 leading-relaxed max-w-4xl">{entry.kind==="translation" ? entry.item.context[lang] : entry.item.scenario[lang]}</p>
+        </section>
         <section className="mt-16 pt-10 border-t border-border/60">
           <h2 className="text-2xl font-bold mb-3">{CTA_HEADINGS[lang]}</h2>
           <div className="flex gap-4 flex-wrap">
