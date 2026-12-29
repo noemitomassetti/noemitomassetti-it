@@ -41,8 +41,10 @@ function packageFiles(kind:"word"|"xl",main:string,type:string):Record<string,st
 }
 export function docxExport(title:string,content:string):Uint8Array{
  const p=(s:string,bold=false)=>'<w:p><w:pPr><w:spacing w:after="120"/></w:pPr><w:r><w:rPr><w:sz w:val="'+(bold?36:22)+'"/>'+(bold?'<w:b/><w:color w:val="21463B"/>':'')+'</w:rPr><w:t xml:space="preserve">'+xml(s)+'</w:t></w:r></w:p>';
+ const table=(rows:string[][])=>'<w:tbl><w:tblPr><w:tblW w:w="0" w:type="auto"/><w:tblBorders><w:bottom w:val="single" w:sz="4" w:color="B5C4BC"/><w:insideH w:val="single" w:sz="4" w:color="D7DED9"/></w:tblBorders></w:tblPr>'+rows.map((row,i)=>'<w:tr>'+(i===0?'<w:trPr><w:tblHeader/></w:trPr>':'')+row.map(cell=>'<w:tc><w:tcPr><w:tcW w:w="0" w:type="auto"/>'+(i===0?'<w:shd w:fill="E4EEE8"/>':'')+'</w:tcPr>'+p(cell)+'</w:tc>').join("")+'</w:tr>').join("")+'</w:tbl>';
+ const blocks:string[]=[];const lines=content.split("\n");for(let i=0;i<lines.length;i++){const cells=lines[i].split("|").map(v=>v.trim());if(cells.length>=3&&lines[i+1]?.split("|").length===cells.length){const rows=[cells];while(i+1<lines.length&&lines[i+1].split("|").length===cells.length)rows.push(lines[++i].split("|").map(v=>v.trim()));blocks.push(table(rows));}else blocks.push(p(lines[i]));}
  const files=packageFiles("word","document.xml","application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml");
- files["word/document.xml"]=xmlHead+'<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+p(title,true)+content.split("\n").map(s=>p(s)).join("")+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1080" w:right="1080" w:bottom="1080" w:left="1080"/></w:sectPr></w:body></w:document>';
+ files["word/document.xml"]=xmlHead+'<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+p(title,true)+blocks.join("")+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1080" w:right="1080" w:bottom="1080" w:left="1080"/></w:sectPr></w:body></w:document>';
  return zip(files);
 }
 export function xlsxExport(rows:string[][]):Uint8Array{
@@ -59,10 +61,10 @@ export function xlsxExport(rows:string[][]):Uint8Array{
  return zip(files);
 }
 const winAnsi:Record<string,number>={"€":128,"‘":145,"’":146,"“":147,"”":148,"•":149,"–":150,"—":151,"…":133,"œ":156,"Œ":140,"Ÿ":159};
-const pdfText=(s:string)=>Array.from(s.replace(/→/g," > ").replace(/✓/g,"[OK]").replace(/□/g,"[ ]").replace(/↔/g," < > ")).map(c=>{const code=winAnsi[c]??c.charCodeAt(0);return (code>=32&&code<=255?code:63).toString(16).padStart(2,"0");}).join("");
+const pdfText=(s:string)=>Array.from(s.replace(/→/g," > ").replace(/✓/g,"[OK]").replace(/□/g,"[ ]").replace(/↔/g," < > ").replace(/[\u202f\u00a0]/g," ")).map(c=>{const code=winAnsi[c]??c.charCodeAt(0);return (code>=32&&code<=255?code:63).toString(16).padStart(2,"0");}).join("");
 export function pdfExport(title:string,content:string):Uint8Array {
  const wrap=(s:string,max:number)=>{const a:string[]=[];for(const line of s.split("\n")){let rest=line;while(rest.length>max){let cut=rest.lastIndexOf(" ",max);if(cut<1)cut=max;a.push(rest.slice(0,cut));rest=rest.slice(cut).trimStart();}a.push(rest);}return a;};
- const lines=wrap(content,83),pages:string[][]=[];while(lines.length)pages.push(lines.splice(0,43));
+ const lines=wrap(content,76),pages:string[][]=[];while(lines.length)pages.push(lines.splice(0,43));
  if(!pages.length)pages.push([]);
  const objects=["<< /Type /Catalog /Pages 2 0 R >>","", "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>","<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>"];
  const kids:string[]=[];
