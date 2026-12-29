@@ -1,5 +1,5 @@
 import type { TranslationDeepCase } from "./portfolioDeepTypes";
-/** Fictional, original language demonstrations; no certified legal or audio-production services implied. */
+/** Independent, original language samples; no certified legal or audio-production services implied. */
 export const TRANSLATION_SAMPLES_SPECIALIST: TranslationDeepCase[] = [
   {
     "id": "it-en-audio-handover-instructions",
@@ -166,3 +166,4 @@ export const TRANSLATION_SAMPLES_SPECIALIST: TranslationDeepCase[] = [
     }
   }
 ];
+
