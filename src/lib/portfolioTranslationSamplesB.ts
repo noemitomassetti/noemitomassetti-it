@@ -1,6 +1,6 @@
 import type { TranslationDeepCase } from "./portfolioDeepTypes";
 
-/** Public professional translation demonstrations: source language → Italian only. */
+/** Public professional translation samples: source language → Italian only. */
 export const TRANSLATION_SAMPLES_B: TranslationDeepCase[] = [
   {
     "id": "en-it-professional-faq",
@@ -134,9 +134,9 @@ export const TRANSLATION_SAMPLES_B: TranslationDeepCase[] = [
       "es": "Respeta programa, duración y requisitos."
     },
     "review": {
-      "it": "Controllo numerico 3 × 2 = 6 ore; nessun attestato inventato; nessun requisito software aggiunto.",
+      "it": "Controllo numerico 3 × 2 = 6 ore; nessun attestato non confermato; nessun requisito software aggiunto.",
       "en": "Verified total duration and absence of certificate or required paid tools.",
-      "fr": "Durée de six heures vérifiée, sans certificat inventé.",
+      "fr": "Durée de six heures vérifiée, sans certificat non confirmé.",
       "es": "Se comprueba la duración y que no se ofrece certificado."
     },
     "output": {
@@ -219,3 +219,4 @@ export const TRANSLATION_SAMPLES_B: TranslationDeepCase[] = [
     }
   }
 ];
+
