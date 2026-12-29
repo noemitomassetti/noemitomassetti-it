@@ -1,7 +1,7 @@
 /**
  * Generate HTML with server-visible Open Graph metadata for the four portfolio
  * hubs and all deep dossiers. React still renders the interactive client app.
- * All material is original and explicitly marked as fictional.
+ * All material is original and identified as independent work.
  */
 import { getPortfolioTitle } from "../src/lib/portfolioPresentation";
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
@@ -45,13 +45,13 @@ const TITLES: Record<Language,string> = {
   es: "Portfolio: traducciones y asistencia operativa | Noemi Tomassetti"
 };
 const DESCRIPTIONS: Record<Language,string> = {
-  it: "Esplora esempi dimostrativi originali di traduzione IT↔EN/FR/ES, segreteria, customer care, back office e scrittura professionale.",
+  it: "Scopri lavori professionali di traduzione IT↔EN/FR/ES, segreteria, customer care, back office e scrittura professionale.",
   en: "Explore independent professional samples of IT↔EN/FR/ES translation, customer communication, back-office organisation and editorial work.",
   fr: "Découvrez des documents professionnels indépendants de traduction IT↔EN/FR/ES, relation client, secrétariat et rédaction professionnelle.",
   es: "Descubre trabajos profesionales independientes de traducción IT↔EN/FR/ES, atención al cliente, organización y redacción profesional."
 };
-const FICTIONAL: Record<Language,string> = {
-  it: "Esempio dimostrativo originale, con dati fittizi; non è un incarico reale.",
+const INDEPENDENT_NOTE: Record<Language,string> = {
+  it: "Elaborato indipendente, non riferito a un incarico documentato.",
   en: "Independent work sample, not a documented client commission.",
   fr: "Document indépendant, non issu d’une mission client documentée.",
   es: "Trabajo independiente, no procedente de un encargo documentado."
@@ -90,17 +90,17 @@ function render(path:string, lang:Language, title:string, description:string, al
   const isHomePath = LANGS.some(locale => path === ROUTES.home.paths[locale]);
   const altTags = [...LANGS.map(l=>'<link rel="alternate" hreflang="'+l+'" href="'+BASE+alternates(l)+'">'),
     '<link rel="alternate" hreflang="x-default" href="'+BASE+(isHomePath ? "/" : alternates("en"))+'">'];
-  const isFictionalExample=path.includes("/dossier/") || Object.values(ROOTS).includes(path) || /\/(?:sample|esempio|exemple|ejemplo)\/\d{2}$/.test(path);
+  const isPortfolioWork=path.includes("/dossier/") || Object.values(ROOTS).includes(path) || /\/(?:sample|esempio|exemple|ejemplo)\/\d{2}$/.test(path);
   const schema = {
     "@context":"https://schema.org",
-    "@type":isFictionalExample ? "CreativeWork" : pageType, name:title,description,
+    "@type":isPortfolioWork ? "CreativeWork" : pageType, name:title,description,
     inLanguage:lang,url:canonical,
-    ...(isFictionalExample ? {genre:"Independent professional work sample"} : {}),
+    ...(isPortfolioWork ? {genre:"Independent professional work sample"} : {}),
     author:{"@type":"Person","@id":BASE+"/#person",name:"Noemi Tomassetti",url:BASE+"/en"},
     isPartOf:{"@type":"WebSite","@id":BASE+"/#website",name:"Noemi Tomassetti",url:BASE+"/",inLanguage:LANGS}
   };
   html = html.replace("</head>", altTags.join("\n")+"\n<script type=\"application/ld+json\">"+JSON.stringify(schema).replaceAll("<","\\u003c")+"</script>\n</head>");
-  html = html.replace('<div id="root"></div>','<div id="root"><noscript><main><h1>'+esc(title)+'</h1><p>'+esc(summary)+'</p>'+(isFictionalExample?'<p>'+esc(FICTIONAL[lang])+'</p>':'')+'<a href="'+esc(BASE+ROOTS[lang])+'">Portfolio</a></main></noscript></div>');
+  html = html.replace('<div id="root"></div>','<div id="root"><noscript><main><h1>'+esc(title)+'</h1><p>'+esc(summary)+'</p>'+(isPortfolioWork?'<p>'+esc(INDEPENDENT_NOTE[lang])+'</p>':'')+'<a href="'+esc(BASE+ROOTS[lang])+'">Portfolio</a></main></noscript></div>');
   const out = join("dist",path.replace(/^\/+/,""),"index.html");
   mkdirSync(dirname(out),{recursive:true});
   writeFileSync(out,html,"utf8");
@@ -136,7 +136,7 @@ for (const entry of DEEP_PORTFOLIO_ITEMS) {
     const item = entry.item;
     const title = getPortfolioTitle(item.id,item.title,lang)+" | Noemi Tomassetti";
     const context = entry.kind==="translation" ? entry.item.context[lang] : entry.item.scenario[lang];
-    const description = (context.slice(0,165).trim() + " — " + FICTIONAL[lang]).slice(0,240);
+    const description = (context.slice(0,165).trim() + " — " + INDEPENDENT_NOTE[lang]).slice(0,240);
     render(getDeepPortfolioPath(item.id,lang),lang,title,description,l=>getDeepPortfolioPath(item.id,l),context);
     count++;
   }
@@ -146,7 +146,7 @@ for (const entry of DEEP_PORTFOLIO_ITEMS) {
 for(const doc of PORTFOLIO_DOCUMENTS){
   for(const lang of LANGS){
     const title=doc.title[lang]+" | Noemi Tomassetti";
-    const description=(doc.subtitle[lang]+". "+FICTIONAL[lang]).slice(0,235);
+    const description=(doc.subtitle[lang]+". "+INDEPENDENT_NOTE[lang]).slice(0,235);
     render(getPortfolioDocumentPath(doc.num,lang),lang,title,description,
       l=>getPortfolioDocumentPath(doc.num,l),doc.subtitle[lang]);
     count++;
