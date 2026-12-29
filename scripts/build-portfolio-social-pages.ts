@@ -3,6 +3,7 @@
  * hubs and all deep dossiers. React still renders the interactive client app.
  * All material is original and explicitly marked as fictional.
  */
+import { getPortfolioTitle } from "../src/lib/portfolioPresentation";
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { DEEP_PORTFOLIO_ITEMS, getDeepPortfolioPath } from "../src/lib/portfolioDeepCatalog";
@@ -133,7 +134,7 @@ for (const lang of LANGS) {
 for (const entry of DEEP_PORTFOLIO_ITEMS) {
   for (const lang of LANGS) {
     const item = entry.item;
-    const title = item.title[lang]+" | Noemi Tomassetti";
+    const title = getPortfolioTitle(item.id,item.title,lang)+" | Noemi Tomassetti";
     const context = entry.kind==="translation" ? entry.item.context[lang] : entry.item.scenario[lang];
     const description = (context.slice(0,165).trim() + " — " + FICTIONAL[lang]).slice(0,240);
     render(getDeepPortfolioPath(item.id,lang),lang,title,description,l=>getDeepPortfolioPath(item.id,l),context);
@@ -144,7 +145,7 @@ for (const entry of DEEP_PORTFOLIO_ITEMS) {
 // The 22 full-document readers are first-class portfolio routes, not invisible SPA links.
 for(const doc of PORTFOLIO_DOCUMENTS){
   for(const lang of LANGS){
-    const title=doc.title[lang]+" · DOC "+doc.num+" | Noemi Tomassetti";
+    const title=doc.title[lang]+" | Noemi Tomassetti";
     const description=(doc.subtitle[lang]+". "+FICTIONAL[lang]).slice(0,235);
     render(getPortfolioDocumentPath(doc.num,lang),lang,title,description,
       l=>getPortfolioDocumentPath(doc.num,l),doc.subtitle[lang]);
@@ -198,3 +199,4 @@ if (!isProduction) {
   writeFileSync(templatePath,shell,"utf8");
 }
 console.log("PASS: "+count+" static multilingual pages (all public sitemap URLs except root), production="+isProduction);
+
