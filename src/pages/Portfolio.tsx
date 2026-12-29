@@ -152,7 +152,7 @@ export default function Portfolio() {
       <section className="border-b border-border/40 bg-secondary/20 py-8 md:py-12">
         <div className="container px-4 md:px-6 max-w-6xl mx-auto">
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-primary mb-4">{({it:"Portfolio professionale",en:"Professional portfolio",fr:"Portfolio professionnel",es:"Portfolio profesional"})[lang]}</h1>
-          <p className="text-base md:text-lg text-foreground/85 leading-relaxed max-w-3xl mb-5">{({it:"Traduzioni a fronte, documenti operativi, ricerche e contenuti editoriali. Consulta gli elaborati per conoscere le mie competenze, le scelte linguistiche e il metodo che applico ai diversi incarichi.",en:"Explore parallel translations, operational documents, research and editorial work to understand my skills, language choices and approach to different assignments.",fr:"Découvrez mes compétences et ma méthode à travers des traductions en regard, des documents opérationnels, des recherches et des contenus éditoriaux.",es:"Consulta traducciones en paralelo, documentos operativos, investigaciones y contenidos editoriales para conocer mis competencias, decisiones lingüísticas y método de trabajo."})[lang]}</p>
+          <p className="text-base md:text-lg text-foreground/85 leading-relaxed max-w-3xl mb-5">{({it:"Esempi di traduzione, segreteria da remoto, gestione clienti e documenti di lavoro. Scegli un servizio e consulta gli elaborati.",en:"Examples of translation, remote secretarial support, customer service and everyday business documents. Choose a service to view the work.",fr:"Exemples de traduction, de secrétariat à distance, de relation client et de documents de travail. Choisissez une prestation pour consulter les exemples.",es:"Ejemplos de traducción, secretaría a distancia, atención al cliente y documentos de trabajo. Elige un servicio para consultar los ejemplos."})[lang]}</p>
           <p className="flex items-start gap-2 text-sm text-muted-foreground max-w-3xl"><Info aria-hidden="true" className="w-4 h-4 shrink-0 mt-0.5 text-primary"/><span>{({"it":"Elaborato professionale indipendente. I dati di prova illustrano il metodo e non provengono da un incarico documentato. Non sono pubblicati materiali riservati.","en":"Independent professional work sample. Test data illustrate the method; they are not records of a documented commission. No confidential materials are published.","fr":"Document professionnel indépendant. Les données de test illustrent la méthode et ne proviennent pas d’une mission documentée. Aucun document confidentiel n’est publié.","es":"Trabajo profesional independiente. Los datos de prueba ilustran el método y no proceden de un encargo documentado. No se publican materiales confidenciales."})[lang]}</span></p>
           <nav aria-label={({it:"Esplora il portfolio",en:"Browse the portfolio",fr:"Explorer le portfolio",es:"Explorar el portfolio"})[lang]} className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-6">
             {browseSections.map(section=>(
@@ -163,101 +163,6 @@ export default function Portfolio() {
           </nav>
         </div>
       </section>
-
-      {/* ── DEMONSTRATION WORK DOCUMENTS SECTION ── */}
-      <details open id="portfolio-document-library" className="py-8 border-t border-border/40 bg-card/40 scroll-mt-24">
-        <summary className="container max-w-5xl mx-auto px-4 md:px-6 cursor-pointer text-lg font-semibold text-primary focus-visible:outline focus-visible:outline-primary">{({it:"Archivio dei documenti",en:"Document archive",fr:"Bibliothèque de documents",es:"Archivo de documentos"})[lang]} ({PORTFOLIO_DOCUMENTS.length})</summary>
-        <div className="container px-4 md:px-6 max-w-5xl mx-auto">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-            <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold uppercase tracking-wider mb-3">
-                <FileText className="w-3.5 h-3.5" />
-                {lang === "it"
-                  ? "Documenti di lavoro dimostrativi"
-                  : lang === "fr"
-                  ? "Documents de démonstration"
-                  : lang === "es"
-                  ? "Muestras de trabajo"
-                  : "Independent Work Samples"}
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
-                {lang === "it"
-                  ? `${PORTFOLIO_DOCUMENTS.length} documenti dimostrativi da esplorare`
-                  : lang === "fr"
-                  ? `${PORTFOLIO_DOCUMENTS.length} documents professionnels à découvrir`
-                  : lang === "es"
-                  ? `${PORTFOLIO_DOCUMENTS.length} documentos de muestra para explorar`
-                  : `${PORTFOLIO_DOCUMENTS.length} professional work samples to explore`}
-              </h2>
-              <p className="text-sm md:text-base text-muted-foreground mt-2 max-w-2xl">
-                {lang === "it"
-                  ? "Apri i documenti completi: gestione email e agenda, customer care, CRM, procedure, cataloghi, traduzioni e localizzazione. Molti esempi sono redatti in italiano; le schede di presentazione sono disponibili nelle quattro lingue."
-                  : lang === "fr"
-                  ? "Consultez les dossiers d'exemple : e-mails, relation client, CRM, processus, catalogues et localisation. Plusieurs documents sont en italien ; les présentations sont disponibles en quatre langues."
-                  : lang === "es"
-                  ? "Consulta documentos completos de ejemplo: correos, atención al cliente, CRM, procedimientos, catálogos y localización. Muchos documentos están en italiano; sus presentaciones están disponibles en cuatro idiomas."
-                  : "Open full-length samples: email and calendar support, customer care, CRM, procedures, catalogues, translation and localisation. Many source documents are in Italian; summaries are available in four languages."}
-              </p>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-4">
-            {PORTFOLIO_DOCUMENTS.map((doc) => (
-              <a
-                key={doc.num}
-                href={getPortfolioDocumentPath(doc.num,lang)}
-                
-                aria-label={`${doc.title[lang]} - ${doc.subtitle[lang]}`}
-                className="group flex flex-col justify-between p-5 rounded-xl border border-border/70 bg-card hover:border-primary/60 hover:shadow-md transition-all duration-200"
-              >
-                <div className="space-y-2">
-                  <div className="aspect-[16/9] overflow-hidden rounded-lg border border-border bg-background relative mb-3"><iframe title={doc.title[lang]} src={doc.url} loading="lazy" tabIndex={-1} aria-hidden="true" className="w-full h-full pointer-events-none" /><span className="absolute inset-0" /></div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-mono font-bold text-primary">
-                      DOC #{doc.num}
-                    </span>
-                    <Badge variant="outline" className="text-[10px] uppercase tracking-wider">
-                      {categories.find(c => c.id === doc.category)?.label[lang] ?? doc.category}
-                    </Badge>
-                  </div>
-                  <h3 className="text-base font-bold text-foreground group-hover:text-primary transition-colors flex items-center gap-2">
-                    {doc.title[lang]}
-                  </h3>
-                  <p className="text-xs text-muted-foreground leading-relaxed">
-                    {doc.subtitle[lang]}
-                  </p>
-                </div>
-
-                <div className="pt-4 mt-3 border-t border-border/40 flex items-center justify-between text-xs font-semibold text-primary">
-                  <span>
-                    {lang === "it"
-                      ? "Apri documento completo"
-                      : lang === "fr"
-                      ? "Ouvrir le document"
-                      : lang === "es"
-                      ? "Abrir documento completo"
-                      : "Open full document"}
-                  </span>
-                  <ExternalLink className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                </div>
-              </a>
-            ))}
-          </div>
-
-          <div className="mt-8 p-4 rounded-xl bg-secondary/30 border border-border/40 text-xs text-muted-foreground flex items-center gap-2.5">
-            <Scale className="w-4 h-4 text-primary shrink-0" />
-            <span>
-              {lang === "it"
-                ? "Tutti i documenti sopra indicati sono stati redatti con dati sintetici e a scopo puramente metodologico per mostrare la cura analitica e la precisione di Noemi Tomassetti."
-                : lang === "fr"
-                ? "Tous les documents présentés ci-dessus comportent des données synthétiques à vocation purement méthodologique pour illustrer la rigueur de Noemi Tomassetti."
-                : lang === "es"
-                ? "Todos los documentos presentados contienen datos sintéticos con fines exclusivamente metodológicos para mostrar el rigor analítico de Noemi Tomassetti."
-                : "All documents above are produced with synthetic data for independent methodological demonstration to illustrate the analytical rigor of Noemi Tomassetti."}
-            </span>
-          </div>
-        </div>
-      </details>
 
       <div id="tangible-work" className="scroll-mt-24"><PortfolioDeepShowcase lang={lang} /></div>
 
@@ -795,6 +700,101 @@ export default function Portfolio() {
           })}
         </div>
       </section>
+
+      {/* ── DEMONSTRATION WORK DOCUMENTS SECTION ── */}
+      <details id="portfolio-document-library" className="py-8 border-t border-border/40 bg-card/40 scroll-mt-24">
+        <summary className="container max-w-5xl mx-auto px-4 md:px-6 cursor-pointer text-lg font-semibold text-primary focus-visible:outline focus-visible:outline-primary">{({it:"Archivio dei documenti",en:"Document archive",fr:"Bibliothèque de documents",es:"Archivo de documentos"})[lang]} ({PORTFOLIO_DOCUMENTS.length})</summary>
+        <div className="container px-4 md:px-6 max-w-5xl mx-auto">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold uppercase tracking-wider mb-3">
+                <FileText className="w-3.5 h-3.5" />
+                {lang === "it"
+                  ? "Documenti di lavoro dimostrativi"
+                  : lang === "fr"
+                  ? "Documents de démonstration"
+                  : lang === "es"
+                  ? "Muestras de trabajo"
+                  : "Independent Work Samples"}
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
+                {lang === "it"
+                  ? `${PORTFOLIO_DOCUMENTS.length} documenti dimostrativi da esplorare`
+                  : lang === "fr"
+                  ? `${PORTFOLIO_DOCUMENTS.length} documents professionnels à découvrir`
+                  : lang === "es"
+                  ? `${PORTFOLIO_DOCUMENTS.length} documentos de muestra para explorar`
+                  : `${PORTFOLIO_DOCUMENTS.length} professional work samples to explore`}
+              </h2>
+              <p className="text-sm md:text-base text-muted-foreground mt-2 max-w-2xl">
+                {lang === "it"
+                  ? "Apri i documenti completi: gestione email e agenda, customer care, CRM, procedure, cataloghi, traduzioni e localizzazione. Molti esempi sono redatti in italiano; le schede di presentazione sono disponibili nelle quattro lingue."
+                  : lang === "fr"
+                  ? "Consultez les dossiers d'exemple : e-mails, relation client, CRM, processus, catalogues et localisation. Plusieurs documents sont en italien ; les présentations sont disponibles en quatre langues."
+                  : lang === "es"
+                  ? "Consulta documentos completos de ejemplo: correos, atención al cliente, CRM, procedimientos, catálogos y localización. Muchos documentos están en italiano; sus presentaciones están disponibles en cuatro idiomas."
+                  : "Open full-length samples: email and calendar support, customer care, CRM, procedures, catalogues, translation and localisation. Many source documents are in Italian; summaries are available in four languages."}
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-4">
+            {PORTFOLIO_DOCUMENTS.map((doc) => (
+              <a
+                key={doc.num}
+                href={getPortfolioDocumentPath(doc.num,lang)}
+                
+                aria-label={`${doc.title[lang]} - ${doc.subtitle[lang]}`}
+                className="group flex flex-col justify-between p-5 rounded-xl border border-border/70 bg-card hover:border-primary/60 hover:shadow-md transition-all duration-200"
+              >
+                <div className="space-y-2">
+                  
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-mono font-bold text-primary">
+                      DOC #{doc.num}
+                    </span>
+                    <Badge variant="outline" className="text-[10px] uppercase tracking-wider">
+                      {categories.find(c => c.id === doc.category)?.label[lang] ?? doc.category}
+                    </Badge>
+                  </div>
+                  <h3 className="text-base font-bold text-foreground group-hover:text-primary transition-colors flex items-center gap-2">
+                    {doc.title[lang]}
+                  </h3>
+                  <p className="text-xs text-muted-foreground leading-relaxed">
+                    {doc.subtitle[lang]}
+                  </p>
+                </div>
+
+                <div className="pt-4 mt-3 border-t border-border/40 flex items-center justify-between text-xs font-semibold text-primary">
+                  <span>
+                    {lang === "it"
+                      ? "Apri documento completo"
+                      : lang === "fr"
+                      ? "Ouvrir le document"
+                      : lang === "es"
+                      ? "Abrir documento completo"
+                      : "Open full document"}
+                  </span>
+                  <ExternalLink className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                </div>
+              </a>
+            ))}
+          </div>
+
+          <div className="mt-8 p-4 rounded-xl bg-secondary/30 border border-border/40 text-xs text-muted-foreground flex items-center gap-2.5">
+            <Scale className="w-4 h-4 text-primary shrink-0" />
+            <span>
+              {lang === "it"
+                ? "Tutti i documenti sopra indicati sono stati redatti con dati sintetici e a scopo puramente metodologico per mostrare la cura analitica e la precisione di Noemi Tomassetti."
+                : lang === "fr"
+                ? "Tous les documents présentés ci-dessus comportent des données synthétiques à vocation purement méthodologique pour illustrer la rigueur de Noemi Tomassetti."
+                : lang === "es"
+                ? "Todos los documentos presentados contienen datos sintéticos con fines exclusivamente metodológicos para mostrar el rigor analítico de Noemi Tomassetti."
+                : "All documents above are produced with synthetic data for independent methodological demonstration to illustrate the analytical rigor of Noemi Tomassetti."}
+            </span>
+          </div>
+        </div>
+      </details>
 
       {/* ── CALL TO ACTION FOOTER ── */}
       <section className="border-t border-border/40 bg-secondary/30 py-16">
