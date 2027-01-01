@@ -564,7 +564,7 @@ export function ContactForm({ lang: explicitLang, selectedService, initialMessag
               : "Your enquiry is sent through the configured email delivery service or recorded in the request management system. Please read the privacy policy for details about service providers and data processing."}
           </div>
 
-          <p className="text-xs text-foreground/50 text-center">* {lang === "it" ? "campi obbligatori" : lang === "fr" ? "champs obligatoires" : lang === "es" ? "campos obligatorios" : "required fields"}</p>
+          <p className="text-xs text-foreground/75 text-center">* {lang === "it" ? "campi obbligatori" : lang === "fr" ? "champs obligatoires" : lang === "es" ? "campos obligatorios" : "required fields"}</p>
         </form>
       )}
     </div>

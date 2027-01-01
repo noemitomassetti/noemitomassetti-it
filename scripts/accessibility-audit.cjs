@@ -13,7 +13,7 @@ const routes=[
   "/it/esempi-di-lavoro/esempio/02",
   "/fr/exemples-de-projets/exemple/17",
   "/es/ejemplos-de-trabajo/ejemplo/18",
-  "/it/esempi-di-lavoro/dossier/it-en-consultancy-services",
+  "/it/esempi-di-lavoro/dossier/it-en-order-status-message",
   "/work-examples/dossier/existing-customer-multilingual-email-pack",
   "/it/contatti","/contact","/it/privacy-policy","/blog"
 ];
