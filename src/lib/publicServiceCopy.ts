@@ -2,130 +2,82 @@ import type { Language } from "@/lib/i18n/types";
 
 export const PUBLIC_SERVICE_COPY: Record<Language, { heading: string; intro: string; scope: string; short: string; items: [string, string][] }> = {
   "it": {
-    "heading": "Le attività che puoi affidarmi",
-    "intro": "Seleziona il servizio in base alle tue esigenze operative. Ogni incarico viene definito per iscritto.",
-    "scope": "Offro segreteria organizzativa, back office, comunicazioni, traduzioni e ricerche informative. Non svolgo amministrazione aziendale, contabilità, fatturazione, ricerca o acquisizione di clienti, telemarketing, reclutamento o sviluppo software. Posso seguire contatti già indicati dal cliente.",
-    "short": "Esclusi amministrazione, contabilità, fatturazione, fiscalità e procacciamento di clienti.",
+    "heading": "Servizi professionali",
+    "intro": "Ogni incarico viene definito per iscritto.",
+    "scope": "Offro servizi linguistici, segreteria da remoto e back office, customer care inbound ed e-commerce. L’assistenza clienti avviene esclusivamente via e-mail e ticket.",
+    "short": "Non offro contabilità, fatturazione, fiscalità, acquisizione clienti, SEO o sviluppo tecnico.",
     "items": [
       [
-        "Email, agenda, ordini e richieste dei clienti",
-        "Segreteria, back office e assistenza scritta ai clienti: meno arretrati e scadenze sotto controllo. Gestisco anche comunicazioni e follow-up con potenziali clienti indicati dal committente, secondo le sue istruzioni, senza ricercare o procacciare nuovi clienti."
+        "Servizi linguistici",
+        "Traduzione e localizzazione tra italiano e inglese, francese o spagnolo in entrambe le direzioni; revisione, post-editing, sottotitoli e glossari."
       ],
       [
-        "Traduzione di documenti, contenuti e comunicazioni",
-        "Traduzione tra italiano e inglese, francese o spagnolo, revisione e localizzazione di documenti aziendali, email, schede prodotto e contenuti web. Valuto ogni incarico in base alla materia e alla destinazione del testo."
+        "Segreteria da remoto e back office",
+        "E-mail, agenda, documenti, archivi, dati, CRM, ricerche, report, contenuti digitali e semplici automazioni operative."
       ],
       [
-        "Testi da preparare o revisionare",
-        "Redazione, revisione e adattamento di testi: documenti e comunicazioni più chiari."
-      ],
-      [
-        "Informazioni da raccogliere e confrontare",
-        "Ricerche documentali per incarichi concordati: fonti verificate e sintesi utilizzabili."
-      ],
-      [
-        "File e dati da organizzare",
-        "Organizzazione di archivi, database e procedure: informazioni più facili da reperire."
-      ],
-      [
-        "Contenuti web da aggiornare",
-        "Revisione e adattamento dei testi di siti e landing page, senza sviluppo tecnico."
+        "Customer care ed e-commerce",
+        "Assistenza multilingue via e-mail e ticket, pre e post-vendita, ordini, spedizioni, resi, cataloghi e marketplace."
       ]
     ]
   },
   "en": {
-    "heading": "What I can help you with",
-    "intro": "Choose the service that fits your operational needs. Every assignment is agreed in writing.",
-    "scope": "I provide remote organisational support, back-office assistance, written communications, translation into Italian and desk research. I do not offer business administration, accounting, invoicing, prospecting or customer acquisition, telemarketing, recruitment or software development. I can support contacts identified by the client.",
-    "short": "No business administration, accounting, invoicing, tax services or sourcing new customers.",
+    "heading": "Professional services",
+    "intro": "Every assignment is agreed in writing.",
+    "scope": "I provide language services, remote secretarial and back-office support, inbound customer care and e-commerce support. Customer service is exclusively by email and ticketing.",
+    "short": "No accounting, invoicing, tax services, lead generation, SEO or technical development.",
     "items": [
       [
-        "Email, calendars, orders and customer requests",
-        "Secretarial and back-office support, including written customer service, to help manage pending tasks and deadlines. I also handle communications and follow-ups with prospective customers identified by the client, following their instructions, without sourcing or acquiring new customers."
+        "Language services",
+        "Translation and localisation between Italian and English, French or Spanish in both directions; editing, post-editing, subtitles and glossaries."
       ],
       [
-        "Translation into Italian",
-        "English-to-Italian translation of business documents, emails, product descriptions and website content, with editing and localisation for Italian readers. I assess each assignment according to its subject and intended use."
+        "Remote secretarial and back-office support",
+        "Email, calendars, documents, archives, data, CRM, research, reporting, digital content and simple workflow automation."
       ],
       [
-        "Texts to write or revise",
-        "Writing, editing and adaptation: clearer documents and professional communications."
-      ],
-      [
-        "Information to collect and compare",
-        "Research for agreed assignments, with source checks and clear summaries."
-      ],
-      [
-        "Files and data to organise",
-        "Organise files, databases and procedures to make information easier to retrieve."
-      ],
-      [
-        "Website content to update",
-        "Edit and adapt website and landing-page copy, without technical development."
+        "Customer care and e-commerce",
+        "Multilingual email and ticket support, pre- and after-sales enquiries, orders, shipping, returns, catalogues and marketplaces."
       ]
     ]
   },
   "fr": {
-    "heading": "Les tâches que vous pouvez me confier",
-    "intro": "Choisissez la prestation adaptée à vos besoins opérationnels. Chaque mission est définie par écrit.",
-    "scope": "Je propose une assistance organisationnelle à distance, un soutien aux tâches de back-office, la gestion des échanges écrits, la traduction vers l’italien et la recherche documentaire. Je n’assure ni gestion administrative, ni comptabilité, ni facturation, ni prospection ou acquisition de clients, ni télémarketing, recrutement ou développement logiciel. Je peux suivre des contacts indiqués par le client.",
-    "short": "Hors gestion administrative, comptabilité, facturation, fiscalité et recherche de nouveaux clients.",
+    "heading": "Services professionnels",
+    "intro": "Chaque mission est définie par écrit.",
+    "scope": "Je propose des services linguistiques, du secrétariat à distance et du back-office, ainsi que de l’assistance client entrante et du soutien e-commerce. L’assistance client se fait exclusivement par courriel et tickets.",
+    "short": "Pas de comptabilité, facturation, fiscalité, prospection, SEO ni développement technique.",
     "items": [
       [
-        "Courriels, agendas, commandes et demandes clients",
-        "Secrétariat, back-office et assistance écrite aux clients : moins de retards et des échéances mieux suivies. Je gère également les échanges et le suivi des clients potentiels identifiés par le client, selon ses consignes, sans rechercher ni acquérir de nouveaux clients."
+        "Services linguistiques",
+        "Traduction et localisation entre l’italien et l’anglais, le français ou l’espagnol dans les deux sens ; révision, post-édition, sous-titres et glossaires."
       ],
       [
-        "Traduction vers l’italien",
-        "Traduction du français vers l’italien de documents professionnels, de courriels, de fiches produits et de contenus web, avec révision et adaptation au public italien. Chaque mission est étudiée selon le domaine et l’usage prévu du texte."
+        "Secrétariat à distance et back-office",
+        "Courriels, agendas, documents, archives, données, CRM, recherches, rapports, contenus numériques et automatisations simples."
       ],
       [
-        "Textes à rédiger ou à réviser",
-        "Rédaction, révision et adaptation : des documents et échanges plus clairs."
-      ],
-      [
-        "Informations à recueillir et comparer",
-        "Recherche documentaire pour les missions convenues : sources vérifiées et synthèses exploitables."
-      ],
-      [
-        "Fichiers et données à organiser",
-        "Organisation des archives, bases de données et procédures pour retrouver les informations plus facilement."
-      ],
-      [
-        "Contenus web à actualiser",
-        "Révision et adaptation des textes de sites et pages de destination, sans développement technique."
+        "Assistance client et e-commerce",
+        "Assistance multilingue par courriel et tickets, avant et après-vente, commandes, expéditions, retours, catalogues et places de marché."
       ]
     ]
   },
   "es": {
-    "heading": "En qué puedo ayudarte",
-    "intro": "Elige el servicio según tus necesidades operativas. Cada encargo se define por escrito.",
-    "scope": "Ofrezco apoyo organizativo a distancia, tareas de back office, gestión de comunicaciones escritas, traducción al italiano y búsqueda documental. No realizo administración empresarial, contabilidad, facturación, prospección o captación de clientes, telemarketing, selección de personal ni desarrollo de software. Puedo dar seguimiento a contactos indicados por el cliente.",
-    "short": "No incluye administración, contabilidad, facturación, fiscalidad ni búsqueda de nuevos clientes.",
+    "heading": "Servicios profesionales",
+    "intro": "Cada encargo se acuerda por escrito.",
+    "scope": "Ofrezco servicios lingüísticos, secretaría a distancia y back office, atención al cliente entrante y apoyo al comercio electrónico. La atención al cliente se presta exclusivamente por correo electrónico y tickets.",
+    "short": "No ofrezco contabilidad, facturación, fiscalidad, captación de clientes, SEO ni desarrollo técnico.",
     "items": [
       [
-        "Correo, agenda, pedidos y solicitudes de clientes",
-        "Secretaría, back office y atención escrita a clientes: menos tareas pendientes y mejor seguimiento de plazos. También gestiono comunicaciones y seguimientos con potenciales clientes indicados por el cliente, según sus instrucciones, sin buscar ni captar nuevos clientes."
+        "Servicios lingüísticos",
+        "Traducción y localización entre el italiano y el inglés, francés o español en ambas direcciones; revisión, posedición, subtítulos y glosarios."
       ],
       [
-        "Traducción al italiano",
-        "Traducción del español al italiano de documentos profesionales, correos, fichas de producto y contenidos web, con revisión y adaptación al público italiano. Valoro cada encargo según la materia y la finalidad del texto."
+        "Secretaría a distancia y back office",
+        "Correo, agenda, documentos, archivos, datos, CRM, investigación, informes, contenidos digitales y automatizaciones sencillas."
       ],
       [
-        "Textos que necesitan redacción o revisión",
-        "Redacción, revisión y adaptación: documentos y comunicaciones más claros."
-      ],
-      [
-        "Información que debes recopilar y comparar",
-        "Investigación documental para encargos acordados: fuentes verificadas y resúmenes útiles."
-      ],
-      [
-        "Archivos y datos que necesitas organizar",
-        "Organización de archivos, bases de datos y procedimientos para localizar la información fácilmente."
-      ],
-      [
-        "Contenidos web que necesitan actualización",
-        "Revisión y adaptación de textos de sitios web y páginas de destino, sin desarrollo técnico."
+        "Atención al cliente y comercio electrónico",
+        "Asistencia multilingüe por correo y tickets, preventa y posventa, pedidos, envíos, devoluciones, catálogos y marketplaces."
       ]
     ]
   }
