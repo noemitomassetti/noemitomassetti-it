@@ -13,12 +13,13 @@ type Area = "backoffice" | "translation" | "customer" | "research" | "writing" |
 type Kind = "all" | "dossier" | "document";
 type Entry = { id: string; area: Area; kind: Exclude<Kind,"all">; title: string; description: string; detail: string; href: string; keywords: string; direction?: PublicTranslationDirection; preview?: string; previewLanguage?: Language };
 const CUSTOMER_IDS = new Set(["customer-care-escalations","international-client-italian-aftercare","existing-customer-multilingual-email-pack"]);
-const AREAS:Area[] = ["backoffice","translation","customer","research","writing","web"];
+const AREAS:Area[] = ["translation","backoffice","customer"];
+const macroArea=(area:Area):Area=>area==="research"||area==="web"?"backoffice":area==="writing"?"translation":area;
 const icons = {backoffice:BriefcaseBusiness,translation:Languages,customer:MessageSquare,research:Search,writing:PenTool,web:Globe};
 const labels:Record<Area,Record<Language,string>> = {
-  backoffice:{it:"Segreteria e back office",en:"Secretarial & back office",fr:"Secrétariat et back-office",es:"Secretaría y back office"},
-  translation:{it:"Traduzione e localizzazione",en:"Translation & localisation",fr:"Traduction et localisation",es:"Traducción y localización"},
-  customer:{it:"Assistenza clienti scritta",en:"Written customer support",fr:"Relation client écrite",es:"Atención al cliente escrita"},
+  backoffice:{it:"Segreteria da remoto e back office",en:"Remote secretarial & back-office support",fr:"Secrétariat à distance et back-office",es:"Secretaría a distancia y back office"},
+  translation:{it:"Servizi linguistici",en:"Language services",fr:"Services linguistiques",es:"Servicios lingüísticos"},
+  customer:{it:"Customer care ed e-commerce",en:"Customer care & e-commerce",fr:"Assistance client et e-commerce",es:"Atención al cliente y comercio electrónico"},
   research:{it:"Ricerca documentale",en:"Desk research",fr:"Recherche documentaire",es:"Investigación documental"},
   writing:{it:"Scrittura e revisione",en:"Writing & editing",fr:"Rédaction et révision",es:"Redacción y revisión"},
   web:{it:"Contenuti per il web",en:"Website content",fr:"Contenus web",es:"Contenidos web"},
@@ -44,7 +45,7 @@ function WorkPreview({value,language}:{value:string;language:Language}){
  return <div lang={language} className="mb-3 rounded-md bg-[#f5f3ed] text-[#24352e] p-3 text-sm leading-relaxed whitespace-pre-wrap min-h-[112px]"><div className="line-clamp-5">{value.slice(0,420)}</div></div>;
 }
 
-const FEATURED = ["inbox-calendar-triage","en-it-digital-onboarding","customer-care-escalations","research-existing-italian-customers","catalogue-price-list-proofreading","website-help-page-microcopy"];
+const FEATURED = ["inbox-calendar-triage","en-it-digital-onboarding","customer-care-escalations","catalogue-price-list-proofreading","website-help-page-microcopy"];
 const DIRECTIONS:PublicTranslationDirection[]=["EN-IT","FR-IT","ES-IT","IT-EN","IT-FR","IT-ES"];
 const norm=(value:string)=>value.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^\p{L}\p{N}]+/gu," ").replace(/\s+/g," ").toLocaleLowerCase().trim();
 // Short acronyms (e.g. NDA, CRM) must match whole words, not fragments of "agenda".
@@ -74,9 +75,10 @@ export function PortfolioDeepShowcase({lang}:{lang:Language}) {
   ...PORTFOLIO_DOCUMENTS.map(doc=>({id:"doc-"+doc.num,area:doc.num==="11"?"customer" as const:doc.num==="06"?"web" as const:doc.category,kind:"document" as const,title:doc.title[lang],description:doc.subtitle[lang],detail:doc.subtitle[lang],preview:DOCUMENT_PREVIEWS[doc.num],previewLanguage:"it" as const,href:getPortfolioDocumentPath(doc.num,lang),keywords:[doc.num,doc.title[lang],doc.subtitle[lang]].join(" ")}))
  ],[lang,t.document]);
  const visible=useMemo(()=>entries.filter(entry=>
-  (area==="all"||area===entry.area) && (kind==="all"||kind===entry.kind) &&
+  !/\b(seo|sem|telemarketing|lead generation|prospecting|prospection|prospecci[oó]n)\b/i.test(entry.title+" "+entry.description+" "+entry.detail) &&
+  (area==="all"||area===macroArea(entry.area)) && (kind==="all"||kind===entry.kind) &&
   (direction==="all"||direction===entry.direction) &&
-  tokens(query).every(word=>matches(word,[entry.keywords,labels[entry.area][lang],descriptions[entry.area][lang]].join(" ")))
+  tokens(query).every(word=>matches(word,[entry.keywords,labels[macroArea(entry.area)][lang],descriptions[entry.area][lang]].join(" ")))
  ).sort((a,b)=>query.trim()?score(b,query)-score(a,query):0),[area,kind,direction,query,entries,lang]);
  const selected=area==="all"&&kind==="all"&&direction==="all"&&!query.trim()&&!showAll;
  const shown=selected?FEATURED.map(id=>id==="en-it-digital-onboarding"?(lang==="fr"?"fr-it-handmade-product":lang==="es"?"es-it-existing-customer":id):id).flatMap(id=>visible.filter(x=>x.id===id)):visible;
@@ -96,7 +98,7 @@ export function PortfolioDeepShowcase({lang}:{lang:Language}) {
    {!shown.length&&<p className="p-5 rounded-xl border bg-card">{t.empty}</p>}
    <div id="dossier-results" className="grid grid-cols-1 md:grid-cols-1 min-[380px]:grid-cols-2 lg:grid-cols-3 gap-4">
      {shown.map(entry=><article key={entry.id} className="flex flex-col min-w-0 p-4 rounded-xl border border-border bg-card hover:border-primary/60 transition-colors">
-      <div className="flex gap-2 items-center text-sm font-medium text-primary mb-3"><FileText size={17} aria-hidden="true"/>{labels[entry.area][lang]}</div>
+      <div className="flex gap-2 items-center text-sm font-medium text-primary mb-3"><FileText size={17} aria-hidden="true"/>{labels[macroArea(entry.area)][lang]}</div>
       <h4 className="font-semibold text-lg leading-snug mb-2">{entry.title}</h4>
       <p className="text-sm text-foreground/80 leading-relaxed mb-3">{entry.detail}</p>
       {entry.preview&&<WorkPreview value={entry.preview} language={entry.previewLanguage??lang}/>}
