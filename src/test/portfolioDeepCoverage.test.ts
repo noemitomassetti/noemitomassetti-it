@@ -63,7 +63,8 @@ describe("Detailed portfolio: complete service coverage",()=>{
     for(const id of required) expect(OPERATIONAL_DEEP_CASES.some(x=>x.id===id),id).toBe(true);
     const multilingual=OPERATIONAL_DEEP_CASES.find(x=>x.id==="existing-customer-multilingual-email-pack");
     expect(multilingual?.artifacts.map(x=>x.language)).toEqual(["en","fr","es","it"]);
-    expect(read("src/pages/PortfolioDeepCase.tsx")).toContain('lang={art.language ?? "it"}');
+    expect(read("src/pages/PortfolioDeepCase.tsx")).toContain('language={art.language ?? "it"}');
+    expect(read("src/pages/PortfolioDeepCase.tsx")).toContain('lang={language}');
     for(const item of OPERATIONAL_DEEP_CASES){
       expect(item.artifacts.length,item.id).toBeGreaterThanOrEqual(2);
       expect(item.workflow.length,item.id).toBeGreaterThanOrEqual(4);
@@ -152,7 +153,7 @@ describe("Detailed portfolio: complete service coverage",()=>{
     for(const lang of LANGS) {
       expect(app).toContain('<Route path="'+getDeepPortfolioPath("placeholder",lang).replace("placeholder",":slug")+'" element={portfolioReview ? <PortfolioDeepCase /> : <NotFound />} />');
     }
-    expect(read("src/lib/portfolioOperationalTypes.ts")).toMatch(/non documenta un incarico realmente svolto/);
-    expect(read("src/lib/portfolioDeepTypes.ts")).toMatch(/non è un incarico commissionato/);
+    expect(read("src/lib/portfolioOperationalTypes.ts")).toMatch(/non provengono da un incarico documentato/);
+    expect(read("src/lib/portfolioDeepTypes.ts")).toMatch(/non provengono da un incarico documentato/);
   });
 });

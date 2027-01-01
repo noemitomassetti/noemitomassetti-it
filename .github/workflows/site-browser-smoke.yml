@@ -206,7 +206,7 @@ jobs:
                   if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+3))
                     throw Error('Sample horizontal overflow '+item.path+' at '+width+'px');
                   const alternateCount=await page.locator('link[rel="alternate"][hreflang]').count();
-                  if(alternateCount!==5) throw Error('Sample alternate-language SEO links missing '+item.path);
+                  if(alternateCount!==0 || !(await page.locator('meta[name="robots"]').getAttribute('content'))?.includes('noindex')) throw Error('Hidden sample must remain noindex without indexed alternates '+item.path);
                   await page.screenshot({path:'/tmp/noemi-smoke/sample_'+item.lang+'_'+item.num+'_'+width+'.png',fullPage:false});
                   console.log('PASS guided sample '+item.path+' '+width+'px, localized page + reachable original');
                 }
@@ -241,7 +241,7 @@ jobs:
                       throw Error('Original file or multilingual guide missing '+src);
                     checkedOriginals.add(src);
                   }
-                  if(await page.locator('link[rel="alternate"][hreflang]').count()!==5) throw Error('Missing document hreflang '+route);
+                  if(await page.locator('link[rel="alternate"][hreflang]').count()!==0 || !(await page.locator('meta[name="robots"]').getAttribute('content'))?.includes('noindex')) throw Error('Reader indexing protection missing '+route);
                   if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+3)) throw Error('Phone horizontal overflow '+route);
                 }
                 await page.screenshot({path:'/tmp/noemi-smoke/portfolio_readers_'+locale+'_390.png',fullPage:false});
@@ -315,7 +315,7 @@ jobs:
                   const body=await page.locator('main').innerText();
                   if(body.length<900) throw Error('Incomplete deep dossier '+route+' ('+body.length+' chars)');
                   if(await page.locator('html').getAttribute('lang')!==locale) throw Error('Dossier locale mismatch '+route);
-                  if(await page.locator('link[rel="alternate"][hreflang]').count()!==5) throw Error('Missing dossier hreflang '+route);
+                  if(await page.locator('link[rel="alternate"][hreflang]').count()!==0 || !(await page.locator('meta[name="robots"]').getAttribute('content'))?.includes('noindex')) throw Error('Dossier indexing protection missing '+route);
                   const canonical=await page.locator('link[rel="canonical"]').getAttribute('href');
                   if(canonical!=='https://www.noemitomassetti.it'+route) throw Error('Wrong canonical '+route+': '+canonical);
                   if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+3)) throw Error('Dossier phone overflow '+route);
