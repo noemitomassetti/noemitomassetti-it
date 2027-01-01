@@ -75,7 +75,8 @@ function render(path:string, lang:Language, title:string, description:string, al
   let html = template.replace(/<html lang="[^"]+"/, '<html lang="'+lang+'"');
   html = html.replace(/<title>[\s\S]*?<\/title>/, "<title>"+esc(title)+"</title>");
   html = updateMeta(html,"name","description",description);
-  html = updateMeta(html,"name","robots",robots);
+  const isPortfolioWork=path.includes("/dossier/") || Object.values(ROOTS).includes(path) || /\/(?:sample|esempio|exemple|ejemplo)\/\d{2}$/.test(path);
+  html = updateMeta(html,"name","robots",isPortfolioWork?"noindex, nofollow":robots);
   html = updateMeta(html,"property","og:title",title);
   if (pageType==="BlogPosting") html = updateMeta(html,"property","og:type","article");
   html = updateMeta(html,"property","og:description",description);
@@ -90,7 +91,6 @@ function render(path:string, lang:Language, title:string, description:string, al
   const isHomePath = LANGS.some(locale => path === ROUTES.home.paths[locale]);
   const altTags = [...LANGS.map(l=>'<link rel="alternate" hreflang="'+l+'" href="'+BASE+alternates(l)+'">'),
     '<link rel="alternate" hreflang="x-default" href="'+BASE+(isHomePath ? "/" : alternates("en"))+'">'];
-  const isPortfolioWork=path.includes("/dossier/") || Object.values(ROOTS).includes(path) || /\/(?:sample|esempio|exemple|ejemplo)\/\d{2}$/.test(path);
   const schema = {
     "@context":"https://schema.org",
     "@type":isPortfolioWork ? "CreativeWork" : pageType, name:title,description,
@@ -100,7 +100,7 @@ function render(path:string, lang:Language, title:string, description:string, al
     isPartOf:{"@type":"WebSite","@id":BASE+"/#website",name:"Noemi Tomassetti",url:BASE+"/",inLanguage:LANGS}
   };
   html = html.replace("</head>", altTags.join("\n")+"\n<script type=\"application/ld+json\">"+JSON.stringify(schema).replaceAll("<","\\u003c")+"</script>\n</head>");
-  html = html.replace('<div id="root"></div>','<div id="root"><noscript><main><h1>'+esc(title)+'</h1><p>'+esc(summary)+'</p>'+(isPortfolioWork?'<p>'+esc(INDEPENDENT_NOTE[lang])+'</p>':'')+'<a href="'+esc(BASE+ROOTS[lang])+'">Portfolio</a></main></noscript></div>');
+  html = html.replace('<div id="root"></div>','<div id="root"><noscript><main><h1>'+esc(title)+'</h1><p>'+esc(summary)+'</p>'+(isPortfolioWork?'<p>'+esc(INDEPENDENT_NOTE[lang])+'</p>':'')+(isPortfolioWork?'<a href="'+esc(BASE+ROOTS[lang])+'">Portfolio</a>':'')+'</main></noscript></div>');
   const out = join("dist",path.replace(/^\/+/,""),"index.html");
   mkdirSync(dirname(out),{recursive:true});
   writeFileSync(out,html,"utf8");

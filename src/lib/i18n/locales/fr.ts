@@ -4,10 +4,10 @@ export const frLocale: TranslationDictionary = {
   lang: 'fr',
   meta: {
     siteName: 'Noemi Tomassetti',
-    homeTitle: "Secrétaire italienne à distance et traductrice | Noemi Tomassetti",
-    homeDesc: "Assistante virtuelle italienne freelance : secrétariat à distance, back-office, traduction et services linguistiques en italien, anglais, français et espagnol.",
-    servicesTitle: "Traduction, localisation et assistance virtuelle | Noemi Tomassetti",
-    servicesDesc: "Secrétariat externalisé : agenda, courriels, documents, saisie de données, suivi des commandes et clientèle italophone par écrit, traduction et localisation.",
+    homeTitle: "Traduction, secrétariat à distance et relation client | Noemi Tomassetti",
+    homeDesc: "Traduction et localisation entre l’italien et l’anglais, le français ou l’espagnol, révision, secrétariat à distance, back-office et relation client écrite.",
+    servicesTitle: "Services linguistiques, secrétariat et relation client | Noemi Tomassetti",
+    servicesDesc: "Traduction, localisation, révision, post-édition, secrétariat, back-office, assistance client par courriel et tickets et soutien e-commerce.",
     noetomTitle: 'NoeTom | Projet opérationnel interne',
     noetomDesc: 'NoeTom est le projet opérationnel interne de Noemi Tomassetti, actuellement en développement et en phase de test privé.',
     aboutTitle: "Noemi Tomassetti | Secrétaire et traductrice freelance",
@@ -362,7 +362,7 @@ export const frLocale: TranslationDictionary = {
     credentials: [
       { title: 'Plus de 20 ans d’expérience', detail: 'Service client, back-office, organisation et gestion opérationnelle' },
       { title: 'Diplôme universitaire en disciplines de la médiation linguistique – 110/110 avec mention d’honneur', detail: 'Università degli Studi di Macerata' },
-      { title: 'Master italien de premier niveau en traduction spécialisée – anglais', detail: 'SSML Ancona' },
+      { title: 'Master italien de premier niveau en traduction spécialisée – anglais', detail: 'Scuola Superiore per Mediatori Linguistici di Ancona (SSML)' },
       { title: 'Quatre langues de travail', detail: 'Italien langue maternelle, anglais et français avancés, espagnol intermédiaire supérieur' },
       { title: 'Organisation numérique', detail: 'Classement cloud, outils collaboratifs et procédures de travail' },
     ],

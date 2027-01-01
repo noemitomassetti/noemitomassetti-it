@@ -39,7 +39,7 @@ export default function PortfolioDocument() {
       ...LANGS.map(l=>({hrefLang:l,href:BASE_DOMAIN+getPortfolioDocumentPath(num!,l)})),
       {hrefLang:"x-default",href:BASE_DOMAIN+getPortfolioDocumentPath(num!,"en")}
     ] : [],
-    noindex:!ok,
+    noindex:true,
   });
   if (!doc || !guide || !study || !num) return <Layout lang={lang}><div className="container max-w-4xl mx-auto py-16 px-5"><h1 className="text-2xl font-bold">{t.missing}</h1><Link className="text-primary underline" to={getLocalizedPath("portfolio",lang)}>{t.back}</Link></div></Layout>;
 

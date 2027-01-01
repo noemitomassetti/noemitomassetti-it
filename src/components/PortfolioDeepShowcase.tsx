@@ -13,6 +13,9 @@ type Area = "backoffice" | "translation" | "customer" | "research" | "writing" |
 type Kind = "all" | "dossier" | "document";
 type Entry = { id: string; area: Area; kind: Exclude<Kind,"all">; title: string; description: string; detail: string; href: string; keywords: string; direction?: PublicTranslationDirection; preview?: string; previewLanguage?: Language };
 const CUSTOMER_IDS = new Set(["customer-care-escalations","international-client-italian-aftercare","existing-customer-multilingual-email-pack","order-entry-price-list","website-help-page-microcopy"]);
+// Specialist and acquisition-oriented documents remain archived until an individual scope review.
+const REVIEW_ONLY_DOCUMENTS = new Set(["02","03","05","08"]);
+const DOCUMENT_DIRECTIONS:Record<string,PublicTranslationDirection>={"01":"EN-IT","04":"EN-IT","16":"EN-IT","17":"FR-IT","18":"ES-IT","21":"EN-IT","22":"EN-IT"};
 const AREAS:Area[] = ["translation","backoffice","customer"];
 const macroArea=(area:Area):Area=>area==="research"||area==="web"?"backoffice":area==="writing"?"translation":area;
 const icons = {backoffice:BriefcaseBusiness,translation:Languages,customer:MessageSquare,research:Search,writing:PenTool,web:Globe};
@@ -50,6 +53,11 @@ const DIRECTIONS:PublicTranslationDirection[]=["EN-IT","FR-IT","ES-IT","IT-EN","
 const norm=(value:string)=>value.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^\p{L}\p{N}]+/gu," ").replace(/\s+/g," ").toLocaleLowerCase().trim();
 // Short acronyms (e.g. NDA, CRM) must match whole words, not fragments of "agenda".
 const tokens=(value:string)=>norm(value).split(" ").filter(Boolean);
+const queryDirection=(value:string):PublicTranslationDirection|undefined=>{
+ const match=value.trim().toUpperCase().match(/^(IT|EN|FR|ES)\s*(?:→|->|–|—|-)\s*(IT|EN|FR|ES)$/);
+ const key=match?match[1]+"-"+match[2]:"";
+ return DIRECTIONS.find(direction=>direction===key);
+};
 const matches=(word:string, value:string)=>tokens(value).some(token=>word.length<=3?token===word:token.startsWith(word));
 const score=(entry:Entry,query:string)=>tokens(query).reduce((sum,word)=>sum+(matches(word,entry.title)?5:matches(word,entry.detail+" "+entry.description)?2:0),0);
 const languageKeywords:Record<string,string>={EN:"inglese english anglais inglés",IT:"italiano italian italien",FR:"francese french français francés",ES:"spagnolo spanish espagnol español"};
@@ -72,13 +80,13 @@ export function PortfolioDeepShowcase({lang}:{lang:Language}) {
     const x=entry.item;
     return {id:x.id,area:CUSTOMER_IDS.has(x.id)?"customer" as const:x.category,kind:"dossier" as const,title:getPortfolioTitle(x.id,x.title,lang),description:x.scenario[lang],detail:x.artifacts[RESULT_ARTIFACT[x.id]??0]?.title[lang]??x.service[lang],preview:(x.artifacts[RESULT_ARTIFACT[x.id]??0]??x.artifacts[0])?.content,previewLanguage:(x.artifacts[RESULT_ARTIFACT[x.id]??0]??x.artifacts[0])?.language??"it",href:getDeepPortfolioPath(x.id,lang),keywords:[x.id,x.title[lang],x.service[lang],x.scenario[lang],x.handoff[lang],...x.artifacts.flatMap(a=>[a.title[lang],a.content])].join(" ")};
   }),
-  ...PORTFOLIO_DOCUMENTS.map(doc=>({id:"doc-"+doc.num,area:doc.num==="11"?"customer" as const:doc.num==="06"?"web" as const:doc.category,kind:"document" as const,title:doc.title[lang],description:doc.subtitle[lang],detail:doc.subtitle[lang],preview:DOCUMENT_PREVIEWS[doc.num],previewLanguage:"it" as const,href:getPortfolioDocumentPath(doc.num,lang),keywords:[doc.num,doc.title[lang],doc.subtitle[lang]].join(" ")}))
+  ...PORTFOLIO_DOCUMENTS.filter(doc=>!REVIEW_ONLY_DOCUMENTS.has(doc.num)).map(doc=>({id:"doc-"+doc.num,area:["11","13","19"].includes(doc.num)?"customer" as const:doc.num==="21"||doc.num==="06"?"translation" as const:doc.category,kind:"document" as const,title:doc.title[lang],description:doc.subtitle[lang],detail:doc.subtitle[lang],preview:DOCUMENT_PREVIEWS[doc.num],direction:DOCUMENT_DIRECTIONS[doc.num],href:getPortfolioDocumentPath(doc.num,lang),keywords:[doc.num,doc.title[lang],doc.subtitle[lang]].join(" ")}))
  ],[lang,t.document]);
  const visible=useMemo(()=>entries.filter(entry=>
   !/\b(seo|sem|telemarketing|lead generation|prospecting|prospection|prospecci[oó]n)\b/i.test(entry.title+" "+entry.description+" "+entry.detail) &&
   (area==="all"||area===macroArea(entry.area)) && (kind==="all"||kind===entry.kind) &&
   (direction==="all"||direction===entry.direction) &&
-  tokens(query).every(word=>matches(word,[entry.keywords,labels[macroArea(entry.area)][lang],descriptions[entry.area][lang]].join(" ")))
+  (queryDirection(query) ? entry.direction===queryDirection(query) : tokens(query).every(word=>matches(word,[entry.keywords,labels[macroArea(entry.area)][lang],descriptions[entry.area][lang]].join(" "))))
  ).sort((a,b)=>query.trim()?score(b,query)-score(a,query):0),[area,kind,direction,query,entries,lang]);
  const selected=area==="all"&&kind==="all"&&direction==="all"&&!query.trim()&&!showAll;
  const shown=selected?FEATURED.map(id=>id==="en-it-digital-onboarding"?(lang==="fr"?"fr-it-handmade-product":lang==="es"?"es-it-existing-customer":id):id).flatMap(id=>visible.filter(x=>x.id===id)):visible;
@@ -94,11 +102,12 @@ export function PortfolioDeepShowcase({lang}:{lang:Language}) {
      </button>;})}
    </div>
    <div className="flex flex-col sm:flex-row gap-3 mb-5">
-     <label className="flex-1 text-sm font-medium">{t.search}<input type="search" value={query} onChange={e=>{setQuery(e.target.value);setShowAll(true);}} placeholder={t.hint} className="mt-1 w-full min-h-11 rounded-lg border border-border bg-background px-3"/></label>
-     {area==="translation" && <label className="text-sm font-medium">{t.directions}<select className="block mt-1 min-h-11 rounded-lg border border-border bg-background px-3" value={direction} onChange={e=>setDirection(e.target.value as PublicTranslationDirection|"all")}><option value="all">{t.all}</option>{DIRECTIONS.map(d=><option key={d} value={d}>{DIRECTION_LABELS[d]}</option>)}</select></label>}
-     {(query||direction!=="all"||area!=="all")&&<button type="button" className={control+" self-end"} onClick={reset}>{t.reset}</button>}
+     <label className="flex-1 text-sm font-medium">{t.search}<input type="search" value={query} onChange={e=>{setQuery(e.target.value);setShowAll(false);}} placeholder={t.hint} className="mt-1 w-full min-h-11 rounded-lg border border-border bg-background px-3"/></label>
+     {(area==="translation"||area==="all") && <label className="text-sm font-medium">{t.directions}<select className="block mt-1 min-h-11 rounded-lg border border-border bg-background px-3" value={direction} onChange={e=>setDirection(e.target.value as PublicTranslationDirection|"all")}><option value="all">{t.all}</option>{DIRECTIONS.map(d=><option key={d} value={d}>{DIRECTION_LABELS[d]}</option>)}</select></label>}
+     {(query||direction!=="all"||area!=="all"||kind!=="all")&&<button type="button" className={control+" self-end"} onClick={reset}>{t.reset}</button>}
    </div>
-   <div className="flex gap-2 justify-between items-center flex-wrap mb-4"><h3 className="text-lg font-semibold">{selected?t.featured:(area==="all"?t.both:labels[area][lang])}</h3></div>
+   <div role="group" aria-label={({it:"Tipo di elaborato",en:"Work sample type",fr:"Type de document",es:"Tipo de trabajo"})[lang]} className="flex flex-wrap gap-2 mb-4">{(["all","dossier","document"] as Kind[]).map(k=><button key={k} type="button" aria-pressed={kind===k} aria-controls="dossier-results" className={control+" "+active(kind===k)} onClick={()=>{setKind(k);setShowAll(false);}}>{k==="all"?t.both:k==="dossier"?t.dossiers:t.documents}</button>)}</div>
+   <div className="flex gap-2 justify-between items-center flex-wrap mb-4"><h3 className="text-lg font-semibold">{selected?t.featured:(area==="all"?t.both:labels[area][lang])}</h3><p role="status" aria-live="polite" aria-atomic="true" className="text-sm text-muted-foreground">{t.results}: {shown.length} / {visible.length}</p></div>
    {area!=="all"&&<button type="button" onClick={reset} className="mb-4 text-sm text-primary underline">{t.all}</button>}
    {!shown.length&&<p className="p-5 rounded-xl border bg-card">{t.empty}</p>}
    <div id="dossier-results" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -107,12 +116,12 @@ export function PortfolioDeepShowcase({lang}:{lang:Language}) {
       <h4 className="font-semibold text-lg leading-snug mb-2">{entry.title}</h4>
       <p className="text-sm text-foreground/80 leading-relaxed mb-3">{entry.detail}</p>
       {entry.kind==="dossier"&&<p className="text-xs text-muted-foreground mb-2">{({it:"Esempio dimostrativo indipendente",en:"Independent demonstration sample",fr:"Exemple de mise en situation indépendant",es:"Ejemplo demostrativo independiente"})[lang]}</p>}
-      {entry.preview&&<WorkPreview value={entry.preview} language={entry.previewLanguage??lang}/>}
+      {entry.preview&&<><p className="text-xs font-medium text-muted-foreground mb-1">{({it:"Anteprima dell’elaborato",en:"Deliverable preview",fr:"Aperçu du livrable",es:"Vista previa del trabajo"})[lang]}</p><WorkPreview value={entry.preview} language={entry.previewLanguage??lang}/></>}
       <Link to={entry.href} aria-label={t.read+": "+entry.title} className="mt-auto border-t border-border pt-2 flex items-center justify-between gap-2 font-semibold text-primary min-h-11 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">{({it:"Vedi il lavoro",en:"View work",fr:"Voir le travail",es:"Ver trabajo"})[lang]}<ArrowUpRight size={17} aria-hidden="true"/></Link>
      </article>)}
    </div>
    {area==="all"&&kind==="all"&&direction==="all"&&!query.trim()&&<div className="mt-6"><button type="button" aria-expanded={showAll} aria-controls="dossier-results" onClick={()=>setShowAll(v=>!v)} className={control+" bg-primary text-primary-foreground border-primary"}>{showAll?t.less:t.more}</button></div>}
-   <p className="mt-7 text-xs text-muted-foreground max-w-3xl">{PROVENANCE[lang]}</p>
+   <p className="mt-7 text-sm text-muted-foreground max-w-3xl">{PROVENANCE[lang]} {t.notice}</p>
   </div>
  </section>;
 }

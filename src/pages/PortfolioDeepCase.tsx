@@ -3,7 +3,8 @@ import { ArrowLeft, ArrowRight, CheckCircle2, FileText, Globe2 } from "lucide-re
 import { Layout } from "@/components/Layout";
 import { useSEO } from "@/hooks/useSEO";
 import { BASE_DOMAIN, getLanguageFromPath, getLocalizedPath } from "@/lib/i18n/routes";
-import { DIRECTION_LABELS } from "@/lib/portfolioDeepTypes";
+import { OPERATIONAL_NOTICE } from "@/lib/portfolioOperationalTypes";
+import { DIRECTION_LABELS, TRANSLATION_SAMPLE_NOTICE } from "@/lib/portfolioDeepTypes";
 import { PortfolioDownload } from "@/components/PortfolioDownload";
 import { getPortfolioTitle, RESULT_ARTIFACT } from "@/lib/portfolioPresentation";
 import { getDeepPortfolioItem, getDeepPortfolioPath } from "@/lib/portfolioDeepCatalog";
@@ -70,7 +71,7 @@ export default function PortfolioDeepCase() {
     description: subtitle + ". " + t.eyebrow + ". " + t.authored + ".",
     pageKey: "portfolio",
     currentLang:lang,
-    canonical,alternates,noindex:!entry,ogLocale:OG_LOCALES[lang],
+    canonical,alternates,noindex:true,ogLocale:OG_LOCALES[lang],
     schema:entry?{
       "@context":"https://schema.org",
       "@type":"CreativeWork",
@@ -97,7 +98,7 @@ export default function PortfolioDeepCase() {
 
           <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-foreground mt-2 mb-3 leading-tight">{title}</h1>
           <p className="text-base text-foreground/80 max-w-3xl leading-relaxed">{subtitle}</p>
-          <p className="mt-2 text-xs text-muted-foreground">{t.authored}</p>
+          <p className="mt-2 text-sm text-muted-foreground">{isTranslation?TRANSLATION_SAMPLE_NOTICE[lang]:OPERATIONAL_NOTICE[lang]}</p>
           {isTranslation && <p className="mt-4 font-semibold text-primary text-sm">{DIRECTION_LABELS[entry.item.direction]}</p>}
 
         </div>
