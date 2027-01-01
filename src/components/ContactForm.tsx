@@ -1,3 +1,4 @@
+import { PUBLIC_SERVICE_COPY } from "@/lib/publicServiceCopy";
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Input } from "@/components/ui/input";
@@ -475,7 +476,7 @@ export function ContactForm({ lang: explicitLang, selectedService, initialMessag
               disabled={isSubmitting}
             >
               <option value="">{lang === 'it' ? "-- Seleziona un'area di interesse --" : lang === 'fr' ? "-- Choisissez un domaine de service --" : lang === 'es' ? "-- Selecciona un área de interés --" : "-- Select area of interest --"}</option>
-              {t.serviceOptions.map((opt, i) => (
+              {Array.from(new Set([...PUBLIC_SERVICE_COPY[lang].items.map(([title])=>title), t.serviceOptions[t.serviceOptions.length-1], ...(formData.oggetto ? [formData.oggetto] : [])])).map((opt, i) => (
                 <option key={i} value={opt}>
                   {opt}
                 </option>
