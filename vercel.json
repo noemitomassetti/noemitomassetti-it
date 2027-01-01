@@ -3,42 +3,354 @@
     {
       "source": "/work-examples",
       "destination": "/services",
-      "permanent": false
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "www.noemitomassetti.it"
+        }
+      ]
+    },
+    {
+      "source": "/work-examples",
+      "destination": "/services",
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "noemitomassetti.it"
+        }
+      ]
+    },
+    {
+      "source": "/work-examples",
+      "destination": "/services",
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "noemitomassetti-it.vercel.app"
+        }
+      ]
+    },
+    {
+      "source": "/work-examples",
+      "destination": "/services",
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "noemitomassetti-it-noemi-tomassetti.vercel.app"
+        }
+      ]
     },
     {
       "source": "/work-examples/:rest*",
       "destination": "/services",
-      "permanent": false
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "www.noemitomassetti.it"
+        }
+      ]
+    },
+    {
+      "source": "/work-examples/:rest*",
+      "destination": "/services",
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "noemitomassetti.it"
+        }
+      ]
+    },
+    {
+      "source": "/work-examples/:rest*",
+      "destination": "/services",
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "noemitomassetti-it.vercel.app"
+        }
+      ]
+    },
+    {
+      "source": "/work-examples/:rest*",
+      "destination": "/services",
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "noemitomassetti-it-noemi-tomassetti.vercel.app"
+        }
+      ]
     },
     {
       "source": "/it/esempi-di-lavoro",
       "destination": "/it/servizi",
-      "permanent": false
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "www.noemitomassetti.it"
+        }
+      ]
+    },
+    {
+      "source": "/it/esempi-di-lavoro",
+      "destination": "/it/servizi",
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "noemitomassetti.it"
+        }
+      ]
+    },
+    {
+      "source": "/it/esempi-di-lavoro",
+      "destination": "/it/servizi",
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "noemitomassetti-it.vercel.app"
+        }
+      ]
+    },
+    {
+      "source": "/it/esempi-di-lavoro",
+      "destination": "/it/servizi",
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "noemitomassetti-it-noemi-tomassetti.vercel.app"
+        }
+      ]
     },
     {
       "source": "/it/esempi-di-lavoro/:rest*",
       "destination": "/it/servizi",
-      "permanent": false
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "www.noemitomassetti.it"
+        }
+      ]
+    },
+    {
+      "source": "/it/esempi-di-lavoro/:rest*",
+      "destination": "/it/servizi",
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "noemitomassetti.it"
+        }
+      ]
+    },
+    {
+      "source": "/it/esempi-di-lavoro/:rest*",
+      "destination": "/it/servizi",
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "noemitomassetti-it.vercel.app"
+        }
+      ]
+    },
+    {
+      "source": "/it/esempi-di-lavoro/:rest*",
+      "destination": "/it/servizi",
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "noemitomassetti-it-noemi-tomassetti.vercel.app"
+        }
+      ]
     },
     {
       "source": "/fr/exemples-de-projets",
       "destination": "/fr/services",
-      "permanent": false
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "www.noemitomassetti.it"
+        }
+      ]
+    },
+    {
+      "source": "/fr/exemples-de-projets",
+      "destination": "/fr/services",
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "noemitomassetti.it"
+        }
+      ]
+    },
+    {
+      "source": "/fr/exemples-de-projets",
+      "destination": "/fr/services",
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "noemitomassetti-it.vercel.app"
+        }
+      ]
+    },
+    {
+      "source": "/fr/exemples-de-projets",
+      "destination": "/fr/services",
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "noemitomassetti-it-noemi-tomassetti.vercel.app"
+        }
+      ]
     },
     {
       "source": "/fr/exemples-de-projets/:rest*",
       "destination": "/fr/services",
-      "permanent": false
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "www.noemitomassetti.it"
+        }
+      ]
+    },
+    {
+      "source": "/fr/exemples-de-projets/:rest*",
+      "destination": "/fr/services",
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "noemitomassetti.it"
+        }
+      ]
+    },
+    {
+      "source": "/fr/exemples-de-projets/:rest*",
+      "destination": "/fr/services",
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "noemitomassetti-it.vercel.app"
+        }
+      ]
+    },
+    {
+      "source": "/fr/exemples-de-projets/:rest*",
+      "destination": "/fr/services",
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "noemitomassetti-it-noemi-tomassetti.vercel.app"
+        }
+      ]
     },
     {
       "source": "/es/ejemplos-de-trabajo",
       "destination": "/es/servicios",
-      "permanent": false
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "www.noemitomassetti.it"
+        }
+      ]
+    },
+    {
+      "source": "/es/ejemplos-de-trabajo",
+      "destination": "/es/servicios",
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "noemitomassetti.it"
+        }
+      ]
+    },
+    {
+      "source": "/es/ejemplos-de-trabajo",
+      "destination": "/es/servicios",
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "noemitomassetti-it.vercel.app"
+        }
+      ]
+    },
+    {
+      "source": "/es/ejemplos-de-trabajo",
+      "destination": "/es/servicios",
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "noemitomassetti-it-noemi-tomassetti.vercel.app"
+        }
+      ]
     },
     {
       "source": "/es/ejemplos-de-trabajo/:rest*",
       "destination": "/es/servicios",
-      "permanent": false
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "www.noemitomassetti.it"
+        }
+      ]
+    },
+    {
+      "source": "/es/ejemplos-de-trabajo/:rest*",
+      "destination": "/es/servicios",
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "noemitomassetti.it"
+        }
+      ]
+    },
+    {
+      "source": "/es/ejemplos-de-trabajo/:rest*",
+      "destination": "/es/servicios",
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "noemitomassetti-it.vercel.app"
+        }
+      ]
+    },
+    {
+      "source": "/es/ejemplos-de-trabajo/:rest*",
+      "destination": "/es/servicios",
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "noemitomassetti-it-noemi-tomassetti.vercel.app"
+        }
+      ]
     },
     {
       "source": "/",

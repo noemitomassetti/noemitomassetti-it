@@ -14,6 +14,9 @@ const Contact = lazy(() => import("./pages/Contact"));
 const Blog = lazy(() => import("./pages/Blog"));
 const BlogPost = lazy(() => import("./pages/BlogPost"));
 const Publications = lazy(() => import("./pages/Publications"));
+const Portfolio = lazy(() => import("./pages/Portfolio"));
+const PortfolioDeepCase = lazy(() => import("./pages/PortfolioDeepCase"));
+const PortfolioDocument = lazy(() => import("./pages/PortfolioDocument"));
 import { PUBLICATIONS_VISIBLE } from "./lib/publicationsCatalog";
 const ItalianLocalisation = lazy(() => import("./pages/ItalianLocalisation"));
 const Questionnaire = lazy(() => import("./pages/Questionnaire"));
@@ -25,6 +28,10 @@ const CookiePolicy = lazy(() => import("./pages/CookiePolicy"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 
+// Review routes are usable on protected previews and local test servers only.
+// Official and stable production aliases retain the hidden portfolio.
+const host = typeof window === "undefined" ? "" : window.location.hostname;
+const portfolioReview = host === "localhost" || host === "127.0.0.1" || /^noemitomassetti(?:-it)?-[a-z0-9-]+-noemi-tomassetti\.vercel\.app$/.test(host);
 const queryClient = new QueryClient();
 
 const App = () => (
@@ -42,9 +49,9 @@ const App = () => (
             <Route path="/services" element={<Services />} />
             <Route path="/italian-localisation" element={<ItalianLocalisation />} />
           <Route path="/italian-localization" element={<Navigate to="/italian-localisation" replace />} />
-          <Route path="/work-examples" element={<NotFound />} />
-          <Route path="/work-examples/sample/:num" element={<NotFound />} />
-          <Route path="/work-examples/dossier/:slug" element={<NotFound />} />
+          <Route path="/work-examples" element={portfolioReview ? <Portfolio /> : <NotFound />} />
+          <Route path="/work-examples/sample/:num" element={portfolioReview ? <PortfolioDocument /> : <NotFound />} />
+          <Route path="/work-examples/dossier/:slug" element={portfolioReview ? <PortfolioDeepCase /> : <NotFound />} />
           <Route path="/professional-research" element={<Questionnaire />} />
           <Route path="/about" element={<About />} />
           <Route path="/resources" element={<Resources />} />
@@ -57,9 +64,9 @@ const App = () => (
           <Route path="/it/" element={<Index />} />
           <Route path="/it/servizi" element={<Services />} />
           <Route path="/it/localizzazione-italiano" element={<ItalianLocalisation />} />
-          <Route path="/it/esempi-di-lavoro" element={<NotFound />} />
-          <Route path="/it/esempi-di-lavoro/esempio/:num" element={<NotFound />} />
-          <Route path="/it/esempi-di-lavoro/dossier/:slug" element={<NotFound />} />
+          <Route path="/it/esempi-di-lavoro" element={portfolioReview ? <Portfolio /> : <NotFound />} />
+          <Route path="/it/esempi-di-lavoro/esempio/:num" element={portfolioReview ? <PortfolioDocument /> : <NotFound />} />
+          <Route path="/it/esempi-di-lavoro/dossier/:slug" element={portfolioReview ? <PortfolioDeepCase /> : <NotFound />} />
           <Route path="/it/ricerca-professionisti" element={<Questionnaire />} />
           <Route path="/it/chi-sono" element={<About />} />
           <Route path="/it/risorse" element={<Resources />} />
@@ -72,9 +79,9 @@ const App = () => (
           <Route path="/fr/" element={<Index />} />
           <Route path="/fr/services" element={<Services />} />
           <Route path="/fr/localisation-italien" element={<ItalianLocalisation />} />
-          <Route path="/fr/exemples-de-projets" element={<NotFound />} />
-          <Route path="/fr/exemples-de-projets/exemple/:num" element={<NotFound />} />
-          <Route path="/fr/exemples-de-projets/dossier/:slug" element={<NotFound />} />
+          <Route path="/fr/exemples-de-projets" element={portfolioReview ? <Portfolio /> : <NotFound />} />
+          <Route path="/fr/exemples-de-projets/exemple/:num" element={portfolioReview ? <PortfolioDocument /> : <NotFound />} />
+          <Route path="/fr/exemples-de-projets/dossier/:slug" element={portfolioReview ? <PortfolioDeepCase /> : <NotFound />} />
           <Route path="/fr/recherche-professionnels" element={<Questionnaire />} />
           <Route path="/fr/a-propos" element={<About />} />
           <Route path="/fr/ressources" element={<Resources />} />
@@ -87,9 +94,9 @@ const App = () => (
           <Route path="/es/" element={<Index />} />
           <Route path="/es/servicios" element={<Services />} />
           <Route path="/es/localizacion-italiano" element={<ItalianLocalisation />} />
-          <Route path="/es/ejemplos-de-trabajo" element={<NotFound />} />
-          <Route path="/es/ejemplos-de-trabajo/ejemplo/:num" element={<NotFound />} />
-          <Route path="/es/ejemplos-de-trabajo/dossier/:slug" element={<NotFound />} />
+          <Route path="/es/ejemplos-de-trabajo" element={portfolioReview ? <Portfolio /> : <NotFound />} />
+          <Route path="/es/ejemplos-de-trabajo/ejemplo/:num" element={portfolioReview ? <PortfolioDocument /> : <NotFound />} />
+          <Route path="/es/ejemplos-de-trabajo/dossier/:slug" element={portfolioReview ? <PortfolioDeepCase /> : <NotFound />} />
           <Route path="/es/investigacion-profesionales" element={<Questionnaire />} />
           <Route path="/es/sobre-mi" element={<About />} />
           <Route path="/es/recursos" element={<Resources />} />
