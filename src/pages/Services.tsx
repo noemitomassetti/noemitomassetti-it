@@ -7,7 +7,6 @@ import { useSEO } from "@/hooks/useSEO";
 import { BookingButton } from "@/components/BookingButton";
 import { ContactForm } from "@/components/ContactForm";
 import {
-  Language,
   getLanguageFromPath,
   getDictionary,
   getHreflangAlternates,
@@ -55,10 +54,7 @@ export default function ServicesPage() {
 
   const handleRequestService = (catId: string) => {
     const idx = SERVICE_ID_TO_INDEX[catId];
-    const serviceName =
-      typeof idx === "number" && dict.contactSection.form.serviceOptions[idx]
-        ? dict.contactSection.form.serviceOptions[idx]
-        : "";
+    const serviceName = PUBLIC_SERVICE_COPY[lang].items[idx===1||idx===2?0:idx===7?2:1]?.[0] ?? "";
 
     setSelectedService(serviceName);
 
@@ -85,10 +81,7 @@ export default function ServicesPage() {
 
     if (serviceParam && serviceParam in SERVICE_ID_TO_INDEX) {
       const idx = SERVICE_ID_TO_INDEX[serviceParam];
-      const serviceName =
-        typeof idx === "number" && dict.contactSection.form.serviceOptions[idx]
-          ? dict.contactSection.form.serviceOptions[idx]
-          : "";
+      const serviceName = PUBLIC_SERVICE_COPY[lang].items[idx===1||idx===2?0:idx===7?2:1]?.[0] ?? "";
 
       if (serviceName) {
         setSelectedService(serviceName);
