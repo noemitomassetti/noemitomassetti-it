@@ -12,7 +12,7 @@ import { DIRECTION_LABELS, type PublicTranslationDirection } from "@/lib/portfol
 type Area = "backoffice" | "translation" | "customer" | "research" | "writing" | "web";
 type Kind = "all" | "dossier" | "document";
 type Entry = { id: string; area: Area; kind: Exclude<Kind,"all">; title: string; description: string; detail: string; href: string; keywords: string; direction?: PublicTranslationDirection; preview?: string; previewLanguage?: Language };
-const CUSTOMER_IDS = new Set(["customer-care-escalations","international-client-italian-aftercare","existing-customer-multilingual-email-pack"]);
+const CUSTOMER_IDS = new Set(["customer-care-escalations","international-client-italian-aftercare","existing-customer-multilingual-email-pack","order-entry-price-list","website-help-page-microcopy"]);
 const AREAS:Area[] = ["translation","backoffice","customer"];
 const macroArea=(area:Area):Area=>area==="research"||area==="web"?"backoffice":area==="writing"?"translation":area;
 const icons = {backoffice:BriefcaseBusiness,translation:Languages,customer:MessageSquare,research:Search,writing:PenTool,web:Globe};
@@ -30,7 +30,7 @@ const descriptions:Record<Area,Record<Language,string>> = {
   customer:{it:"Email, ticket e gestione delle richieste",en:"Emails, tickets and enquiry handling",fr:"Courriels, tickets et suivi des demandes",es:"Correos, incidencias y gestión de solicitudes"},
   research:{it:"Fonti, confronti e decisioni documentate",en:"Sources, comparisons and traceable decisions",fr:"Sources, comparaisons et décisions traçables",es:"Fuentes, comparaciones y decisiones documentadas"},
   writing:{it:"Testi prima/dopo, cataloghi e correzioni",en:"Before/after text, catalogues and proofreading",fr:"Avant/après, catalogues et corrections",es:"Antes/después, catálogos y corrección"},
-  web:{it:"Pagine, FAQ, microcopy e testi SEO",en:"Pages, FAQs, microcopy and SEO copy",fr:"Pages, FAQ, microtextes et rédaction SEO",es:"Páginas, FAQ, microcopy y textos SEO"},
+  web:{it:"Pagine, FAQ e microcopy",en:"Pages, FAQs and microcopy",fr:"Pages, FAQ et microtextes",es:"Páginas, FAQ y microcopy"},
 };
 const copy={
  it:{title:"Scegli il servizio ed esplora i lavori",all:"Tutti",search:"Cerca un elaborato",hint:"Es. listino, francese, email, FAQ",dossier:"Dossier",document:"Documento",both:"Tutti i lavori",dossiers:"Dossier approfonditi",documents:"Documenti",read:"Consulta l’elaborato",featured:"Lavori in evidenza",results:"Elaborati visualizzati",more:"Mostra tutti gli elaborati",less:"Torna alla selezione",empty:"Nessun elaborato corrisponde. Prova un altro termine o azzera i filtri.",reset:"Azzera filtri",directions:"Direzione di traduzione",notice:"I dossier includono scenario, metodo, elaborati e controlli. I documenti presentano ulteriori esempi; alcuni sono in italiano."},
@@ -93,14 +93,20 @@ export function PortfolioDeepShowcase({lang}:{lang:Language}) {
        <Icon className="w-5 h-5 mt-1 shrink-0" aria-hidden="true"/><span className="flex-1"><span className="block font-semibold leading-snug">{labels[a][lang]}</span><span className="hidden sm:block mt-1 text-sm leading-snug">{descriptions[a][lang]}</span></span>
      </button>;})}
    </div>
+   <div className="flex flex-col sm:flex-row gap-3 mb-5">
+     <label className="flex-1 text-sm font-medium">{t.search}<input type="search" value={query} onChange={e=>{setQuery(e.target.value);setShowAll(true);}} placeholder={t.hint} className="mt-1 w-full min-h-11 rounded-lg border border-border bg-background px-3"/></label>
+     {area==="translation" && <label className="text-sm font-medium">{t.directions}<select className="block mt-1 min-h-11 rounded-lg border border-border bg-background px-3" value={direction} onChange={e=>setDirection(e.target.value as PublicTranslationDirection|"all")}><option value="all">{t.all}</option>{DIRECTIONS.map(d=><option key={d} value={d}>{DIRECTION_LABELS[d]}</option>)}</select></label>}
+     {(query||direction!=="all"||area!=="all")&&<button type="button" className={control+" self-end"} onClick={reset}>{t.reset}</button>}
+   </div>
    <div className="flex gap-2 justify-between items-center flex-wrap mb-4"><h3 className="text-lg font-semibold">{selected?t.featured:(area==="all"?t.both:labels[area][lang])}</h3></div>
    {area!=="all"&&<button type="button" onClick={reset} className="mb-4 text-sm text-primary underline">{t.all}</button>}
    {!shown.length&&<p className="p-5 rounded-xl border bg-card">{t.empty}</p>}
-   <div id="dossier-results" className="grid grid-cols-1 md:grid-cols-1 min-[380px]:grid-cols-2 lg:grid-cols-3 gap-4">
+   <div id="dossier-results" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
      {shown.map(entry=><article key={entry.id} className="flex flex-col min-w-0 p-4 rounded-xl border border-border bg-card hover:border-primary/60 transition-colors">
       <div className="flex gap-2 items-center text-sm font-medium text-primary mb-3"><FileText size={17} aria-hidden="true"/>{labels[macroArea(entry.area)][lang]}</div>
       <h4 className="font-semibold text-lg leading-snug mb-2">{entry.title}</h4>
       <p className="text-sm text-foreground/80 leading-relaxed mb-3">{entry.detail}</p>
+      {entry.kind==="dossier"&&<p className="text-xs text-muted-foreground mb-2">{({it:"Esempio dimostrativo indipendente",en:"Independent demonstration sample",fr:"Exemple de mise en situation indépendant",es:"Ejemplo demostrativo independiente"})[lang]}</p>}
       {entry.preview&&<WorkPreview value={entry.preview} language={entry.previewLanguage??lang}/>}
       <Link to={entry.href} aria-label={t.read+": "+entry.title} className="mt-auto border-t border-border pt-2 flex items-center justify-between gap-2 font-semibold text-primary min-h-11 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">{({it:"Vedi il lavoro",en:"View work",fr:"Voir le travail",es:"Ver trabajo"})[lang]}<ArrowUpRight size={17} aria-hidden="true"/></Link>
      </article>)}
