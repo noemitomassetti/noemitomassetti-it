@@ -29,15 +29,14 @@ describe("SEO and inclusive portfolio release regressions", () => {
     expect(src).not.toContain('pageKey: "resources"');
   });
 
-  it("makes the four main portfolio collections accessible without searching long lists", () => {
-    const src = readFileSync("src/pages/Portfolio.tsx", "utf8");
-    for (const id of ["tangible-work", "portfolio-complete-dossiers", "portfolio-legacy-cases", "portfolio-document-library"]) {
-      expect(src).toContain(id);
-    }
-    expect(src).toContain('aria-pressed={selectedCategory === cat.id}');
-    expect(src).toContain('browseSections.map');
+  it("makes the three approved service areas accessible by keyboard and announces results", () => {
+    const src = readFileSync("src/components/PortfolioDeepShowcase.tsx", "utf8");
+    expect(src).toContain('["translation","backoffice","customer"]');
+    expect(src).toContain('aria-pressed={a===area}');
+    expect(src).toContain('aria-controls="dossier-results"');
+    expect(src).toContain('aria-live="polite"');
+    expect(src).toContain('type="search"');
   });
-
   it("provides a language-aware keyboard skip link and reduced motion behaviour", () => {
     const layout = readFileSync("src/components/Layout.tsx", "utf8");
     expect(layout).toContain('href="#contenuto-principale"');

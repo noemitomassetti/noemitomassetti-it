@@ -177,7 +177,7 @@ export default function ServicesPage() {
                 <Icon className="w-7 h-7 text-primary" aria-hidden="true"/>
                 <h2 className="text-xl font-bold">{title}</h2>
                 <p className="text-sm leading-relaxed text-muted-foreground">{description}</p>
-                <p className="text-xs text-muted-foreground">{({it:"Esempi di attività possibili: il perimetro si concorda per iscritto.",en:"Examples of possible activities: the scope is agreed in writing.",fr:"Exemples de prestations possibles : le périmètre est convenu par écrit.",es:"Ejemplos de actividades posibles: el alcance se acuerda por escrito."})[lang]}</p>
+                <p className="text-xs text-muted-foreground">{({it:"Attività che posso svolgere: il perimetro si concorda per iscritto.",en:"Examples of possible deliverables: the scope is agreed in writing.",fr:"Exemples de prestations possibles : le périmètre est convenu par écrit.",es:"Ejemplos de actividades posibles: el alcance se acuerda por escrito."})[lang]}</p>
                 {SERVICE_AREA_DETAILS[lang][i].map(group=><details key={group.title} className="border-t border-border pt-3">
                   <summary className="cursor-pointer font-semibold leading-snug">{group.title}</summary>
                   <ul className="mt-3 space-y-3 text-sm leading-relaxed">{group.items.map(item=><li key={item} className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 mt-1 shrink-0 text-primary" aria-hidden="true"/><span>{item}</span></li>)}</ul>

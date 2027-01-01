@@ -81,7 +81,7 @@ describe("Public profile, website and portfolio: one commercial perimeter",()=>{
       expect(operations.filter(x=>x.category===category).length,category).toBeGreaterThanOrEqual(2);
     }
     const intl=operations.find(x=>x.id==="existing-customer-multilingual-email-pack");
-    expect(intl?.artifacts.map(x=>x.language)).toEqual(["en","fr","es"]);
+    expect(intl?.artifacts.map(x=>x.language)).toEqual(["en","fr","es","it"]);
     const disclaimer=read("src/lib/portfolioDeepTypes.ts");
     expect(disclaimer).toContain("non è un incarico commissionato");
   });
@@ -93,12 +93,13 @@ describe("Public profile, website and portfolio: one commercial perimeter",()=>{
     expect(build).toContain("getDeepPortfolioPath");
     expect(build).toContain("ROUTES");
     expect(build).toContain("PAGE_META");
-    expect(build).toContain("isFictionalExample");
+    expect(build).toContain("Independent professional work sample");
+    expect(build).toContain('isPortfolioWork?"noindex, nofollow":robots');
     expect(read("package.json")).toContain("build-portfolio-social-pages.ts");
   });
   it("keeps quoting and written customer communication separate from invoicing",()=>{
     for(const lang of LANGS){
-      expect(PRICING_DATA.categories.find(x=>x.id==="va")?.rate[lang]).toMatch(/25/);
+      expect(PRICING_DATA.categories.find(x=>x.id==="va")?.rate[lang]).toMatch(/28/);
       const opts=locales[lang].contactSection.form.serviceOptions.join(" ");
       expect(opts).not.toMatch(/fattur|invoic|factur|contabilit|accounting/i);
     }

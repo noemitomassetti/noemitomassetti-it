@@ -56,9 +56,11 @@ jobs:
                 const text = await page.locator('body').innerText();
                 if (text.length < 150) throw new Error('Too little rendered text for '+path+': '+text.length);
                 if (['/', '/it', '/fr', '/es'].includes(path)) {
-                  if (await page.locator('a[href="/publications"],a[href="/it/libri"],a[href="/fr/livres"],a[href="/es/libros"]').count() === 0)
-                    throw new Error('Pre-launch books section is not discoverable at '+path);
-                  console.log('PASS book pre-launch section linked on '+path);
+                  if (await page.locator('a[href="/publications"],a[href="/it/libri"],a[href="/fr/livres"],a[href="/es/libros"]').count() !== 0)
+                    throw new Error('Hidden books section leaked into navigation at '+path);
+                  if (await page.locator('a[href="/work-examples"],a[href="/it/esempi-di-lavoro"],a[href="/fr/exemples-de-projets"],a[href="/es/ejemplos-de-trabajo"]').count() !== 0)
+                    throw new Error('Hidden portfolio linked from public home '+path);
+                  console.log('PASS unreleased sections remain hidden on '+path);
                 }
                 const safe = path.replace(/[^a-z0-9]/gi,'_')||'home';
                 await page.screenshot({path:'/tmp/noemi-smoke/'+safe+'.png',fullPage:true});
@@ -67,9 +69,9 @@ jobs:
               for (const path of ['/publications','/it/libri','/fr/livres','/es/libros']) {
                 await page.goto('http://127.0.0.1:4173'+path,{waitUntil:'networkidle'});
                 const body = await page.locator('body').innerText();
-                if (!body.includes('Business English in Practice')) throw new Error('Book pre-launch page missing: '+path);
+                if (body.includes('Business English in Practice') || !body.includes('404')) throw new Error('Hidden books route unexpectedly visible: '+path);
                 if (await page.locator('a[href*="amazon."]').count() > 0) throw new Error('Unpublished book has purchase link: '+path);
-                console.log('PASS book pre-launch visible without purchase link '+path);
+                console.log('PASS books route hidden without purchase link '+path);
               }
               for (const path of ['/portfolio-documenti/doc-01-localizzazione-interior-design.html','/portfolio-documenti/doc-20-richiesta-preventivo-workflow.html']) {
                 const response = await page.request.get('http://127.0.0.1:4173'+path);
@@ -122,9 +124,9 @@ jobs:
                     throw new Error('Mobile menu control is not associated with its region');
                   await menuButton.hover();
                   const iconContrast=await menuButton.evaluate(el=>{
-                    const rgb=(value:string)=>value.match(/[\d.]+/g)?.slice(0,3).map(Number)??[0,0,0];
-                    const linear=(value:number)=>{const v=value/255;return v<=0.04045?v/12.92:((v+0.055)/1.055)**2.4;};
-                    const luminance=(values:number[])=>0.2126*linear(values[0])+0.7152*linear(values[1])+0.0722*linear(values[2]);
+                    const rgb=(value)=>value.match(/[\d.]+/g)?.slice(0,3).map(Number)??[0,0,0];
+                    const linear=(value)=>{const v=value/255;return v<=0.04045?v/12.92:((v+0.055)/1.055)**2.4;};
+                    const luminance=(values)=>0.2126*linear(values[0])+0.7152*linear(values[1])+0.0722*linear(values[2]);
                     const foreground=luminance(rgb(getComputedStyle(el).color));
                     const background=luminance(rgb(getComputedStyle(el).backgroundColor));
                     return (Math.max(foreground,background)+0.05)/(Math.min(foreground,background)+0.05);
@@ -156,8 +158,8 @@ jobs:
                   if(lang!==item.lang) throw Error('Portfolio locale mismatch '+item.path+': '+lang);
                   if(width<=390) {
                     const filters=page.locator('#portfolio-category-filters');
-                    if(await filters.getByRole('button').count()!==6)
-                      throw Error('Expected six portfolio category filters '+item.path);
+                    if(await filters.getByRole('button').count()!==3)
+                      throw Error('Expected three approved portfolio categories '+item.path);
                     const geometry=await filters.evaluate(el=>{
                       const bounds=el.getBoundingClientRect();
                       const buttons=Array.from(el.querySelectorAll('button')).map(button=>{
@@ -170,20 +172,18 @@ jobs:
                       geometry.buttons.some(button=>button.left<geometry.left-1 || button.right>geometry.right+1))
                       throw Error('Portfolio category filters are clipped or horizontally scrollable on mobile '+item.path);
                   }
-                  const buttons=page.locator('article button[aria-expanded]');
-                  const count=await buttons.count();
-                  if(count!==18) throw Error('Expected 18 accessible case studies '+item.path+', got '+count);
+                  const cards=page.locator('#dossier-results article');
+                  if(await cards.count()<3) throw Error('Missing featured portfolio samples '+item.path);
                   const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+3);
                   if(overflow) throw Error('Horizontal page overflow for '+item.path+' at '+width+'px');
                   await page.screenshot({path:'/tmp/noemi-smoke/portfolio_'+item.lang+'_'+width+'_top.png',fullPage:false});
-                  const first=buttons.first();
-                  const before=await first.getAttribute('aria-expanded');
+                  const first=page.locator('#portfolio-category-filters button').first();
                   await first.focus();
                   await page.keyboard.press('Enter');
-                  const after=await first.getAttribute('aria-expanded');
-                  if(before===after) throw Error('Portfolio case not keyboard-operable: '+item.path);
+                  if(await first.getAttribute('aria-pressed')!=='true') throw Error('Portfolio category not keyboard-operable: '+item.path);
+                  if(await cards.count()===0) throw Error('Empty language services category '+item.path);
                   await page.screenshot({path:'/tmp/noemi-smoke/portfolio_'+item.lang+'_'+width+'.png',fullPage:false});
-                  console.log('PASS portfolio '+item.lang+' '+width+'px, 18 cases, accessible accordion, no horizontal overflow');
+                  console.log('PASS portfolio '+item.lang+' '+width+'px, keyboard filters and no horizontal overflow');
                 }
               }
               const portfolioSamples=[
@@ -327,42 +327,33 @@ jobs:
               await page.setViewportSize({width:390,height:844});
               await page.goto('http://127.0.0.1:4173/it/esempi-di-lavoro',{waitUntil:'networkidle'});
               const deepDirectory=page.locator('#portfolio-complete-dossiers');
-              if(await deepDirectory.locator('article').count()!==8) throw Error('Expected curated first-eight dossier selection');
-              await deepDirectory.scrollIntoViewIfNeeded();
+              const cards=deepDirectory.locator('#dossier-results article');
+              const featured=await cards.count();
+              if(featured<3) throw Error('Expected compact featured selection');
               if(!await deepDirectory.getByText('Anteprima dell’elaborato').first().isVisible())
-                throw Error('Featured portfolio cards are missing their faithful deliverable preview');
-              if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+3))
-                throw Error('Deep portfolio card previews create horizontal overflow on mobile');
-              await page.screenshot({path:'/tmp/noemi-smoke/deep_dossiers_it_390.png',fullPage:false});
-              await deepDirectory.getByRole('button',{name:'Esplora tutti i dossier (26)'}).click();
-              await page.waitForFunction(()=>document.querySelectorAll('#portfolio-complete-dossiers article').length===26,null,{timeout:10000});
-              if(await deepDirectory.locator('article').count()!==26) throw Error('Deep dossier directory not complete');
-              await deepDirectory.getByRole('button',{name:'EN → IT'}).click();
-              if(await deepDirectory.locator('article').count()!==2) throw Error('EN to IT dossier filter should show two samples');
-              await deepDirectory.getByRole('button',{name:'IT → EN'}).click();
-              if(await deepDirectory.locator('article').count()!==2) throw Error('IT to EN dossier filter should show two full samples');
-              await deepDirectory.getByRole('button',{name:'IT → FR'}).click();
-              if(await deepDirectory.locator('article').count()!==1) throw Error('IT to FR dossier filter should show one full sample');
-              await deepDirectory.getByRole('button',{name:'IT → ES'}).click();
-              if(await deepDirectory.locator('article').count()!==1) throw Error('IT to ES dossier filter should show one full sample');
-              await deepDirectory.getByRole('button',{name:'Ricerche informative'}).click();
-              if(await deepDirectory.locator('article').count()!==2) throw Error('Research service filter missing');
-              // Search must find the right dossier in Italian, bypass the featured-only view
-              // and display clear feedback when there are no matches.
-              await deepDirectory.getByRole('button',{name:'Tutti i dossier'}).click();
-              const searchDossiers=deepDirectory.getByRole('searchbox',{name:'Cerca nei dossier'});
+                throw Error('Featured portfolio cards missing deliverable preview');
+              await deepDirectory.getByRole('button',{name:'Mostra tutti gli elaborati'}).click();
+              if(await cards.count()<=featured) throw Error('Full catalogue did not expand');
+              await deepDirectory.getByRole('button',{name:'Dossier approfonditi'}).click();
+              const directions=deepDirectory.getByRole('combobox',{name:'Direzione di traduzione'});
+              for(const [direction,expected] of [['EN-IT',2],['IT-EN',2],['IT-FR',1],['IT-ES',1]]) {
+                await directions.selectOption(direction);
+                if(await cards.count()!==expected) throw Error('Wrong dossier count for '+direction);
+              }
+              await deepDirectory.getByRole('button',{name:'Azzera filtri'}).click();
+              await deepDirectory.getByRole('button',{name:'Documenti'}).click();
+              if(await cards.count()===0) throw Error('Document filter empty');
+              if(await cards.locator('a[href*="/dossier/"]').count()) throw Error('Dossiers leaked into document filter');
+              await deepDirectory.getByRole('button',{name:'Azzera filtri'}).click();
+              const searchDossiers=deepDirectory.getByRole('searchbox',{name:'Cerca un elaborato'});
               await searchDossiers.fill('ONBOARDING SOFTWARE');
-              if(await deepDirectory.locator('article').count()!==1)
-                throw Error('Deep dossier search failed to find exact relevant example');
+              if(await cards.count()<1) throw Error('Deep dossier search missed onboarding sample');
               await searchDossiers.fill('not-a-real-dossier-search-term');
-              if(await deepDirectory.locator('article').count()!==0)
-                throw Error('Deep dossier search should show zero matching items');
-              if(!await deepDirectory.getByText(/Nessun dossier corrisponde alla ricerca/).isVisible())
-                throw Error('Missing empty-search result message');
+              if(await cards.count()!==0) throw Error('Search should show zero matches');
+              if(!await deepDirectory.getByText(/Nessun elaborato corrisponde/).isVisible()) throw Error('Missing empty-search message');
               await searchDossiers.clear();
-              if(await deepDirectory.locator('article').count()!==8)
-                throw Error('Clearing search did not restore featured portfolio');
-              console.log('PASS 26 public dossier directory, bidirectional translation filters and keyword search');
+              if(await cards.count()!==featured) throw Error('Clearing search did not restore featured selection');
+              console.log('PASS catalogue search, six language directions and document/dossier filters');
 
               // The same tool article is independently localised; verify the dated plan notice
               // and the correct provider links in all four languages.

@@ -80,7 +80,7 @@ export function PortfolioDeepShowcase({lang}:{lang:Language}) {
     const x=entry.item;
     return {id:x.id,area:CUSTOMER_IDS.has(x.id)?"customer" as const:x.category,kind:"dossier" as const,title:getPortfolioTitle(x.id,x.title,lang),description:x.scenario[lang],detail:x.artifacts[RESULT_ARTIFACT[x.id]??0]?.title[lang]??x.service[lang],preview:(x.artifacts[RESULT_ARTIFACT[x.id]??0]??x.artifacts[0])?.content,previewLanguage:(x.artifacts[RESULT_ARTIFACT[x.id]??0]??x.artifacts[0])?.language??"it",href:getDeepPortfolioPath(x.id,lang),keywords:[x.id,x.title[lang],x.service[lang],x.scenario[lang],x.handoff[lang],...x.artifacts.flatMap(a=>[a.title[lang],a.content])].join(" ")};
   }),
-  ...PORTFOLIO_DOCUMENTS.filter(doc=>!REVIEW_ONLY_DOCUMENTS.has(doc.num)).map(doc=>({id:"doc-"+doc.num,area:["11","13","19"].includes(doc.num)?"customer" as const:doc.num==="21"||doc.num==="06"?"translation" as const:doc.category,kind:"document" as const,title:doc.title[lang],description:doc.subtitle[lang],detail:doc.subtitle[lang],preview:DOCUMENT_PREVIEWS[doc.num],direction:DOCUMENT_DIRECTIONS[doc.num],href:getPortfolioDocumentPath(doc.num,lang),keywords:[doc.num,doc.title[lang],doc.subtitle[lang]].join(" ")}))
+  ...PORTFOLIO_DOCUMENTS.filter(doc=>!REVIEW_ONLY_DOCUMENTS.has(doc.num)).map(doc=>({id:"doc-"+doc.num,area:["11","13","19"].includes(doc.num)?"customer" as const:doc.num==="21"||doc.num==="06"?"translation" as const:doc.category,kind:"document" as const,title:doc.title[lang],description:doc.subtitle[lang],detail:doc.subtitle[lang],preview:DOCUMENT_PREVIEWS[doc.num],previewLanguage:"it" as const,direction:DOCUMENT_DIRECTIONS[doc.num],href:getPortfolioDocumentPath(doc.num,lang),keywords:[doc.num,doc.title[lang],doc.subtitle[lang]].join(" ")}))
  ],[lang,t.document]);
  const visible=useMemo(()=>entries.filter(entry=>
   !/\b(seo|sem|telemarketing|lead generation|prospecting|prospection|prospecci[oó]n)\b/i.test(entry.title+" "+entry.description+" "+entry.detail) &&
@@ -96,14 +96,14 @@ export function PortfolioDeepShowcase({lang}:{lang:Language}) {
   <div className="container max-w-6xl mx-auto px-4 md:px-6">
    <h2 id="dossier-heading" className="text-lg font-semibold text-primary mb-3">{t.title}</h2>
    
-   <div role="group" aria-label={t.title} className="grid grid-cols-1 min-[380px]:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-3 mb-5">
+   <div id="portfolio-category-filters" role="group" aria-label={t.title} className="grid grid-cols-1 min-[380px]:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-3 mb-5">
      {AREAS.map(a=>{const Icon=icons[a];return <button key={a} type="button" aria-pressed={a===area} aria-controls="dossier-results" onClick={()=>{choose(a);setKind("all");setQuery("");}} className={"min-h-16 text-left rounded-lg border p-3 flex items-center gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary "+active(a===area)}>
        <Icon className="w-5 h-5 mt-1 shrink-0" aria-hidden="true"/><span className="flex-1"><span className="block font-semibold leading-snug">{labels[a][lang]}</span><span className="hidden sm:block mt-1 text-sm leading-snug">{descriptions[a][lang]}</span></span>
      </button>;})}
    </div>
    <div className="flex flex-col sm:flex-row gap-3 mb-5">
      <label className="flex-1 text-sm font-medium">{t.search}<input type="search" value={query} onChange={e=>{setQuery(e.target.value);setShowAll(false);}} placeholder={t.hint} className="mt-1 w-full min-h-11 rounded-lg border border-border bg-background px-3"/></label>
-     {(area==="translation"||area==="all") && <label className="text-sm font-medium">{t.directions}<select className="block mt-1 min-h-11 rounded-lg border border-border bg-background px-3" value={direction} onChange={e=>setDirection(e.target.value as PublicTranslationDirection|"all")}><option value="all">{t.all}</option>{DIRECTIONS.map(d=><option key={d} value={d}>{DIRECTION_LABELS[d]}</option>)}</select></label>}
+     {(area==="translation"||area==="all") && <label className="text-sm font-medium">{t.directions}<select className="block w-full mt-1 min-h-11 rounded-lg border border-border bg-background px-3" value={direction} onChange={e=>setDirection(e.target.value as PublicTranslationDirection|"all")}><option value="all">{t.all}</option>{DIRECTIONS.map(d=><option key={d} value={d}>{DIRECTION_LABELS[d]}</option>)}</select></label>}
      {(query||direction!=="all"||area!=="all"||kind!=="all")&&<button type="button" className={control+" self-end"} onClick={reset}>{t.reset}</button>}
    </div>
    <div role="group" aria-label={({it:"Tipo di elaborato",en:"Work sample type",fr:"Type de document",es:"Tipo de trabajo"})[lang]} className="flex flex-wrap gap-2 mb-4">{(["all","dossier","document"] as Kind[]).map(k=><button key={k} type="button" aria-pressed={kind===k} aria-controls="dossier-results" className={control+" "+active(kind===k)} onClick={()=>{setKind(k);setShowAll(false);}}>{k==="all"?t.both:k==="dossier"?t.dossiers:t.documents}</button>)}</div>
