@@ -256,7 +256,8 @@ jobs:
 
               await page.setViewportSize({width:390,height:900});
               await page.goto('http://127.0.0.1:4173/work-examples/sample/17',{waitUntil:'networkidle'});
-              await page.locator('nav[aria-label="Language / Langue / Idioma"] a[lang="fr"]').click();
+              await page.getByRole('button',{name:'Open menu'}).click();
+              await page.locator('#noetom-navigation-drawer').getByRole('button',{name:'Français'}).click();
               await page.waitForURL('**/fr/exemples-de-projets/exemple/17');
               if(await page.locator('html').getAttribute('lang')!=='fr')
                 throw Error('Document language switch failed to keep sample and locale');
