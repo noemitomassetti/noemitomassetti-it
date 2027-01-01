@@ -51,10 +51,10 @@ const DESCRIPTIONS: Record<Language,string> = {
   es: "Descubre trabajos profesionales independientes de traducción IT↔EN/FR/ES, atención al cliente, organización y redacción profesional."
 };
 const INDEPENDENT_NOTE: Record<Language,string> = {
-  it: "Elaborato indipendente, non riferito a un incarico documentato.",
-  en: "Independent work sample, not a documented client commission.",
-  fr: "Document indépendant, non issu d’une mission client documentée.",
-  es: "Trabajo independiente, no procedente de un encargo documentado."
+  it: "Esempio dimostrativo indipendente, non riferito a un incarico documentato; eventuali dati di prova sono illustrativi.",
+  en: "Independent demonstration sample, not a documented client commission; any test data are illustrative.",
+  fr: "Exemple de mise en situation indépendant, non issu d’une mission client documentée ; les éventuelles données de test sont illustratives.",
+  es: "Ejemplo demostrativo independiente, no procedente de un encargo documentado; los posibles datos de prueba son ilustrativos."
 };
 const esc = (s:string) => s.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");
 const templatePath = "dist/index.html";
@@ -70,6 +70,7 @@ function updateMeta(html:string, attr:string, key:string, value:string) {
   return html.replace(rex,replacement);
 }
 
+const publicSitemapEntries: string[] = [];
 function render(path:string, lang:Language, title:string, description:string, alternates:(l:Language)=>string, summary:string, pageType:"WebPage"|"BlogPosting"="WebPage") {
   const canonical = BASE + path;
   let html = template.replace(/<html lang="[^"]+"/, '<html lang="'+lang+'"');
@@ -89,6 +90,10 @@ function render(path:string, lang:Language, title:string, description:string, al
   html = html.replace(/<link rel="canonical"[^>]+>/i,'<link rel="canonical" href="'+canonical+'">');
   html = html.replace(/\s*<link rel="alternate"[^>]+>/g,"");
   const isHomePath = LANGS.some(locale => path === ROUTES.home.paths[locale]);
+  if (!isPortfolioWork) {
+    const links = [...LANGS.map(l=>'<xhtml:link rel="alternate" hreflang="'+l+'" href="'+esc(BASE+alternates(l))+'" />'), '<xhtml:link rel="alternate" hreflang="x-default" href="'+esc(BASE+(isHomePath ? "/en" : alternates("en")))+'" />'];
+    publicSitemapEntries.push("<url><loc>"+esc(canonical)+"</loc>"+links.join("")+"</url>");
+  }
   const altTags = [...LANGS.map(l=>'<link rel="alternate" hreflang="'+l+'" href="'+BASE+alternates(l)+'">'),
     '<link rel="alternate" hreflang="x-default" href="'+BASE+(isHomePath ? "/" : alternates("en"))+'">'];
   const schema = {
@@ -198,5 +203,7 @@ if (!isProduction) {
   shell = updateMeta(shell,"name","robots","noindex, nofollow");
   writeFileSync(templatePath,shell,"utf8");
 }
-console.log("PASS: "+count+" static multilingual pages (all public sitemap URLs except root), production="+isProduction);
+// The repository sitemap is also an internal route inventory. Deploy only the current public pages.
+writeFileSync("dist/sitemap.xml",'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+publicSitemapEntries.join("\n")+'\n</urlset>\n',"utf8");
+console.log("PASS: "+count+" static multilingual pages, "+publicSitemapEntries.length+" public sitemap URLs, production="+isProduction);
 

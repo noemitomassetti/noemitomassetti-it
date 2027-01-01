@@ -50,7 +50,9 @@ export default function PortfolioDocument() {
       <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground leading-tight mt-4 max-w-4xl">{doc.title[lang]}</h1>
       <p className="mt-3 text-base leading-relaxed text-foreground/80 max-w-3xl">{doc.subtitle[lang]}</p>
 
-      <p className="mt-3 text-sm text-muted-foreground">{t.notice}</p>
+      <p className="mt-3 text-sm text-muted-foreground">{t.safety}</p>
+      <p className="mt-2 text-sm text-muted-foreground">{t.notice}</p>
+      <p className="mt-3 text-sm leading-relaxed text-foreground/90">{guide.focus[lang]}</p>
       <PortfolioDownload title={doc.title[lang]} content={DOCUMENT_TEXT[doc.num]??""} filename={"portfolio-"+doc.num+"-"+lang} lang={lang}/>
       <a href={doc.url} download className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary underline">HTML</a>
       <section className="mt-5" aria-labelledby="portfolio-original">
