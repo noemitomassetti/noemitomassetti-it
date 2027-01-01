@@ -1,5 +1,5 @@
 import { Language, PageKey, RouteConfig } from './types';
-import { getBlogIndexPath, getBlogPostBySlug, getBlogPostPath, getBlogPosts } from '../blogData';
+import { getBlogIndexPath, getBlogPostPath, getTranslatedBlogSlug } from "../blogRouteIndex";
 import { getPortfolioDocumentNum, getPortfolioDocumentPath } from '../portfolioDocumentPaths';
 
 export const BASE_DOMAIN = 'https://www.noemitomassetti.it';
@@ -203,9 +203,8 @@ export function switchLanguageUrl(currentPathname: string, targetLang: Language)
       : getLanguageFromPath(currentPathname);
     let originalSlug = match[2] || match[1];
     try { originalSlug = decodeURIComponent(originalSlug); } catch { return getBlogIndexPath(targetLang); }
-    const original = getBlogPostBySlug(originalSlug, sourceLang);
-    const destination = original && getBlogPosts(targetLang).find(post => post.id === original.id);
-    return destination ? getBlogPostPath(destination.slug, targetLang) : getBlogIndexPath(targetLang);
+    const destination = getTranslatedBlogSlug(originalSlug, sourceLang, targetLang);
+    return destination ? getBlogPostPath(destination, targetLang) : getBlogIndexPath(targetLang);
   }
   const pageKey = getPageKeyFromPath(currentPathname);
   return getLocalizedPath(pageKey, targetLang);

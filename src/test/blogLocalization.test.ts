@@ -3,6 +3,8 @@ import { getAllBlogPosts, getBlogPosts, getBlogPostBySlug, getBlogIndexPath, get
 import { switchLanguageUrl } from '../lib/i18n/routes';
 import type { Language } from '../lib/i18n/types';
 
+import { BLOG_ROUTE_SLUGS } from "../lib/blogRouteIndex";
+
 const LANGUAGES: Language[] = ['it','en','fr','es'];
 const italian = getAllBlogPosts();
 
@@ -47,6 +49,19 @@ describe('Four-language blog release integrity', () => {
     for(const lang of LANGUAGES) {
       expect(getBlogPosts(lang).filter(p=>p.published !== false)).toHaveLength(17);
       expect(getBlogPosts(lang).find(p=>p.id===unpublished[0].id)?.published).toBe(false);
+    }
+  });
+
+  it("keeps the lightweight route index aligned with every translated article", () => {
+    for(const from of LANGUAGES) {
+      expect(Object.keys(BLOG_ROUTE_SLUGS[from])).toHaveLength(italian.length);
+      for(const post of getBlogPosts(from)) {
+        expect(BLOG_ROUTE_SLUGS[from][post.id]).toBe(post.slug);
+        for(const target of LANGUAGES) {
+          const expected=getBlogPosts(target).find(p=>p.id===post.id)!;
+          expect(switchLanguageUrl(getBlogPostPath(post.slug,from),target)).toBe(getBlogPostPath(expected.slug,target));
+        }
+      }
     }
   });
 
