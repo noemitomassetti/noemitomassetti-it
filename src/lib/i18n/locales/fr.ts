@@ -88,10 +88,10 @@ export const frLocale: TranslationDictionary = {
         title: 'Secrétariat à distance et back-office opérationnel',
         subtitle: 'Une organisation fiable et un suivi écrit des clients.',
         description:
-          "Selon la mission, je peux prendre en charge l’organisation des courriels et de l’agenda, la saisie de données, le suivi des commandes, la mise à jour de tarifs déjà validés, la préparation de devis selon vos consignes et les échanges écrits avec les clients. Je gère également les échanges et le suivi des clients potentiels identifiés par le donneur d’ordre, selon ses consignes, sans rechercher ni acquérir de nouveaux clients. Les tâches sont définies avant le début du travail. Pas de télémarketing, de prospection, de comptabilité, de facturation ni de gestion administrative.",
+          "Selon la mission, je peux prendre en charge l’organisation des courriels et de l’agenda, la saisie de données, le suivi des commandes, la mise à jour de tarifs déjà validés, la préparation de devis selon vos consignes et les échanges écrits avec les clients. Je gère également les échanges écrits et le suivi des clients actuels, selon les procédures convenues. Les tâches sont définies avant le début du travail. Pas de télémarketing, de prospection, de comptabilité, de facturation ni de gestion administrative.",
         iconName: 'Mail',
         items: [
-          "Contact et suivi des clients potentiels indiqués par le donneur d’ordre",
+          "Échanges écrits et suivi des clients actuels",
           'Tri et organisation des courriels professionnels',
           'Gestion d’agenda et coordination des rendez-vous',
           'Service aux clients et communication professionnelle',
