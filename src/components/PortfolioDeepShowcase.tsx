@@ -28,7 +28,7 @@ const labels:Record<Area,Record<Language,string>> = {
   web:{it:"Contenuti per il web",en:"Website content",fr:"Contenus web",es:"Contenidos web"},
 };
 const descriptions:Record<Area,Record<Language,string>> = {
-  backoffice:{it:"Agenda, documenti, dati, procedure e archivi",en:"Scheduling, documents, data, procedures and archives",fr:"Agendas, documents, données, procédures et archives",es:"Agenda, documentos, datos, procedimientos y archivos"},
+  backoffice:{it:"Agenda, dati, procedure e archivi",en:"Scheduling, documents, data, procedures and archives",fr:"Agendas, documents, données, procédures et archives",es:"Agenda, documentos, datos, procedimientos y archivos"},
   translation:{it:"Traduzione, localizzazione e revisione · IT ↔ EN, FR, ES",en:"Translation, localisation and editing · IT ↔ EN, FR, ES",fr:"Traduction, localisation et révision · IT ↔ EN, FR, ES",es:"Traducción, localización y revisión · IT ↔ EN, FR, ES"},
   customer:{it:"Email, ticket, ordini e cataloghi",en:"Email, tickets, orders and catalogues",fr:"Courriels, tickets, commandes et catalogues",es:"Correos, tickets, pedidos y catálogos"},
   research:{it:"Fonti, confronti e decisioni documentate",en:"Sources, comparisons and traceable decisions",fr:"Sources, comparaisons et décisions traçables",es:"Fuentes, comparaciones y decisiones documentadas"},
