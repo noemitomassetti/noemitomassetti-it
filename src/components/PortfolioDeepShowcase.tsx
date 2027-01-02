@@ -28,9 +28,9 @@ const labels:Record<Area,Record<Language,string>> = {
   web:{it:"Contenuti per il web",en:"Website content",fr:"Contenus web",es:"Contenidos web"},
 };
 const descriptions:Record<Area,Record<Language,string>> = {
-  backoffice:{it:"Agenda, ordini, listini, procedure e archivi",en:"Schedules, orders, price lists and procedures",fr:"Agendas, commandes, tarifs et procédures",es:"Agenda, pedidos, tarifas y procedimientos"},
-  translation:{it:"Testi a fronte IT ↔ EN, FR, ES",en:"Parallel texts IT ↔ EN, FR, ES",fr:"Textes en regard IT ↔ EN, FR, ES",es:"Textos en paralelo IT ↔ EN, FR, ES"},
-  customer:{it:"Email, ticket e gestione delle richieste",en:"Emails, tickets and enquiry handling",fr:"Courriels, tickets et suivi des demandes",es:"Correos, incidencias y gestión de solicitudes"},
+  backoffice:{it:"Agenda, documenti, dati, procedure e archivi",en:"Scheduling, documents, data, procedures and archives",fr:"Agendas, documents, données, procédures et archives",es:"Agenda, documentos, datos, procedimientos y archivos"},
+  translation:{it:"Traduzione, localizzazione e revisione · IT ↔ EN, FR, ES",en:"Translation, localisation and editing · IT ↔ EN, FR, ES",fr:"Traduction, localisation et révision · IT ↔ EN, FR, ES",es:"Traducción, localización y revisión · IT ↔ EN, FR, ES"},
+  customer:{it:"Email, ticket, ordini e cataloghi",en:"Email, tickets, orders and catalogues",fr:"Courriels, tickets, commandes et catalogues",es:"Correos, tickets, pedidos y catálogos"},
   research:{it:"Fonti, confronti e decisioni documentate",en:"Sources, comparisons and traceable decisions",fr:"Sources, comparaisons et décisions traçables",es:"Fuentes, comparaciones y decisiones documentadas"},
   writing:{it:"Testi prima/dopo, cataloghi e correzioni",en:"Before/after text, catalogues and proofreading",fr:"Avant/après, catalogues et corrections",es:"Antes/después, catálogos y corrección"},
   web:{it:"Pagine, FAQ e microcopy",en:"Pages, FAQs and microcopy",fr:"Pages, FAQ et microtextes",es:"Páginas, FAQ y microcopy"},
@@ -96,17 +96,17 @@ export function PortfolioDeepShowcase({lang}:{lang:Language}) {
   <div className="container max-w-6xl mx-auto px-4 md:px-6">
    <h2 id="dossier-heading" className="text-lg font-semibold text-primary mb-3">{t.title}</h2>
    
-   <div id="portfolio-category-filters" role="group" aria-label={t.title} className="grid grid-cols-1 min-[380px]:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-3 mb-5">
-     {AREAS.map(a=>{const Icon=icons[a];return <button key={a} type="button" aria-pressed={a===area} aria-controls="dossier-results" onClick={()=>{choose(a);setKind("all");setQuery("");}} className={"min-h-16 text-left rounded-lg border p-3 flex items-center gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary "+active(a===area)}>
-       <Icon className="w-5 h-5 mt-1 shrink-0" aria-hidden="true"/><span className="flex-1"><span className="block font-semibold leading-snug">{labels[a][lang]}</span><span className="hidden sm:block mt-1 text-sm leading-snug">{descriptions[a][lang]}</span></span>
+   <div id="portfolio-category-filters" role="group" aria-label={t.title} className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-5">
+     {AREAS.map(a=>{const Icon=icons[a];return <button key={a} type="button" aria-pressed={a===area} aria-controls="dossier-results" onClick={()=>{choose(a);setKind("all");setQuery("");}} className={"min-h-24 text-left rounded-lg border p-4 flex items-center gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary "+active(a===area)}>
+       <Icon className="w-5 h-5 mt-1 shrink-0" aria-hidden="true"/><span className="flex-1"><span className="block font-semibold leading-snug">{labels[a][lang]}</span><span className="block mt-1 text-sm leading-snug">{descriptions[a][lang]}</span></span>
      </button>;})}
    </div>
-   <div className="flex flex-col sm:flex-row gap-3 mb-5">
+   <details className="mb-5 rounded-lg border border-border p-3"><summary className="cursor-pointer font-medium text-sm">{({it:"Ricerca e filtri avanzati",en:"Search and advanced filters",fr:"Recherche et filtres avancés",es:"Búsqueda y filtros avanzados"})[lang]}</summary><div className="flex flex-col sm:flex-row gap-3 my-4">
      <label className="flex-1 text-sm font-medium">{t.search}<input type="search" value={query} onChange={e=>{setQuery(e.target.value);setShowAll(false);}} placeholder={t.hint} className="mt-1 w-full min-h-11 rounded-lg border border-border bg-background px-3"/></label>
      {(area==="translation"||area==="all") && <label className="text-sm font-medium">{t.directions}<select className="block w-full mt-1 min-h-11 rounded-lg border border-border bg-background px-3" value={direction} onChange={e=>setDirection(e.target.value as PublicTranslationDirection|"all")}><option value="all">{t.all}</option>{DIRECTIONS.map(d=><option key={d} value={d}>{DIRECTION_LABELS[d]}</option>)}</select></label>}
      {(query||direction!=="all"||area!=="all"||kind!=="all")&&<button type="button" className={control+" self-end"} onClick={reset}>{t.reset}</button>}
    </div>
-   <div role="group" aria-label={({it:"Tipo di elaborato",en:"Work sample type",fr:"Type de document",es:"Tipo de trabajo"})[lang]} className="flex flex-wrap gap-2 mb-4">{(["all","dossier","document"] as Kind[]).map(k=><button key={k} type="button" aria-pressed={kind===k} aria-controls="dossier-results" className={control+" "+active(kind===k)} onClick={()=>{setKind(k);setShowAll(false);}}>{k==="all"?t.both:k==="dossier"?t.dossiers:t.documents}</button>)}</div>
+   <div role="group" aria-label={({it:"Tipo di elaborato",en:"Work sample type",fr:"Type de document",es:"Tipo de trabajo"})[lang]} className="flex flex-wrap gap-2 mb-4">{(["all","dossier","document"] as Kind[]).map(k=><button key={k} type="button" aria-pressed={kind===k} aria-controls="dossier-results" className={control+" "+active(kind===k)} onClick={()=>{setKind(k);setShowAll(false);}}>{k==="all"?t.both:k==="dossier"?t.dossiers:t.documents}</button>)}</div></details>
    <div className="flex gap-2 justify-between items-center flex-wrap mb-4"><h3 className="text-lg font-semibold">{selected?t.featured:(area==="all"?t.both:labels[area][lang])}</h3><p role="status" aria-live="polite" aria-atomic="true" className="text-sm text-muted-foreground">{t.results}: {shown.length} / {visible.length}</p></div>
    {area!=="all"&&<button type="button" onClick={reset} className="mb-4 text-sm text-primary underline">{t.all}</button>}
    {!shown.length&&<p className="p-5 rounded-xl border bg-card">{t.empty}</p>}
