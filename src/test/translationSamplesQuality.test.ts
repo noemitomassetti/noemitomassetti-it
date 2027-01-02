@@ -12,18 +12,18 @@ describe("Public translation sample editorial quality", () => {
     }
   });
 
-  it("preserves the formal French customer address in Italian product and course copy", () => {
+  it("uses consistent impersonal Italian instructions in product and course copy", () => {
     const product = TRANSLATION_DEEP_CASES.find(sample => sample.id === "fr-it-handmade-product");
     expect(product).toBeDefined();
-    expect(product!.target[1]).toContain("Rimuova");
-    expect(product!.target[1]).toContain("eviti");
-    expect(product!.target[2]).toContain("può chiedere");
-    expect(product!.target[2]).toContain("contatti il nostro team");
+    expect(product!.target[1]).toContain("Rimuovere");
+    expect(product!.target[1]).toContain("evitare");
+    expect(product!.target[2]).toContain("è possibile richiedere");
+    expect(product!.target[2]).toContain("rivolgersi al nostro team");
     expect(product!.target.join(" ")).not.toMatch(/\b(Rimuovi|evita|puoi|contatta)\b/);
 
     const course = TRANSLATION_DEEP_CASES.find(sample => sample.id === "fr-it-workshop-details");
     expect(course).toBeDefined();
-    expect(course!.target[2]).toContain("contatti la segreteria");
+    expect(course!.target[2]).toContain("rivolgersi per iscritto alla segreteria");
     expect(course!.target[2]).not.toContain("contatta la segreteria");
   });
 });
