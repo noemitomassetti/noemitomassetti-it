@@ -42,8 +42,8 @@ describe("Service activities are possibilities, not an all-inclusive package", (
     }
     expect(home).toContain("Esempi di attività possibili:");
     expect(home).toContain("Examples of tasks I can take on:");
-    expect(services).toContain("Attività che posso svolgere:");
-    expect(services).toContain("Examples of possible deliverables:");
+    expect(services).toContain("Come posso aiutarti");
+    expect(services).toContain("How I can help");
     expect(services).not.toContain("Expected deliverables:");
     expect(services).not.toContain("Risultati previsti:");
   });
