@@ -65,10 +65,10 @@ export function detectExcludedService(raw: string): ExcludedService | null {
 
 export const SCOPE_EXCLUDED_REPLY: Record<ExcludedService, Record<Language, string>> = {
   acquisition: {
-    it: 'Non offro telemarketing, acquisizione clienti, lead generation, prospecting, ricerca contatti commerciali, appuntamenti di vendita o reclutamento di intervistati. Posso svolgere soltanto ricerche informative a supporto delle attività già concordate. Gestisco anche comunicazioni e follow-up con potenziali clienti indicati dal committente, secondo le sue istruzioni, senza ricercare o procacciare nuovi clienti.',
-    en: 'I do not offer telemarketing, customer acquisition, lead generation, prospecting, sales contact lists, appointment setting or interview recruitment. Informational research is available only in support of an existing agreed assignment. I also handle communications and follow-ups with prospective customers identified by the client, following their instructions, without sourcing or acquiring new customers.',
-    fr: 'Je ne propose ni télémarketing, ni prospection, ni acquisition de clients, ni recherche de contacts commerciaux, ni prise de rendez-vous de vente, ni recrutement de participants à des entretiens. Mes recherches documentaires servent uniquement à soutenir les activités déjà convenues. Je gère également les échanges et le suivi des clients potentiels identifiés par le donneur d’ordre, selon ses consignes, sans rechercher ni acquérir de nouveaux clients.',
-    es: 'No ofrezco telemarketing, captación de clientes, generación de leads, prospección, búsqueda de contactos comerciales, citas de venta ni reclutamiento de participantes. La investigación informativa solo apoya trabajos previamente acordados. También gestiono comunicaciones y seguimientos con potenciales clientes indicados por el contratante, según sus instrucciones, sin buscar ni captar nuevos clientes.',
+    it: 'Non offro telemarketing, acquisizione clienti, lead generation, prospecting, ricerca contatti commerciali, appuntamenti di vendita o reclutamento di intervistati. Posso svolgere soltanto ricerche informative a supporto delle attività già concordate. Gestisco comunicazioni scritte con clienti già acquisiti.',
+    en: 'I do not offer telemarketing, customer acquisition, lead generation, prospecting, sales contact lists, appointment setting or interview recruitment. Informational research is available only in support of an existing agreed assignment. I handle written communications with existing customers.',
+    fr: 'Je ne propose ni télémarketing, ni prospection, ni acquisition de clients, ni recherche de contacts commerciaux, ni prise de rendez-vous de vente, ni recrutement de participants à des entretiens. Mes recherches documentaires servent uniquement à soutenir les activités déjà convenues. Je gère les échanges écrits avec les clients actuels.',
+    es: 'No ofrezco telemarketing, captación de clientes, generación de leads, prospección, búsqueda de contactos comerciales, citas de venta ni reclutamiento de participantes. La investigación informativa solo apoya trabajos previamente acordados. Gestiono comunicaciones escritas con clientes actuales.',
   },
   accounting: {
     it: 'Non offro contabilità, registrazioni contabili, fatturazione, emissione di fatture, gestione fiscale o dichiarazioni. Posso invece preparare e inviare preventivi operativi secondo le istruzioni del cliente, senza attività contabili.',
@@ -85,8 +85,8 @@ export const SCOPE_EXCLUDED_REPLY: Record<ExcludedService, Record<Language, stri
 };
 
 export const SCOPE_FORM_NOTICE: Record<Language, string> = {
-  it: 'Puoi richiedere segreteria, back office, assistenza clienti, comunicazioni, contenuti digitali e traduzioni professionali tra IT e EN/FR/ES. Le attività da svolgere saranno precisate nel preventivo. Non accetto incarichi di amministrazione aziendale, contabilità, fatturazione o acquisizione commerciale.',
-  en: 'You can enquire about virtual secretarial support, back office, customer care, professional communications, digital content and translation between Italian and English, French and Spanish in both directions. The written quote sets out the agreed work. No business administration, bookkeeping, invoicing or customer acquisition.',
-  fr: 'Vous pouvez demander un accompagnement en secrétariat, back-office, relation client, communication professionnelle, contenus numériques ou traduction IT ↔ EN/FR/ES. Le devis précise les prestations retenues. Je ne propose ni gestion administrative, ni comptabilité, ni facturation, ni prospection commerciale.',
-  es: 'Puedes solicitar apoyo en secretaría, back office, atención al cliente, comunicación profesional, contenidos digitales o traducción IT ↔ EN/FR/ES. El presupuesto especifica las tareas acordadas. No ofrezco administración empresarial, contabilidad, facturación ni captación comercial.',
+  it: 'Descrivi le attività per cui cerchi un supporto. Ti risponderò per iscritto per definire insieme il lavoro e il preventivo.',
+  en: 'Describe the tasks you need help with. I will reply in writing to agree the work and prepare a quote.',
+  fr: 'Décrivez les tâches pour lesquelles vous recherchez un soutien. Je vous répondrai par écrit pour définir la mission et préparer un devis.',
+  es: 'Describe las tareas para las que necesitas apoyo. Te responderé por escrito para concretar el trabajo y preparar un presupuesto.',
 };
