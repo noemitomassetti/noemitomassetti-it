@@ -1,5 +1,4 @@
 import { useLocation, Link } from "react-router-dom";
-import { useState } from "react";
 import { Layout } from "@/components/Layout";
 import { PUBLIC_SERVICE_COPY } from "@/lib/publicServiceCopy";
 import { useSEO } from "@/hooks/useSEO";
@@ -47,7 +46,6 @@ import {
 
 export default function IndexPage() {
   const location = useLocation();
-  const [editorialPortraitUnavailable, setEditorialPortraitUnavailable] = useState(false);
   const lang: Language = getLanguageFromPath(location.pathname);
   const dict = getDictionary(lang);
   const canonicalUrl = `https://www.noemitomassetti.it${getLocalizedPath("home", lang)}`;
@@ -228,28 +226,21 @@ export default function IndexPage() {
   return (
     <Layout lang={lang}>
       <section id="home" className="nt-hero relative isolate overflow-hidden text-[#fbf6ed]">
-        <svg aria-hidden="true" focusable="false" width="0" height="0" className="pointer-events-none absolute overflow-hidden"><defs><filter id="noemi-editorial-chroma-key" x="0%" y="0%" width="100%" height="100%" colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  12.75 -6.375 -6.375 0 1.5" /></filter></defs></svg>
         <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12">
-          <div className="nt-hero-grid grid items-center gap-8 pt-10 pb-8 md:pt-14 md:pb-12 lg:pt-16 lg:pb-14 md:grid-cols-[minmax(0,1.65fr)_minmax(0,.8fr)] lg:gap-16">
-            <div className="min-w-0">
+          <div className="mx-auto max-w-5xl pt-14 pb-12 md:pt-20 md:pb-16 lg:pt-24 lg:pb-20">
+            <div className="min-w-0 text-center">
               <p className="nt-kicker mb-4">{{it:"Supporto operativo · Traduzione · Comunicazione",en:"Operational support · Translation · Communication",fr:"Soutien opérationnel · Traduction · Communication",es:"Apoyo operativo · Traducción · Comunicación"}[lang]}</p>
-              <h1 className="nt-display max-w-[900px]">{{it:"Servizi linguistici e assistenza professionale da remoto",en:"Language services and professional remote assistance",fr:"Services linguistiques et assistance professionnelle à distance",es:"Servicios lingüísticos y asistencia profesional a distancia"}[lang]}</h1>
-              <p className="mt-5 max-w-[690px] text-[16px] sm:text-[18px] leading-relaxed text-[#d9e3dd]">{{it:"Affianco professionisti, studi e aziende nella gestione delle attività quotidiane, nell’organizzazione del lavoro, nella comunicazione con la clientela e nella traduzione di documenti e contenuti. Un supporto concreto, flessibile e personalizzato, in italiano, inglese, francese e spagnolo.",en:"I help independent professionals, practices and businesses manage daily tasks, organise their work, communicate with clients and translate documents and content. Practical, flexible and tailored support in Italian, English, French and Spanish.",fr:"J’accompagne les indépendants, cabinets et entreprises dans la gestion quotidienne, l’organisation du travail, les échanges avec la clientèle et la traduction de documents et de contenus. Un soutien concret, flexible et personnalisé, en italien, anglais, français et espagnol.",es:"Ayudo a profesionales independientes, despachos y empresas a gestionar las tareas diarias, organizar el trabajo, comunicarse con la clientela y traducir documentos y contenidos. Un apoyo práctico, flexible y personalizado, en italiano, inglés, francés y español."}[lang]}</p>
-              <div className="mt-6 grid gap-2 sm:grid-cols-3 text-[13px] text-[#e2ece4]">
+              <h1 className="nt-display mx-auto max-w-[960px]">{{it:"Segreteria da remoto e servizi linguistici",en:"Remote secretarial support and language services",fr:"Secrétariat à distance et services linguistiques",es:"Secretaría a distancia y servicios lingüísticos"}[lang]}</h1>
+              <p className="mx-auto mt-6 max-w-[760px] text-[16px] sm:text-[18px] leading-relaxed text-[#d9e3dd]">{{it:"Affianco professionisti, studi e aziende nella gestione delle attività quotidiane, nell’organizzazione del lavoro, nella comunicazione con la clientela e nella traduzione di documenti e contenuti. Un supporto concreto, flessibile e personalizzato, in italiano, inglese, francese e spagnolo.",en:"I help independent professionals, practices and businesses manage daily tasks, organise their work, communicate with clients and translate documents and content. Practical, flexible and tailored support in Italian, English, French and Spanish.",fr:"J’accompagne les indépendants, cabinets et entreprises dans la gestion quotidienne, l’organisation du travail, les échanges avec la clientèle et la traduction de documents et de contenus. Un soutien concret, flexible et personnalisé, en italien, anglais, français et espagnol.",es:"Ayudo a profesionales independientes, despachos y empresas a gestionar las tareas diarias, organizar el trabajo, comunicarse con la clientela y traducir documentos y contenidos. Un apoyo práctico, flexible y personalizado, en italiano, inglés, francés y español."}[lang]}</p>
+              <div className="mx-auto mt-8 grid max-w-3xl gap-4 text-left sm:grid-cols-3 text-[13px] text-[#e2ece4]">
                 {({it:["Richieste e scadenze sotto controllo","Documenti e testi pronti all’uso","Comunicazioni chiare in quattro lingue"],en:["Organised tasks and deadlines","Ready-to-use documents and copy","Clear communication in four languages"],fr:["Demandes et délais suivis","Documents et textes prêts à l’emploi","Échanges clairs en quatre langues"],es:["Solicitudes y plazos organizados","Documentos y textos listos para usar","Comunicación clara en cuatro idiomas"]})[lang].map(item=><div key={item} className="flex items-start gap-2 border-t border-[#d4b69c]/30 pt-3"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#e7c6a9]" aria-hidden="true"/><span>{item}</span></div>)}
               </div>
-              <div className="mt-7 flex flex-wrap items-center gap-3">
+              <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
                 <BookingButton lang={lang} size="lg" className="nt-primary-cta h-auto min-h-[50px] rounded-lg px-5 py-3.5 text-sm font-semibold shadow-none">{{it:"Richiedi un preventivo",en:"Request a quote",fr:"Demander un devis",es:"Solicitar presupuesto"}[lang]}<ArrowRight className="ml-2 h-4 w-4 shrink-0" aria-hidden="true"/></BookingButton>
                 <Link to={getLocalizedPath("portfolio",lang)} className="nt-outline-cta group inline-flex min-h-[50px] items-center gap-2 rounded-lg border px-5 py-3 text-sm font-semibold">{{it:"Esplora il portfolio",en:"Explore my portfolio",fr:"Découvrir mon portfolio",es:"Explorar mi portfolio"}[lang]}<ArrowRight className="h-4 w-4" aria-hidden="true"/></Link>
                 <Link to={servicesPath} className="inline-flex min-h-[44px] items-center px-2 text-sm text-[#ead0b7] hover:underline underline-offset-4">{{it:"Tutti i servizi",en:"All services",fr:"Toutes les prestations",es:"Todos los servicios"}[lang]}</Link>
               </div>
             </div>
-            <figure className="mx-auto w-full max-w-[235px] sm:max-w-[264px] md:max-w-[280px] lg:max-w-[312px]">
-              <div className="relative aspect-[2/3]">
-              {editorialPortraitUnavailable ? <img src="/noemi-ritratto-approvato.webp" alt="Noemi Tomassetti" width="1122" height="1402" loading="eager" decoding="async" fetchPriority="high" className="absolute inset-0 h-full w-full object-contain" style={{maskImage:"url('/noemi-ritratto-maschera.png')",WebkitMaskImage:"url('/noemi-ritratto-maschera.png')",maskSize:"100% 100%",WebkitMaskSize:"100% 100%",maskRepeat:"no-repeat",WebkitMaskRepeat:"no-repeat"}}/> : <img src="/noemi-ritratto-editoriale.webp" alt="Noemi Tomassetti" width="1024" height="1536" loading="eager" decoding="async" fetchPriority="high" onError={()=>setEditorialPortraitUnavailable(true)} className="absolute inset-0 h-full w-full object-contain" style={{filter:"url(#noemi-editorial-chroma-key)",maskImage:"linear-gradient(to bottom, black 72%, transparent 100%)",WebkitMaskImage:"linear-gradient(to bottom, black 80%, transparent 100%)"}}/>}
-              </div>
-              
-            </figure>
           </div>
           <div className="nt-heritage grid grid-cols-1 divide-y divide-[#c4d6c6]/15 border-t border-[#d3e2d9]/20 py-2 sm:grid-cols-3 sm:divide-y-0 sm:divide-x">
             <div className="py-4 sm:pr-5"><p className="text-2xl font-serif text-[#f4d0ae]">20+</p><p className="text-sm text-[#e0e8df]">{{it:"anni di esperienza lavorativa",en:"years of professional experience",fr:"ans d’expérience professionnelle",es:"años de experiencia profesional"}[lang]}</p></div>
