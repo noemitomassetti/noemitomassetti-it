@@ -259,7 +259,7 @@ export default function IndexPage() {
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {services.map(x=><article key={x.id} id={"home-"+x.id} className="nt-service-card scroll-mt-24 flex flex-col"><x.icon className="text-primary mb-5" size={27} strokeWidth={1.5}/><h3 className="text-xl font-semibold leading-snug mb-3">{x.title}</h3><p className="text-sm leading-relaxed text-foreground/85 mb-5">{x.body}</p><div className="mt-4 border-t border-border pt-4 flex flex-wrap gap-x-4 gap-y-2"><Link className="nt-text-link" to={servicesPath+"#"+x.id}>{pick("Dettagli servizio","Service details","Détails de la prestation","Detalles del servicio")}<ArrowRight size={16}/></Link></div></article>)}
           </div>
-          <details className="mt-6 border-t border-border pt-4 text-sm text-muted-foreground"><summary className="cursor-pointer font-medium text-foreground/90">{pick("Ambito e limiti delle prestazioni","Scope and service boundaries","Périmètre et limites des prestations","Alcance y límites de los servicios")}</summary><p className="mt-3 max-w-4xl leading-relaxed">{PUBLIC_SERVICE_COPY[lang].scope} {PUBLIC_SERVICE_COPY[lang].short}</p></details>
+          <p className="mt-6 text-sm text-muted-foreground"><Link className="text-primary hover:underline" to={getLocalizedPath("services",lang)}>{pick("Scopri tutte le attività e le modalità di collaborazione","Explore services and working arrangements","Découvrez les prestations et les modalités de collaboration","Consulta los servicios y las modalidades de colaboración")}</Link></p>
         </div>
       </section>
 
