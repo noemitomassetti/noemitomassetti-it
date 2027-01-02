@@ -60,8 +60,8 @@ describe("Site copy editorial alignment", () => {
       expect(source(`src/lib/i18n/locales/${lang}.ts`),lang).toMatch(descriptions[lang]);
     }
     const scope = source("src/lib/serviceScope.ts");
-    expect(scope).toContain("IT e EN/FR/ES");
-    expect(scope).toMatch(/No business administration|Non accetto incarichi di amministrazione/i);
+    expect(scope).toContain("clienti già acquisiti");
+    expect(scope).toMatch(/business administration|Non offro amministrazione aziendale/i);
     const localising = source("src/pages/ItalianLocalisation.tsx");
     expect(localising).toContain("both directions between Italian and English, French and Spanish");
     expect(localising).toContain("This page focuses on localisation for the Italian market");
