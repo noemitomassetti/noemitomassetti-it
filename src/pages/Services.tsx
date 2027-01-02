@@ -115,7 +115,7 @@ export default function ServicesPage() {
           </h1>
 
           <p className="text-base sm:text-xl text-foreground/80 leading-relaxed max-w-3xl mx-auto mb-8">
-            {s.subtitle}
+            {({it:"Traduzione e localizzazione, segreteria da remoto, back office operativo e assistenza clienti scritta. Puoi affidarmi una singola attività o concordare una collaborazione continuativa.",en:"Translation and localisation, remote secretarial support, operational back office and written customer care. You can commission a specific task or arrange ongoing support.",fr:"Traduction et localisation, secrétariat à distance, back-office opérationnel et assistance client écrite. Vous pouvez me confier une mission ponctuelle ou convenir d’une collaboration régulière.",es:"Traducción y localización, secretaría a distancia, back office operativo y atención escrita al cliente. Puedes encargarme una tarea puntual o acordar una colaboración continuada."})[lang]}
           </p>
           <p className="text-sm leading-relaxed text-muted-foreground max-w-3xl mx-auto mb-6">{PUBLIC_SERVICE_COPY[lang].scope}</p>
 
