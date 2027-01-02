@@ -12,7 +12,7 @@ export const PUBLIC_SERVICE_COPY: Record<Language, { heading: string; intro: str
         "Segreteria, back office e assistenza scritta ai clienti: meno arretrati e scadenze sotto controllo. Gestisco anche comunicazioni e follow-up con potenziali clienti indicati dal committente, secondo le sue istruzioni, senza ricercare o procacciare nuovi clienti."
       ],
       [
-        "Traduzione di documenti, contenuti e comunicazioni",
+        "Traduzione, localizzazione e post-editing",
         "Traduzione tra italiano e inglese, francese o spagnolo, revisione e localizzazione di documenti aziendali, email, schede prodotto e contenuti web. Valuto ogni incarico in base alla materia e alla destinazione del testo."
       ],
       [
@@ -44,8 +44,8 @@ export const PUBLIC_SERVICE_COPY: Record<Language, { heading: string; intro: str
         "Secretarial and back-office support, including written customer service, to help manage pending tasks and deadlines. I also handle communications and follow-ups with prospective customers identified by the client, following their instructions, without sourcing or acquiring new customers."
       ],
       [
-        "Translation into Italian",
-        "English-to-Italian translation of business documents, emails, product descriptions and website content, with editing and localisation for Italian readers. I assess each assignment according to its subject and intended use."
+        "Italian translation and localisation",
+        "Translation from English, French and Spanish into Italian, localisation of websites, e-commerce and business communications, editing and post-editing for the Italian market. Reverse translation from Italian is also available. I assess each assignment according to its subject and intended use."
       ],
       [
         "Texts to write or revise",
@@ -76,8 +76,8 @@ export const PUBLIC_SERVICE_COPY: Record<Language, { heading: string; intro: str
         "Secrétariat, back-office et assistance écrite aux clients : moins de retards et des échéances mieux suivies. Je gère également les échanges et le suivi des clients potentiels identifiés par le client, selon ses consignes, sans rechercher ni acquérir de nouveaux clients."
       ],
       [
-        "Traduction vers l’italien",
-        "Traduction du français vers l’italien de documents professionnels, de courriels, de fiches produits et de contenus web, avec révision et adaptation au public italien. Chaque mission est étudiée selon le domaine et l’usage prévu du texte."
+        "Traduction et localisation en italien",
+        "Traduction du français, de l’anglais et de l’espagnol vers l’italien, localisation de sites et de contenus e-commerce, révision et post-édition pour le marché italien. La traduction depuis l’italien est également proposée. Chaque mission est étudiée selon le domaine et l’usage prévu du texte."
       ],
       [
         "Textes à rédiger ou à réviser",
@@ -108,8 +108,8 @@ export const PUBLIC_SERVICE_COPY: Record<Language, { heading: string; intro: str
         "Secretaría, back office y atención escrita a clientes: menos tareas pendientes y mejor seguimiento de plazos. También gestiono comunicaciones y seguimientos con potenciales clientes indicados por el cliente, según sus instrucciones, sin buscar ni captar nuevos clientes."
       ],
       [
-        "Traducción al italiano",
-        "Traducción del español al italiano de documentos profesionales, correos, fichas de producto y contenidos web, con revisión y adaptación al público italiano. Valoro cada encargo según la materia y la finalidad del texto."
+        "Traducción y localización al italiano",
+        "Traducción del español, inglés y francés al italiano, localización de sitios web y contenidos de comercio electrónico, revisión y posedición para el mercado italiano. También ofrezco traducción desde el italiano. Valoro cada encargo según la materia y la finalidad del texto."
       ],
       [
         "Textos que necesitan redacción o revisión",
