@@ -1,6 +1,6 @@
 import type { OperationalDeepCase } from "./portfolioOperationalTypes";
 
-/** Every scenario, name, email and document is unsupported for sample. */
+/** All scenarios, names, emails and documents are fictional demonstration materials. */
 export const OPERATIONAL_SAMPLES_A: OperationalDeepCase[] = [
   {
     "id": "inbox-calendar-triage",
@@ -19,7 +19,7 @@ export const OPERATIONAL_SAMPLES_A: OperationalDeepCase[] = [
     },
     scenario: {
       "it": "Classificare 27 messaggi ricevuti in tre giorni lavorativi, gestire quattro richieste di appuntamento e individuare tre decisioni riservate al referente.",
-      "en": "Classify 27 messages over three working days, handle four scheduling requests and flag three decisions reserved for the responsible person.",
+      "en": "Classify 27 messages received over three working days, handle four appointment requests and identify three decisions requiring the manager’s approval.",
       "fr": "Classer 27 messages sur trois jours ouvrés, traiter quatre demandes de rendez-vous et identifier trois décisions réservées au responsable.",
       "es": "Clasificar 27 mensajes de tres días laborables, gestionar cuatro citas y detectar tres decisiones reservadas al responsable."
     },
@@ -197,7 +197,7 @@ export const OPERATIONAL_SAMPLES_A: OperationalDeepCase[] = [
         "it": "Consultare la procedura approvata, senza interpretare autonomamente regole di rimborso.",
         "en": "Check approved procedures; do not invent refund rules.",
         "fr": "Consulter la procédure validée, sans inventer les remboursements.",
-        "es": "Consultar normas aprobadas, sin añadir sin confirmar reembolsos."
+        "es": "Consultar los procedimientos aprobados sin inventar condiciones de reembolso."
       },
       {
         "it": "Preparare una risposta con un solo prossimo passo e un termine soltanto se confermato.",
@@ -231,7 +231,7 @@ export const OPERATIONAL_SAMPLES_A: OperationalDeepCase[] = [
           "it": "Risposta informativa: evita una disponibilità non confermata e indica il canale di aggiornamento.",
           "en": "A status reply without inventing stock availability or a date.",
           "fr": "Réponse sans inventer de stock ni de date.",
-          "es": "Respuesta sin añadir sin confirmar existencias ni fecha."
+          "es": "Respuesta que no da por confirmadas las existencias ni promete una fecha."
         }
       },
       {
