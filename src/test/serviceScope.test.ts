@@ -40,7 +40,7 @@ describe('Noemi professional perimeter: all four languages', () => {
   });
   it('has complete helpful responses and visible notice in IT, EN, FR, ES', () => {
     for (const lang of ['it', 'en', 'fr', 'es'] as const) {
-      expect(SCOPE_FORM_NOTICE[lang].length).toBeGreaterThan(110);
+      expect(SCOPE_FORM_NOTICE[lang]).toMatch(/preventivo|quote|devis|presupuesto/);
       for (const kind of ['accounting', 'administration', 'acquisition'] as const) {
         expect(SCOPE_EXCLUDED_REPLY[kind][lang].length).toBeGreaterThan(100);
       }
