@@ -9,11 +9,11 @@ export const PUBLIC_SERVICE_COPY: Record<Language, { heading: string; intro: str
     "items": [
       [
         "Email, agenda, ordini e richieste dei clienti",
-        "Segreteria, back office e assistenza scritta ai clienti: meno arretrati e scadenze sotto controllo. Gestisco anche comunicazioni e follow-up con potenziali clienti indicati dal committente, secondo le sue istruzioni, senza ricercare o procacciare nuovi clienti."
+        "Segreteria, back office e assistenza scritta ai clienti: meno arretrati e scadenze sotto controllo. Gestisco le comunicazioni e il follow-up con i clienti esistenti, secondo le istruzioni del committente."
       ],
       [
         "Traduzione, localizzazione e post-editing",
-        "Traduzione tra italiano e inglese, francese o spagnolo, revisione e localizzazione di documenti aziendali, email, schede prodotto e contenuti web. Valuto ogni incarico in base alla materia e alla destinazione del testo."
+        "Traduzione tra italiano e inglese, francese o spagnolo, localizzazione, revisione e post-editing di documenti aziendali, email, schede prodotto e contenuti web. Valuto ogni incarico in base alla materia e alla destinazione del testo."
       ],
       [
         "Testi da preparare o revisionare",
@@ -41,7 +41,7 @@ export const PUBLIC_SERVICE_COPY: Record<Language, { heading: string; intro: str
     "items": [
       [
         "Email, calendars, orders and customer requests",
-        "Secretarial and back-office support, including written customer service, to help manage pending tasks and deadlines. I also handle communications and follow-ups with prospective customers identified by the client, following their instructions, without sourcing or acquiring new customers."
+        "Secretarial and back-office support, including written customer service, to help manage pending tasks and deadlines. I also handle written communications and follow-ups with existing customers, following the client's instructions."
       ],
       [
         "Italian translation and localisation",
@@ -73,7 +73,7 @@ export const PUBLIC_SERVICE_COPY: Record<Language, { heading: string; intro: str
     "items": [
       [
         "Courriels, agendas, commandes et demandes clients",
-        "Secrétariat, back-office et assistance écrite aux clients : moins de retards et des échéances mieux suivies. Je gère également les échanges et le suivi des clients potentiels identifiés par le client, selon ses consignes, sans rechercher ni acquérir de nouveaux clients."
+        "Secrétariat, back-office et assistance écrite aux clients : moins de retards et des échéances mieux suivies. Je gère également les échanges écrits et le suivi des clients existants, selon les consignes du donneur d’ordre."
       ],
       [
         "Traduction et localisation en italien",
@@ -105,7 +105,7 @@ export const PUBLIC_SERVICE_COPY: Record<Language, { heading: string; intro: str
     "items": [
       [
         "Correo, agenda, pedidos y solicitudes de clientes",
-        "Secretaría, back office y atención escrita a clientes: menos tareas pendientes y mejor seguimiento de plazos. También gestiono comunicaciones y seguimientos con potenciales clientes indicados por el cliente, según sus instrucciones, sin buscar ni captar nuevos clientes."
+        "Secretaría, back office y atención escrita a clientes: menos tareas pendientes y mejor seguimiento de plazos. También gestiono las comunicaciones escritas y el seguimiento de clientes existentes, según las instrucciones de la empresa."
       ],
       [
         "Traducción y localización al italiano",
