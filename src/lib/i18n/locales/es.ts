@@ -88,10 +88,10 @@ export const esLocale: TranslationDictionary = {
         title: 'Secretaría organizativa y back office operativo',
         subtitle: 'Organización profesional, pedidos y atención escrita a clientes.',
         description:
-          "Según el encargo, puedo organizar el correo y la agenda, introducir datos, hacer seguimiento de pedidos, actualizar listas de precios ya aprobadas, preparar presupuestos según tus instrucciones y gestionar comunicaciones escritas con clientes. También gestiono comunicaciones y seguimientos con potenciales clientes indicados por el contratante, según sus instrucciones, sin buscar ni captar nuevos clientes. Las tareas se concretan antes de empezar. No ofrezco telemarketing, prospección, contabilidad, facturación ni gestión administrativa.",
+          "Según el encargo, puedo organizar el correo y la agenda, introducir datos, hacer seguimiento de pedidos, actualizar listas de precios ya aprobadas, preparar presupuestos según tus instrucciones y gestionar comunicaciones escritas con clientes. También gestiono comunicaciones escritas y el seguimiento de clientes actuales, según los procedimientos acordados. Las tareas se concretan antes de empezar. No ofrezco telemarketing, prospección, contabilidad, facturación ni gestión administrativa.",
         iconName: 'Mail',
         items: [
-          "Contacto y seguimiento de potenciales clientes facilitados por el contratante",
+          "Comunicaciones escritas y seguimiento de clientes actuales",
           'Clasificación y organización del correo profesional',
           'Gestión de agenda y coordinación de citas',
           'Atención a clientes y comunicación profesional',
