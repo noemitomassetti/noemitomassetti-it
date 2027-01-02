@@ -1,6 +1,6 @@
 import type { TranslationDeepCase } from "./portfolioDeepTypes";
 
-/** Public professional translation samples: source language → Italian only. */
+/** Public professional translation samples: English, French and Spanish into Italian. */
 export const TRANSLATION_SAMPLES_A: TranslationDeepCase[] = [
   {
     "id": "en-it-digital-onboarding",
@@ -29,8 +29,8 @@ export const TRANSLATION_SAMPLES_A: TranslationDeepCase[] = [
       "Notifications are switched off by default. Turn on daily email updates if you want a summary of tasks assigned to you. You can change your preference later under Settings. If you need help, open the Help Centre or write to our support team; do not include passwords or payment details in your message."
     ],
     "target": [
-      "Benvenuto in Northline Workspace. Per iniziare, scegli quali progetti vuoi visualizzare nella schermata iniziale. Potrai modificare la selezione in qualsiasi momento. Questa scelta riguarda soltanto la tua visualizzazione: non modifica i progetti ai quali i colleghi possono accedere.",
-      "Prima di invitare il team, verifica le impostazioni di condivisione di ogni progetto. Gli utenti con accesso in sola lettura possono consultare gli aggiornamenti e scaricare i file condivisi, ma non modificare le attività. Chi dispone dei permessi di modifica può aggiornare le attività soltanto nei progetti ai quali è stato invitato. Controlla il ruolo assegnato a ciascuno prima di inviare l’invito.",
+      "Ti diamo il benvenuto in Northline Workspace. Per iniziare, scegli quali progetti vuoi visualizzare nella schermata iniziale. Potrai modificare la selezione in qualsiasi momento. Questa scelta riguarda soltanto la tua visualizzazione: non modifica i progetti ai quali i colleghi possono accedere.",
+      "Prima di invitare il team, verifica le impostazioni di condivisione di ogni progetto. Gli utenti con accesso in sola lettura possono consultare gli aggiornamenti e scaricare i file condivisi, ma non modificare le attività. Chi dispone dei permessi di modifica può aggiornare le attività soltanto nei progetti ai quali è stato invitato. Prima di inviare ogni invito, controlla il ruolo assegnato alla persona interessata.",
       "Le notifiche sono disattivate per impostazione predefinita. Se desideri ricevere ogni giorno un riepilogo delle attività assegnate, attiva gli aggiornamenti via email. Puoi modificare questa preferenza in seguito, nella sezione Impostazioni. Per ricevere assistenza, consulta il Centro assistenza oppure scrivi al team di supporto. Non inserire password o dati di pagamento nel messaggio."
     ],
     "terminology": [
@@ -112,8 +112,8 @@ export const TRANSLATION_SAMPLES_A: TranslationDeepCase[] = [
     ],
     "target": [
       "Vaso Sillage — una presenza discreta, modellata a mano. Ogni vaso è realizzato nel nostro laboratorio in gres e rifinito con uno smalto opaco che lascia emergere leggere variazioni di tonalità. Queste sfumature sono caratteristiche della lavorazione artigianale e non costituiscono difetti.",
-      "Dimensioni: altezza 26 cm, diametro massimo 15 cm. Il vaso è pensato per fiori secchi o come elemento decorativo. Poiché non è garantito che l’interno sia impermeabile, sconsigliamo di riempirlo d’acqua. Rimuova la polvere con un panno morbido e asciutto; eviti prodotti abrasivi.",
-      "I pezzi sono realizzati in piccole serie. Se il colore desiderato è esaurito, può chiedere di ricevere un avviso quando tornerà disponibile. L’iscrizione all’avviso non equivale a una prenotazione né a un ordine. Per informazioni sulle caratteristiche del prodotto, contatti il nostro team."
+      "Dimensioni: altezza 26 cm, diametro massimo 15 cm. Il vaso è pensato per fiori secchi o come elemento decorativo. Non essendo garantita la tenuta stagna del vaso, si sconsiglia di versarvi acqua. Rimuovere la polvere con un panno morbido e asciutto; evitare prodotti abrasivi.",
+      "I pezzi sono realizzati in piccole serie. Se il colore desiderato è esaurito, è possibile richiedere un avviso quando tornerà disponibile. La richiesta di notifica non costituisce una prenotazione né un ordine. Per informazioni sulle caratteristiche di un singolo pezzo, rivolgersi al nostro team."
     ],
     "terminology": [
       {
@@ -156,7 +156,7 @@ export const TRANSLATION_SAMPLES_A: TranslationDeepCase[] = [
     "review": {
       "it": "Controllati 26 cm, 15 cm, gres, smalto opaco, uso senza acqua e assenza di prenotazione implicita.",
       "en": "Checks cover both measurements, stoneware, matte glaze, water warning and the no-reservation condition.",
-      "fr": "Contrôle des mesures, du grès, du vernis, de l’eau et de la réservation.",
+      "fr": "Contrôle des mesures, du grès, de l’émail mat, de la restriction d’usage avec de l’eau et de l’absence de réservation.",
       "es": "Control de medidas, material, esmalte, agua y reservas."
     },
     "output": {
