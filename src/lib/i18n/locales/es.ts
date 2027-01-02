@@ -4,10 +4,10 @@ export const esLocale: TranslationDictionary = {
   lang: 'es',
   meta: {
     siteName: 'Noemi Tomassetti',
-    homeTitle: "Secretaria italiana a distancia y traductora | Noemi Tomassetti",
-    homeDesc: "Asistente virtual italiana freelance: secretaría remota, back office, traducción y servicios lingüísticos en italiano, inglés, francés y español.",
-    servicesTitle: "Traducción, localización y asistencia virtual | Noemi Tomassetti",
-    servicesDesc: "Secretaría externalizada: agenda, correo, documentos, datos, seguimiento de pedidos, atención escrita al cliente en italiano, traducción y localización.",
+    homeTitle: "Traducción, secretaría a distancia y atención al cliente | Noemi Tomassetti",
+    homeDesc: "Traducción y localización entre el italiano y el inglés, francés o español, revisión, secretaría a distancia, back office y atención al cliente por escrito.",
+    servicesTitle: "Servicios lingüísticos, secretaría y atención al cliente | Noemi Tomassetti",
+    servicesDesc: "Traducción, localización, revisión, posedición, secretaría, back office, atención al cliente por correo y tickets y apoyo al comercio electrónico.",
     noetomTitle: 'NoeTom | Proyecto operativo interno',
     noetomDesc: 'NoeTom es el proyecto operativo interno de Noemi Tomassetti, actualmente en desarrollo y en pruebas privadas.',
     aboutTitle: "Noemi Tomassetti | Secretaria y traductora freelance",
@@ -88,10 +88,10 @@ export const esLocale: TranslationDictionary = {
         title: 'Secretaría organizativa y back office operativo',
         subtitle: 'Organización profesional, pedidos y atención escrita a clientes.',
         description:
-          "Según el encargo, puedo organizar el correo y la agenda, introducir datos, hacer seguimiento de pedidos, actualizar listas de precios ya aprobadas, preparar presupuestos según tus instrucciones y gestionar comunicaciones escritas con clientes. También gestiono comunicaciones y seguimientos con potenciales clientes indicados por el contratante, según sus instrucciones, sin buscar ni captar nuevos clientes. Las tareas se concretan antes de empezar. No ofrezco telemarketing, prospección, contabilidad, facturación ni gestión administrativa.",
+          "Según el encargo, puedo organizar el correo y la agenda, introducir datos, hacer seguimiento de pedidos, actualizar listas de precios ya aprobadas, preparar presupuestos según tus instrucciones y gestionar comunicaciones escritas con clientes. También gestiono comunicaciones escritas y el seguimiento de clientes actuales, según los procedimientos acordados. Las tareas se concretan antes de empezar. No ofrezco telemarketing, prospección, contabilidad, facturación ni gestión administrativa.",
         iconName: 'Mail',
         items: [
-          "Contacto y seguimiento de potenciales clientes facilitados por el contratante",
+          "Comunicaciones escritas y seguimiento de clientes actuales",
           'Clasificación y organización del correo profesional',
           'Gestión de agenda y coordinación de citas',
           'Atención a clientes y comunicación profesional',
@@ -362,7 +362,7 @@ export const esLocale: TranslationDictionary = {
     credentials: [
       { title: 'Más de 20 años de experiencia', detail: 'Atención al cliente, back office, organización y soporte operativo' },
       { title: 'Título universitario en Disciplinas de la Mediación Lingüística – 110/110 con honores', detail: 'Università degli Studi di Macerata' },
-      { title: 'Máster italiano de primer nivel en Traducción Especializada – inglés', detail: 'SSML Ancona' },
+      { title: 'Máster italiano de primer nivel en Traducción Especializada – inglés', detail: 'Scuola Superiore per Mediatori Linguistici di Ancona (SSML)' },
       { title: 'Cuatro idiomas de trabajo', detail: 'Italiano nativo, inglés y francés avanzados, español intermedio-alto' },
       { title: 'Organización digital', detail: 'Archivos en la nube, herramientas colaborativas y procedimientos operativos' },
     ],

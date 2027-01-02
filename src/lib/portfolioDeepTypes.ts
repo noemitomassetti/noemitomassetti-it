@@ -24,7 +24,7 @@ export interface TranslationDeepCase {
   output: Localised;
 }
 
-/** Demonstrations only: all companies, products, dates and correspondence are invented. */
+/** Samples only: all companies, products, dates and correspondence are unsupported. */
 export const TRANSLATION_SAMPLE_NOTICE: Localised = {
   "it": "Elaborato professionale indipendente. I dati di prova illustrano il metodo e non provengono da un incarico documentato. Non sono pubblicati materiali riservati.",
   "en": "Independent professional work sample. Test data illustrate the method; they are not records of a documented commission. No confidential materials are published.",
@@ -36,3 +36,4 @@ export const DIRECTION_LABELS: Record<PublicTranslationDirection, string> = {
   "EN-IT": "EN → IT", "FR-IT": "FR → IT", "ES-IT": "ES → IT",
   "IT-EN": "IT → EN", "IT-FR": "IT → FR", "IT-ES": "IT → ES"
 };
+

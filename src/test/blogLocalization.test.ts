@@ -3,14 +3,16 @@ import { getAllBlogPosts, getBlogPosts, getBlogPostBySlug, getBlogIndexPath, get
 import { switchLanguageUrl } from '../lib/i18n/routes';
 import type { Language } from '../lib/i18n/types';
 
+import { BLOG_ROUTE_SLUGS } from "../lib/blogRouteIndex";
+
 const LANGUAGES: Language[] = ['it','en','fr','es'];
 const italian = getAllBlogPosts();
 
 describe('Four-language blog release integrity', () => {
   it('preserves the Italian original URLs and article identity', () => {
     const published = italian.filter(p => p.published !== false);
-    expect(italian.length).toBe(14);
-    expect(published).toHaveLength(13);
+    expect(italian.length).toBe(18);
+    expect(published).toHaveLength(17);
     expect(getBlogPostPath('sito-web-o-landing-page','it')).toBe('/blog/sito-web-o-landing-page');
     expect(getBlogIndexPath('it')).toBe('/blog');
   });
@@ -45,8 +47,21 @@ describe('Four-language blog release integrity', () => {
     const unpublished = italian.filter(p=>p.published === false);
     expect(unpublished).toHaveLength(1);
     for(const lang of LANGUAGES) {
-      expect(getBlogPosts(lang).filter(p=>p.published !== false)).toHaveLength(13);
+      expect(getBlogPosts(lang).filter(p=>p.published !== false)).toHaveLength(17);
       expect(getBlogPosts(lang).find(p=>p.id===unpublished[0].id)?.published).toBe(false);
+    }
+  });
+
+  it("keeps the lightweight route index aligned with every translated article", () => {
+    for(const from of LANGUAGES) {
+      expect(Object.keys(BLOG_ROUTE_SLUGS[from])).toHaveLength(italian.length);
+      for(const post of getBlogPosts(from)) {
+        expect(BLOG_ROUTE_SLUGS[from][post.id]).toBe(post.slug);
+        for(const target of LANGUAGES) {
+          const expected=getBlogPosts(target).find(p=>p.id===post.id)!;
+          expect(switchLanguageUrl(getBlogPostPath(post.slug,from),target)).toBe(getBlogPostPath(expected.slug,target));
+        }
+      }
     }
   });
 

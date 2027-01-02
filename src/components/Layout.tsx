@@ -80,7 +80,6 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
 
   const homePath = getLocalizedPath("home", currentLang);
   const italianLocalisationPath = getLocalizedPath("italianLocalisation", currentLang);
-  const portfolioPath = getLocalizedPath("portfolio", currentLang);
   const questionnairePath = getLocalizedPath("questionnaire", currentLang);
   const resourcesPath = getLocalizedPath("resources", currentLang);
   const privacyPath = getLocalizedPath("privacy", currentLang);
@@ -146,7 +145,6 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
       isPage: true,
       badge: undefined,
     },
-    { href: portfolioPath, label: "Portfolio", isPage: true },
     { href: resourcesPath, label: currentLang === "it" ? "Risorse" : currentLang === "fr" ? "Ressources" : currentLang === "es" ? "Recursos" : "Resources", isPage: true },
     ...(PUBLICATIONS_VISIBLE ? [{ href: getLocalizedPath("publications", currentLang),
       label: currentLang === "it" ? "Libri e pubblicazioni" : currentLang === "fr" ? "Livres et publications" : currentLang === "es" ? "Libros y publicaciones" : "Books & publications",
@@ -200,10 +198,9 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
           <nav aria-label={{it:"Navigazione principale",en:"Primary navigation",fr:"Navigation principale",es:"Navegación principal"}[currentLang]} className="hidden xl:flex items-center gap-4 2xl:gap-6 text-sm whitespace-nowrap">
             {([
               ["services",dict.nav.services],
-              ["portfolio",({it:"Portfolio",en:"Portfolio",fr:"Portfolio",es:"Portfolio"})[currentLang]],
               ["about",({it:"Chi sono",en:"About",fr:"À propos",es:"Sobre mí"})[currentLang]],
               ["contact",dict.nav.contact],
-            ] as const).map(([key,label])=>{const href=getLocalizedPath(key,currentLang);return <Link key={key} to={href} aria-current={location.pathname===href||key==="portfolio"&&location.pathname.startsWith(href+"/")?"page":undefined} className="relative font-medium text-foreground/90 hover:text-primary transition-colors">{label}</Link>})}
+            ] as const).map(([key,label])=>{const href=getLocalizedPath(key,currentLang);return <Link key={key} to={href} aria-current={location.pathname===href?"page":undefined} className="relative font-medium text-foreground/90 hover:text-primary transition-colors">{label}</Link>})}
           </nav>
 
           {/* Header Right Actions */}
@@ -495,10 +492,7 @@ export const Layout = ({ children, lang: explicitLang }: LayoutProps) => {
               {currentLang === "it" ? "Localizzazione in italiano" : currentLang === "fr" ? "Localisation en italien" : currentLang === "es" ? "Localización al italiano" : "Italian Localisation"}
             </Link>
             <span className="opacity-30">|</span>
-            <Link to={portfolioPath} className="hover:text-primary transition-colors">
-              {currentLang === "it" ? "Esempi di lavoro" : currentLang === "fr" ? "Exemples de projets" : currentLang === "es" ? "Ejemplos de trabajo" : "Work Examples"}
-            </Link>
-            <span className="opacity-30">|</span>
+            
             {PUBLICATIONS_VISIBLE && (
               <>
                 <Link to={getLocalizedPath("publications", currentLang)} className="hover:text-primary transition-colors">

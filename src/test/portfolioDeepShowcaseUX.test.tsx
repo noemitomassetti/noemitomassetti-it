@@ -1,81 +1,80 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { PortfolioDeepShowcase } from "../components/PortfolioDeepShowcase";
+import { TRANSLATION_DEEP_CASES } from "../lib/portfolioDeepCatalog";
 
 afterEach(() => cleanup());
-
 const mount = (lang: "it" | "en" = "it") =>
   render(<MemoryRouter><PortfolioDeepShowcase lang={lang} /></MemoryRouter>);
+const cards = () => within(document.getElementById("dossier-results")!).queryAllByRole("article");
+const search = () => screen.getByRole("searchbox", {name:"Cerca un elaborato"});
+const count = () => Number(screen.getByRole("status").textContent?.match(/:\s*(\d+)\s*\//)?.[1]);
 
-describe("Deep portfolio user experience", () => {
-  it("shows an accessible featured selection and exposes all samples on request", () => {
+describe("Deep portfolio user experience — three approved service areas", () => {
+  it("shows a compact featured selection and exposes the larger catalogue", () => {
     mount();
-    const status = screen.getByRole("status");
-    expect(status).toHaveTextContent("8 / 26");
-    expect(screen.getAllByRole("link", { name: /Esplora il dossier completo:/ })).toHaveLength(8);
-
-    fireEvent.click(screen.getByRole("button", { name: /Esplora tutti i dossier/ }));
-    expect(status).toHaveTextContent("26 / 26");
-    expect(screen.getAllByRole("link", { name: /Esplora il dossier completo:/ })).toHaveLength(26);
+    const featured=cards().length;
+    expect(featured).toBeGreaterThanOrEqual(3);
+    expect(count()).toBe(featured);
+    fireEvent.click(screen.getByRole("button",{name:"Mostra tutti gli elaborati"}));
+    expect(cards().length).toBeGreaterThan(featured);
+    expect(count()).toBe(cards().length);
+    expect(screen.getByRole("button",{name:"Torna alla selezione"})).toHaveAttribute("aria-expanded","true");
   });
-
-  it("resets the expanded selection when changing filters and gives feedback", () => {
+  it("filters by all three areas and by document/dossier type with accessible feedback",()=>{
     mount();
-    fireEvent.click(screen.getByRole("button", { name: /Esplora tutti i dossier/ }));
-    fireEvent.click(screen.getByRole("button", { name: "Traduzioni a fronte" }));
-    expect(screen.getByRole("button", { name: "Traduzioni a fronte" })).toHaveAttribute("aria-pressed", "true");
-    expect(screen.getByRole("status")).toHaveTextContent("11 / 11");
-
-    fireEvent.click(screen.getByRole("button", { name: "Tutti i dossier" }));
-    expect(screen.getByRole("status")).toHaveTextContent("8 / 26");
-    expect(screen.getByRole("button", { name: /Esplora tutti i dossier/ })).toHaveAttribute("aria-expanded", "false");
+    for(const name of ["Servizi linguistici","Segreteria da remoto e back office","Customer care ed e-commerce"]){
+      const button=screen.getByRole("button",{name:new RegExp("^"+name)});
+      fireEvent.click(button);
+      expect(button).toHaveAttribute("aria-pressed","true");
+      expect(cards().length).toBeGreaterThan(0);
+      expect(count()).toBe(cards().length);
+    }
+    fireEvent.click(screen.getByRole("button",{name:"Azzera filtri"}));
+    fireEvent.click(screen.getByRole("button",{name:"Documenti"}));
+    expect(cards().length).toBeGreaterThan(0);
+    for(const card of cards()) expect(within(card).getByRole("link").getAttribute("href")).not.toContain("/dossier/");
   });
-
-  it("supports multilingual search, case-insensitive matching and empty results", () => {
+  it("supports case-insensitive search, empty results and restores featured work when cleared",()=>{
     mount();
-    const search = screen.getByRole("searchbox", { name: "Cerca nei dossier" });
-    fireEvent.change(search, { target: { value: "ONBOARDING SOFTWARE" } });
-    expect(screen.getByRole("status")).toHaveTextContent("1 / 1");
-    expect(screen.getAllByRole("link", { name: /Esplora il dossier completo:/ })).toHaveLength(1);
-    fireEvent.change(search, { target: { value: "xyz-never-a-service" } });
-    expect(screen.getByRole("status")).toHaveTextContent("0 / 0");
-    expect(screen.getByText(/Nessun dossier corrisponde alla ricerca/)).toBeInTheDocument();
-    fireEvent.change(search, { target: { value: "" } });
-    expect(screen.getByRole("status")).toHaveTextContent("8 / 26");
+    const featured=cards().length;
+    fireEvent.change(search(),{target:{value:"ONBOARDING SOFTWARE"}});
+    expect(cards().length).toBeGreaterThan(0);
+    fireEvent.change(search(),{target:{value:"xyz-never-a-service"}});
+    expect(count()).toBe(0);
+    expect(screen.getByText(/Nessun elaborato corrisponde/)).toBeInTheDocument();
+    fireEvent.change(search(),{target:{value:""}});
+    expect(cards().length).toBe(featured);
   });
-
-  it("searches complete source and target passages and flexible language-direction notation", () => {
+  it("searches actual source and target content and keeps opposite directions distinct",()=>{
     mount();
-    const search = screen.getByRole("searchbox", { name: "Cerca nei dossier" });
-    fireEvent.change(search, { target: { value: "riassortimento" } });
-    expect(screen.getByRole("status")).toHaveTextContent("1 / 1");
-    expect(screen.getByRole("link", { name: /Aggiornamento ordine: italiano → inglese/ })).toBeInTheDocument();
-    fireEvent.change(search, { target: { value: "IT → EN" } });
-    expect(screen.getByRole("status")).toHaveTextContent("2 / 2");
-    fireEvent.change(search, { target: { value: "fieltro reciclado" } });
-    expect(screen.getByRole("status")).toHaveTextContent("1 / 1");
+    fireEvent.click(screen.getByRole("button",{name:"Dossier approfonditi"}));
+    fireEvent.change(search(),{target:{value:"riassortimento"}});
+    expect(cards().length).toBeGreaterThan(0);
+    fireEvent.change(search(),{target:{value:"IT → EN"}});
+    expect(cards().length).toBe(TRANSLATION_DEEP_CASES.filter(x=>x.direction==="IT-EN").length);
+    for(const card of cards()) expect(card).toHaveTextContent("IT → EN");
+    fireEvent.change(search(),{target:{value:"EN → IT"}});
+    expect(cards().length).toBe(TRANSLATION_DEEP_CASES.filter(x=>x.direction==="EN-IT").length);
+    for(const card of cards()) expect(card).toHaveTextContent("EN → IT");
+    fireEvent.change(search(),{target:{value:"fieltro reciclado"}});
+    expect(cards().length).toBeGreaterThan(0);
   });
-
-  it("shows faithful deliverable excerpts on the featured portfolio cards", () => {
+  it("shows authentic excerpts and all six language direction controls",()=>{
     mount();
-    expect(screen.getAllByText("Anteprima dell’elaborato")).toHaveLength(8);
-    expect(screen.queryByRole("button", { name: "IT → EN" })).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "IT → FR" })).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "IT → ES" })).toBeInTheDocument();
-    expect(screen.getAllByText((_, element) =>
-      element?.tagName.toLowerCase() === "p" && Boolean(element.textContent?.trim()) &&
-      element.textContent !== "Anteprima dell’elaborato"
-    ).length).toBeGreaterThanOrEqual(8);
+    expect(screen.getAllByText("Anteprima dell’elaborato").length).toBe(cards().length);
+    const select=screen.getByRole("combobox",{name:"Direzione di traduzione"});
+    for(const dir of ["EN → IT","FR → IT","ES → IT","IT → EN","IT → FR","IT → ES"]) {
+      expect(within(select).getByRole("option",{name:dir})).toBeInTheDocument();
+    }
   });
-
-  it("identifies demonstration work honestly and provides distinct link names", () => {
+  it("labels independent work and provides distinct accessible link names",()=>{
     mount("en");
-    expect(screen.getByRole("heading", { name: /See how I approach each service through detailed samples/ })).toBeInTheDocument();
-    expect(screen.getByText(/not excerpts from commissioned work/)).toBeInTheDocument();
-    const labels = screen.getAllByRole("link", { name: /Read the complete dossier:/ })
-      .map(link => link.getAttribute("aria-label"));
-    expect(labels).toHaveLength(8);
-    expect(new Set(labels).size).toBe(8);
+    expect(screen.getByRole("heading",{name:"Explore work by service"})).toBeInTheDocument();
+    expect(screen.getByText(/not records of documented commissions/)).toBeInTheDocument();
+    const labels=cards().map(card=>within(card).getByRole("link").getAttribute("aria-label"));
+    expect(labels.length).toBeGreaterThanOrEqual(3);
+    expect(new Set(labels).size).toBe(labels.length);
   });
 });

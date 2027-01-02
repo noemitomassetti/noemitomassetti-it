@@ -1,6 +1,6 @@
 import type { TranslationDeepCase } from "./portfolioDeepTypes";
 
-/** Public professional translation demonstrations: source language → Italian only. */
+/** Public professional translation samples: source language → Italian only. */
 export const TRANSLATION_SAMPLES_B: TranslationDeepCase[] = [
   {
     "id": "en-it-professional-faq",
@@ -30,7 +30,7 @@ export const TRANSLATION_SAMPLES_B: TranslationDeepCase[] = [
     ],
     "target": [
       "Come faccio a sapere se la richiesta è stata ricevuta? Dopo l’invio del modulo di assistenza, compare una schermata di conferma con un numero di riferimento. Conservalo per eventuali comunicazioni successive. La conferma indica che il modulo è stato registrato, non che un operatore abbia già esaminato la richiesta.",
-      "Posso modificare l’indirizzo email per gli aggiornamenti? Sì. Apri le preferenze dell’account e seleziona Dati di contatto. Potrebbe esserti chiesto di verificare il nuovo indirizzo prima che le notifiche possano essere inviate al nuovo indirizzo. Questa modifica non aggiorna automaticamente l’email utilizzata per accedere.",
+      "Posso modificare l’indirizzo email per gli aggiornamenti? Sì. Apri le preferenze dell’account e seleziona Dati di contatto. Prima di ricevere le notifiche al nuovo recapito, potresti dover confermare l’indirizzo. La modifica non cambia automaticamente l’indirizzo email utilizzato per accedere.",
       "Quali informazioni devo inserire nella richiesta? Descrivi il problema, indica quali passaggi hai eseguito prima che si verificasse e, se utile, allega una schermata. Non condividere password, numeri di carte di pagamento o dati riservati di terzi. Se la richiesta riguarda l’account di un’altra persona, chiedi al titolare dell’account di contattare direttamente l’assistenza."
     ],
     "terminology": [
@@ -101,9 +101,9 @@ export const TRANSLATION_SAMPLES_B: TranslationDeepCase[] = [
       "Les inscriptions sont ouvertes dans la limite des places disponibles. Le calendrier final et les modalités de paiement sont communiqués avant confirmation de l'inscription. L’atelier ne délivre pas de certification professionnelle. Pour toute question, contactez le secrétariat par écrit avant de transmettre des informations personnelles supplémentaires."
     ],
     "target": [
-      "Laboratorio: organizzare le comunicazioni scritte con i clienti già acquisiti. Il corso online si rivolge a liberi professionisti e piccoli team che desiderano gestire meglio le attività quotidiane. Presenta metodi per classificare le richieste, preparare le risposte e monitorare le decisioni ancora in sospeso.",
-      "Il programma prevede tre incontri in diretta di due ore ciascuno, per un totale di sei ore. I partecipanti ricevono esercitazioni pratiche e una checklist. Gli incontri non vengono registrati; per partecipare sono necessari un computer e una connessione Internet stabile. Non è richiesto alcun software a pagamento.",
-      "Le iscrizioni sono aperte fino a esaurimento dei posti. Il calendario definitivo e le modalità di pagamento vengono comunicati prima della conferma dell’iscrizione. Il laboratorio non rilascia certificazioni professionali. Per qualsiasi domanda, contatti la segreteria per iscritto prima di inviare ulteriori dati personali."
+      "Laboratorio: organizzare le comunicazioni scritte con i clienti attuali. Il corso online si rivolge a liberi professionisti e piccoli team che desiderano gestire meglio le attività quotidiane. Presenta metodi per classificare le richieste, preparare le risposte e monitorare le decisioni ancora in sospeso.",
+      "Il programma prevede tre incontri in diretta di due ore ciascuno, per un totale di sei ore. Chi partecipa riceve esercitazioni pratiche e una lista di controllo. Gli incontri non vengono registrati; per partecipare sono necessari un computer e una connessione Internet stabile. Non è richiesto alcun software a pagamento.",
+      "Le iscrizioni sono aperte fino a esaurimento dei posti. Il calendario definitivo e le modalità di pagamento vengono comunicati prima della conferma dell’iscrizione. Il laboratorio non rilascia certificazioni professionali. Per eventuali domande, rivolgersi per iscritto alla segreteria prima di trasmettere ulteriori dati personali."
     ],
     "terminology": [
       {
@@ -134,10 +134,10 @@ export const TRANSLATION_SAMPLES_B: TranslationDeepCase[] = [
       "es": "Respeta programa, duración y requisitos."
     },
     "review": {
-      "it": "Controllo numerico 3 × 2 = 6 ore; nessun attestato inventato; nessun requisito software aggiunto.",
-      "en": "Verified total duration and absence of certificate or required paid tools.",
-      "fr": "Durée de six heures vérifiée, sans certificat inventé.",
-      "es": "Se comprueba la duración y que no se ofrece certificado."
+      "it": "Controllo numerico 3 × 2 = 6 ore; assenza di certificazione professionale; nessun requisito software aggiunto.",
+      "en": "Verified total duration and absence of professional certification or required paid tools.",
+      "fr": "Durée de six heures vérifiée, sans certification professionnelle.",
+      "es": "Se comprueba la duración y que no se expide una certificación profesional."
     },
     "output": {
       "it": "Scheda corso FR → IT completa e pronta per approvazione organizzativa.",
@@ -173,9 +173,9 @@ export const TRANSLATION_SAMPLES_B: TranslationDeepCase[] = [
       "La recepción del enlace no significa que todos los permisos estén activos. Le enviaremos una confirmación cuando finalicen las comprobaciones necesarias. Por seguridad, no comparta su contraseña ni códigos de verificación con otras personas, aunque afirmen formar parte del equipo de asistencia. Muchas gracias por su colaboración."
     ],
     "target": [
-      "Oggetto: come attivare l’accesso alla sua area clienti. Buongiorno, le confermiamo di aver ricevuto la richiesta di accesso associata alla sua azienda. Prima di abilitare le funzioni condivise, il nostro team deve verificare quali utenti risultano autorizzati dal responsabile dell’account.",
-      "Per prima cosa, apra il collegamento di attivazione che riceverà all’indirizzo email registrato. Verifichi quindi che il nome dell’azienda sia riportato correttamente. Se nota informazioni errate, non prosegua con la configurazione: risponda a questo messaggio, così potremo controllare i dati prima di modificarli.",
-      "La ricezione del collegamento non significa che tutti i permessi siano già attivi. Le invieremo una conferma dopo aver completato le verifiche necessarie. Per motivi di sicurezza, non condivida la password o i codici di verifica con altre persone, anche se dichiarano di far parte dell’assistenza. Grazie per la collaborazione."
+      "Oggetto: istruzioni per attivare l’accesso all’area clienti.\n\nBuongiorno,\nle confermiamo di aver ricevuto la richiesta di accesso associata alla sua azienda. Prima di abilitare le funzioni condivise, il nostro team deve verificare quali utenti risultano autorizzati dal responsabile dell’account.",
+      "Per prima cosa, apra il collegamento di attivazione che riceverà all’indirizzo email associato all’account. Verifichi quindi che la denominazione dell’azienda sia corretta. Se nota informazioni errate, non prosegua con la configurazione: risponda a questo messaggio, così potremo controllare i dati prima di modificarli.",
+      "La ricezione del collegamento non significa che tutti i permessi siano già attivi. Le invieremo una conferma dopo aver completato le verifiche necessarie. Per motivi di sicurezza, non condivida la password o i codici di verifica con altre persone, anche se dichiarano di far parte del team di assistenza.\n\nGrazie per la collaborazione."
     ],
     "terminology": [
       {
@@ -219,3 +219,4 @@ export const TRANSLATION_SAMPLES_B: TranslationDeepCase[] = [
     }
   }
 ];
+

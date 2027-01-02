@@ -4,10 +4,10 @@ export const enLocale: TranslationDictionary = {
   lang: 'en',
   meta: {
     siteName: 'Noemi Tomassetti',
-    homeTitle: "Italian Virtual Assistant & Freelance Translator | Noemi Tomassetti",
-    homeDesc: "Italian-speaking virtual assistant and native Italian translator. Remote secretarial services, back-office support and Italian language services for businesses.",
-    servicesTitle: "Italian Remote Secretary & Translation Services | Noemi Tomassetti",
-    servicesDesc: "Remote Italian assistant: email, calendar, documents, data entry, order tracking, written customer support, Italian translation and localization.",
+    homeTitle: "Translation, remote secretarial support & customer care | Noemi Tomassetti",
+    homeDesc: "Translation and localisation between Italian and English, French or Spanish, editing, remote secretarial support, back office and written customer care.",
+    servicesTitle: "Language services, remote secretarial support & customer care | Noemi Tomassetti",
+    servicesDesc: "Translation, localisation, editing, post-editing, remote secretarial and back-office support, customer care via email and tickets, and e-commerce.",
     noetomTitle: 'NoeTom | Internal operations project',
     noetomDesc: 'NoeTom is Noemi Tomassetti’s internal operations project, currently in private development and testing.',
     aboutTitle: "Noemi Tomassetti | Freelance Virtual Assistant & Translator",
@@ -89,7 +89,7 @@ export const enLocale: TranslationDictionary = {
         title: 'Virtual Secretarial Support & Operational Back Office',
         subtitle: 'Reliable organisation, order handling and written customer support.',
         description:
-          "Depending on the brief, I can support inbox and calendar organisation, data entry, order updates, approved price lists, quotations based on your instructions and written customer communications. I also handle communications and follow-ups with prospective customers identified by the client, following their instructions, without sourcing or acquiring new customers. Specific tasks are agreed before work begins. No telemarketing, customer acquisition, bookkeeping, invoicing or business administration.",
+          "Depending on the brief, I can support inbox and calendar organisation, data entry, order updates, approved price lists, quotations based on your instructions and written customer communications. I also handle written communications and follow-ups with existing customers, following agreed procedures. Specific tasks are agreed before work begins. No telemarketing, customer acquisition, bookkeeping, invoicing or business administration.",
         iconName: 'Mail',
         items: [
           "Written communication and follow-up with contacts identified by the client",
@@ -363,7 +363,7 @@ export const enLocale: TranslationDictionary = {
     credentials: [
       { title: '20+ Years Professional Experience', detail: 'Customer care, back office, operations, and operational support' },
       { title: 'Degree in Language Mediation Studies – 110/110 with honours', detail: 'Università degli Studi di Macerata' },
-      { title: 'First-level Italian Master in Specialised Translation – English', detail: 'SSML Ancona' },
+      { title: 'First-level Italian Master in Specialised Translation – English', detail: 'Scuola Superiore per Mediatori Linguistici di Ancona (SSML)' },
       { title: 'Four Working Languages', detail: 'Native Italian, advanced English and French, upper-intermediate Spanish' },
       { title: 'Digital Organisation', detail: 'Cloud files, collaborative tools and clear operational procedures' },
     ],

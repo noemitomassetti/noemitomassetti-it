@@ -4,10 +4,10 @@ export const frLocale: TranslationDictionary = {
   lang: 'fr',
   meta: {
     siteName: 'Noemi Tomassetti',
-    homeTitle: "Secrétaire italienne à distance et traductrice | Noemi Tomassetti",
-    homeDesc: "Assistante virtuelle italienne freelance : secrétariat à distance, back-office, traduction et services linguistiques en italien, anglais, français et espagnol.",
-    servicesTitle: "Traduction, localisation et assistance virtuelle | Noemi Tomassetti",
-    servicesDesc: "Secrétariat externalisé : agenda, courriels, documents, saisie de données, suivi des commandes et clientèle italophone par écrit, traduction et localisation.",
+    homeTitle: "Traduction, secrétariat à distance et relation client | Noemi Tomassetti",
+    homeDesc: "Traduction et localisation entre l’italien et l’anglais, le français ou l’espagnol, révision, secrétariat à distance, back-office et relation client écrite.",
+    servicesTitle: "Services linguistiques, secrétariat et relation client | Noemi Tomassetti",
+    servicesDesc: "Traduction, localisation, révision, post-édition, secrétariat, back-office, assistance client par courriel et tickets et soutien e-commerce.",
     noetomTitle: 'NoeTom | Projet opérationnel interne',
     noetomDesc: 'NoeTom est le projet opérationnel interne de Noemi Tomassetti, actuellement en développement et en phase de test privé.',
     aboutTitle: "Noemi Tomassetti | Secrétaire et traductrice freelance",
@@ -88,10 +88,10 @@ export const frLocale: TranslationDictionary = {
         title: 'Secrétariat à distance et back-office opérationnel',
         subtitle: 'Une organisation fiable et un suivi écrit des clients.',
         description:
-          "Selon la mission, je peux prendre en charge l’organisation des courriels et de l’agenda, la saisie de données, le suivi des commandes, la mise à jour de tarifs déjà validés, la préparation de devis selon vos consignes et les échanges écrits avec les clients. Je gère également les échanges et le suivi des clients potentiels identifiés par le donneur d’ordre, selon ses consignes, sans rechercher ni acquérir de nouveaux clients. Les tâches sont définies avant le début du travail. Pas de télémarketing, de prospection, de comptabilité, de facturation ni de gestion administrative.",
+          "Selon la mission, je peux prendre en charge l’organisation des courriels et de l’agenda, la saisie de données, le suivi des commandes, la mise à jour de tarifs déjà validés, la préparation de devis selon vos consignes et les échanges écrits avec les clients. Je gère également les échanges écrits et le suivi des clients actuels, selon les procédures convenues. Les tâches sont définies avant le début du travail. Pas de télémarketing, de prospection, de comptabilité, de facturation ni de gestion administrative.",
         iconName: 'Mail',
         items: [
-          "Contact et suivi des clients potentiels indiqués par le donneur d’ordre",
+          "Échanges écrits et suivi des clients actuels",
           'Tri et organisation des courriels professionnels',
           'Gestion d’agenda et coordination des rendez-vous',
           'Service aux clients et communication professionnelle',
@@ -362,7 +362,7 @@ export const frLocale: TranslationDictionary = {
     credentials: [
       { title: 'Plus de 20 ans d’expérience', detail: 'Service client, back-office, organisation et gestion opérationnelle' },
       { title: 'Diplôme universitaire en disciplines de la médiation linguistique – 110/110 avec mention d’honneur', detail: 'Università degli Studi di Macerata' },
-      { title: 'Master italien de premier niveau en traduction spécialisée – anglais', detail: 'SSML Ancona' },
+      { title: 'Master italien de premier niveau en traduction spécialisée – anglais', detail: 'Scuola Superiore per Mediatori Linguistici di Ancona (SSML)' },
       { title: 'Quatre langues de travail', detail: 'Italien langue maternelle, anglais et français avancés, espagnol intermédiaire supérieur' },
       { title: 'Organisation numérique', detail: 'Classement cloud, outils collaboratifs et procédures de travail' },
     ],

@@ -37,14 +37,13 @@ describe("Client need to service to fictional portfolio evidence", () => {
     }
   });
 
-  it("offers meaningful accessible paths to existing dossier examples", () => {
+  it("keeps dossier links out of the public service pages while the portfolio is under review", () => {
     for(const file of ["src/pages/Index.tsx","src/pages/Services.tsx"]) {
       const source=readFileSync(file,"utf8");
-      expect(source).toContain("SERVICE_DECISION_PATHS");
-      expect(source).toContain("getDeepPortfolioPath");
-      expect(source).toContain("focus-visible:outline");
+      expect(source).not.toContain("getDeepPortfolioPath(");
     }
-    const services=readFileSync("src/pages/Services.tsx","utf8");
-    expect(services).toContain("COLLABORATION_GUIDANCE");
+    const app=readFileSync("src/App.tsx","utf8");
+    expect(app).toContain("portfolioReview ? <PortfolioDeepCase /> : <NotFound />");
+    expect(readFileSync("src/components/PortfolioDeepShowcase.tsx","utf8")).toContain("focus-visible:outline");
   });
 });

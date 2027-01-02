@@ -4,10 +4,10 @@ export const itLocale: TranslationDictionary = {
   lang: 'it',
   meta: {
     siteName: 'Noemi Tomassetti',
-    homeTitle: "Segretaria da remoto e traduttrice freelance | Noemi Tomassetti",
-    homeDesc: "Assistente virtuale italiana multilingue: segreteria online, back office, traduzioni professionali e servizi linguistici in italiano, inglese, francese e spagnolo.",
-    servicesTitle: "Traduzioni, localizzazione e assistenza virtuale | Noemi Tomassetti",
-    servicesDesc: "Segreteria freelance da remoto: agenda, email, documenti, inserimento dati, ordini, assistenza clienti scritta, traduzioni e localizzazione siti web.",
+    homeTitle: "Traduzioni, segreteria da remoto e customer care | Noemi Tomassetti",
+    homeDesc: "Traduzioni e localizzazione IT ↔ EN/FR/ES, revisione, segreteria da remoto, back office e assistenza clienti scritta per aziende e professionisti.",
+    servicesTitle: "Servizi linguistici, segreteria e customer care | Noemi Tomassetti",
+    servicesDesc: "Traduzione e localizzazione, revisione, post-editing, segreteria, back office, assistenza clienti via e-mail e ticket e supporto e-commerce.",
     noetomTitle: 'NoeTom | Progetto operativo interno',
     noetomDesc: 'NoeTom è il mio sistema operativo interno in sviluppo, pensato per organizzare incarichi, scadenze e attività.',
     aboutTitle: "Noemi Tomassetti | Assistente virtuale e traduttrice freelance",
@@ -88,10 +88,10 @@ export const itLocale: TranslationDictionary = {
         title: 'Segreteria organizzativa e back office operativo',
         subtitle: 'Ordine, continuità e reattività per la tua gestione quotidiana.',
         description:
-          "Il supporto può comprendere l’organizzazione di email, agenda e scadenze, l’inserimento dati, la gestione di ordini e listini già approvati, la preparazione di preventivi secondo le tue indicazioni e le comunicazioni con i clienti. Gestisco anche comunicazioni e follow-up con potenziali clienti indicati dal committente, secondo le sue istruzioni, senza ricercare o procacciare nuovi clienti. Le attività specifiche vengono concordate prima dell’avvio. Sono esclusi amministrazione aziendale, contabilità, fatturazione e acquisizione commerciale.",
+          "Il supporto può comprendere l’organizzazione di email, agenda e scadenze, l’inserimento dati, la gestione di ordini e listini già approvati, la preparazione di preventivi secondo le tue indicazioni e le comunicazioni con i clienti. Gestisco comunicazioni scritte e follow-up con i clienti già acquisiti, secondo le procedure concordate. Le attività specifiche vengono concordate prima dell’avvio. Sono esclusi amministrazione aziendale, contabilità, fatturazione e acquisizione commerciale.",
         iconName: 'Mail',
         items: [
-          "Contatto e follow-up con potenziali clienti forniti dal committente",
+          "Comunicazioni scritte e follow-up con clienti già acquisiti",
           'Gestione e organizzazione delle email',
           'Gestione agenda e coordinamento appuntamenti',
           'Assistenza e comunicazioni con i clienti',
@@ -366,7 +366,7 @@ export const itLocale: TranslationDictionary = {
     credentials: [
       { title: 'Esperienza professionale ultraventennale', detail: 'Customer care, back office, organizzazione e supporto operativo' },
       { title: 'Laurea in Discipline della Mediazione Linguistica – 110 e lode', detail: 'Università degli Studi di Macerata' },
-      { title: 'Master di I livello in Traduzione Specialistica – Inglese', detail: 'SSML Ancona' },
+      { title: 'Master di I livello in Traduzione Specialistica – Inglese', detail: 'Scuola Superiore per Mediatori Linguistici di Ancona (SSML)' },
       { title: 'Quattro lingue di lavoro', detail: 'Italiano madrelingua, inglese e francese avanzati, spagnolo intermedio-alto' },
       { title: 'Organizzazione digitale', detail: 'Archivi condivisi, strumenti di collaborazione e procedure operative' },
     ],

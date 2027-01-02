@@ -83,7 +83,7 @@ export const PORTFOLIO_CASES: PortfolioCase[] = [
       "it": "Rendere la proposta naturale in italiano, evitare calchi e mantenere solo le promesse contenute nel testo originale.",
       "en": "Produce idiomatic Italian messaging, avoid calques and preserve the original business claims.",
       "fr": "Produire un texte italien naturel sans calques ni promesses commerciales ajoutées.",
-      "es": "Crear un mensaje natural en italiano, fiel al contenido y sin promesas inventadas."
+      "es": "Crear un mensaje natural en italiano, fiel al contenido y sin promesas no confirmadas."
     },
     "approach": {
       "it": "Analisi del testo sorgente; scelta terminologica nel settore arredo; adattamento di sintassi, tono e call to action; revisione finale.",
@@ -167,9 +167,9 @@ export const PORTFOLIO_CASES: PortfolioCase[] = [
       es: "Texto de origen en inglés centrado en embudos de conversión, Customer Lifetime Value y retención de cohortes.",
     },
     objective: {
-      it: "Mantenere precisione e coerenza terminologica nella resa italiana di un testo economico-commerciale fittizio.",
+      it: "Mantenere precisione e coerenza terminologica nella resa italiana di un testo economico-commerciale di riferimento.",
       en: "Ensure economic precision and terminological consistency between industry standard terms and transparent Italian phrasing.",
-      fr: "Préserver la précision et la cohérence de la terminologie d’un texte économique fictif adapté en italien.",
+      fr: "Préserver la précision et la cohérence de la terminologie d’un texte économique de référence adapté en italien.",
       es: "Asegurar la precisión conceptual entre la terminología financiera anglosajona y su redacción en italiano.",
     },
     approach: {
@@ -222,7 +222,7 @@ export const PORTFOLIO_CASES: PortfolioCase[] = [
     disclaimer: DEMO_DISCLAIMER,
   },
 
-  // 03. SCIENTIFIC / HEALTHCARE DEMONSTRATION
+  // 03. SCIENTIFIC / HEALTHCARE SAMPLE
   {
     id: "03-scientific-healthcare-translation",
     order: 3,
@@ -254,7 +254,7 @@ export const PORTFOLIO_CASES: PortfolioCase[] = [
     },
     objective: {
       it: "Ricercare una terminologia clinica pertinente e un registro chiaro, senza presentare il campione come testo validato per l’uso medico.",
-      en: "Demonstrate care in clinical-language choices while making clear that this fictional excerpt is not validated for clinical use.",
+      en: "Demonstrate care in clinical-language choices while making clear that this independent excerpt is not validated for clinical use.",
       fr: "Rigueur absolue sur le vocabulaire médical alliée à un registre bienveillant et accessible.",
       es: "Exactitud en la terminología médica y farmacológica junto con un lenguaje empático y transparente.",
     },
@@ -268,7 +268,7 @@ export const PORTFOLIO_CASES: PortfolioCase[] = [
       it: [
         "Traduzione di 'Care goal alignment' come 'Condivisione e allineamento degli obiettivi di cura'.",
         "Controllo stringente delle negazioni ('non interrompere senza consulto medico') per escludere qualsiasi ambiguità prescrittiva.",
-        "Inserito disclaimer esplicito sulla natura dimostrativa e non prescrittiva della traduzione.",
+        "Inserito disclaimer esplicito sulla natura non prescrittiva della traduzione.",
       ],
       en: [
         "Rendered 'care goal alignment' as a clear, shared clinical milestone rather than a bureaucratic formula.",
@@ -283,14 +283,14 @@ export const PORTFOLIO_CASES: PortfolioCase[] = [
       es: [
         "Adaptación rigurosa de los objetivos terapéuticos compartidos entre médico y paciente.",
         "Revisión estricta de advertencias y contraindicaciones para evitar ambigüedades.",
-        "Inclusión de advertencia explícita sobre el carácter demostrativo y no asistencial del texto.",
+        "Inclusión de advertencia explícita sobre el carácter no asistencial del texto.",
       ],
     },
     deliverable: {
-      it: "Estratto medico-scientifico EN→IT a fronte con una selezione di note terminologiche; dati clinici interamente fittizi.",
-      en: "Illustrative medical English-to-Italian passage with selected terminology notes and entirely fictional clinical data.",
-      fr: "Extrait médical bilingue EN→IT et sélection de commentaires terminologiques sur données fictives.",
-      es: "Extracto médico EN→IT con notas de terminología y datos clínicos ficticios.",
+      it: "Estratto medico-scientifico EN→IT a fronte con una selezione di note terminologiche; dati clinici sintetici.",
+      en: "Illustrative medical English-to-Italian passage with selected terminology notes and synthetic clinical data.",
+      fr: "Extrait médical bilingue EN→IT et sélection de commentaires terminologiques sur données de référence.",
+      es: "Extracto médico EN→IT con notas de terminología y datos clínicos de referencia.",
     },
     comparison: {
       sourceLang: "EN",
@@ -818,7 +818,7 @@ export const PORTFOLIO_CASES: PortfolioCase[] = [
     deliverable: {
       it: "Griglia di analisi competitiva, criteri di posizionamento e osservazioni.",
       en: "Competitive assessment framework with positioning criteria and editorial observations.",
-      fr: "Exemple synthétique de comparaison d’entreprises fictives et de critères de positionnement.",
+      fr: "Exemple synthétique de comparaison d’profils d’entreprises de référence et de critères de positionnement.",
       es: "Matriz de análisis competitivo y criterios de posicionamiento.",
     },
     disclaimer: DEMO_DISCLAIMER,
@@ -851,7 +851,7 @@ export const PORTFOLIO_CASES: PortfolioCase[] = [
       it: "Scenario sintetico con 50 comunicazioni in entrata, richieste appuntamenti disordinate e 3 clienti in attesa di preventivo (Clienti Demo A, B, C).",
       en: "Synthetic simulation with 50 unfiled client messages, irregular calendar requests, and pending quotes for Demo Clients A, B, and C.",
       fr: "Scénario synthétique de 50 messages entrants non traités, rendez-vous non confirmés et devis en attente.",
-      es: "Escenario demostrativo con 50 correos sin clasificar, citas desorganizadas y presupuestos pendientes.",
+      es: "Contexto de referencia con 50 correos sin clasificar, citas desorganizadas y presupuestos pendientes.",
     },
     objective: {
       it: "Costruire un flusso operativo standard (SOP), liberare la casella di posta e strutturare un sistema di follow-up che non lasci cadere alcun contatto.",
@@ -888,7 +888,7 @@ export const PORTFOLIO_CASES: PortfolioCase[] = [
       ],
     },
     deliverable: {
-      it: "Procedura dimostrativa di gestione email e organizzazione delle attività, con istruzioni e controlli di approvazione.",
+      it: "Procedura operativa di gestione email e organizzazione delle attività, con istruzioni e controlli di approvazione.",
       en: "Illustrative email-triage and operational workflow procedure, with approval checkpoints.",
       fr: "Procédure de tri des e-mails et d’organisation des tâches, avec validations prévues.",
       es: "Procedimiento de correos y organización operativa, con controles de aprobación.",
@@ -960,7 +960,7 @@ export const PORTFOLIO_CASES: PortfolioCase[] = [
       ],
     },
     deliverable: {
-      it: "Confronto editoriale prima/dopo di un testo italiano fittizio con note di revisione.",
+      it: "Confronto editoriale prima/dopo di un testo italiano originale con note di revisione.",
       en: "Before-and-after Italian copy-editing example with editorial commentary.",
       fr: "Exemple avant/après de révision d’un texte italien, avec commentaires.",
       es: "Ejemplo antes/después de revisión en italiano, con comentarios editoriales.",
@@ -1025,7 +1025,7 @@ export const PORTFOLIO_CASES: PortfolioCase[] = [
     "keyDecisions": {
       "it": [
         "Headline specifica per il bisogno del lettore italiano, non slogan generici.",
-        "FAQ costruite dalle domande presenti nel brief, senza inventare condizioni.",
+        "FAQ costruite dalle domande presenti nel brief, senza aggiungere senza riscontro condizioni.",
         "Consegna di testi modificabili, lasciando sviluppo, hosting e form tecnici al cliente."
       ],
       "en": [
@@ -1092,10 +1092,10 @@ export const PORTFOLIO_CASES: PortfolioCase[] = [
       es: "Traducción de un fragmento literario contemporáneo original sobre la memoria digital y la emoción contenida.",
     },
     startingMaterial: {
-      it: "Testo sorgente originale in lingua inglese creato appositamente per questo progetto dimostrativo. Nessun autore vivente o protetto da copyright imitato.",
-      en: "Original English narrative source written specifically for this demonstration portfolio. Free from external copyright restrictions.",
+      it: "Testo sorgente originale in lingua inglese creato appositamente per questo progetto indipendente. Nessun autore vivente o protetto da copyright imitato.",
+      en: "Original English narrative source written specifically for this professional portfolio. Free from external copyright restrictions.",
       fr: "Texte source original en anglais rédigé spécifiquement pour ce projet de démonstration.",
-      es: "Texto fuente original en inglés creado exclusivamente para este proyecto demostrativo.",
+      es: "Texto fuente original en inglés creado exclusivamente para este proyecto independiente.",
     },
     objective: {
       it: "Rendere la voce narrante in italiano con naturalezza e rispetto della cadenza interiore, evitando sia l'appiattimento sia il manierismo forzato.",
@@ -1156,10 +1156,10 @@ Non si congedò. Un respiro, il leggero scatto metallico del gas che veniva abba
       },
     },
     disclaimer: {
-      it: "Testo sorgente originale in lingua inglese creato appositamente per questo progetto dimostrativo.",
-      en: "Original English source text created specifically for this demonstration portfolio.",
+      it: "Testo sorgente originale in lingua inglese creato appositamente per questo progetto indipendente.",
+      en: "Original English source text created specifically for this professional portfolio.",
       fr: "Texte source original en anglais créé spécifiquement pour ce projet de démonstration.",
-      es: "Texto original en inglés creado expresamente para este proyecto demostrativo.",
+      es: "Texto original en inglés creado expresamente para este proyecto independiente.",
     },
   },
   {
@@ -1355,8 +1355,8 @@ Non si congedò. Un respiro, il leggero scatto metallico del gas che veniva abba
     "startingMaterial": {
       "it": "Tre email simulate, catalogo approvato e procedura di rinvio delle domande non risolvibili.",
       "en": "Three synthetic customer messages, approved product details and escalation instructions.",
-      "fr": "Trois e-mails fictifs, informations approuvées et consignes d’escalade.",
-      "es": "Tres correos ficticios, información aprobada y reglas de consulta."
+      "fr": "Trois e-mails de référence, informations approuvées et consignes d’escalade.",
+      "es": "Tres correos de referencia, información aprobada y reglas de consulta."
     },
     "objective": {
       "it": "Preparare risposte attendibili, indicare il prossimo passo e non promettere disponibilità o consegne non verificate.",
@@ -1387,7 +1387,7 @@ Non si congedò. Un respiro, il leggero scatto metallico del gas che veniva abba
         "Ne conserver que les données nécessaires."
       ],
       "es": [
-        "No inventar fechas de entrega.",
+        "No añadir sin confirmar fechas de entrega.",
         "Derivar cuestiones contables o de facturación al responsable.",
         "Registrar únicamente datos necesarios."
       ]
@@ -1508,8 +1508,8 @@ Non si congedò. Un respiro, il leggero scatto metallico del gas che veniva abba
     "subtitle": {
       "it": "Dati sintetici, verifiche prima/dopo e registro delle anomalie",
       "en": "Synthetic order data, before/after checks and an exception log",
-      "fr": "Données fictives, contrôles de cohérence et journal d’anomalies",
-      "es": "Datos ficticios, controles de coherencia y registro de incidencias"
+      "fr": "Données de référence, contrôles de cohérence et journal d’anomalies",
+      "es": "Datos de referencia, controles de coherencia y registro de incidencias"
     },
     brief: {
       "it": "Registrare ordini ricevuti, verificare codici, quantità e prezzi rispetto al listino approvato e documentare le difformità prima dell’inoltro.",
@@ -1718,7 +1718,7 @@ Non si congedò. Un respiro, il leggero scatto metallico del gas che veniva abba
     },
     "keyDecisions": {
       "it": [
-        "Non inventare link o scadenze: inserire solo dati verificati.",
+        "Non aggiungere senza riscontro link o scadenze: inserire solo dati verificati.",
         "Le domande didattiche sono inoltrate al docente.",
         "I dati dei partecipanti sono trattati solo secondo istruzioni concordate."
       ],
@@ -1733,7 +1733,7 @@ Non si congedò. Un respiro, il leggero scatto metallico del gas che veniva abba
         "Limiter le traitement des données."
       ],
       "es": [
-        "No inventar enlaces ni plazos.",
+        "No añadir sin confirmar enlaces ni plazos.",
         "Derivar preguntas académicas al docente.",
         "Respetar los permisos sobre datos."
       ]
@@ -1751,10 +1751,10 @@ Non si congedò. Un respiro, il leggero scatto metallico del gas che veniva abba
       "literalText": "Corso pronto. Guarda i file nella cartella, trovi tutto lì. Se hai problemi scrivici.",
       "localizedText": "Benvenuta e benvenuto al corso! Prima della lezione, consulta la cartella dei materiali condivisa dal docente. Se non riesci ad accedere, rispondi a questa email indicando il problema: verificheremo le istruzioni e ti aggiorneremo.",
       "notes": {
-        "it": "Da un avviso vago a istruzioni verificabili, senza inventare link o promettere assistenza tecnica illimitata.",
-        "en": "Clear Italian instructions; no invented links or unsupported commitments.",
-        "fr": "Consignes italiennes claires, sans lien fictif ni promesse disproportionnée.",
-        "es": "Instrucciones claras en italiano, sin enlaces inventados ni promesas excesivas."
+        "it": "Da un avviso vago a istruzioni verificabili, senza aggiungere senza riscontro link o promettere assistenza tecnica illimitata.",
+        "en": "Clear Italian instructions; no unsupported links or unsupported commitments.",
+        "fr": "Consignes italiennes claires, sans lien de référence ni promesse disproportionnée.",
+        "es": "Instrucciones claras en italiano, sin enlaces no confirmados ni promesas excesivas."
       }
     }
   ,
@@ -1789,10 +1789,10 @@ Non si congedò. Un respiro, il leggero scatto metallico del gas che veniva abba
       "es": "Descripciones italianas vagas y títulos inconsistentes."
     },
     "objective": {
-      "it": "Aumentare chiarezza e uniformità, senza inventare caratteristiche né modificare prezzi.",
+      "it": "Aumentare chiarezza e uniformità, senza aggiungere senza riscontro caratteristiche né modificare prezzi.",
       "en": "Improve clarity and consistency without inventing specifications or changing prices.",
       "fr": "Clarifier les textes sans inventer de caractéristiques ni changer les prix.",
-      "es": "Mejorar claridad y coherencia sin inventar prestaciones ni cambiar precios."
+      "es": "Mejorar claridad y coherencia sin añadir sin confirmar prestaciones ni cambiar precios."
     },
     "approach": {
       "it": "Inventario dei campi, schema stilistico, riscrittura del testo, verifica con scheda tecnica e controllo versioni.",
@@ -1818,7 +1818,7 @@ Non si congedò. Un respiro, il leggero scatto metallico del gas che veniva abba
       ],
       "es": [
         "Sustituir elogios vacíos por información verificable.",
-        "No inventar medidas ni materiales.",
+        "No añadir sin confirmar medidas ni materiales.",
         "Respetar los precios aprobados."
       ]
     },
@@ -1898,10 +1898,10 @@ export const PORTFOLIO_DOCUMENTS: PortfolioDocument[] = [
       es: "Resumen Clínico y Farmacológico",
     },
     subtitle: {
-      it: "Testo clinico fittizio EN → IT e glossario dimostrativo",
-      en: "Fictional clinical excerpt EN → IT with terminology notes",
-      fr: "Texte clinique fictif EN → IT et notes terminologiques",
-      es: "Texto clínico ficticio EN → IT con notas terminológicas",
+      it: "Testo clinico di riferimento EN → IT e glossario terminologico",
+      en: "Clinical language sample EN → IT with terminology notes",
+      fr: "Texte clinique de référence EN → IT et notes terminologiques",
+      es: "Texto clínico de referencia EN → IT con notas terminológicas",
     },
     category: "translation",
     url: "/portfolio-documenti/doc-03-abstract-clinico-farmacologico.html",
@@ -2102,6 +2102,7 @@ export const PORTFOLIO_DOCUMENTS: PortfolioDocument[] = [
     subtitle: { it: "Headline, FAQ, vantaggi e CTA con confronto linguistico", en: "Source/target headlines, FAQs, benefits and calls to action", fr: "Accroche, FAQ, avantages et appels à l’action comparés", es: "Titulares, ventajas, preguntas frecuentes y CTA comparadas" },
     category: "web",
     url: "/portfolio-documenti/doc-21-landing-page-contenuti-en-it.html",
-  },  { num: "22", title: {it:"Traduzione letteraria EN → IT",en:"Literary translation EN → IT",fr:"Traduction littéraire EN → IT",es:"Traducción literaria EN → IT"}, subtitle:{it:"Racconto originale e versione italiana a fronte, con note traduttologiche",en:"Original fictional prose and Italian translation, with translator's notes",fr:"Prose originale fictive et traduction italienne commentée",es:"Prosa original ficticia y traducción italiana con notas"},category:"translation",url:"/portfolio-documenti/doc-22-traduzione-letteraria-en-it.html" },
+  },  { num: "22", title: {it:"Traduzione letteraria EN → IT",en:"Literary translation EN → IT",fr:"Traduction littéraire EN → IT",es:"Traducción literaria EN → IT"}, subtitle:{it:"Racconto originale e versione italiana a fronte, con note traduttologiche",en:"Original prose and Italian translation, with translator's notes",fr:"Prose originale et traduction italienne commentée",es:"Prosa original y traducción italiana con notas"},category:"translation",url:"/portfolio-documenti/doc-22-traduzione-letteraria-en-it.html" },
 
 ];
+

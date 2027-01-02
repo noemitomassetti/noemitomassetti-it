@@ -1,3 +1,4 @@
+import { PUBLIC_SERVICE_COPY } from "@/lib/publicServiceCopy";
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Input } from "@/components/ui/input";
@@ -475,7 +476,7 @@ export function ContactForm({ lang: explicitLang, selectedService, initialMessag
               disabled={isSubmitting}
             >
               <option value="">{lang === 'it' ? "-- Seleziona un'area di interesse --" : lang === 'fr' ? "-- Choisissez un domaine de service --" : lang === 'es' ? "-- Selecciona un área de interés --" : "-- Select area of interest --"}</option>
-              {t.serviceOptions.map((opt, i) => (
+              {Array.from(new Set([...PUBLIC_SERVICE_COPY[lang].items.map(([title])=>title), t.serviceOptions[t.serviceOptions.length-1], ...(formData.oggetto ? [formData.oggetto] : [])])).map((opt, i) => (
                 <option key={i} value={opt}>
                   {opt}
                 </option>
@@ -563,7 +564,7 @@ export function ContactForm({ lang: explicitLang, selectedService, initialMessag
               : "Your enquiry is sent through the configured email delivery service or recorded in the request management system. Please read the privacy policy for details about service providers and data processing."}
           </div>
 
-          <p className="text-xs text-foreground/50 text-center">* {lang === "it" ? "campi obbligatori" : lang === "fr" ? "champs obligatoires" : lang === "es" ? "campos obligatorios" : "required fields"}</p>
+          <p className="text-xs text-foreground/75 text-center">* {lang === "it" ? "campi obbligatori" : lang === "fr" ? "champs obligatoires" : lang === "es" ? "campos obligatorios" : "required fields"}</p>
         </form>
       )}
     </div>

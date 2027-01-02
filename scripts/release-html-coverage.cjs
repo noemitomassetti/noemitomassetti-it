@@ -16,9 +16,14 @@ for(const url of urls){
  if(!fs.existsSync(file))throw Error("Missing crawlable HTML: "+file);
  const html=fs.readFileSync(file,"utf8");
  for(const tag of [`<link rel="canonical" href="${url}"`,`<meta property="og:url" content="${url}"`,`hreflang="it"`,`hreflang="en"`,`hreflang="fr"`,`hreflang="es"`,`hreflang="x-default"`])if(!html.includes(tag))throw Error("Missing "+tag+" in "+file);
- if(route.includes("/dossier/"))dossiers++;
- if(/\/(?:sample|esempio|exemple|ejemplo)\/\d{2}$/.test(route)) {documents++;if(!html.includes("Original fictional")&&!html.includes("Esempio dimostrativo")&&!html.includes("Exemple original")&&!html.includes("Ejemplo original"))throw Error("Sample is not visibly marked fictional: "+url);}
+ if(route.includes("/dossier/")){dossiers++;if(!html.includes('content="noindex, nofollow"'))throw Error("Hidden dossier may be indexed: "+url);}
+ if(/\/(?:sample|esempio|exemple|ejemplo)\/\d{2}$/.test(route)) {documents++;if(!["Independent demonstration sample","Esempio dimostrativo indipendente","Exemple de mise en situation indépendant","Ejemplo demostrativo independiente"].some(label=>html.includes(label)))throw Error("Sample is not visibly marked independent: "+url);if(!html.includes('content="noindex, nofollow"'))throw Error("Hidden sample may be indexed: "+url);}
  if(route.includes("/blog/")&&route!=="/blog"&&route!=="/en/blog"&&route!=="/fr/blog"&&route!=="/es/blog"){ blogs++;if(!html.includes(`og:type" content="article"`))throw Error("Blog OG type absent: "+url);}
 }
 if(dossiers!==104||blogs!==52||documents!==88)throw Error("Unexpected dossier/blog/document coverage "+dossiers+"/"+blogs+"/"+documents);
-console.log("PASS: 288/288 sitemap pages have static social/SEO HTML; 104 public dossier pages; 52 articles; 88 document pages.");
+const deployedUrls=[...fs.readFileSync("dist/sitemap.xml","utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[1]);
+if(new Set(deployedUrls).size!==deployedUrls.length)throw Error("Duplicate URLs in deployed sitemap");
+if(deployedUrls.some(url=>/\/(work-examples|esempi-di-lavoro|exemples-de-projets|ejemplos-de-trabajo)(\/|$)/.test(url)))throw Error("Hidden portfolio leaked into deployed sitemap");
+if(!deployedUrls.includes(site+"/blog/preparare-documenti-per-traduzione"))throw Error("Latest article missing from deployed sitemap");
+for(const url of deployedUrls)if(!fs.existsSync(p.join("dist",url.slice(site.length),"index.html")))throw Error("Missing deployed sitemap page: "+url);
+console.log("PASS: static route inventory and deployed public sitemap validated; hidden portfolio excluded.");

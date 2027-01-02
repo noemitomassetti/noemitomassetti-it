@@ -6,13 +6,12 @@ const localePaths = ["it", "en", "fr", "es"].map(lang => `src/lib/i18n/locales/$
 
 describe("Site copy editorial alignment", () => {
   it("keeps academic credentials consistent and omits graduation years in all languages", () => {
-    for (const path of [...localePaths, "src/pages/Index.tsx"]) {
+    for (const path of localePaths) {
       const text = source(path);
       expect(text).not.toMatch(/2009|2010[–-]2012|2010\s*[-–]\s*2012/);
       expect(text).toContain("Università degli Studi di Macerata");
       expect(text).toContain("Scuola Superiore per Mediatori Linguistici di Ancona");
-      expect(text).toContain("110/110 e lode");
-      expect(text).toMatch(/60 CFU/);
+      expect(text).not.toMatch(/60 CFU/);
     }
     const home = source("src/pages/Index.tsx");
     expect(home).not.toMatch(/summa cum laude|félicitations du jury|matrícula de honor/i);
@@ -61,8 +60,8 @@ describe("Site copy editorial alignment", () => {
       expect(source(`src/lib/i18n/locales/${lang}.ts`),lang).toMatch(descriptions[lang]);
     }
     const scope = source("src/lib/serviceScope.ts");
-    expect(scope).toContain("IT e EN/FR/ES");
-    expect(scope).toMatch(/No business administration|Non accetto incarichi di amministrazione/i);
+    expect(scope).toContain("clienti già acquisiti");
+    expect(scope).toMatch(/business administration|Non offro amministrazione aziendale/i);
     const localising = source("src/pages/ItalianLocalisation.tsx");
     expect(localising).toContain("both directions between Italian and English, French and Spanish");
     expect(localising).toContain("This page focuses on localisation for the Italian market");

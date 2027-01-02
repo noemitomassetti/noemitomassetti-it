@@ -62,8 +62,9 @@ describe("Detailed portfolio: complete service coverage",()=>{
     ];
     for(const id of required) expect(OPERATIONAL_DEEP_CASES.some(x=>x.id===id),id).toBe(true);
     const multilingual=OPERATIONAL_DEEP_CASES.find(x=>x.id==="existing-customer-multilingual-email-pack");
-    expect(multilingual?.artifacts.map(x=>x.language)).toEqual(["en","fr","es"]);
-    expect(read("src/pages/PortfolioDeepCase.tsx")).toContain('lang={art.language ?? "it"}');
+    expect(multilingual?.artifacts.map(x=>x.language)).toEqual(["en","fr","es","it"]);
+    expect(read("src/pages/PortfolioDeepCase.tsx")).toContain('language={art.language ?? "it"}');
+    expect(read("src/pages/PortfolioDeepCase.tsx")).toContain('lang={language}');
     for(const item of OPERATIONAL_DEEP_CASES){
       expect(item.artifacts.length,item.id).toBeGreaterThanOrEqual(2);
       expect(item.workflow.length,item.id).toBeGreaterThanOrEqual(4);
@@ -83,12 +84,12 @@ describe("Detailed portfolio: complete service coverage",()=>{
       }
     }
   });
-  it("keeps the overview dossier count aligned with the public catalogue in all four languages", () => {
-    const page = read("src/pages/Portfolio.tsx");
-    for (const label of ["26 dossier approfonditi", "26 in-depth dossiers", "26 dossiers détaillés", "26 dosieres detallados"]) {
-      expect(page).toContain(label);
-    }
-    expect(page).not.toMatch(/27 dossier approfonditi|27 in-depth dossiers|27 dossiers détaillés|27 dosieres detallados/);
+  it("derives catalogue results from the complete stored dataset instead of a hard-coded tally", () => {
+    const catalogue=read("src/components/PortfolioDeepShowcase.tsx");
+    expect(catalogue).toContain("DEEP_PORTFOLIO_ITEMS.map");
+    expect(catalogue).toContain("{shown.length} / {visible.length}");
+    expect(catalogue).toContain('aria-live="polite"');
+    expect(catalogue).toContain("REVIEW_ONLY_DOCUMENTS");
   });
   it("has unique slugs and valid multilingual deep-dossier navigation",()=>{
     const slugs=DEEP_PORTFOLIO_ITEMS.map(x=>x.item.id);
@@ -150,9 +151,9 @@ describe("Detailed portfolio: complete service coverage",()=>{
     expect(ui).toContain("OPERATIONAL_NOTICE");
     expect(catalogue).toContain("getDeepPortfolioPath");
     for(const lang of LANGS) {
-      expect(app).toContain('<Route path="'+getDeepPortfolioPath("placeholder",lang).replace("placeholder",":slug")+'" element={<PortfolioDeepCase />} />');
+      expect(app).toContain('<Route path="'+getDeepPortfolioPath("placeholder",lang).replace("placeholder",":slug")+'" element={portfolioReview ? <PortfolioDeepCase /> : <NotFound />} />');
     }
-    expect(read("src/lib/portfolioOperationalTypes.ts")).toMatch(/non documenta un incarico realmente svolto/);
-    expect(read("src/lib/portfolioDeepTypes.ts")).toMatch(/non è un incarico commissionato/);
+    expect(read("src/lib/portfolioOperationalTypes.ts")).toMatch(/non provengono da un incarico documentato/);
+    expect(read("src/lib/portfolioDeepTypes.ts")).toMatch(/non provengono da un incarico documentato/);
   });
 });

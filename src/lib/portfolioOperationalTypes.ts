@@ -6,7 +6,7 @@ export interface OperationalArtifact {
   title: Localised;
   /** Work sample can be in Italian or another displayed language. */
   language?: "it" | "en" | "fr" | "es";
-  /** Demonstration deliverable, always labelled as fictional. */
+  /** Sample deliverable, always labelled as independent. */
   content: string;
   explanation: Localised;
 }
@@ -33,3 +33,4 @@ export const OPERATIONAL_NOTICE: Localised = {
   "fr": "Document professionnel indépendant. Les données de test illustrent la méthode et ne proviennent pas d’une mission documentée. Aucun document confidentiel n’est publié.",
   "es": "Trabajo profesional independiente. Los datos de prueba ilustran el método y no proceden de un encargo documentado. No se publican materiales confidenciales."
 };
+

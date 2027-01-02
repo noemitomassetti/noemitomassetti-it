@@ -1,8 +1,9 @@
 /**
  * Generate HTML with server-visible Open Graph metadata for the four portfolio
  * hubs and all deep dossiers. React still renders the interactive client app.
- * All material is original and explicitly marked as fictional.
+ * All material is original and identified as independent work.
  */
+import { getPortfolioTitle } from "../src/lib/portfolioPresentation";
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { DEEP_PORTFOLIO_ITEMS, getDeepPortfolioPath } from "../src/lib/portfolioDeepCatalog";
@@ -44,16 +45,16 @@ const TITLES: Record<Language,string> = {
   es: "Portfolio: traducciones y asistencia operativa | Noemi Tomassetti"
 };
 const DESCRIPTIONS: Record<Language,string> = {
-  it: "Esplora esempi dimostrativi originali di traduzione IT↔EN/FR/ES, segreteria, customer care, back office e scrittura professionale.",
+  it: "Scopri lavori professionali di traduzione IT↔EN/FR/ES, segreteria, customer care, back office e scrittura professionale.",
   en: "Explore independent professional samples of IT↔EN/FR/ES translation, customer communication, back-office organisation and editorial work.",
   fr: "Découvrez des documents professionnels indépendants de traduction IT↔EN/FR/ES, relation client, secrétariat et rédaction professionnelle.",
   es: "Descubre trabajos profesionales independientes de traducción IT↔EN/FR/ES, atención al cliente, organización y redacción profesional."
 };
-const FICTIONAL: Record<Language,string> = {
-  it: "Esempio dimostrativo originale, con dati fittizi; non è un incarico reale.",
-  en: "Independent work sample, not a documented client commission.",
-  fr: "Document indépendant, non issu d’une mission client documentée.",
-  es: "Trabajo independiente, no procedente de un encargo documentado."
+const INDEPENDENT_NOTE: Record<Language,string> = {
+  it: "Esempio dimostrativo indipendente, non riferito a un incarico documentato; eventuali dati di prova sono illustrativi.",
+  en: "Independent demonstration sample, not a documented client commission; any test data are illustrative.",
+  fr: "Exemple de mise en situation indépendant, non issu d’une mission client documentée ; les éventuelles données de test sont illustratives.",
+  es: "Ejemplo demostrativo independiente, no procedente de un encargo documentado; los posibles datos de prueba son ilustrativos."
 };
 const esc = (s:string) => s.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");
 const templatePath = "dist/index.html";
@@ -69,12 +70,14 @@ function updateMeta(html:string, attr:string, key:string, value:string) {
   return html.replace(rex,replacement);
 }
 
+const publicSitemapEntries: string[] = [];
 function render(path:string, lang:Language, title:string, description:string, alternates:(l:Language)=>string, summary:string, pageType:"WebPage"|"BlogPosting"="WebPage") {
   const canonical = BASE + path;
   let html = template.replace(/<html lang="[^"]+"/, '<html lang="'+lang+'"');
   html = html.replace(/<title>[\s\S]*?<\/title>/, "<title>"+esc(title)+"</title>");
   html = updateMeta(html,"name","description",description);
-  html = updateMeta(html,"name","robots",robots);
+  const isPortfolioWork=path.includes("/dossier/") || Object.values(ROOTS).includes(path) || /\/(?:sample|esempio|exemple|ejemplo)\/\d{2}$/.test(path);
+  html = updateMeta(html,"name","robots",isPortfolioWork?"noindex, nofollow":robots);
   html = updateMeta(html,"property","og:title",title);
   if (pageType==="BlogPosting") html = updateMeta(html,"property","og:type","article");
   html = updateMeta(html,"property","og:description",description);
@@ -87,19 +90,22 @@ function render(path:string, lang:Language, title:string, description:string, al
   html = html.replace(/<link rel="canonical"[^>]+>/i,'<link rel="canonical" href="'+canonical+'">');
   html = html.replace(/\s*<link rel="alternate"[^>]+>/g,"");
   const isHomePath = LANGS.some(locale => path === ROUTES.home.paths[locale]);
+  if (!isPortfolioWork) {
+    const links = [...LANGS.map(l=>'<xhtml:link rel="alternate" hreflang="'+l+'" href="'+esc(BASE+alternates(l))+'" />'), '<xhtml:link rel="alternate" hreflang="x-default" href="'+esc(BASE+(isHomePath ? "/en" : alternates("en")))+'" />'];
+    publicSitemapEntries.push("<url><loc>"+esc(canonical)+"</loc>"+links.join("")+"</url>");
+  }
   const altTags = [...LANGS.map(l=>'<link rel="alternate" hreflang="'+l+'" href="'+BASE+alternates(l)+'">'),
     '<link rel="alternate" hreflang="x-default" href="'+BASE+(isHomePath ? "/" : alternates("en"))+'">'];
-  const isFictionalExample=path.includes("/dossier/") || Object.values(ROOTS).includes(path) || /\/(?:sample|esempio|exemple|ejemplo)\/\d{2}$/.test(path);
   const schema = {
     "@context":"https://schema.org",
-    "@type":isFictionalExample ? "CreativeWork" : pageType, name:title,description,
+    "@type":isPortfolioWork ? "CreativeWork" : pageType, name:title,description,
     inLanguage:lang,url:canonical,
-    ...(isFictionalExample ? {genre:"Independent professional work sample"} : {}),
+    ...(isPortfolioWork ? {genre:"Independent professional work sample"} : {}),
     author:{"@type":"Person","@id":BASE+"/#person",name:"Noemi Tomassetti",url:BASE+"/en"},
     isPartOf:{"@type":"WebSite","@id":BASE+"/#website",name:"Noemi Tomassetti",url:BASE+"/",inLanguage:LANGS}
   };
   html = html.replace("</head>", altTags.join("\n")+"\n<script type=\"application/ld+json\">"+JSON.stringify(schema).replaceAll("<","\\u003c")+"</script>\n</head>");
-  html = html.replace('<div id="root"></div>','<div id="root"><noscript><main><h1>'+esc(title)+'</h1><p>'+esc(summary)+'</p>'+(isFictionalExample?'<p>'+esc(FICTIONAL[lang])+'</p>':'')+'<a href="'+esc(BASE+ROOTS[lang])+'">Portfolio</a></main></noscript></div>');
+  html = html.replace('<div id="root"></div>','<div id="root"><noscript><main><h1>'+esc(title)+'</h1><p>'+esc(summary)+'</p>'+(isPortfolioWork?'<p>'+esc(INDEPENDENT_NOTE[lang])+'</p>':'')+(isPortfolioWork?'<a href="'+esc(BASE+ROOTS[lang])+'">Portfolio</a>':'')+'</main></noscript></div>');
   const out = join("dist",path.replace(/^\/+/,""),"index.html");
   mkdirSync(dirname(out),{recursive:true});
   writeFileSync(out,html,"utf8");
@@ -133,9 +139,9 @@ for (const lang of LANGS) {
 for (const entry of DEEP_PORTFOLIO_ITEMS) {
   for (const lang of LANGS) {
     const item = entry.item;
-    const title = item.title[lang]+" | Noemi Tomassetti";
+    const title = getPortfolioTitle(item.id,item.title,lang)+" | Noemi Tomassetti";
     const context = entry.kind==="translation" ? entry.item.context[lang] : entry.item.scenario[lang];
-    const description = (context.slice(0,165).trim() + " — " + FICTIONAL[lang]).slice(0,240);
+    const description = (context.slice(0,165).trim() + " — " + INDEPENDENT_NOTE[lang]).slice(0,240);
     render(getDeepPortfolioPath(item.id,lang),lang,title,description,l=>getDeepPortfolioPath(item.id,l),context);
     count++;
   }
@@ -144,8 +150,8 @@ for (const entry of DEEP_PORTFOLIO_ITEMS) {
 // The 22 full-document readers are first-class portfolio routes, not invisible SPA links.
 for(const doc of PORTFOLIO_DOCUMENTS){
   for(const lang of LANGS){
-    const title=doc.title[lang]+" · DOC "+doc.num+" | Noemi Tomassetti";
-    const description=(doc.subtitle[lang]+". "+FICTIONAL[lang]).slice(0,235);
+    const title=doc.title[lang]+" | Noemi Tomassetti";
+    const description=(doc.subtitle[lang]+". "+INDEPENDENT_NOTE[lang]).slice(0,235);
     render(getPortfolioDocumentPath(doc.num,lang),lang,title,description,
       l=>getPortfolioDocumentPath(doc.num,l),doc.subtitle[lang]);
     count++;
@@ -197,4 +203,7 @@ if (!isProduction) {
   shell = updateMeta(shell,"name","robots","noindex, nofollow");
   writeFileSync(templatePath,shell,"utf8");
 }
-console.log("PASS: "+count+" static multilingual pages (all public sitemap URLs except root), production="+isProduction);
+// The repository sitemap is also an internal route inventory. Deploy only the current public pages.
+writeFileSync("dist/sitemap.xml",'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+publicSitemapEntries.join("\n")+'\n</urlset>\n',"utf8");
+console.log("PASS: "+count+" static multilingual pages, "+publicSitemapEntries.length+" public sitemap URLs, production="+isProduction);
+

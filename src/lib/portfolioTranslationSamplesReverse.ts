@@ -1,6 +1,6 @@
 import type { TranslationDeepCase } from "./portfolioDeepTypes";
 
-/** Original fictional demonstrations; not commissioned client work. */
+/** Original independent samples; not commissioned client work. */
 export const TRANSLATION_SAMPLES_REVERSE: TranslationDeepCase[] = [
   {
     "id": "it-en-order-status-message",
@@ -29,9 +29,9 @@ export const TRANSLATION_SAMPLES_REVERSE: TranslationDeepCase[] = [
       "La invitiamo a rispondere indicando l'opzione preferita entro venerdì 20 novembre. In mancanza di risposta, l'ordine rimarrà invariato. Cordiali saluti, Servizio clienti."
     ],
     "target": [
-      "Subject: Update on order IT-482. Dear Customer, we can confirm that two of the three items you ordered are ready for dispatch. The third item is still awaiting restocking.",
+      "Subject: Update on order IT-482. Dear customer,\n\nWe can confirm that two of the three items you ordered are ready for dispatch. The third item is still out of stock, pending replenishment.",
       "We can dispatch the available items now or wait and arrange a single shipment. We will not proceed without your written confirmation. The courier will provide the delivery date once the shipment has been collected.",
-      "Please reply with your preferred option by Friday 20 November. If we do not hear from you, your order will remain unchanged. Kind regards, Customer Support Team."
+      "Please reply with your preferred option by Friday 20 November. If we do not hear from you, your order will remain unchanged. \n\nKind regards,\nCustomer Support Team"
     ],
     "terminology": [
       {
@@ -46,11 +46,11 @@ export const TRANSLATION_SAMPLES_REVERSE: TranslationDeepCase[] = [
       },
       {
         "source": "in attesa di riassortimento",
-        "target": "awaiting restocking",
+        "target": "out of stock, pending replenishment",
         "explanation": {
           "it": "Non implica una data di disponibilità già confermata.",
           "en": "No unconfirmed restock date is implied.",
-          "fr": "Aucune date de réapprovisionnement n'est inventée.",
+          "fr": "Aucune date de réapprovisionnement n’est annoncée.",
           "es": "No se inventa una fecha de reposición."
         }
       }
@@ -103,7 +103,7 @@ export const TRANSLATION_SAMPLES_REVERSE: TranslationDeepCase[] = [
     "target": [
       "Madame, Monsieur, l'atelier « Communiquer avec clarté » aura lieu en ligne le jeudi 26 novembre, de 9 h 30 à 12 h 30. Vous recevrez le lien de connexion la veille.",
       "Nous travaillerons sur des exemples de courriels professionnels, de demandes de précisions et de réponses à des clients existants. Il vous suffira de disposer d'un ordinateur et de quoi prendre des notes.",
-      "Si vous avez des besoins particuliers en matière d'accessibilité ou si vous ne pouvez plus participer, veuillez répondre à ce message au plus tard le mardi 24 novembre. Nous vous confirmerons par écrit les solutions éventuellement disponibles, sans promettre de modalités qui n'ont pas encore été définies."
+      "Si vous avez des besoins particuliers en matière d'accessibilité ou si vous ne pouvez plus participer, veuillez répondre à ce message au plus tard le mardi 24 novembre. Nous vous confirmerons par écrit les solutions éventuellement disponibles, sans garantir de modalités alternatives qui n’ont pas encore été définies."
     ],
     "terminology": [
       {
@@ -135,7 +135,7 @@ export const TRANSLATION_SAMPLES_REVERSE: TranslationDeepCase[] = [
     },
     "review": {
       "it": "Verificati date, orari, scadenza della risposta e assenza di garanzie aggiunte.",
-      "en": "Dates, times, reply deadline and absence of invented guarantees checked.",
+      "en": "Dates, times, reply deadline and absence of unsupported guarantees checked.",
       "fr": "Vérification des dates, horaires et engagements.",
       "es": "Revisión de fechas, horarios y compromisos."
     },
@@ -173,7 +173,7 @@ export const TRANSLATION_SAMPLES_REVERSE: TranslationDeepCase[] = [
       "La disponibilità può cambiare prima della conferma dell'ordine. Per informazioni sui prodotti già acquistati, contattare il servizio clienti indicando il numero dell'ordine. Nessuna personalizzazione è prevista per questo articolo."
     ],
     "target": [
-      "Portadocumentos Linea: un accesorio práctico para mantener ordenados los papeles y las notas en el escritorio. Fabricado con fieltro reciclado, está disponible en gris y verde.",
+      "Portadocumentos Linea: un accesorio esencial para mantener ordenados los papeles y las notas en el escritorio. Fabricado con fieltro reciclado, está disponible en gris y verde.",
       "Dimensiones: 32 × 24 cm. Limpiar con un paño seco. No lavar a máquina ni exponer a fuentes directas de calor. Las ligeras variaciones de color se deben al material.",
       "La disponibilidad puede cambiar antes de que se confirme el pedido. Para obtener información sobre productos ya adquiridos, póngase en contacto con atención al cliente e indique el número de pedido. Este artículo no admite personalización."
     ],
@@ -184,7 +184,7 @@ export const TRANSLATION_SAMPLES_REVERSE: TranslationDeepCase[] = [
         "explanation": {
           "it": "Il materiale è mantenuto senza aggiungere certificazioni ambientali.",
           "en": "Preserves material without inventing environmental certifications.",
-          "fr": "Matériau conservé sans certification inventée.",
+          "fr": "Matériau conservé sans certification non confirmée.",
           "es": "Se mantiene el material sin añadir certificaciones."
         }
       },
@@ -219,3 +219,4 @@ export const TRANSLATION_SAMPLES_REVERSE: TranslationDeepCase[] = [
     }
   }
 ];
+

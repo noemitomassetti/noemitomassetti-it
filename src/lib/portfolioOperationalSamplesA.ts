@@ -1,12 +1,12 @@
 import type { OperationalDeepCase } from "./portfolioOperationalTypes";
 
-/** Every scenario, name, email and document is invented for demonstration. */
+/** Every scenario, name, email and document is unsupported for sample. */
 export const OPERATIONAL_SAMPLES_A: OperationalDeepCase[] = [
   {
     "id": "inbox-calendar-triage",
     "category": "backoffice",
     "title": {
-      "it": "Posta e agenda: registro completo di 27 richieste e passaggio di consegne",
+      "it": "Gestione della posta e dell’agenda",
       "en": "Inbox and calendar: a clearly managed week",
       "fr": "Messagerie et agenda : une semaine structurée",
       "es": "Correo y agenda: una semana organizada"
@@ -24,16 +24,16 @@ export const OPERATIONAL_SAMPLES_A: OperationalDeepCase[] = [
       "es": "Clasificar 27 mensajes de tres días laborables, gestionar cuatro citas y detectar tres decisiones reservadas al responsable."
     },
     "objective": {
-      "it": "Separare richieste urgenti, attività rinviabili e messaggi informativi; predisporre risposte autorizzabili e un'agenda senza prenotazioni inventate.",
+      "it": "Separare richieste urgenti, attività rinviabili e messaggi informativi; predisporre risposte autorizzabili e un'agenda senza prenotazioni non confermate.",
       "en": "Triage requests, prepare drafts for approval and avoid treating tentative meetings as confirmed.",
       "fr": "Classer les demandes, préparer les brouillons et éviter les confirmations non autorisées.",
       "es": "Clasificar solicitudes, preparar respuestas y no confirmar citas no autorizadas."
     },
     "inputs": {
       "it": "Casella simulata, registro di 27 richieste, disponibilità da verificare; presa in carico delle richieste entro due giorni lavorativi, secondo la regola ipotetica del cliente.",
-      "en": "Fictional inbox, 27 logged messages and availability to be checked; acknowledgement within two working days under the sample client policy.",
-      "fr": "Boîte fictive, 27 messages et disponibilités à vérifier ; prise en charge sous deux jours ouvrés selon la règle simulée.",
-      "es": "Buzón ficticio, 27 mensajes y disponibilidad pendiente; acuse de recibo en dos días laborables según la regla simulada."
+      "en": "Sample inbox, 27 logged messages and availability to be checked; acknowledgement within two working days under the sample client policy.",
+      "fr": "Boîte de référence, 27 messages et disponibilités à vérifier ; prise en charge sous deux jours ouvrés selon la règle simulée.",
+      "es": "Buzón de referencia, 27 mensajes y disponibilidad pendiente; acuse de recibo en dos días laborables según la regla simulada."
     },
     "workflow": [
       {
@@ -75,7 +75,7 @@ export const OPERATIONAL_SAMPLES_A: OperationalDeepCase[] = [
           "fr": "Registre de suivi",
           "es": "Registro de solicitudes"
         },
-        "content": "REGISTRO OPERATIVO — 27 MESSAGGI FITTIZI | fotografia a mercoledì 18/11/2026\nID | Ricezione | Categoria | Richiesta | Priorità | Stato | Referente | Scadenza presa in carico | Azione successiva\nE-001 | 16/11 | R | Ricezione file Alpha | M | Bozza da validare | Assistente | 18/11 | Verificare allegato; approvare bozza\nE-002 | 16/11 | R | Richiesta copia consegna Gamma | M | Bozza da validare | Assistente | 18/11 | Verificare versione autorizzata\nE-003 | 16/11 | I | Report mensile ricevuto | B | Archiviato | Assistente | n.a. | Archiviare in Gamma\nE-004 | 16/11 | R | Chiarimento riferimento Delta | M | Bozza da validare | Assistente | 18/11 | Confrontare registro e documento\nE-005 | 16/11 | A | Proposta incontro Delta | M | Attesa agenda | Titolare | 18/11 | Verificare disponibilità; chiedere conferma\nE-006 | 16/11 | I | Aggiornamento recapito interno | B | Archiviato | Assistente | n.a. | Archiviare senza duplicare dati\nE-007 | 16/11 | R | Richiesta stato pratica Epsilon | M | Bozza da validare | Assistente | 18/11 | Verificare stato con referente\nE-008 | 16/11 | D | Richiesta variazione condizioni | A | Attesa decisione | Titolare | 18/11 | Attendere istruzioni scritte\nE-009 | 16/11 | I | Conferma ricezione newsletter interna | B | Archiviato | Assistente | n.a. | Archiviare\nE-010 | 17/11 | R | Richiesta materiale Zeta | M | Bozza da validare | Assistente | 19/11 | Verificare permessi sul file\nE-011 | 17/11 | R | Domanda procedura di consegna | M | Bozza da validare | Assistente | 19/11 | Controllare procedura corrente\nE-012 | 17/11 | I | Verbale approvato Eta | B | Archiviato | Assistente | n.a. | Indicizzare versione approvata\nE-013 | 17/11 | A | Richiesta spostamento incontro Iota | A | Attesa agenda | Titolare | 19/11 | Mantenere orario attuale; verificare alternativa\nE-014 | 17/11 | R | Conferma ricezione file Alpha | M | Bozza da validare | Assistente | 19/11 | Sottoporre bozza al responsabile\nE-015 | 17/11 | A | Anticipo incontro Beta | A | Attesa agenda | Titolare | 19/11 | Verificare disponibilità; nessuno spostamento\nE-016 | 17/11 | R | Versione documento collaboratore | M | Bozza da validare | Assistente | 19/11 | Confronto v03 e approvata; bozza da validare\nE-017 | 17/11 | I | Promemoria scadenza interna | B | Archiviato | Assistente | n.a. | Registrare promemoria\nE-018 | 17/11 | R | Richiesta aggiornamento pratica Kappa | M | Bozza da validare | Assistente | 19/11 | Validare stato prima di rispondere\nE-019 | 18/11 | D | Richiesta accessi estesi | A | Attesa decisione | Titolare | 20/11 | Confermare necessità e livello minimo\nE-020 | 18/11 | R | File allegato non leggibile | A | Bozza da validare | Assistente | 20/11 | Predisporre richiesta nuovo file\nE-021 | 18/11 | I | Ricevuta di consegna Lambda | B | Archiviato | Assistente | n.a. | Archiviare ricevuta\nE-022 | 18/11 | A | Richiesta incontro Mu | M | Attesa agenda | Titolare | 20/11 | Verificare agenda e fuso\nE-023 | 18/11 | R | Chiarimento su documento Nu | M | Bozza da validare | Assistente | 20/11 | Verificare numero versione\nE-024 | 18/11 | R | Conferma riferimento Xi | M | Bozza da validare | Assistente | 20/11 | Confrontare codice con fonte\nE-025 | 18/11 | I | Aggiornamento procedura Omicron | B | Archiviato | Assistente | n.a. | Archiviare; segnalare revisione\nE-026 | 18/11 | D | Richiesta modifica consegna Pi | A | Attesa decisione | Titolare | 20/11 | Valutare fattibilità; non confermare\nE-027 | 18/11 | I | Avviso manutenzione fornitore | B | Archiviato | Assistente | n.a. | Archiviare e segnalare al referente\nLegenda: R risposta; I informativo; A agenda; D decisione titolare. Priorità A alta, M media, B bassa.\nQuadratura: 12 R + 8 I + 4 A + 3 D = 27. 8 archiviati, 19 aperti. Tutte le risposte sono bozze; nessun invio, spostamento o autorizzazione è simulato come effettivo. Il termine riguarda la presa in carico, non la soluzione.",
+        "content": "REGISTRO OPERATIVO — 27 RICHIESTE | fotografia a mercoledì 18/11/2026\nID | Ricezione | Categoria | Richiesta | Priorità | Stato | Referente | Scadenza presa in carico | Azione successiva\nE-001 | 16/11 | R | Ricezione file Alpha | M | Bozza da validare | Assistente | 18/11 | Verificare allegato; approvare bozza\nE-002 | 16/11 | R | Richiesta copia consegna Gamma | M | Bozza da validare | Assistente | 18/11 | Verificare versione autorizzata\nE-003 | 16/11 | I | Report mensile ricevuto | B | Archiviato | Assistente | n.a. | Archiviare in Gamma\nE-004 | 16/11 | R | Chiarimento riferimento Delta | M | Bozza da validare | Assistente | 18/11 | Confrontare registro e documento\nE-005 | 16/11 | A | Proposta incontro Delta | M | Attesa agenda | Titolare | 18/11 | Verificare disponibilità; chiedere conferma\nE-006 | 16/11 | I | Aggiornamento recapito interno | B | Archiviato | Assistente | n.a. | Archiviare senza duplicare dati\nE-007 | 16/11 | R | Richiesta stato pratica Epsilon | M | Bozza da validare | Assistente | 18/11 | Verificare stato con referente\nE-008 | 16/11 | D | Richiesta variazione condizioni | A | Attesa decisione | Titolare | 18/11 | Attendere istruzioni scritte\nE-009 | 16/11 | I | Conferma ricezione newsletter interna | B | Archiviato | Assistente | n.a. | Archiviare\nE-010 | 17/11 | R | Richiesta materiale Zeta | M | Bozza da validare | Assistente | 19/11 | Verificare permessi sul file\nE-011 | 17/11 | R | Domanda procedura di consegna | M | Bozza da validare | Assistente | 19/11 | Controllare procedura corrente\nE-012 | 17/11 | I | Verbale approvato Eta | B | Archiviato | Assistente | n.a. | Indicizzare versione approvata\nE-013 | 17/11 | A | Richiesta spostamento incontro Iota | A | Attesa agenda | Titolare | 19/11 | Mantenere orario attuale; verificare alternativa\nE-014 | 17/11 | R | Conferma ricezione file Alpha | M | Bozza da validare | Assistente | 19/11 | Sottoporre bozza al responsabile\nE-015 | 17/11 | A | Anticipo incontro Beta | A | Attesa agenda | Titolare | 19/11 | Verificare disponibilità; nessuno spostamento\nE-016 | 17/11 | R | Versione documento collaboratore | M | Bozza da validare | Assistente | 19/11 | Confronto v03 e approvata; bozza da validare\nE-017 | 17/11 | I | Promemoria scadenza interna | B | Archiviato | Assistente | n.a. | Registrare promemoria\nE-018 | 17/11 | R | Richiesta aggiornamento pratica Kappa | M | Bozza da validare | Assistente | 19/11 | Validare stato prima di rispondere\nE-019 | 18/11 | D | Richiesta accessi estesi | A | Attesa decisione | Titolare | 20/11 | Confermare necessità e livello minimo\nE-020 | 18/11 | R | File allegato non leggibile | A | Bozza da validare | Assistente | 20/11 | Predisporre richiesta nuovo file\nE-021 | 18/11 | I | Ricevuta di consegna Lambda | B | Archiviato | Assistente | n.a. | Archiviare ricevuta\nE-022 | 18/11 | A | Richiesta incontro Mu | M | Attesa agenda | Titolare | 20/11 | Verificare agenda e fuso\nE-023 | 18/11 | R | Chiarimento su documento Nu | M | Bozza da validare | Assistente | 20/11 | Verificare numero versione\nE-024 | 18/11 | R | Conferma riferimento Xi | M | Bozza da validare | Assistente | 20/11 | Confrontare codice con fonte\nE-025 | 18/11 | I | Aggiornamento procedura Omicron | B | Archiviato | Assistente | n.a. | Archiviare; segnalare revisione\nE-026 | 18/11 | D | Richiesta modifica consegna Pi | A | Attesa decisione | Titolare | 20/11 | Valutare fattibilità; non confermare\nE-027 | 18/11 | I | Avviso manutenzione fornitore | B | Archiviato | Assistente | n.a. | Archiviare e segnalare al referente\nLegenda: R risposta; I informativo; A agenda; D decisione titolare. Priorità A alta, M media, B bassa.\nQuadratura: 12 R + 8 I + 4 A + 3 D = 27. 8 archiviati, 19 aperti. Tutte le risposte sono bozze; nessun invio, spostamento o autorizzazione è simulato come effettivo. Il termine riguarda la presa in carico, non la soluzione.",
         "explanation": {
           "it": "Un registro leggibile sostituisce i promemoria sparsi: ID, stato e azione successiva rendono verificabile ogni richiesta.",
           "en": "A usable log shows the status and next action for each request without relying on scattered reminders.",
@@ -90,7 +90,7 @@ export const OPERATIONAL_SAMPLES_A: OperationalDeepCase[] = [
           "fr": "Courriel de proposition de rendez-vous",
           "es": "Correo de propuesta de cita"
         },
-        "content": "Oggetto: proposta di nuovo orario per il confronto sul progetto Beta\nBuongiorno,\nabbiamo ricevuto la richiesta di anticipare l'incontro. Prima di confermare una modifica, stiamo verificando le disponibilità aggiornate. Le proporremo eventuali alternative non appena avremo un riscontro attendibile; nel frattempo, l'appuntamento concordato in precedenza resta invariato.\nPer evitare fraintendimenti, nessuno spostamento sarà effettuato senza la sua conferma. Grazie per la collaborazione.\nCordiali saluti,\nSegreteria organizzativa — Studio dimostrativo\nNOTA INTERNA: messaggio da approvare; non inviare prima del controllo dell'agenda.",
+        "content": "Oggetto: proposta di nuovo orario per il confronto sul progetto Beta\nBuongiorno,\nabbiamo ricevuto la richiesta di anticipare l'incontro. Prima di confermare una modifica, stiamo verificando le disponibilità aggiornate. Le proporremo eventuali alternative non appena avremo un riscontro attendibile; nel frattempo, l'appuntamento concordato in precedenza resta invariato.\nPer evitare fraintendimenti, nessuno spostamento sarà effettuato senza la sua conferma. Grazie per la collaborazione.\nCordiali saluti,\nSegreteria organizzativa — Studio\nNOTA INTERNA: messaggio da approvare; non inviare prima del controllo dell'agenda.",
         "explanation": {
           "it": "La bozza non promette una disponibilità non verificata e conserva l’appuntamento già concordato.",
           "en": "The draft avoids offering unverified times and preserves the existing appointment.",
@@ -181,10 +181,10 @@ export const OPERATIONAL_SAMPLES_A: OperationalDeepCase[] = [
       "es": "Redactar respuestas útiles, escalar decisiones sensibles y registrar cada caso."
     },
     "inputs": {
-      "it": "Tre ticket fittizi, estratto delle condizioni commerciali non completo, stato degli ordini non verificato e matrice di autorizzazioni esemplificativa.",
-      "en": "Three fictional tickets, incomplete terms, unverified stock/order states and an illustrative approval matrix.",
-      "fr": "Trois tickets fictifs, conditions incomplètes et matrice d’autorisations.",
-      "es": "Tres tickets ficticios, condiciones incompletas y matriz de autorizaciones."
+      "it": "Tre ticket di esempio, estratto delle condizioni commerciali non completo, stato degli ordini non verificato e matrice di autorizzazioni esemplificativa.",
+      "en": "Three sample tickets, incomplete terms, unverified stock/order states and an illustrative approval matrix.",
+      "fr": "Trois tickets de référence, conditions incomplètes et matrice d’autorisations.",
+      "es": "Tres tickets de referencia, condiciones incompletas y matriz de autorizaciones."
     },
     "workflow": [
       {
@@ -197,7 +197,7 @@ export const OPERATIONAL_SAMPLES_A: OperationalDeepCase[] = [
         "it": "Consultare la procedura approvata, senza interpretare autonomamente regole di rimborso.",
         "en": "Check approved procedures; do not invent refund rules.",
         "fr": "Consulter la procédure validée, sans inventer les remboursements.",
-        "es": "Consultar normas aprobadas, sin inventar reembolsos."
+        "es": "Consultar normas aprobadas, sin añadir sin confirmar reembolsos."
       },
       {
         "it": "Preparare una risposta con un solo prossimo passo e un termine soltanto se confermato.",
@@ -228,10 +228,10 @@ export const OPERATIONAL_SAMPLES_A: OperationalDeepCase[] = [
         },
         "content": "ID CC-101 | Oggetto: disponibilità della finitura sabbia\nOggetto email: richiesta ricevuta — finitura sabbia\nBuongiorno,\ngrazie per averci contattato in merito al suo ordine. Stiamo verificando la disponibilità della finitura richiesta e non vogliamo comunicarle un dato non ancora confermato. La aggiorneremo via email quando il magazzino avrà fornito un riscontro attendibile.\nNel frattempo, non è necessario che effettui un nuovo ordine. Se desidera modificare la richiesta, può rispondere direttamente a questo messaggio.\nCordiali saluti, Servizio clienti.\nREGISTRO: stato «verifica magazzino»; nessuna data promessa; bozza da approvare.",
         "explanation": {
-          "it": "Risposta informativa: evita una disponibilità inventata e indica il canale di aggiornamento.",
+          "it": "Risposta informativa: evita una disponibilità non confermata e indica il canale di aggiornamento.",
           "en": "A status reply without inventing stock availability or a date.",
           "fr": "Réponse sans inventer de stock ni de date.",
-          "es": "Respuesta sin inventar existencias ni fecha."
+          "es": "Respuesta sin añadir sin confirmar existencias ni fecha."
         }
       },
       {
@@ -285,8 +285,8 @@ export const OPERATIONAL_SAMPLES_A: OperationalDeepCase[] = [
       {
         "it": "Nessuna risposta contiene rimborsi o date non autorizzati.",
         "en": "No unsupported refunds or delivery dates.",
-        "fr": "Aucun remboursement ou délai inventé.",
-        "es": "Sin reembolsos ni fechas inventadas."
+        "fr": "Aucun remboursement ou délai non confirmé.",
+        "es": "Sin reembolsos ni fechas no confirmadas."
       },
       {
         "it": "Ogni ticket distingue stato, responsabile e documenti necessari.",
@@ -336,10 +336,10 @@ export const OPERATIONAL_SAMPLES_A: OperationalDeepCase[] = [
       "es": "Detectar códigos incorrectos, comprobar importes y esperar autorización."
     },
     "inputs": {
-      "it": "Listino dimostrativo: AR-101 €22,50; AR-205 €68,00; AR-310 €14,00. Ordine di prova: 2 × AR-101; 1 × AR-205; una riga con codice incompleto.",
-      "en": "Fictional catalogue: AR-101 €22.50, AR-205 €68.00, AR-310 €14.00; sample order with an incomplete code.",
-      "fr": "Tarifs fictifs : AR-101 22,50 €, AR-205 68 €, AR-310 14 € ; une ligne incomplète.",
-      "es": "Tarifas ficticias y un pedido con una referencia incompleta."
+      "it": "Listino di lavoro: AR-101 €22,50; AR-205 €68,00; AR-310 €14,00. Ordine di prova: 2 × AR-101; 1 × AR-205; una riga con codice incompleto.",
+      "en": "Sample catalogue: AR-101 €22.50, AR-205 €68.00, AR-310 €14.00; sample order with an incomplete code.",
+      "fr": "Tarifs de référence : AR-101 22,50 €, AR-205 68 €, AR-310 14 € ; une ligne incomplète.",
+      "es": "Tarifas de referencia y un pedido con una referencia incompleta."
     },
     "workflow": [
       {
@@ -358,7 +358,7 @@ export const OPERATIONAL_SAMPLES_A: OperationalDeepCase[] = [
         "it": "Calcolo dei totali di riga, separati da imposte e trasporto non noti.",
         "en": "Calculate line totals separately from unknown taxes and transport.",
         "fr": "Calculer les lignes sans inventer frais et taxes.",
-        "es": "Calcular importes sin inventar impuestos y portes."
+        "es": "Calcular importes sin añadir sin confirmar impuestos y portes."
       },
       {
         "it": "Segnalazione dell’anomalia per correzione del cliente o referente autorizzato.",
@@ -427,7 +427,7 @@ export const OPERATIONAL_SAMPLES_A: OperationalDeepCase[] = [
           "es": "Solicitud original y conciliación"
         },
         "language": "it",
-        "content": "ORD-058 | RICHIESTA ORIGINALE FITTIZIA (non ordine accettato)\n«Buongiorno, chiediamo due unità dell'accessorio AR-101, una di AR-205 e tre dell'accessorio C, codice AR-3?0. Fateci sapere se i riferimenti sono corretti prima della conferma.»\n\nLISTINO L-2026-11 v03 | ESTRATTO COMPLETO DELLE TRE VOCI\nSKU | Descrizione | Prezzo unitario EUR\nAR-101 | Accessorio A | 22,50\nAR-205 | Accessorio B | 68,00\nAR-310 | Accessorio C | 14,00\n\nCONTROLLO INCROCIATO\nR1: corrispondenza esatta SKU; 2 × 22,50 = 45,00.\nR2: corrispondenza esatta SKU; 1 × 68,00 = 68,00.\nR3: corrispondenza incerta; il catalogo contiene AR-310 ma non si assume che sia il codice richiesto. Prezzo e totale lasciati vuoti.\nSomma delle sole righe validate: 45,00 + 68,00 = 113,00 EUR. Quantità richieste 6; quantità su righe validate 3; 3 sospese.\nPer l'eventuale ricalcolo dopo risposta: se il cliente confermasse AR-310 e quantità 3, la riga sarebbe 42,00 EUR e la somma righe 155,00 EUR. Questo è soltanto un controllo condizionale, non una conferma.\nRegistro versione: ORD-058-v01, stato bozza interna; v02 da predisporre dopo conferma scritta, con riferimento alla risposta. Trasporto, imposte e condizioni commerciali esclusi in assenza di istruzioni.",
+        "content": "ORD-058 | RICHIESTA ORIGINALE DI ESEMPIO (non ordine accettato)\n«Buongiorno, chiediamo due unità dell'accessorio AR-101, una di AR-205 e tre dell'accessorio C, codice AR-3?0. Fateci sapere se i riferimenti sono corretti prima della conferma.»\n\nLISTINO L-2026-11 v03 | ESTRATTO COMPLETO DELLE TRE VOCI\nSKU | Descrizione | Prezzo unitario EUR\nAR-101 | Accessorio A | 22,50\nAR-205 | Accessorio B | 68,00\nAR-310 | Accessorio C | 14,00\n\nCONTROLLO INCROCIATO\nR1: corrispondenza esatta SKU; 2 × 22,50 = 45,00.\nR2: corrispondenza esatta SKU; 1 × 68,00 = 68,00.\nR3: corrispondenza incerta; il catalogo contiene AR-310 ma non si assume che sia il codice richiesto. Prezzo e totale lasciati vuoti.\nSomma delle sole righe validate: 45,00 + 68,00 = 113,00 EUR. Quantità richieste 6; quantità su righe validate 3; 3 sospese.\nPer l'eventuale ricalcolo dopo risposta: se il cliente confermasse AR-310 e quantità 3, la riga sarebbe 42,00 EUR e la somma righe 155,00 EUR. Questo è soltanto un controllo condizionale, non una conferma.\nRegistro versione: ORD-058-v01, stato bozza interna; v02 da predisporre dopo conferma scritta, con riferimento alla risposta. Trasporto, imposte e condizioni commerciali esclusi in assenza di istruzioni.",
         "explanation": {
           "it": "Il prospetto consente di ricostruire i calcoli dal messaggio iniziale e dal listino, senza confondere le ipotesi con dati approvati.",
           "en": "The calculation can be traced to the source request and price list without treating assumptions as approved.",
@@ -491,10 +491,10 @@ export const OPERATIONAL_SAMPLES_A: OperationalDeepCase[] = [
       "es": "Organizar documentos, evitar versiones antiguas y limitar accesos."
     },
     "inputs": {
-      "it": "Inventario dimostrativo completo di 12 file, cinque tipologie documentali e tre ruoli: titolare, collaboratore, revisore esterno.",
-      "en": "Complete fictional inventory of 12 files, five document types and three roles.",
-      "fr": "Inventaire fictif complet de 12 fichiers, cinq types de documents et trois rôles.",
-      "es": "Inventario ficticio de 12 archivos, cinco tipos documentales y tres perfiles."
+      "it": "Inventario di lavoro completo di 12 file, cinque tipologie documentali e tre ruoli: titolare, collaboratore, revisore esterno.",
+      "en": "Complete sample inventory of 12 files, five document types and three roles.",
+      "fr": "Inventaire de référence complet de 12 fichiers, cinq types de documents et trois rôles.",
+      "es": "Inventario de referencia de 12 archivos, cinco tipos documentales y tres perfiles."
     },
     "workflow": [
       {
@@ -566,7 +566,7 @@ export const OPERATIONAL_SAMPLES_A: OperationalDeepCase[] = [
           "fr": "Procédure de maintenance",
           "es": "Procedimiento de mantenimiento"
         },
-        "content": "CHECKLIST OGNI VENERDÌ\n1. Verificare i file aggiornati nella cartella 02_IN_REVISIONE e identificare quelli in attesa di approvazione.\n2. Controllare che ogni consegna abbia codice progetto, data, numero di versione e stato.\n3. Prima di spostare il file in 03_APPROVATI, verificare l’autorizzazione scritta del responsabile.\n4. Non cancellare le versioni precedenti se esistono vincoli di conservazione concordati; spostarle in archivio controllato.\n5. Controllare che gli accessi temporanei abbiano ancora una motivazione operativa.\n6. Annotare interventi e anomalie in un registro accessibile al titolare.\nESITO DIMOSTRATIVO: 12 file censiti nel registro dimostrativo; un file senza versione da correggere; nessun dato cliente reale trattato.",
+        "content": "CHECKLIST OGNI VENERDÌ\n1. Verificare i file aggiornati nella cartella 02_IN_REVISIONE e identificare quelli in attesa di approvazione.\n2. Controllare che ogni consegna abbia codice progetto, data, numero di versione e stato.\n3. Prima di spostare il file in 03_APPROVATI, verificare l’autorizzazione scritta del responsabile.\n4. Non cancellare le versioni precedenti se esistono vincoli di conservazione concordati; spostarle in archivio controllato.\n5. Controllare che gli accessi temporanei abbiano ancora una motivazione operativa.\n6. Annotare interventi e anomalie in un registro accessibile al titolare.\nESITO DI LAVORO: 12 file censiti nel registro di lavoro; un file senza versione da correggere; nessun dato cliente reale trattato.",
         "explanation": {
           "it": "La checklist impedisce che il riordino rimanga un intervento una tantum senza manutenzione.",
           "en": "A repeatable SOP turns initial cleanup into maintainable organisation.",
@@ -646,10 +646,10 @@ export const OPERATIONAL_SAMPLES_A: OperationalDeepCase[] = [
       "es": "Organizar sin impartir clases ni captar participantes."
     },
     "inputs": {
-      "it": "Evento simulato: 12 novembre, ore 17:00–18:30, fuso Europe/Rome; iscritti fittizi già confermati e link dimostrativo non attivo.",
-      "en": "Fictional event 12 November 17:00–18:30 Europe/Rome; existing synthetic registrants and a placeholder meeting link.",
-      "fr": "Événement fictif le 12 novembre, 17 h–18 h 30, Europe/Rome ; inscrits fictifs.",
-      "es": "Evento ficticio el 12 de noviembre, 17:00–18:30, Europe/Rome; inscritos inventados."
+      "it": "Evento simulato: 12 novembre, ore 17:00–18:30, fuso Europe/Rome; iscritti di esempio già confermati e link di lavoro non attivo.",
+      "en": "Sample event 12 November 17:00–18:30 Europe/Rome; existing synthetic registrants and a placeholder meeting link.",
+      "fr": "Événement de référence le 12 novembre, 17 h–18 h 30, Europe/Rome ; inscrits de référence.",
+      "es": "Evento de referencia el 12 de noviembre, 17:00–18:30, Europe/Rome; inscritos de referencia."
     },
     "workflow": [
       {
@@ -678,8 +678,8 @@ export const OPERATIONAL_SAMPLES_A: OperationalDeepCase[] = [
       },
       {
         "it": "Predisporre email successiva con materiali approvati, senza promesse di attestati.",
-        "en": "Draft approved-material follow-up without invented certificates.",
-        "fr": "Préparer le suivi sans attestation inventée.",
+        "en": "Draft approved-material follow-up without unsupported certificates.",
+        "fr": "Préparer le suivi sans attestation non confirmée.",
         "es": "Preparar seguimiento sin prometer certificados."
       }
     ],
@@ -691,7 +691,7 @@ export const OPERATIONAL_SAMPLES_A: OperationalDeepCase[] = [
           "fr": "Courriel de bienvenue",
           "es": "Correo de bienvenida"
         },
-        "content": "Oggetto: informazioni pratiche sul webinar del 12 novembre\nBuongiorno,\nti confermiamo che la tua iscrizione al webinar «Comunicazioni professionali più chiare» è registrata. L'incontro dimostrativo si terrà il 12 novembre, dalle 17:00 alle 18:30, ora italiana (Europe/Rome).\nRiceverai il link di accesso nell'email di promemoria, dopo la verifica dell'organizzazione. Ti consigliamo di collegarti dieci minuti prima e di tenere a portata di mano il materiale condiviso.\nSe hai esigenze pratiche relative all'accesso, rispondi a questa email. La segreteria organizzativa ti aiuterà a individuare il referente corretto.\nNOTA: nessun link reale è stato pubblicato in questo esempio; l'evento non è effettivamente previsto.",
+        "content": "Oggetto: informazioni pratiche sul webinar del 12 novembre\nBuongiorno,\nti confermiamo che la tua iscrizione al webinar «Comunicazioni professionali più chiare» è registrata. L'incontro di lavoro si terrà il 12 novembre, dalle 17:00 alle 18:30, ora italiana (Europe/Rome).\nRiceverai il link di accesso nell'email di promemoria, dopo la verifica dell'organizzazione. Ti consigliamo di collegarti dieci minuti prima e di tenere a portata di mano il materiale condiviso.\nSe hai esigenze pratiche relative all'accesso, rispondi a questa email. La segreteria organizzativa ti aiuterà a individuare il referente corretto.\nNOTA: nessun link reale è stato pubblicato in questo esempio; l'evento non è effettivamente previsto.",
         "explanation": {
           "it": "L'invito distingue gli iscritti già presenti dal reclutamento di nuovi partecipanti.",
           "en": "Only already registered participants are addressed; no recruitment.",
@@ -706,7 +706,7 @@ export const OPERATIONAL_SAMPLES_A: OperationalDeepCase[] = [
           "fr": "FAQ pratique des participants",
           "es": "Preguntas frecuentes de asistencia"
         },
-        "content": "FAQ ORGANIZZATIVA — VERSIONE DI PROVA\nA che ora inizia? Il webinar inizia alle 17:00, ora italiana, e termina alle 18:30.\nDove trovo il link? Il collegamento viene comunicato via email dopo la verifica da parte dell'organizzazione; non utilizzare link ricevuti da fonti non autorizzate.\nDevo installare un programma? Attendi le istruzioni tecniche ufficiali: non sono specificati software o requisiti inventati.\nRiceverò un attestato? L'organizzazione non ne ha previsto il rilascio in questa simulazione.\nPosso ottenere i materiali? I file eventualmente disponibili saranno indicati dall'organizzazione dopo l'approvazione della formatrice.\nA chi scrivo se ho difficoltà? Rispondi alla comunicazione di servizio, senza includere password.",
+        "content": "FAQ ORGANIZZATIVA — VERSIONE DI PROVA\nA che ora inizia? Il webinar inizia alle 17:00, ora italiana, e termina alle 18:30.\nDove trovo il link? Il collegamento viene comunicato via email dopo la verifica da parte dell'organizzazione; non utilizzare link ricevuti da fonti non autorizzate.\nDevo installare un programma? Attendi le istruzioni tecniche ufficiali: non sono specificati software o requisiti non confermati.\nRiceverò un attestato? L'organizzazione non ne ha previsto il rilascio in questa simulazione.\nPosso ottenere i materiali? I file eventualmente disponibili saranno indicati dall'organizzazione dopo l'approvazione della formatrice.\nA chi scrivo se ho difficoltà? Rispondi alla comunicazione di servizio, senza includere password.",
         "explanation": {
           "it": "La FAQ mantiene soltanto informazioni confermate e segnala chiaramente ciò che dipende dall’organizzazione.",
           "en": "The FAQ distinguishes confirmed details from items requiring the organiser's approval.",
@@ -754,10 +754,10 @@ export const OPERATIONAL_SAMPLES_A: OperationalDeepCase[] = [
         "es": "Horario, duración, zona horaria y enlace verificados."
       },
       {
-        "it": "Nessuna raccolta di iscritti nuovi, attestati o crediti inventati.",
-        "en": "No recruitment or invented certificates.",
-        "fr": "Pas de recrutement ni certification inventée.",
-        "es": "Sin captación ni certificados inventados."
+        "it": "Nessuna raccolta di iscritti nuovi, attestati o crediti non confermati.",
+        "en": "No recruitment or unsupported certificates.",
+        "fr": "Pas de recrutement ni certification non confirmée.",
+        "es": "Sin captación ni certificados no confirmados."
       }
     ],
     "limits": {
@@ -774,3 +774,4 @@ export const OPERATIONAL_SAMPLES_A: OperationalDeepCase[] = [
     }
   }
 ];
+

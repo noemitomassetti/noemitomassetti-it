@@ -1,5 +1,7 @@
 import { Link, useLocation, useParams } from "react-router-dom";
-import { ArrowLeft, ArrowUpRight, BookOpen, CheckCircle2, FileText } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, CheckCircle2, FileText } from "lucide-react";
+import { PortfolioDownload } from "@/components/PortfolioDownload";
+import { DOCUMENT_TEXT } from "@/lib/portfolioDocumentContent";
 import { Layout } from "@/components/Layout";
 import { useSEO } from "@/hooks/useSEO";
 import { BASE_DOMAIN, getLanguageFromPath, getLocalizedPath } from "@/lib/i18n/routes";
@@ -10,10 +12,10 @@ import type { Language } from "@/lib/i18n/types";
 
 const LANGS: Language[] = ["it", "en", "fr", "es"];
 const labels = {
-  it: {back:"Torna al portfolio", sample:"Esempio dimostrativo", focus:"Come leggere questo lavoro", brief:"Attività e obiettivo", material:"Materiale iniziale", goal:"Obiettivo", method:"Metodo", choices:"Scelte professionali", outcome:"Elaborato finale", source:"Testo sorgente", target:"Testo in italiano", note:"Nota professionale", original:"Apri il documento integrale", preview:"Elaborato originale", table:"Dati dimostrativi", safety:"Elaborato professionale indipendente. I dati di prova illustrano il metodo e non provengono da un incarico documentato. Non sono pubblicati materiali riservati.", notice:"Il lavoro originale è in italiano; le spiegazioni e le scelte professionali sono presentate nella lingua di navigazione.", missing:"Documento non disponibile"},
-  en: {back:"Back to work examples", sample:"Independent work sample", focus:"How to read this sample", brief:"Work scope", material:"Starting material", goal:"Objective", method:"Approach", choices:"Editorial and operational choices", outcome:"Final deliverable", source:"Source text", target:"Italian target", note:"Professional commentary", original:"Open complete original document", preview:"Original work sample", table:"Illustrative data", safety:"Independent professional work sample. Test data illustrate the method; they are not records of a documented commission. No confidential materials are published.", notice:"The original deliverable is in Italian, as intended for Italian-speaking readers; its context and professional decisions are explained here in English.", missing:"Sample not available"},
-  fr: {back:"Retour aux exemples", sample:"Exemple indépendant", focus:"Comment lire cet exemple", brief:"Périmètre du travail", material:"Documents de départ", goal:"Objectif", method:"Méthode", choices:"Choix éditoriaux et opérationnels", outcome:"Livrable final", source:"Texte source", target:"Version italienne", note:"Commentaire professionnel", original:"Ouvrir le document original complet", preview:"Document original", table:"Données fictives", safety:"Document professionnel indépendant. Les données de test illustrent la méthode et ne proviennent pas d’une mission documentée. Aucun document confidentiel n’est publié.", notice:"Le livrable original est en italien, destiné au public italophone ; son contexte et les choix professionnels sont expliqués ici en français.", missing:"Exemple indisponible"},
-  es: {back:"Volver a los ejemplos", sample:"Muestra independiente", focus:"Cómo interpretar esta muestra", brief:"Alcance del trabajo", material:"Material de partida", goal:"Objetivo", method:"Método", choices:"Decisiones editoriales y operativas", outcome:"Documento final", source:"Texto original", target:"Versión italiana", note:"Comentario profesional", original:"Abrir el documento original completo", preview:"Documento original", table:"Datos ficticios", safety:"Trabajo profesional independiente. Los datos de prueba ilustran el método y no proceden de un encargo documentado. No se publican materiales confidenciales.", notice:"El entregable original está en italiano, destinado al público italiano; su contexto y decisiones profesionales se explican aquí en español.", missing:"Muestra no disponible"},
+  it: {back:"Torna al portfolio", sample:"Elaborato professionale", focus:"Nota professionale", brief:"Attività e obiettivo", material:"Materiale iniziale", goal:"Obiettivo", method:"Metodo", choices:"Scelte professionali", outcome:"Elaborato finale", source:"Testo sorgente", target:"Testo in italiano", note:"Nota professionale", original:"Apri il documento integrale", preview:"Elaborato originale", table:"Dati di esempio", safety:"Elaborato professionale indipendente. I dati di prova illustrano il metodo e non provengono da un incarico documentato. Non sono pubblicati materiali riservati.", notice:"Il lavoro originale è in italiano; le spiegazioni e le scelte professionali sono presentate nella lingua di navigazione.", missing:"Documento non disponibile"},
+  en: {back:"Back to work examples", sample:"Independent work sample", focus:"Professional note", brief:"Work scope", material:"Starting material", goal:"Objective", method:"Approach", choices:"Editorial and operational choices", outcome:"Final deliverable", source:"Source text", target:"Italian target", note:"Professional commentary", original:"Open complete original document", preview:"Original work sample", table:"Illustrative data", safety:"Independent professional work sample. Test data illustrate the method; they are not records of a documented commission. No confidential materials are published.", notice:"The original deliverable is in Italian, as intended for Italian-speaking readers; its context and professional decisions are explained here in English.", missing:"Sample not available"},
+  fr: {back:"Retour aux exemples", sample:"Exemple indépendant", focus:"Note professionnelle", brief:"Périmètre du travail", material:"Documents de départ", goal:"Objectif", method:"Méthode", choices:"Choix éditoriaux et opérationnels", outcome:"Livrable final", source:"Texte source", target:"Version italienne", note:"Commentaire professionnel", original:"Ouvrir le document original complet", preview:"Document original", table:"Données de référence", safety:"Document professionnel indépendant. Les données de test illustrent la méthode et ne proviennent pas d’une mission documentée. Aucun document confidentiel n’est publié.", notice:"Le livrable original est en italien, destiné au public italophone ; son contexte et les choix professionnels sont expliqués ici en français.", missing:"Exemple indisponible"},
+  es: {back:"Volver a los ejemplos", sample:"Muestra independiente", focus:"Nota profesional", brief:"Alcance del trabajo", material:"Material de partida", goal:"Objetivo", method:"Método", choices:"Decisiones editoriales y operativas", outcome:"Documento final", source:"Texto original", target:"Versión italiana", note:"Comentario profesional", original:"Abrir el documento original completo", preview:"Documento original", table:"Datos de referencia", safety:"Trabajo profesional independiente. Los datos de prueba ilustran el método y no proceden de un encargo documentado. No se publican materiales confidenciales.", notice:"El entregable original está en italiano, destinado al público italiano; su contexto y decisiones profesionales se explican aquí en español.", missing:"Muestra no disponible"},
 } satisfies Record<Language,Record<string,string>>;
 
 export default function PortfolioDocument() {
@@ -37,28 +39,36 @@ export default function PortfolioDocument() {
       ...LANGS.map(l=>({hrefLang:l,href:BASE_DOMAIN+getPortfolioDocumentPath(num!,l)})),
       {hrefLang:"x-default",href:BASE_DOMAIN+getPortfolioDocumentPath(num!,"en")}
     ] : [],
-    noindex:!ok,
+    noindex:true,
   });
   if (!doc || !guide || !study || !num) return <Layout lang={lang}><div className="container max-w-4xl mx-auto py-16 px-5"><h1 className="text-2xl font-bold">{t.missing}</h1><Link className="text-primary underline" to={getLocalizedPath("portfolio",lang)}>{t.back}</Link></div></Layout>;
 
   return <Layout lang={lang}>
-    <div className="container max-w-5xl mx-auto px-4 md:px-6 py-10 md:py-16">
+    <div className="container max-w-5xl mx-auto px-4 md:px-6 py-5 md:py-8">
       <Link className="inline-flex items-center gap-2 font-semibold text-primary hover:underline text-sm mb-7" to={getLocalizedPath("portfolio",lang)}><ArrowLeft size={16}/>{t.back}</Link>
-      <p className="text-xs uppercase tracking-wider font-bold text-primary flex gap-2 items-center"><BookOpen size={18}/>{t.sample} · DOC {doc.num}</p>
-      <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground leading-tight mt-4 max-w-4xl">{doc.title[lang]}</h1>
-      <p className="mt-5 text-lg leading-relaxed text-foreground/80 max-w-3xl">{doc.subtitle[lang]}</p>
+      <p className="text-xs font-medium text-primary">{t.sample}</p>
+      <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground leading-tight mt-4 max-w-4xl">{doc.title[lang]}</h1>
+      <p className="mt-3 text-base leading-relaxed text-foreground/80 max-w-3xl">{doc.subtitle[lang]}</p>
 
-      <div role="note" className="mt-7 rounded-xl p-5 border border-primary/30 bg-primary/5 text-sm leading-relaxed">
-        <strong className="block mb-2">{doc.num==="07"?study.disclaimer[lang]:t.safety}</strong><span>{t.notice}</span>
-      </div>
-      <a href={doc.url} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex gap-2 items-center px-5 py-3 rounded-md bg-primary text-primary-foreground font-semibold text-sm"><FileText size={17}/>{t.original}<ArrowUpRight size={17}/></a>
-      <nav aria-label="Language / Langue / Idioma" className="mt-8 flex flex-wrap items-center gap-2">
-        {LANGS.map(l => <Link key={l} to={getPortfolioDocumentPath(doc.num,l)} lang={l}
-          aria-current={l===lang ? "page":undefined}
-          className={"px-4 py-2 text-xs font-bold rounded-full border focus-visible:ring-2 focus-visible:ring-primary "+
-            (l===lang ? "bg-primary text-primary-foreground border-primary":"border-border hover:border-primary")}>{l.toUpperCase()}</Link>)}
-      </nav>
-      <section className="mt-12" aria-labelledby="portfolio-reading-guide">
+      <p className="mt-3 text-sm text-muted-foreground">{t.safety}</p>
+      <p className="mt-2 text-sm text-muted-foreground">{t.notice}</p>
+      <p className="mt-3 text-sm leading-relaxed text-foreground/90">{guide.focus[lang]}</p>
+      <PortfolioDownload title={doc.title[lang]} content={DOCUMENT_TEXT[doc.num]??""} filename={"portfolio-"+doc.num+"-"+lang} lang={lang}/>
+      <a href={doc.url} download className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary underline">HTML</a>
+      <section className="mt-5" aria-labelledby="portfolio-original">
+        <div className="flex flex-wrap items-start justify-between gap-5 mb-5">
+          <h2 id="portfolio-original" className="text-xl font-semibold">{t.preview}</h2>
+          <a href={doc.url} target="_blank" rel="noopener noreferrer" className="inline-flex gap-2 items-center px-5 py-3 rounded-full bg-primary text-primary-foreground font-semibold text-sm">
+            <FileText size={17}/>{t.original}<ArrowUpRight size={17}/>
+          </a>
+        </div>
+        <div className="rounded-xl border border-border/70 overflow-hidden bg-[#19352e]">
+          <iframe title={t.preview+" · "+doc.title[lang]} src={doc.url} loading="lazy" className="block w-full h-[560px] md:h-[760px] bg-[#19352e]"/>
+        </div>
+
+      </section>
+      <details className="mt-6 border border-border rounded-lg p-4"><summary className="font-semibold cursor-pointer">{t.method}</summary>
+      <section className="mt-4" aria-labelledby="portfolio-reading-guide">
         <h2 id="portfolio-reading-guide" className="text-2xl font-bold text-foreground mb-5">{t.focus}</h2>
         <div className="border border-border/70 bg-card rounded-xl p-5 md:p-7 text-foreground/90 leading-relaxed">{guide.focus[lang]}</div>
       </section>
@@ -89,18 +99,9 @@ export default function PortfolioDocument() {
       <section aria-label={t.outcome} className="mt-10 rounded-xl border border-border/70 bg-secondary/30 p-6">
         <h2 className="text-xl font-bold mb-3">{t.outcome}</h2><p className="leading-relaxed">{custom?.deliverable??study.deliverable[lang]}</p>
       </section>
-      <section className="mt-12" aria-labelledby="portfolio-original">
-        <div className="flex flex-wrap items-start justify-between gap-5 mb-5">
-          <div><h2 id="portfolio-original" className="text-2xl font-bold">{t.preview}</h2><p className="text-xs text-muted-foreground mt-2">{t.notice}</p></div>
-          <a href={doc.url} target="_blank" rel="noopener noreferrer" className="inline-flex gap-2 items-center px-5 py-3 rounded-full bg-primary text-primary-foreground font-semibold text-sm">
-            <FileText size={17}/>{t.original}<ArrowUpRight size={17}/>
-          </a>
-        </div>
-        <div className="rounded-xl border border-border/70 overflow-hidden bg-[#19352e]">
-          <iframe title={t.preview+" · "+doc.title[lang]} src={doc.url} loading="lazy" className="block w-full h-[560px] md:h-[760px] bg-[#19352e]"/>
-        </div>
-        <p className="text-muted-foreground text-xs mt-4">{doc.num==="07"?study.disclaimer[lang]:t.safety}</p>
-      </section>
+      </details>
+
     </div>
   </Layout>;
 }
+
