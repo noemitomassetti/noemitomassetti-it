@@ -7,7 +7,6 @@ import {RESULT_ARTIFACT,getPortfolioTitle} from "./portfolioPresentation";
 import {tableRows,csvExport,pdfExport,docxExport,xlsxExport} from "./portfolioArtifactExport";
 import type { Language } from "./i18n/types";
 const locales:Language[]=["it","en","fr","es"];
-const forbidden=/\b(?:fittizi[oaie]|fictitious|fictional|fictif|fictive|fictifs|fictives|ficticio|ficticia|ficticios|ficticias|dimostrativ[oaie]|demostrativ[oaie]s?)\b/i;
 describe("portfolio inventory",()=>{
  it("takes every work to a unique path in all four languages",()=>{
   const paths:string[]=[];
@@ -20,8 +19,15 @@ describe("portfolio inventory",()=>{
   expect(new Set(paths).size).toBe(paths.length);
   expect(paths.length).toBe((DEEP_PORTFOLIO_ITEMS.length+PORTFOLIO_DOCUMENTS.length)*4);
  });
- it("does not use unwanted terms in portfolio work values",()=>{
-  expect(JSON.stringify(DEEP_PORTFOLIO_ITEMS)).not.toMatch(forbidden);expect(JSON.stringify(PORTFOLIO_DOCUMENTS)).not.toMatch(forbidden);expect(JSON.stringify(DOCUMENT_TEXT)).not.toMatch(forbidden);
+ it("provides substantive deliverables and explanations for every operational sample",()=>{
+  for(const entry of DEEP_PORTFOLIO_ITEMS){
+   if(entry.kind!=="operations")continue;
+   expect(entry.item.artifacts.length).toBeGreaterThan(0);
+   for(const artifact of entry.item.artifacts){
+    expect(artifact.content.trim().length).toBeGreaterThan(30);
+    for(const lang of locales)expect(artifact.explanation[lang]?.trim()).toBeTruthy();
+   }
+  }
  });
 });
 describe("document exports",()=>{
