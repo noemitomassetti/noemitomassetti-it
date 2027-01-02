@@ -88,10 +88,10 @@ export const itLocale: TranslationDictionary = {
         title: 'Segreteria organizzativa e back office operativo',
         subtitle: 'Ordine, continuità e reattività per la tua gestione quotidiana.',
         description:
-          "Il supporto può comprendere l’organizzazione di email, agenda e scadenze, l’inserimento dati, la gestione di ordini e listini già approvati, la preparazione di preventivi secondo le tue indicazioni e le comunicazioni con i clienti. Gestisco anche comunicazioni e follow-up con potenziali clienti indicati dal committente, secondo le sue istruzioni, senza ricercare o procacciare nuovi clienti. Le attività specifiche vengono concordate prima dell’avvio. Sono esclusi amministrazione aziendale, contabilità, fatturazione e acquisizione commerciale.",
+          "Il supporto può comprendere l’organizzazione di email, agenda e scadenze, l’inserimento dati, la gestione di ordini e listini già approvati, la preparazione di preventivi secondo le tue indicazioni e le comunicazioni con i clienti. Gestisco comunicazioni scritte e follow-up con i clienti già acquisiti, secondo le procedure concordate. Le attività specifiche vengono concordate prima dell’avvio. Sono esclusi amministrazione aziendale, contabilità, fatturazione e acquisizione commerciale.",
         iconName: 'Mail',
         items: [
-          "Contatto e follow-up con potenziali clienti forniti dal committente",
+          "Comunicazioni scritte e follow-up con clienti già acquisiti",
           'Gestione e organizzazione delle email',
           'Gestione agenda e coordinamento appuntamenti',
           'Assistenza e comunicazioni con i clienti',
